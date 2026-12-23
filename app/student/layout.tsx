@@ -1,0 +1,54 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { redirect } from "next/navigation";
+import { checkStudentPermission } from "@/lib/auth/student-permissions";
+import StudentSidebar from "./student-sidebar";
+
+async function AuthenticatedStudentLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  await connection();
+
+  const result = await checkStudentPermission();
+
+  if (!result.authorized) {
+    if (result.status === 401) {
+      redirect("/auth/sign-in");
+    }
+
+    redirect("/unauthorized");
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 md:flex">
+      <StudentSidebar />
+      <main className="min-w-0 flex-1">{children}</main>
+    </div>
+  );
+}
+
+function StudentLayoutLoading() {
+  return (
+    <div className="min-h-screen bg-gray-50 md:flex">
+      <aside className="hidden w-64 shrink-0 border-r bg-white md:block" />
+      <main className="min-w-0 flex-1 p-8">
+        <div className="h-8 w-48 animate-pulse rounded bg-gray-200" />
+        <div className="mt-6 h-40 animate-pulse rounded-xl bg-gray-200" />
+      </main>
+    </div>
+  );
+}
+
+export default function StudentLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<StudentLayoutLoading />}>
+      <AuthenticatedStudentLayout>{children}</AuthenticatedStudentLayout>
+    </Suspense>
+  );
+}

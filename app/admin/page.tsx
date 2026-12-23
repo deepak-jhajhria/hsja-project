@@ -1,0 +1,153 @@
+
+import Link from "next/link";
+import { Suspense } from "react";
+import {
+    BookOpen,
+    Users,
+    ClipboardList,
+    CreditCard,
+    Building2,
+    ArrowRight,
+} from "lucide-react";
+
+import { MonthlyCollectionChart } from "@/components/admin/dashboard/monthly-collection-chart";
+import { DashboardSummary } from "@/components/admin/dashboard/dashboard-summary";
+import { QuickActions } from "@/components/admin/dashboard/quick-actions";
+import { RecentAdmissions } from "@/components/admin/dashboard/recent-admissions";
+import { RecentPayments } from "@/components/admin/dashboard/recent-payments";
+import { RecentRefunds } from "@/components/admin/dashboard/recent-refunds";
+import { ActivitySummary } from "@/components/admin/dashboard/activity-summary";
+import { CentreOverview } from "@/components/admin/dashboard/centre-overview";
+
+const modules = [
+    {
+        title: "Courses",
+        description: "Manage courses, fees and duration.",
+        href: "/admin/courses",
+        icon: BookOpen,
+    },
+    {
+        title: "Admissions",
+        description: "Manage student admission records.",
+        href: "/admin/admissions",
+        icon: ClipboardList,
+    },
+    {
+        title: "Students",
+        description: "View and manage student profiles.",
+        href: "/admin/students",
+        icon: Users,
+    },
+    {
+        title: "Training Centres",
+        description: "Manage HSJA training branches.",
+        href: "/admin/branches",
+        icon: Building2,
+    },
+    {
+        title: "Fees & Payments",
+        description: "Manage fees and payment records.",
+        href: "/admin/payments",
+        icon: CreditCard,
+    },
+];
+
+function SectionSkeleton() {
+    return (
+        <div className="animate-pulse space-y-4">
+            <div className="h-6 w-48 rounded bg-gray-200" />
+            <div className="h-4 w-64 rounded bg-gray-100" />
+            <div className="h-32 rounded-xl border bg-gray-50" />
+        </div>
+    );
+}
+
+export default function AdminPage() {
+    return (
+        <div className="space-y-8">
+            <div>
+                <h2 className="text-2xl font-bold text-gray-900">
+                    Dashboard Overview
+                </h2>
+                <p className="mt-2 text-sm text-gray-500">
+                    Welcome to HSJA Management System.
+                </p>
+            </div>
+
+            <div className="rounded-xl border bg-white p-6">
+                <h3 className="text-lg font-semibold">
+                    Welcome to HSJA Admin Panel
+                </h3>
+                <p className="mt-2 text-sm text-gray-500">
+                    Manage your organisation, students, courses,
+                    admissions and other activities from one place.
+                </p>
+            </div>
+
+            <DashboardSummary />
+
+            <Suspense fallback={<SectionSkeleton />}>
+                <ActivitySummary />
+            </Suspense>
+
+            <Suspense fallback={<SectionSkeleton />}>
+                <CentreOverview />
+            </Suspense>
+
+            <QuickActions />
+
+            <MonthlyCollectionChart />
+
+            <Suspense fallback={<SectionSkeleton />}>
+                <RecentAdmissions />
+            </Suspense>
+
+            <Suspense fallback={<SectionSkeleton />}>
+                <RecentPayments />
+            </Suspense>
+
+            <Suspense fallback={<SectionSkeleton />}>
+                <RecentRefunds />
+            </Suspense>
+
+            <div>
+                <h3 className="mb-4 text-lg font-semibold text-gray-900">
+                    Management Modules
+                </h3>
+
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    {modules.map((module) => {
+                        const Icon = module.icon;
+
+                        return (
+                            <Link
+                                key={module.href}
+                                href={module.href}
+                                className="group rounded-xl border bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+                            >
+                                <div className="flex items-center justify-between">
+                                    <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
+                                        <Icon size={22} />
+                                    </div>
+
+                                    <ArrowRight
+                                        size={18}
+                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
+                                    />
+                                </div>
+
+                                <h4 className="mt-4 font-semibold text-gray-900">
+                                    {module.title}
+                                </h4>
+
+                                <p className="mt-1 text-sm text-gray-500">
+                                    {module.description}
+                                </p>
+                            </Link>
+                        );
+                    })}
+                </div>
+            </div>
+        </div>
+    );
+}

@@ -1,0 +1,56 @@
+
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { requireOrganizationRole } from "@/lib/auth/permissions";
+import { AdminSidebar } from "@/components/admin/sidebar";
+import { AdminHeader } from "@/components/admin/header";
+
+async function AdminContent({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
+    await connection();
+
+    const { user } = await requireOrganizationRole([
+        "SUPER_ADMIN",
+        "CENTRAL_ADMIN",
+    ]);
+
+    return (
+        <div className="flex min-h-screen bg-gray-50">
+            <AdminSidebar />
+
+            <div className="flex min-w-0 flex-1 flex-col">
+                <AdminHeader
+                    userName={user.name}
+                    pageTitle="Admin Panel"
+                />
+
+                <main className="flex-1 p-6">
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+}
+
+export default function AdminLayout({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
+    return (
+        <Suspense
+            fallback={
+                <div className="flex min-h-screen items-center justify-center bg-gray-50">
+                    <p className="text-sm text-gray-500">
+                        Loading admin panel...
+                    </p>
+                </div>
+            }
+        >
+            <AdminContent>{children}</AdminContent>
+        </Suspense>
+    );
+}

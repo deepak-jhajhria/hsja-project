@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Editor/agent skill bundles are documentation and migration fixtures, not app source.
+    "**/.agents/**",
+    "**/.claude/**",
+    "**/.cursor/**",
+    "**/.devin/**",
   ]),
 ]);
 

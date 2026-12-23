@@ -1,0 +1,608 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==============================
+// ENUMS
+// ==============================
+
+enum BranchType {
+  HEAD_OFFICE
+  TRAINING_CENTRE
+}
+
+enum BranchStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum OrganizationRoleType {
+  SUPER_ADMIN
+  CENTRAL_ADMIN
+}
+
+enum BranchRoleType {
+  BRANCH_ADMIN
+  TEACHER
+  STUDENT
+}
+
+enum CourseStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+}
+
+enum BatchStatus {
+  UPCOMING
+  RUNNING
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH
+  UPI
+  BANK_TRANSFER
+  DEBIT_CARD
+  CREDIT_CARD
+  CHEQUE
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum RefundStatus {
+  PENDING
+  COMPLETED
+  REJECTED
+}
+
+enum ProfileUpdateRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EmailChangeRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ContactMessageStatus {
+  NEW
+  READ
+  RESOLVED
+}
+
+// ==============================
+// ORGANIZATION
+// ==============================
+
+model Organization {
+  id             String  @id @default(uuid()) @db.Uuid
+  name           String
+  registeredName String
+  registrationNo String? @unique
+
+  email      String?
+  phone      String?
+  address    String?
+  city       String?
+  state      String?
+  postalCode String?
+  country    String  @default("India")
+
+  branches          Branch[]
+  organizationRoles OrganizationRole[]
+  studentProfiles   StudentProfile[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==============================
+// BRANCHES
+// ==============================
+
+model Branch {
+  id             String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+
+  name   String
+  code   String       @unique
+  type   BranchType
+  status BranchStatus @default(ACTIVE)
+
+  address    String?
+  city       String?
+  district   String?
+  state      String?
+  postalCode String?
+  phone      String?
+  email      String?
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+
+  memberships BranchMembership[]
+  batches     Batch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  admissions Admission[]
+
+  @@index([organizationId])
+  @@index([status])
+}
+
+// ==============================
+// USERS
+// ==============================
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  name         String
+  email        String?    @unique
+  phone        String?    @unique
+  passwordHash String?
+  status       UserStatus @default(ACTIVE)
+
+  organizationRoles     OrganizationRole[]
+  branchMemberships     BranchMembership[]
+  teachingBatches       BatchTeacher[]
+  profileUpdateRequests StudentProfileUpdateRequest[]
+
+  receivedPayments Payment[]       @relation("PaymentRecordedBy")
+  recordedRefunds  PaymentRefund[] @relation("RefundRecordedBy")
+
+  emailChangeRequests         StudentEmailChangeRequest[] @relation("StudentEmailChangeRequests")
+  reviewedEmailChangeRequests StudentEmailChangeRequest[] @relation("ReviewedStudentEmailChangeRequests")
+  emailChangeOtps             StudentEmailChangeOtp[]
+
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  studentProfile StudentProfile?
+  authUserId     String?         @unique
+}
+
+// ==============================
+// ORGANIZATION ROLES
+// ==============================
+
+model OrganizationRole {
+  id             String               @id @default(uuid()) @db.Uuid
+  organizationId String               @db.Uuid
+  userId         String               @db.Uuid
+  role           OrganizationRoleType
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@unique([organizationId, userId, role])
+  @@index([userId])
+}
+
+// ==============================
+// BRANCH MEMBERSHIPS
+// ==============================
+
+model BranchMembership {
+  id       String         @id @default(uuid()) @db.Uuid
+  branchId String         @db.Uuid
+  userId   String         @db.Uuid
+  role     BranchRoleType
+  status   UserStatus     @default(ACTIVE)
+
+  branch Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([branchId, userId])
+  @@index([userId])
+  @@index([role])
+}
+
+// ==============================
+// COURSE CATEGORIES
+// ==============================
+
+model CourseCategory {
+  id      String   @id @default(uuid()) @db.Uuid
+  name    String
+  slug    String   @unique
+  courses Course[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==============================
+// COURSES
+// ==============================
+
+model Course {
+  id         String @id @default(uuid()) @db.Uuid
+  categoryId String @db.Uuid
+
+  name             String
+  code             String       @unique
+  description      String?
+  durationMonths   Int
+  fees             Decimal      @db.Decimal(10, 2)
+  syllabus         String?
+  status           CourseStatus @default(DRAFT)
+  prerequisites    String?      @db.Text
+  learningOutcomes String?      @db.Text
+  // SEO Settings
+  metaTitle        String?
+  metaDescription  String?      @db.Text
+
+  // Social Sharing / Open Graph
+  ogTitle       String?
+  ogDescription String? @db.Text
+  ogImageUrl    String?
+
+  category CourseCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  batches  Batch[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([categoryId])
+  @@index([status])
+}
+
+// ==============================
+// BATCHES
+// ==============================
+
+model Batch {
+  id       String @id @default(uuid()) @db.Uuid
+  courseId String @db.Uuid
+  branchId String @db.Uuid
+
+  name      String
+  code      String      @unique
+  startDate DateTime
+  endDate   DateTime?
+  capacity  Int?
+  status    BatchStatus @default(UPCOMING)
+
+  course Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  branch Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
+
+  teachers BatchTeacher[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  admissions Admission[]
+
+  @@index([courseId])
+  @@index([branchId])
+  @@index([status])
+}
+
+// ==============================
+// BATCH TEACHERS
+// ==============================
+
+model BatchTeacher {
+  id        String @id @default(uuid()) @db.Uuid
+  batchId   String @db.Uuid
+  teacherId String @db.Uuid
+
+  batch   Batch @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  teacher User  @relation(fields: [teacherId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@unique([batchId, teacherId])
+  @@index([teacherId])
+}
+
+enum AdmissionStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+  DROPPED
+}
+
+model StudentProfile {
+  id             String  @id @default(uuid()) @db.Uuid
+  userId         String  @unique @db.Uuid
+  organizationId String? @db.Uuid
+
+  admissionNo   String    @unique
+  dateOfBirth   DateTime?
+  gender        String?
+  fatherName    String?
+  motherName    String?
+  address       String?
+  city          String?
+  district      String?
+  state         String?
+  postalCode    String?
+  qualification String?
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organization Organization?     @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  admissions   Admission[]
+  documents    StudentDocument[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+model Admission {
+  id        String @id @default(uuid()) @db.Uuid
+  studentId String @db.Uuid
+  branchId  String @db.Uuid
+  batchId   String @db.Uuid
+
+  admissionNumber String          @unique
+  admissionDate   DateTime        @default(now())
+  status          AdmissionStatus @default(PENDING)
+
+  courseFee Decimal @db.Decimal(10, 2)
+  remarks   String?
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  branch  Branch         @relation(fields: [branchId], references: [id], onDelete: Restrict)
+  batch   Batch          @relation(fields: [batchId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  payments Payment[]
+
+  @@index([studentId])
+  @@index([branchId])
+  @@index([batchId])
+  @@index([status])
+  @@index([branchId, status, admissionDate])
+}
+
+model StudentDocument {
+  id        String @id @default(uuid()) @db.Uuid
+  studentId String @db.Uuid
+
+  documentType String
+  fileName     String
+  fileUrl      String
+  mimeType     String   @default("application/octet-stream")
+  sizeBytes    Int      @default(0)
+  fileData     Bytes?
+
+  student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([studentId])
+}
+
+model Payment {
+  id           String @id @default(uuid()) @db.Uuid
+  admissionId  String @db.Uuid
+  recordedById String @db.Uuid
+
+  amount Decimal       @db.Decimal(10, 2)
+  method PaymentMethod
+  status PaymentStatus @default(PENDING)
+
+  receiptNumber        String?   @unique
+  transactionReference String?
+  paidAt               DateTime?
+  notes                String?
+
+  admission  Admission @relation(fields: [admissionId], references: [id], onDelete: Restrict)
+  recordedBy User      @relation("PaymentRecordedBy", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  refunds PaymentRefund[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([admissionId])
+  @@index([recordedById])
+  @@index([status])
+  @@index([method])
+  @@index([status, paidAt])
+}
+
+model PaymentRefund {
+  id           String @id @default(uuid()) @db.Uuid
+  paymentId    String @db.Uuid
+  recordedById String @db.Uuid
+
+  amount Decimal      @db.Decimal(10, 2)
+  reason String
+  status RefundStatus @default(PENDING)
+
+  refundNumber    String    @unique
+  referenceNumber String?
+  processedAt     DateTime?
+
+  payment    Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  recordedBy User    @relation("RefundRecordedBy", fields: [recordedById], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([paymentId])
+  @@index([recordedById])
+  @@index([status])
+  @@index([status, processedAt])
+}
+
+model WebsitePage {
+  id              String    @id @default(uuid()) @db.Uuid
+  title           String
+  slug            String    @unique
+  content         String    @db.Text
+  metaTitle       String?
+  metaDescription String?   @db.Text
+  isPublished     Boolean   @default(false)
+  isArchived      Boolean   @default(false)
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([isPublished])
+  @@index([createdAt])
+  @@index([isPublished, isArchived, publishedAt])
+}
+
+model News {
+  id      String  @id @default(uuid()) @db.Uuid
+  title   String
+  slug    String  @unique
+  excerpt String? @db.Text
+  content String  @db.Text
+
+  featuredImageUrl String?
+
+  metaTitle       String?
+  metaDescription String? @db.Text
+
+  isPublished Boolean   @default(false)
+  isArchived  Boolean   @default(false)
+  publishedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isPublished])
+  @@index([isArchived])
+  @@index([createdAt])
+  @@index([isPublished, isArchived, publishedAt])
+}
+
+model ContactMessage {
+  id        String               @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String               @db.Text
+  status    ContactMessageStatus @default(NEW)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+}
+
+model StudentProfileUpdateRequest {
+  id String @id @default(uuid()) @db.Uuid
+
+  studentId String @db.Uuid
+
+  // Requested changes
+  name          String?
+  phone         String?
+  dateOfBirth   DateTime?
+  gender        String?
+  fatherName    String?
+  motherName    String?
+  address       String?
+  city          String?
+  district      String?
+  state         String?
+  postalCode    String?
+  qualification String?
+
+  status ProfileUpdateRequestStatus @default(PENDING)
+
+  // Admin review details
+  reviewedById String?   @db.Uuid
+  reviewedAt   DateTime?
+  adminRemarks String?
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([studentId, status])
+  @@index([status, createdAt])
+}
+
+model StudentEmailChangeRequest {
+  id String @id @default(uuid()) @db.Uuid
+
+  studentId String @db.Uuid
+  newEmail  String
+
+  status EmailChangeRequestStatus @default(PENDING)
+
+  verifiedAt DateTime
+
+  reviewedById String?   @db.Uuid
+  reviewedAt   DateTime?
+  adminRemarks String?
+
+  student User @relation("StudentEmailChangeRequests", fields: [studentId], references: [id], onDelete: Restrict)
+
+  reviewedBy User? @relation("ReviewedStudentEmailChangeRequests", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([studentId, status])
+  @@index([status, createdAt])
+  @@index([newEmail, status])
+}
+
+model StudentEmailChangeOtp {
+  id         String    @id @default(uuid()) @db.Uuid
+  studentId  String    @db.Uuid
+  email      String
+  otpHash    String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  student User @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@index([studentId, email, createdAt])
+  @@index([expiresAt])
+}
+
+
+// Shared fixed-window rate limits. Expired rows are cleaned by the scheduled
+// maintenance query documented in the security runbook.
+model RateLimitBucket {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  count       Int
+  windowStart DateTime
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+}

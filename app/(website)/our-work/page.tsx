@@ -1,0 +1,13 @@
+import Link from "next/link";
+import { ArrowRight, BookOpen, Laptop, Users, HeartHandshake, Sprout, Lightbulb } from "lucide-react";
+
+const areas = [
+  { icon: BookOpen, title: "Education & Learning", text: "Supporting access to learning, educational awareness and opportunities for knowledge development." },
+  { icon: Laptop, title: "Digital Literacy", text: "Encouraging practical computer knowledge and the confident use of digital tools." },
+  { icon: Lightbulb, title: "Skill Development", text: "Promoting useful skills and learning pathways that can support personal development." },
+  { icon: HeartHandshake, title: "Community Welfare", text: "Considering community needs and developing initiatives for social benefit." },
+  { icon: Users, title: "Youth Development", text: "Encouraging young people to build knowledge, confidence and practical capabilities." },
+  { icon: Sprout, title: "Community Awareness", text: "Supporting awareness and participation around relevant community development topics." },
+];
+
+export default function OurWorkPage(){return <main><section className="bg-[#10294d] px-5 py-16 text-white sm:px-8"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-amber-300">Our focus areas</p><h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Our Work</h1><p className="mt-5 max-w-3xl leading-8 text-blue-100">The Association’s focus is to contribute to society through education, skill development and community-oriented initiatives. Specific projects will be shared here as they are approved and implemented.</p></div></section><section className="mx-auto max-w-7xl px-5 py-16 sm:px-8"><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{areas.map(({icon:Icon,title,text},i)=><article key={title} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm"><div className={`flex h-12 w-12 items-center justify-center rounded-xl ${i%2?"bg-amber-50 text-amber-700":"bg-blue-50 text-blue-900"}`}><Icon size={25}/></div><h2 className="mt-5 text-xl font-bold text-slate-950">{title}</h2><p className="mt-3 text-sm leading-7 text-slate-600">{text}</p></article>)}</div><div className="mt-12 rounded-3xl bg-slate-50 p-8 sm:p-10"><h2 className="text-2xl font-bold text-slate-950">A programme under HSJA</h2><p className="mt-3 max-w-2xl leading-7 text-slate-600">Computer Training is being developed as an education and digital-skills programme of the Association.</p><Link href="/computer-training" className="mt-6 inline-flex items-center gap-2 font-bold text-blue-900">Explore Computer Training <ArrowRight size={17}/></Link></div></section></main>}
