@@ -12,6 +12,7 @@ import {
   FileText,
   UserRoundCog,
   Mail,
+  AtSign,
 } from "lucide-react";
 
 const menuItems = [
@@ -44,6 +45,11 @@ const menuItems = [
     title: "Email Change Requests",
     href: "/admin/email-change-requests",
     icon: Mail,
+  },
+  {
+    title: "Change Admin Email",
+    href: "/admin/account/email",
+    icon: AtSign,
   },
   {
     title: "Training Centres",

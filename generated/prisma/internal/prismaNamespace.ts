@@ -417,6 +417,7 @@ export const ModelName = {
   StudentProfileUpdateRequest: 'StudentProfileUpdateRequest',
   StudentEmailChangeRequest: 'StudentEmailChangeRequest',
   StudentEmailChangeOtp: 'StudentEmailChangeOtp',
+  AdminEmailChangeOtp: 'AdminEmailChangeOtp',
   RateLimitBucket: 'RateLimitBucket'
 } as const
 
@@ -433,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "rateLimitBucket"
+    modelProps: "organization" | "branch" | "user" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1917,6 +1918,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    AdminEmailChangeOtp: {
+      payload: Prisma.$AdminEmailChangeOtpPayload<ExtArgs>
+      fields: Prisma.AdminEmailChangeOtpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdminEmailChangeOtpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdminEmailChangeOtpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        findFirst: {
+          args: Prisma.AdminEmailChangeOtpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdminEmailChangeOtpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        findMany: {
+          args: Prisma.AdminEmailChangeOtpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>[]
+        }
+        create: {
+          args: Prisma.AdminEmailChangeOtpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        createMany: {
+          args: Prisma.AdminEmailChangeOtpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdminEmailChangeOtpCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>[]
+        }
+        delete: {
+          args: Prisma.AdminEmailChangeOtpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        update: {
+          args: Prisma.AdminEmailChangeOtpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdminEmailChangeOtpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdminEmailChangeOtpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdminEmailChangeOtpUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdminEmailChangeOtpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminEmailChangeOtpPayload>
+        }
+        aggregate: {
+          args: Prisma.AdminEmailChangeOtpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdminEmailChangeOtp>
+        }
+        groupBy: {
+          args: Prisma.AdminEmailChangeOtpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminEmailChangeOtpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdminEmailChangeOtpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminEmailChangeOtpCountAggregateOutputType> | number
+        }
+      }
+    }
     RateLimitBucket: {
       payload: Prisma.$RateLimitBucketPayload<ExtArgs>
       fields: Prisma.RateLimitBucketFieldRefs
@@ -2365,6 +2440,20 @@ export const StudentEmailChangeOtpScalarFieldEnum = {
 } as const
 
 export type StudentEmailChangeOtpScalarFieldEnum = (typeof StudentEmailChangeOtpScalarFieldEnum)[keyof typeof StudentEmailChangeOtpScalarFieldEnum]
+
+
+export const AdminEmailChangeOtpScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  otpHash: 'otpHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminEmailChangeOtpScalarFieldEnum = (typeof AdminEmailChangeOtpScalarFieldEnum)[keyof typeof AdminEmailChangeOtpScalarFieldEnum]
 
 
 export const RateLimitBucketScalarFieldEnum = {
@@ -2865,6 +2954,7 @@ export type GlobalOmitConfig = {
   studentProfileUpdateRequest?: Prisma.StudentProfileUpdateRequestOmit
   studentEmailChangeRequest?: Prisma.StudentEmailChangeRequestOmit
   studentEmailChangeOtp?: Prisma.StudentEmailChangeOtpOmit
+  adminEmailChangeOtp?: Prisma.AdminEmailChangeOtpOmit
   rateLimitBucket?: Prisma.RateLimitBucketOmit
 }
 

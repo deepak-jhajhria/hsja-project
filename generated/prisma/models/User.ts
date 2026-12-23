@@ -223,6 +223,7 @@ export type UserWhereInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
   emailChangeOtps?: Prisma.StudentEmailChangeOtpListRelationFilter
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpListRelationFilter
   studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
 }
 
@@ -245,6 +246,7 @@ export type UserOrderByWithRelationInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestOrderByRelationAggregateInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestOrderByRelationAggregateInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpOrderByRelationAggregateInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpOrderByRelationAggregateInput
   studentProfile?: Prisma.StudentProfileOrderByWithRelationInput
 }
 
@@ -270,6 +272,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
   emailChangeOtps?: Prisma.StudentEmailChangeOtpListRelationFilter
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpListRelationFilter
   studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
 }, "id" | "email" | "phone" | "authUserId">
 
@@ -322,6 +325,7 @@ export type UserCreateInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -344,6 +348,7 @@ export type UserUncheckedCreateInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -366,6 +371,7 @@ export type UserUpdateInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -388,6 +394,7 @@ export type UserUncheckedUpdateInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -619,6 +626,20 @@ export type UserUpdateOneRequiredWithoutEmailChangeOtpsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailChangeOtpsInput, Prisma.UserUpdateWithoutEmailChangeOtpsInput>, Prisma.UserUncheckedUpdateWithoutEmailChangeOtpsInput>
 }
 
+export type UserCreateNestedOneWithoutAdminEmailChangeOtpsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedCreateWithoutAdminEmailChangeOtpsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdminEmailChangeOtpsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAdminEmailChangeOtpsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedCreateWithoutAdminEmailChangeOtpsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAdminEmailChangeOtpsInput
+  upsert?: Prisma.UserUpsertWithoutAdminEmailChangeOtpsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAdminEmailChangeOtpsInput, Prisma.UserUpdateWithoutAdminEmailChangeOtpsInput>, Prisma.UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput>
+}
+
 export type UserCreateWithoutOrganizationRolesInput = {
   id?: string
   name: string
@@ -637,6 +658,7 @@ export type UserCreateWithoutOrganizationRolesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -658,6 +680,7 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -695,6 +718,7 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -716,6 +740,7 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -737,6 +762,7 @@ export type UserCreateWithoutBranchMembershipsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -758,6 +784,7 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -795,6 +822,7 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -816,6 +844,7 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -837,6 +866,7 @@ export type UserCreateWithoutTeachingBatchesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -858,6 +888,7 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -895,6 +926,7 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -916,6 +948,7 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -938,6 +971,7 @@ export type UserCreateWithoutStudentProfileInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudentProfileInput = {
@@ -959,6 +993,7 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudentProfileInput = {
@@ -996,6 +1031,7 @@ export type UserUpdateWithoutStudentProfileInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudentProfileInput = {
@@ -1017,6 +1053,7 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReceivedPaymentsInput = {
@@ -1037,6 +1074,7 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1058,6 +1096,7 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1095,6 +1134,7 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1116,6 +1156,7 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1137,6 +1178,7 @@ export type UserCreateWithoutRecordedRefundsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1158,6 +1200,7 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1195,6 +1238,7 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1216,6 +1260,7 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1237,6 +1282,7 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1258,6 +1304,7 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1295,6 +1342,7 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1316,6 +1364,7 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1337,6 +1386,7 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1358,6 +1408,7 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1384,6 +1435,7 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1405,6 +1457,7 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1442,6 +1495,7 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1463,6 +1517,7 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1495,6 +1550,7 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1516,6 +1572,7 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1537,6 +1594,7 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
@@ -1558,6 +1616,7 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -1595,6 +1654,7 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
 }
 
@@ -1616,6 +1676,111 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAdminEmailChangeOtpsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAdminEmailChangeOtpsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedCreateWithoutAdminEmailChangeOtpsInput>
+}
+
+export type UserUpsertWithoutAdminEmailChangeOtpsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedCreateWithoutAdminEmailChangeOtpsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAdminEmailChangeOtpsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAdminEmailChangeOtpsInput, Prisma.UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput>
+}
+
+export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -1634,6 +1799,7 @@ export type UserCountOutputType = {
   emailChangeRequests: number
   reviewedEmailChangeRequests: number
   emailChangeOtps: number
+  adminEmailChangeOtps: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1646,6 +1812,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   emailChangeRequests?: boolean | UserCountOutputTypeCountEmailChangeRequestsArgs
   reviewedEmailChangeRequests?: boolean | UserCountOutputTypeCountReviewedEmailChangeRequestsArgs
   emailChangeOtps?: boolean | UserCountOutputTypeCountEmailChangeOtpsArgs
+  adminEmailChangeOtps?: boolean | UserCountOutputTypeCountAdminEmailChangeOtpsArgs
 }
 
 /**
@@ -1721,6 +1888,13 @@ export type UserCountOutputTypeCountEmailChangeOtpsArgs<ExtArgs extends runtime.
   where?: Prisma.StudentEmailChangeOtpWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAdminEmailChangeOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdminEmailChangeOtpWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1741,6 +1915,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailChangeRequests?: boolean | Prisma.User$emailChangeRequestsArgs<ExtArgs>
   reviewedEmailChangeRequests?: boolean | Prisma.User$reviewedEmailChangeRequestsArgs<ExtArgs>
   emailChangeOtps?: boolean | Prisma.User$emailChangeOtpsArgs<ExtArgs>
+  adminEmailChangeOtps?: boolean | Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>
   studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -1792,6 +1967,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emailChangeRequests?: boolean | Prisma.User$emailChangeRequestsArgs<ExtArgs>
   reviewedEmailChangeRequests?: boolean | Prisma.User$reviewedEmailChangeRequestsArgs<ExtArgs>
   emailChangeOtps?: boolean | Prisma.User$emailChangeOtpsArgs<ExtArgs>
+  adminEmailChangeOtps?: boolean | Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>
   studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1810,6 +1986,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emailChangeRequests: Prisma.$StudentEmailChangeRequestPayload<ExtArgs>[]
     reviewedEmailChangeRequests: Prisma.$StudentEmailChangeRequestPayload<ExtArgs>[]
     emailChangeOtps: Prisma.$StudentEmailChangeOtpPayload<ExtArgs>[]
+    adminEmailChangeOtps: Prisma.$AdminEmailChangeOtpPayload<ExtArgs>[]
     studentProfile: Prisma.$StudentProfilePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2225,6 +2402,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emailChangeRequests<T extends Prisma.User$emailChangeRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailChangeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentEmailChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedEmailChangeRequests<T extends Prisma.User$reviewedEmailChangeRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedEmailChangeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentEmailChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   emailChangeOtps<T extends Prisma.User$emailChangeOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailChangeOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentEmailChangeOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  adminEmailChangeOtps<T extends Prisma.User$adminEmailChangeOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminEmailChangeOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentProfile<T extends Prisma.User$studentProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentProfileArgs<ExtArgs>>): Prisma.Prisma__StudentProfileClient<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2870,6 +3048,30 @@ export type User$emailChangeOtpsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StudentEmailChangeOtpScalarFieldEnum | Prisma.StudentEmailChangeOtpScalarFieldEnum[]
+}
+
+/**
+ * User.adminEmailChangeOtps
+ */
+export type User$adminEmailChangeOtpsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminEmailChangeOtp
+   */
+  select?: Prisma.AdminEmailChangeOtpSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminEmailChangeOtp
+   */
+  omit?: Prisma.AdminEmailChangeOtpOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminEmailChangeOtpInclude<ExtArgs> | null
+  where?: Prisma.AdminEmailChangeOtpWhereInput
+  orderBy?: Prisma.AdminEmailChangeOtpOrderByWithRelationInput | Prisma.AdminEmailChangeOtpOrderByWithRelationInput[]
+  cursor?: Prisma.AdminEmailChangeOtpWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdminEmailChangeOtpScalarFieldEnum | Prisma.AdminEmailChangeOtpScalarFieldEnum[]
 }
 
 /**

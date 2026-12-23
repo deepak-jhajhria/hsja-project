@@ -2,7 +2,7 @@ import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkStudentPermission } from "@/lib/auth/student-permissions";
 
-export async function GET(request: Request) {
+export async function GET() {
     await connection();
 
     try {

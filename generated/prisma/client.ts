@@ -142,6 +142,11 @@ export type StudentEmailChangeRequest = Prisma.StudentEmailChangeRequestModel
  */
 export type StudentEmailChangeOtp = Prisma.StudentEmailChangeOtpModel
 /**
+ * Model AdminEmailChangeOtp
+ * 
+ */
+export type AdminEmailChangeOtp = Prisma.AdminEmailChangeOtpModel
+/**
  * Model RateLimitBucket
  * 
  */

@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -66,9 +67,12 @@ async function LatestNews() {
                 className="overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-md"
               >
                 {item.featuredImageUrl ? (
-                  <img
+                  <Image
                     src={item.featuredImageUrl}
                     alt={item.title}
+                    width={1200}
+                    height={675}
+                    unoptimized
                     className="h-52 w-full object-cover"
                   />
                 ) : (

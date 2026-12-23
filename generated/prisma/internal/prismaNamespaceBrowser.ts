@@ -71,6 +71,7 @@ export const ModelName = {
   StudentProfileUpdateRequest: 'StudentProfileUpdateRequest',
   StudentEmailChangeRequest: 'StudentEmailChangeRequest',
   StudentEmailChangeOtp: 'StudentEmailChangeOtp',
+  AdminEmailChangeOtp: 'AdminEmailChangeOtp',
   RateLimitBucket: 'RateLimitBucket'
 } as const
 
@@ -425,6 +426,20 @@ export const StudentEmailChangeOtpScalarFieldEnum = {
 } as const
 
 export type StudentEmailChangeOtpScalarFieldEnum = (typeof StudentEmailChangeOtpScalarFieldEnum)[keyof typeof StudentEmailChangeOtpScalarFieldEnum]
+
+
+export const AdminEmailChangeOtpScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  otpHash: 'otpHash',
+  expiresAt: 'expiresAt',
+  attempts: 'attempts',
+  consumedAt: 'consumedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminEmailChangeOtpScalarFieldEnum = (typeof AdminEmailChangeOtpScalarFieldEnum)[keyof typeof AdminEmailChangeOtpScalarFieldEnum]
 
 
 export const RateLimitBucketScalarFieldEnum = {

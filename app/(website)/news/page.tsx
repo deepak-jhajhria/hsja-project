@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
+import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { CalendarDays, Newspaper, ArrowRight } from "lucide-react";
 
@@ -63,13 +64,16 @@ async function NewsList() {
                 className="overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-md"
               >
                 {item.featuredImageUrl ? (
-                  <img
+                  <Image
                     src={item.featuredImageUrl}
                     alt={item.title}
+                    width={1200}
+                    height={675}
+                    unoptimized
                     className="h-56 w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-56 items-center justify-center bg-blue-50">
+                  <div className="flex h-56 items-center justify-center bg-[#E8F0EC]">
                     <Newspaper className="h-16 w-16 text-blue-200" />
                   </div>
                 )}
@@ -98,7 +102,7 @@ async function NewsList() {
 
                   <Link
                     href={`/news/${item.slug}`}
-                    className="inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-blue-800"
+                    className="inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-[#123D32]"
                   >
                     Read More <ArrowRight size={17} />
                   </Link>

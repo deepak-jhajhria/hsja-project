@@ -3,7 +3,7 @@ import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
 
-export async function GET(request: Request) {
+export async function GET() {
   await connection();
 
   try {

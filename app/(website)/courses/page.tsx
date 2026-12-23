@@ -29,10 +29,10 @@ async function CoursesList() {
     return (
       <div className="rounded-xl border bg-white p-10 text-center">
         <BookOpen className="mx-auto mb-4 h-12 w-12 text-gray-400" />
-        <h2 className="text-xl font-semibold text-gray-900">
+        <h2 className="text-xl font-semibold text-[#123D32]">
           Courses Coming Soon
         </h2>
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-[#65736D]">
           New courses will be announced soon. Please check again later.
         </p>
       </div>
@@ -46,29 +46,29 @@ async function CoursesList() {
           key={course.id}
           className="flex flex-col rounded-xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
         >
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-50">
-            <GraduationCap className="h-7 w-7 text-blue-700" />
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[#E8F0EC]">
+            <GraduationCap className="h-7 w-7 text-[#123D32]" />
           </div>
 
-          <p className="mb-2 text-sm font-medium text-blue-700">
+          <p className="mb-2 text-sm font-medium text-[#123D32]">
             {course.category.name}
           </p>
 
-          <h2 className="text-xl font-bold text-gray-900">
+          <h2 className="text-xl font-bold text-[#123D32]">
             {course.name}
           </h2>
 
-          <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">
+          <p className="mt-3 flex-1 text-sm leading-6 text-[#65736D]">
             {course.description || "Learn practical skills with HSJA."}
           </p>
 
           <div className="mt-5 space-y-3 border-t pt-4">
-            <div className="flex items-center gap-2 text-sm text-gray-600">
+            <div className="flex items-center gap-2 text-sm text-[#65736D]">
               <Clock className="h-4 w-4" />
               <span>Duration: {course.durationMonths} months</span>
             </div>
 
-            <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#123D32]">
               <IndianRupee className="h-4 w-4" />
               <span>
                 {Number(course.fees).toLocaleString("en-IN")}
@@ -78,7 +78,7 @@ async function CoursesList() {
 
           <Link
             href={`/courses/${encodeURIComponent(course.code)}`}
-            className="mt-6 flex items-center justify-center gap-2 rounded-lg border border-blue-700 px-4 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+            className="mt-6 flex items-center justify-center gap-2 rounded-lg border border-[#123D32] px-4 py-3 text-sm font-semibold text-[#123D32] transition hover:bg-[#E8F0EC]"
           >
             View Course Details
             <BookOpen className="h-4 w-4" />
@@ -86,7 +86,7 @@ async function CoursesList() {
 
           <Link
             href="/admission"
-            className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+            className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#123D32] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#205646]"
           >
             Apply for Admission
             <ArrowRight className="h-4 w-4" />
@@ -117,16 +117,16 @@ function CoursesLoading() {
 
 export default function CoursesPage() {
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-16 md:px-8">
+    <main className="min-h-screen bg-[#F7F8F5] px-4 py-16 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <GraduationCap className="mx-auto mb-4 h-16 w-16 text-blue-700" />
+          <GraduationCap className="mx-auto mb-4 h-16 w-16 text-[#123D32]" />
 
-          <h1 className="text-4xl font-bold text-gray-900">
+          <h1 className="text-4xl font-bold text-[#123D32]">
             Our Courses
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-[#65736D]">
             Explore educational and computer training opportunities
             offered by HSJA HINDWAN SEVA JYOTI ASSOCIATION.
           </p>

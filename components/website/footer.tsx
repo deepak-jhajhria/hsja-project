@@ -1,20 +1,19 @@
 import Link from "next/link";
-import { Landmark, MapPin, Mail, Phone, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BookOpen, MapPin, Mail, Phone } from "lucide-react";
+import { siteConfig } from "@/src/config/site.config";
 
-const links = [
-  { label: "Home", href: "/" }, { label: "About HSJA", href: "/about" },
-  { label: "Our Work", href: "/our-work" }, { label: "Computer Training", href: "/computer-training" },
-  { label: "News & Activities", href: "/news" }, { label: "Transparency", href: "/transparency" },
-  { label: "Contact", href: "/contact" },
+const groups = [
+  { title: "Organisation", links: [{ label: "About HSJA", href: "/about" }, { label: "Our Work", href: "/our-work" }, { label: "Mission & Vision", href: "/mission" }, { label: "Initiatives", href: "/initiatives" }, { label: "Transparency", href: "/transparency" }] },
+  { title: "Explore", links: [{ label: "Education & Training", href: "/computer-training" }, { label: "Courses", href: "/courses" }, { label: "Career Awareness", href: "/career" }, { label: "News & Updates", href: "/news" }, { label: "Gallery", href: "/gallery" }] },
+  { title: "Connect", links: [{ label: "Join HSJA", href: "/join" }, { label: "FAQs", href: "/faq" }, { label: "Admission Enquiry", href: "/admission" }, { label: "Contact HSJA", href: "/contact" }, { label: "Student Portal", href: "/auth/sign-in" }] },
 ];
-
 export function WebsiteFooter() {
-  return <footer className="mt-auto bg-[#0b1d35] text-slate-300">
-    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.3fr_.8fr_1fr]">
-      <div><Link href="/" className="inline-flex items-center gap-3"><span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-amber-300"><Landmark size={25} /></span><span><strong className="block text-xl text-white">HSJA</strong><span className="text-[9px] font-bold tracking-[.1em] text-slate-400">HINDWAN SEWA JYOTI ASSOCIATION</span></span></Link><p className="mt-5 max-w-md text-sm leading-7 text-slate-400">An organisation working towards education, digital literacy, skill development and community-oriented initiatives.</p><span className="mt-5 inline-flex rounded-full border border-amber-400/30 px-3 py-1.5 text-xs font-semibold text-amber-300">Section 8 Company</span></div>
-      <div><h2 className="mb-5 font-bold text-white">Explore HSJA</h2><ul className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">{links.map(item => <li key={item.href}><Link href={item.href} className="inline-flex items-center gap-1.5 hover:text-amber-300">{item.label}<ArrowUpRight size={12} /></Link></li>)}</ul></div>
-      <div><h2 className="mb-5 font-bold text-white">Registered Office</h2><div className="flex gap-3 text-sm leading-7 text-slate-400"><MapPin className="mt-1 shrink-0 text-amber-300" size={18} /><p>S/O Partap Singh, Balsamand, Rawalwas Khurd, Hindwan (56), Balsmand B.O., Hisar, Haryana, India - 125004.</p></div><div className="mt-4 flex gap-3 text-sm text-slate-400"><Mail size={17} className="shrink-0 text-amber-300" /><span>Contact details to be updated</span></div><div className="mt-3 flex gap-3 text-sm text-slate-400"><Phone size={17} className="shrink-0 text-amber-300" /><span>Contact details to be updated</span></div></div>
+  return <footer className="mt-auto bg-[#123D32] text-white">
+    <div className="hsja-container grid gap-9 py-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:py-16">
+      <div><Link href="/" className="inline-flex items-center gap-3"><span className="grid size-12 place-items-center rounded-xl bg-white/10 text-[#D8A63B]"><BookOpen size={25}/></span><span><strong className="block text-xl">HSJA</strong><span className="text-[9px] font-bold tracking-[.08em] text-white/65">{siteConfig.fullName}</span></span></Link><p className="mt-5 max-w-sm text-sm leading-7 text-white/75">{siteConfig.tagline}</p><span className="mt-5 inline-flex rounded-full border border-[#D8A63B]/50 px-3 py-1.5 text-xs font-semibold text-[#F0CD7B]">Section 8 Company</span></div>
+      {groups.map(group => <div key={group.title}><h2 className="mb-3 text-sm font-bold tracking-wide text-[#F0CD7B]">{group.title}</h2><ul className="space-y-1">{group.links.map(link => <li key={link.href}><Link href={link.href} className="inline-flex min-h-10 items-center gap-1.5 text-sm text-white/80 transition hover:text-[#F0CD7B]">{link.label}<ArrowUpRight size={13}/></Link></li>)}</ul></div>)}
+      <div className="sm:col-span-2 lg:col-span-4"><div className="grid gap-3 border-t border-white/15 pt-5 text-sm text-white/70 md:grid-cols-3"><p className="flex gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-[#D8A63B]"/>Hisar, Haryana, India</p><p className="flex gap-2"><Mail size={17} className="mt-0.5 shrink-0 text-[#D8A63B]"/>Official email details to be confirmed</p><p className="flex gap-2"><Phone size={17} className="mt-0.5 shrink-0 text-[#D8A63B]"/>Official phone details to be confirmed</p></div></div>
     </div>
-    <div className="border-t border-white/10"><div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8"><p>© 2026 HSJA HINDWAN SEWA JYOTI ASSOCIATION. All rights reserved.</p><p>CIN: U88900HR2026NPL154101</p></div></div>
+    <div className="border-t border-white/15"><div className="hsja-container flex flex-col gap-2 py-4 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between"><p>© 2026 {siteConfig.fullName}. All rights reserved.</p><p>Education · Awareness · Empowerment</p></div></div>
   </footer>;
 }

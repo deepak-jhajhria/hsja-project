@@ -186,7 +186,7 @@ async function CourseDetailsContent({ params }: Props) {
         }}
       />
 
-      <main className="min-h-screen bg-slate-50">
+      <main className="min-h-screen bg-[#F7F8F5]">
         {/* Course Header */}
         <section className="bg-slate-900 px-4 py-16 text-white">
           <div className="mx-auto max-w-6xl">
@@ -198,7 +198,7 @@ async function CourseDetailsContent({ params }: Props) {
               Back to Courses
             </Link>
 
-            <div className="mb-4 inline-flex rounded-full bg-blue-500/20 px-4 py-2 text-sm text-blue-300">
+            <div className="mb-4 inline-flex rounded-full bg-[#E8F0EC]0/20 px-4 py-2 text-sm text-blue-300">
               {course.category.name}
             </div>
 
@@ -249,12 +249,12 @@ async function CourseDetailsContent({ params }: Props) {
                     className="text-blue-600"
                     size={24}
                   />
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-2xl font-bold text-[#263238]">
                     Prerequisites
                   </h2>
                 </div>
 
-                <p className="mb-4 text-sm leading-6 text-slate-600">
+                <p className="mb-4 text-sm leading-6 text-[#65736D]">
                   Students should review the following requirements before
                   enrolling in this course.
                 </p>
@@ -263,7 +263,7 @@ async function CourseDetailsContent({ params }: Props) {
                   {prerequisites.map((item, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-sm leading-6 text-slate-700"
+                      className="flex items-start gap-3 text-sm leading-6 text-[#52645B]"
                     >
                       <CheckCircle2
                         size={18}
@@ -281,12 +281,12 @@ async function CourseDetailsContent({ params }: Props) {
               <div className="rounded-2xl border bg-white p-6 shadow-sm">
                 <div className="mb-5 flex items-center gap-3">
                   <Target className="text-blue-600" size={24} />
-                  <h2 className="text-2xl font-bold text-slate-900">
+                  <h2 className="text-2xl font-bold text-[#263238]">
                     What You Will Learn
                   </h2>
                 </div>
 
-                <p className="mb-4 text-sm leading-6 text-slate-600">
+                <p className="mb-4 text-sm leading-6 text-[#65736D]">
                   After successfully completing this course, students will be
                   able to:
                 </p>
@@ -295,7 +295,7 @@ async function CourseDetailsContent({ params }: Props) {
                   {learningOutcomes.map((item, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-sm leading-6 text-slate-700"
+                      className="flex items-start gap-3 text-sm leading-6 text-[#52645B]"
                     >
                       <CheckCircle2
                         size={18}
@@ -312,7 +312,7 @@ async function CourseDetailsContent({ params }: Props) {
             <div className="rounded-2xl border bg-white p-6 shadow-sm">
               <div className="mb-5 flex items-center gap-3">
                 <BookOpen className="text-blue-600" size={24} />
-                <h2 className="text-2xl font-bold text-slate-900">
+                <h2 className="text-2xl font-bold text-[#263238]">
                   Course Syllabus
                 </h2>
               </div>
@@ -322,9 +322,9 @@ async function CourseDetailsContent({ params }: Props) {
                   {syllabusModules.map((module, index) => (
                     <div
                       key={index}
-                      className="rounded-xl border border-slate-200 p-5"
+                      className="rounded-xl border border-[#E4E8E5] p-5"
                     >
-                      <div className="mb-3 flex items-center gap-2 font-semibold text-slate-900">
+                      <div className="mb-3 flex items-center gap-2 font-semibold text-[#263238]">
                         <CheckCircle2
                           size={19}
                           className="shrink-0 text-green-600"
@@ -334,7 +334,7 @@ async function CourseDetailsContent({ params }: Props) {
                         </span>
                       </div>
 
-                      <div className="whitespace-pre-line pl-7 text-sm leading-7 text-slate-600">
+                      <div className="whitespace-pre-line pl-7 text-sm leading-7 text-[#65736D]">
                         {module
                           .split("\n")
                           .slice(1)
@@ -355,35 +355,35 @@ async function CourseDetailsContent({ params }: Props) {
           {/* Course Information */}
           <aside>
             <div className="rounded-2xl border bg-white p-6 shadow-sm">
-              <h2 className="mb-5 text-xl font-bold text-slate-900">
+              <h2 className="mb-5 text-xl font-bold text-[#263238]">
                 Course Information
               </h2>
 
               <div className="space-y-4 text-sm">
                 <div>
                   <p className="text-slate-500">Course Name</p>
-                  <p className="mt-1 font-semibold text-slate-900">
+                  <p className="mt-1 font-semibold text-[#263238]">
                     {course.name}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-500">Course Code</p>
-                  <p className="mt-1 font-semibold text-slate-900">
+                  <p className="mt-1 font-semibold text-[#263238]">
                     {course.code}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-500">Category</p>
-                  <p className="mt-1 font-semibold text-slate-900">
+                  <p className="mt-1 font-semibold text-[#263238]">
                     {course.category.name}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-slate-500">Duration</p>
-                  <p className="mt-1 font-semibold text-slate-900">
+                  <p className="mt-1 font-semibold text-[#263238]">
                     {course.durationMonths} Months
                   </p>
                 </div>
@@ -412,7 +412,7 @@ async function CourseDetailsContent({ params }: Props) {
 
 function CourseDetailsLoading() {
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-16">
+    <main className="min-h-screen bg-[#F7F8F5] px-4 py-16">
       <div className="mx-auto max-w-6xl animate-pulse">
         <div className="h-8 w-48 rounded bg-slate-200" />
         <div className="mt-8 h-12 w-2/3 rounded bg-slate-200" />
