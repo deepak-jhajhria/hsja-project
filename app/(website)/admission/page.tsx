@@ -26,7 +26,7 @@ function AdmissionPageOriginal() {
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-600">
             Take the first step towards learning with HSJA HINDWAN
-            SEVA JYOTI ASSOCIATION. Explore our computer training
+            SEWA JYOTI ASSOCIATION. Explore our computer training
             programme and admission process.
           </p>
         </div>
@@ -95,10 +95,7 @@ function AdmissionPageOriginal() {
                 Important Information
               </h2>
               <p className="mt-2 text-sm leading-7 text-primary">
-                Admission applications and online registration
-                will be enabled after the admission process is
-                officially opened. Please contact the organisation
-                for current programme availability.
+                Check online application availability below. The organisation will confirm the programme, eligibility and fees before enrolment.
               </p>
             </div>
           </div>
@@ -106,7 +103,7 @@ function AdmissionPageOriginal() {
 
 
         <section className="mt-10 rounded-2xl border border-border bg-white p-6 shadow-[0_4px_20px_rgba(0,0,0,.05)] sm:p-8">
-          <h2 className="text-2xl font-bold text-primary">Send an Admission Enquiry</h2>
+          <h2 className="text-2xl font-bold text-primary">Send an Admission Enquiry</h2><div className="my-4 flex flex-wrap gap-3"><Link href="/admission/apply" className="hsja-button hsja-button-outline">Check online applications</Link><Link href="/application-status" className="hsja-button hsja-button-outline">Track application</Link></div>
           <p className="mt-2 mb-6 text-sm leading-7 text-[#65736D]">Share your details and interest. HSJA will receive your enquiry through the website contact system. This form does not confirm admission or course availability.</p>
           <ContactForm initialSubject="Admission Enquiry" />
         </section>

@@ -1,0 +1,4 @@
+import {connection} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {getPublicOrganizationId} from "@/lib/public-organization";
+export async function ManagedFaq(){await connection();const organizationId=await getPublicOrganizationId();if(!organizationId)return null;const records=await prisma.workspaceRecord.findMany({where:{organizationId,kind:"FAQ",status:"PUBLISHED",branchId:null,batchId:null},select:{id:true,title:true,body:true},orderBy:{createdAt:"asc"},take:100});if(!records.length)return null;return <section className="hsja-container space-y-3 py-8"><h2 className="hsja-heading">More frequently asked questions</h2>{records.map(r=><details key={r.id} className="hsja-card p-4"><summary className="cursor-pointer font-semibold text-primary">{r.title}</summary><p className="mt-3 whitespace-pre-wrap">{r.body}</p></details>)}</section>}

@@ -113,6 +113,12 @@ model Organization {
   postalCode String?
   country    String  @default("India")
   publicContactApproved Boolean @default(false)
+  websitePresentation Json?
+  websiteLogoId String? @db.Uuid
+  ngoGrants NgoGrant[]
+  scheduledNotices ScheduledNotice[]
+  mediaAssets MediaAsset[]
+  courseSubjects CourseSubject[]
 
   branches          Branch[]
   organizationRoles OrganizationRole[]
@@ -124,6 +130,7 @@ model Organization {
   ngoProjects NgoProject[]
   ngoParticipants NgoParticipant[]
   ngoLedgerEntries NgoLedgerEntry[]
+  publicApplications PublicApplication[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -141,6 +148,9 @@ model Branch {
   code   String       @unique
   type   BranchType
   status BranchStatus @default(ACTIVE)
+  allowAdmissionConfirmation Boolean @default(false)
+  allowPaymentRequest Boolean @default(false)
+  allowBatchEditing Boolean @default(false)
 
   address    String?
   city       String?
@@ -182,7 +192,13 @@ model User {
   branchMemberships     BranchMembership[]
   teachingBatches       BatchTeacher[]
   issuedCredentials CompletionCredential[]
+  uploadedMedia MediaAsset[]
+  attendanceSessions AttendanceSession[]
   createdNgoLedgerEntries NgoLedgerEntry[]
+  reviewedNgoLedgerEntries NgoLedgerEntry[] @relation("NgoLedgerReviewer")
+  scheduledNotices ScheduledNotice[] @relation("ScheduledNoticeAuthor")
+  receivedScheduledNotices ScheduledNotice[] @relation("ScheduledNoticeRecipient")
+  allowOptionalReminders Boolean @default(true)
   reviewedSubmissions LearningSubmission[]
   assignedEnquiries ContactMessage[] @relation("EnquiryAssignee")
   enquiryActivities EnquiryActivity[]
@@ -204,6 +220,23 @@ model User {
   updatedAt      DateTime        @updatedAt
   studentProfile StudentProfile?
   authUserId     String?         @unique
+  activation     AccountActivation?
+}
+
+// Pending approvals only. Credentials, codes and links stay with Neon Auth.
+model AccountActivation {
+  userId         String   @id @db.Uuid
+  user           User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  organizationId String   @db.Uuid
+  authUserId     String   @unique
+  profileEmail   String
+  email          String   @unique
+  approvedById   String?  @db.Uuid
+  assignment     String
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  @@index([organizationId, expiresAt])
 }
 
 // ==============================
@@ -289,6 +322,7 @@ model Course {
 
   category CourseCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   batches  Batch[]
+  subjects CourseSubject[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -319,6 +353,9 @@ model Batch {
   teachers BatchTeacher[]
   workspaceRecords WorkspaceRecord[]
   attendanceRecords AttendanceRecord[]
+  quizzes AcademicQuiz[]
+  attendanceSessions AttendanceSession[]
+  applications PublicApplication[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -408,6 +445,9 @@ model Admission {
   attendanceRecords AttendanceRecord[]
   learningSubmissions LearningSubmission[]
   completionCredential CompletionCredential?
+  quizAttempts QuizAttempt[]
+  lessonProgress LessonProgress[]
+  publicApplication PublicApplication?
 
   @@index([studentId])
   @@index([branchId])
@@ -683,6 +723,7 @@ model WorkspaceRecord {
   batch Batch? @relation(fields:[batchId],references:[id],onDelete:Restrict)
   createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict)
   submissions LearningSubmission[]
+  jobApplications PublicApplication[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([organizationId, kind, status])
@@ -744,6 +785,8 @@ model NgoProject {
   endDate DateTime? @db.Date
   budget Decimal? @db.Decimal(14,2)
   participants NgoParticipant[]
+  activities NgoActivity[]
+  grants NgoGrant[]
   ledgerEntries NgoLedgerEntry[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -762,6 +805,8 @@ model NgoParticipant {
   status String @default("ACTIVE")
   consentAt DateTime?
   ledgerEntries NgoLedgerEntry[]
+  participation NgoParticipation[]
+  volunteerApplication PublicApplication?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([organizationId,kind,status])
@@ -786,6 +831,12 @@ model NgoLedgerEntry {
   notes String? @db.Text
   status String @default("POSTED")
   voidReason String?
+  reviewedById String? @db.Uuid
+  reviewedBy User? @relation("NgoLedgerReviewer",fields:[reviewedById],references:[id],onDelete:Restrict)
+  reviewedAt DateTime?
+  reviewNote String?
+  grantId String? @db.Uuid
+  grant NgoGrant? @relation(fields:[grantId],references:[id],onDelete:Restrict)
   createdAt DateTime @default(now())
   @@index([organizationId,day,status])
 }
@@ -829,4 +880,208 @@ model EnquiryActivity {
   note String? @db.Text
   createdAt DateTime @default(now())
   @@index([enquiryId,createdAt])
+}
+
+model PublicApplication {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  batchId String? @db.Uuid
+  jobId String? @db.Uuid
+  admissionId String? @unique @db.Uuid
+  kind String
+  reference String @unique
+  trackingHash String
+  name String
+  email String?
+  phone String
+  qualification String?
+  statement String @db.Text
+  consentAt DateTime
+  status String @default("PENDING")
+  reviewNote String? @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  batch Batch? @relation(fields:[batchId],references:[id],onDelete:Restrict)
+  job WorkspaceRecord? @relation(fields:[jobId],references:[id],onDelete:Restrict)
+  admission Admission? @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  resume ApplicationResume?
+  volunteerId String? @unique @db.Uuid
+  volunteer NgoParticipant? @relation(fields:[volunteerId],references:[id],onDelete:Restrict)
+  @@index([organizationId,kind,status,createdAt])
+  @@index([batchId])
+  @@index([jobId])
+}
+
+model AcademicQuiz {
+  id String @id @default(uuid()) @db.Uuid
+  batchId String @db.Uuid
+  title String
+  instructions String @db.Text
+  questions Json
+  closesAt DateTime?
+  status String @default("PUBLISHED")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  batch Batch @relation(fields:[batchId],references:[id],onDelete:Restrict)
+  attempts QuizAttempt[]
+  @@index([batchId,status])
+}
+
+model QuizAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  quizId String @db.Uuid
+  admissionId String @db.Uuid
+  answers Json
+  correct Int
+  total Int
+  createdAt DateTime @default(now())
+  quiz AcademicQuiz @relation(fields:[quizId],references:[id],onDelete:Restrict)
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  @@unique([quizId,admissionId])
+  @@index([admissionId])
+}
+
+// Approved public image assets only. Private student documents remain separate.
+model MediaAsset {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  uploadedById String @db.Uuid
+  fileName String
+  mimeType String
+  sizeBytes Int
+  fileData Bytes
+  altText String
+  status String @default("DRAFT")
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  uploadedBy User @relation(fields:[uploadedById],references:[id],onDelete:Restrict)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organizationId,status,createdAt])
+}
+
+model CourseSubject {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  courseId String @db.Uuid
+  title String
+  position Int @default(0)
+  status String @default("DRAFT")
+  course Course @relation(fields:[courseId],references:[id],onDelete:Restrict)
+  lessons CourseLesson[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organizationId,courseId,status,position])
+}
+model CourseLesson {
+  id String @id @default(uuid()) @db.Uuid
+  subjectId String @db.Uuid
+  title String
+  body String @db.Text
+  position Int @default(0)
+  status String @default("DRAFT")
+  subject CourseSubject @relation(fields:[subjectId],references:[id],onDelete:Restrict)
+  progress LessonProgress[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([subjectId,status,position])
+}
+model LessonProgress {
+  id String @id @default(uuid()) @db.Uuid
+  lessonId String @db.Uuid
+  admissionId String @db.Uuid
+  completedAt DateTime @default(now())
+  lesson CourseLesson @relation(fields:[lessonId],references:[id],onDelete:Restrict)
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  @@unique([lessonId,admissionId])
+  @@index([admissionId])
+}
+model AttendanceSession {
+  id String @id @default(uuid()) @db.Uuid
+  batchId String @db.Uuid
+  createdById String @db.Uuid
+  tokenHash String @unique
+  day DateTime @db.Date
+  expiresAt DateTime
+  closedAt DateTime?
+  createdAt DateTime @default(now())
+  batch Batch @relation(fields:[batchId],references:[id],onDelete:Restrict)
+  createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict)
+  @@index([batchId,day,expiresAt])
+}
+
+model ApplicationResume {
+  id String @id @default(uuid()) @db.Uuid
+  applicationId String @unique @db.Uuid
+  fileName String
+  sizeBytes Int
+  fileData Bytes
+  application PublicApplication @relation(fields:[applicationId],references:[id],onDelete:Restrict)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model NgoActivity {
+ id String @id @default(uuid()) @db.Uuid
+ projectId String @db.Uuid
+ project NgoProject @relation(fields:[projectId],references:[id],onDelete:Restrict)
+ title String
+ kind String
+ day DateTime @db.Date
+ status String @default("PLANNED")
+ outcome String @db.Text
+ participation NgoParticipation[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([projectId,day])
+}
+model NgoParticipation {
+ id String @id @default(uuid()) @db.Uuid
+ activityId String @db.Uuid
+ participantId String @db.Uuid
+ activity NgoActivity @relation(fields:[activityId],references:[id],onDelete:Restrict)
+ participant NgoParticipant @relation(fields:[participantId],references:[id],onDelete:Restrict)
+ status String
+ minutes Int @default(0)
+ notes String @db.Text
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([activityId,participantId])
+ @@index([participantId])
+}
+model NgoGrant {
+ id String @id @default(uuid()) @db.Uuid
+ organizationId String @db.Uuid
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+ projectId String @db.Uuid
+ project NgoProject @relation(fields:[projectId],references:[id],onDelete:Restrict)
+ title String
+ funder String
+ kind String
+ status String @default("PROPOSED")
+ awarded Decimal @default(0) @db.Decimal(14,2)
+ received Decimal @default(0) @db.Decimal(14,2)
+ reportDue DateTime? @db.Date
+ notes String @db.Text
+ ledgerEntries NgoLedgerEntry[]
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@index([organizationId,status])
+}
+model ScheduledNotice {
+ id String @id @default(uuid()) @db.Uuid
+ organizationId String @db.Uuid
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+ userId String @db.Uuid
+ user User @relation("ScheduledNoticeRecipient",fields:[userId],references:[id],onDelete:Restrict)
+ authorId String @db.Uuid
+ author User @relation("ScheduledNoticeAuthor",fields:[authorId],references:[id],onDelete:Restrict)
+ title String
+ body String @db.Text
+ dueAt DateTime
+ status String @default("PENDING")
+ processedAt DateTime?
+ createdAt DateTime @default(now())
+ @@index([organizationId,status,dueAt])
 }

@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   status: $Enums.UserStatus | null
+  allowOptionalReminders: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   authUserId: string | null
@@ -43,6 +44,7 @@ export type UserMaxAggregateOutputType = {
   phone: string | null
   passwordHash: string | null
   status: $Enums.UserStatus | null
+  allowOptionalReminders: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   authUserId: string | null
@@ -55,6 +57,7 @@ export type UserCountAggregateOutputType = {
   phone: number
   passwordHash: number
   status: number
+  allowOptionalReminders: number
   createdAt: number
   updatedAt: number
   authUserId: number
@@ -69,6 +72,7 @@ export type UserMinAggregateInputType = {
   phone?: true
   passwordHash?: true
   status?: true
+  allowOptionalReminders?: true
   createdAt?: true
   updatedAt?: true
   authUserId?: true
@@ -81,6 +85,7 @@ export type UserMaxAggregateInputType = {
   phone?: true
   passwordHash?: true
   status?: true
+  allowOptionalReminders?: true
   createdAt?: true
   updatedAt?: true
   authUserId?: true
@@ -93,6 +98,7 @@ export type UserCountAggregateInputType = {
   phone?: true
   passwordHash?: true
   status?: true
+  allowOptionalReminders?: true
   createdAt?: true
   updatedAt?: true
   authUserId?: true
@@ -178,6 +184,7 @@ export type UserGroupByOutputType = {
   phone: string | null
   passwordHash: string | null
   status: $Enums.UserStatus
+  allowOptionalReminders: boolean
   createdAt: Date
   updatedAt: Date
   authUserId: string | null
@@ -211,6 +218,7 @@ export type UserWhereInput = {
   phone?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   authUserId?: Prisma.StringNullableFilter<"User"> | string | null
@@ -218,7 +226,12 @@ export type UserWhereInput = {
   branchMemberships?: Prisma.BranchMembershipListRelationFilter
   teachingBatches?: Prisma.BatchTeacherListRelationFilter
   issuedCredentials?: Prisma.CompletionCredentialListRelationFilter
+  uploadedMedia?: Prisma.MediaAssetListRelationFilter
+  attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  scheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
+  receivedScheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
   reviewedSubmissions?: Prisma.LearningSubmissionListRelationFilter
   assignedEnquiries?: Prisma.ContactMessageListRelationFilter
   enquiryActivities?: Prisma.EnquiryActivityListRelationFilter
@@ -234,6 +247,7 @@ export type UserWhereInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpListRelationFilter
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpListRelationFilter
   studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
+  activation?: Prisma.XOR<Prisma.AccountActivationNullableScalarRelationFilter, Prisma.AccountActivationWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -243,6 +257,7 @@ export type UserOrderByWithRelationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowOptionalReminders?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   authUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -250,7 +265,12 @@ export type UserOrderByWithRelationInput = {
   branchMemberships?: Prisma.BranchMembershipOrderByRelationAggregateInput
   teachingBatches?: Prisma.BatchTeacherOrderByRelationAggregateInput
   issuedCredentials?: Prisma.CompletionCredentialOrderByRelationAggregateInput
+  uploadedMedia?: Prisma.MediaAssetOrderByRelationAggregateInput
+  attendanceSessions?: Prisma.AttendanceSessionOrderByRelationAggregateInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
+  scheduledNotices?: Prisma.ScheduledNoticeOrderByRelationAggregateInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeOrderByRelationAggregateInput
   reviewedSubmissions?: Prisma.LearningSubmissionOrderByRelationAggregateInput
   assignedEnquiries?: Prisma.ContactMessageOrderByRelationAggregateInput
   enquiryActivities?: Prisma.EnquiryActivityOrderByRelationAggregateInput
@@ -266,6 +286,7 @@ export type UserOrderByWithRelationInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpOrderByRelationAggregateInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpOrderByRelationAggregateInput
   studentProfile?: Prisma.StudentProfileOrderByWithRelationInput
+  activation?: Prisma.AccountActivationOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -279,13 +300,19 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   organizationRoles?: Prisma.OrganizationRoleListRelationFilter
   branchMemberships?: Prisma.BranchMembershipListRelationFilter
   teachingBatches?: Prisma.BatchTeacherListRelationFilter
   issuedCredentials?: Prisma.CompletionCredentialListRelationFilter
+  uploadedMedia?: Prisma.MediaAssetListRelationFilter
+  attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  scheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
+  receivedScheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
   reviewedSubmissions?: Prisma.LearningSubmissionListRelationFilter
   assignedEnquiries?: Prisma.ContactMessageListRelationFilter
   enquiryActivities?: Prisma.EnquiryActivityListRelationFilter
@@ -301,6 +328,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emailChangeOtps?: Prisma.StudentEmailChangeOtpListRelationFilter
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpListRelationFilter
   studentProfile?: Prisma.XOR<Prisma.StudentProfileNullableScalarRelationFilter, Prisma.StudentProfileWhereInput> | null
+  activation?: Prisma.XOR<Prisma.AccountActivationNullableScalarRelationFilter, Prisma.AccountActivationWhereInput> | null
 }, "id" | "email" | "phone" | "authUserId">
 
 export type UserOrderByWithAggregationInput = {
@@ -310,6 +338,7 @@ export type UserOrderByWithAggregationInput = {
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowOptionalReminders?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   authUserId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -328,6 +357,7 @@ export type UserScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   authUserId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
@@ -340,6 +370,7 @@ export type UserCreateInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -347,7 +378,12 @@ export type UserCreateInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -363,6 +399,7 @@ export type UserCreateInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -372,6 +409,7 @@ export type UserUncheckedCreateInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -379,7 +417,12 @@ export type UserUncheckedCreateInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -395,6 +438,7 @@ export type UserUncheckedCreateInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -404,6 +448,7 @@ export type UserUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -411,7 +456,12 @@ export type UserUpdateInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -427,6 +477,7 @@ export type UserUpdateInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -436,6 +487,7 @@ export type UserUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -443,7 +495,12 @@ export type UserUncheckedUpdateInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -459,6 +516,7 @@ export type UserUncheckedUpdateInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -468,6 +526,7 @@ export type UserCreateManyInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -480,6 +539,7 @@ export type UserUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -492,6 +552,7 @@ export type UserUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -504,6 +565,7 @@ export type UserCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowOptionalReminders?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   authUserId?: Prisma.SortOrder
@@ -516,6 +578,7 @@ export type UserMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowOptionalReminders?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   authUserId?: Prisma.SortOrder
@@ -528,6 +591,7 @@ export type UserMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowOptionalReminders?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   authUserId?: Prisma.SortOrder
@@ -545,6 +609,20 @@ export type UserNullableScalarRelationFilter = {
 
 export type EnumUserStatusFieldUpdateOperationsInput = {
   set?: $Enums.UserStatus
+}
+
+export type UserCreateNestedOneWithoutActivationInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivationInput, Prisma.UserUncheckedCreateWithoutActivationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivationInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutActivationNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivationInput, Prisma.UserUncheckedCreateWithoutActivationInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivationInput
+  upsert?: Prisma.UserUpsertWithoutActivationInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivationInput, Prisma.UserUpdateWithoutActivationInput>, Prisma.UserUncheckedUpdateWithoutActivationInput>
 }
 
 export type UserCreateNestedOneWithoutOrganizationRolesInput = {
@@ -781,12 +859,28 @@ export type UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
+export type UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedNgoLedgerEntriesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
 export type UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedNgoLedgerEntriesInput
   upsert?: Prisma.UserUpsertWithoutCreatedNgoLedgerEntriesInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedNgoLedgerEntriesInput, Prisma.UserUpdateWithoutCreatedNgoLedgerEntriesInput>, Prisma.UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput>
+}
+
+export type UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedNgoLedgerEntriesInput
+  upsert?: Prisma.UserUpsertWithoutReviewedNgoLedgerEntriesInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUpdateWithoutReviewedNgoLedgerEntriesInput>, Prisma.UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput>
 }
 
 export type UserCreateNestedOneWithoutReviewedSubmissionsInput = {
@@ -833,20 +927,83 @@ export type UserUpdateOneRequiredWithoutEnquiryActivitiesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEnquiryActivitiesInput, Prisma.UserUpdateWithoutEnquiryActivitiesInput>, Prisma.UserUncheckedUpdateWithoutEnquiryActivitiesInput>
 }
 
-export type UserCreateWithoutOrganizationRolesInput = {
+export type UserCreateNestedOneWithoutUploadedMediaInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedMediaInput, Prisma.UserUncheckedCreateWithoutUploadedMediaInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedMediaInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUploadedMediaNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUploadedMediaInput, Prisma.UserUncheckedCreateWithoutUploadedMediaInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUploadedMediaInput
+  upsert?: Prisma.UserUpsertWithoutUploadedMediaInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUploadedMediaInput, Prisma.UserUpdateWithoutUploadedMediaInput>, Prisma.UserUncheckedUpdateWithoutUploadedMediaInput>
+}
+
+export type UserCreateNestedOneWithoutAttendanceSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendanceSessionsInput, Prisma.UserUncheckedCreateWithoutAttendanceSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendanceSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAttendanceSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAttendanceSessionsInput, Prisma.UserUncheckedCreateWithoutAttendanceSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAttendanceSessionsInput
+  upsert?: Prisma.UserUpsertWithoutAttendanceSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAttendanceSessionsInput, Prisma.UserUpdateWithoutAttendanceSessionsInput>, Prisma.UserUncheckedUpdateWithoutAttendanceSessionsInput>
+}
+
+export type UserCreateNestedOneWithoutReceivedScheduledNoticesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutReceivedScheduledNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedScheduledNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutScheduledNoticesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutScheduledNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceivedScheduledNoticesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutReceivedScheduledNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceivedScheduledNoticesInput
+  upsert?: Prisma.UserUpsertWithoutReceivedScheduledNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedScheduledNoticesInput, Prisma.UserUpdateWithoutReceivedScheduledNoticesInput>, Prisma.UserUncheckedUpdateWithoutReceivedScheduledNoticesInput>
+}
+
+export type UserUpdateOneRequiredWithoutScheduledNoticesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutScheduledNoticesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutScheduledNoticesInput
+  upsert?: Prisma.UserUpsertWithoutScheduledNoticesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutScheduledNoticesInput, Prisma.UserUpdateWithoutScheduledNoticesInput>, Prisma.UserUncheckedUpdateWithoutScheduledNoticesInput>
+}
+
+export type UserCreateWithoutActivationInput = {
   id?: string
   name: string
   email?: string | null
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -864,20 +1021,27 @@ export type UserCreateWithoutOrganizationRolesInput = {
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
 }
 
-export type UserUncheckedCreateWithoutOrganizationRolesInput = {
+export type UserUncheckedCreateWithoutActivationInput = {
   id?: string
   name: string
   email?: string | null
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -893,6 +1057,174 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutActivationInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivationInput, Prisma.UserUncheckedCreateWithoutActivationInput>
+}
+
+export type UserUpsertWithoutActivationInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivationInput, Prisma.UserUncheckedUpdateWithoutActivationInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivationInput, Prisma.UserUncheckedCreateWithoutActivationInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivationInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivationInput, Prisma.UserUncheckedUpdateWithoutActivationInput>
+}
+
+export type UserUpdateWithoutActivationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutOrganizationRolesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutOrganizationRolesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrganizationRolesInput = {
@@ -918,13 +1250,19 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -940,6 +1278,7 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
@@ -949,13 +1288,19 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -971,6 +1316,7 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutBranchMembershipsInput = {
@@ -980,13 +1326,19 @@ export type UserCreateWithoutBranchMembershipsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1002,6 +1354,7 @@ export type UserCreateWithoutBranchMembershipsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutBranchMembershipsInput = {
@@ -1011,13 +1364,19 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1033,6 +1392,7 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutBranchMembershipsInput = {
@@ -1058,13 +1418,19 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1080,6 +1446,7 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
@@ -1089,13 +1456,19 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1111,6 +1484,7 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTeachingBatchesInput = {
@@ -1120,13 +1494,19 @@ export type UserCreateWithoutTeachingBatchesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1142,6 +1522,7 @@ export type UserCreateWithoutTeachingBatchesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTeachingBatchesInput = {
@@ -1151,13 +1532,19 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1173,6 +1560,7 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTeachingBatchesInput = {
@@ -1198,13 +1586,19 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1220,6 +1614,7 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
@@ -1229,13 +1624,19 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1251,6 +1652,7 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutStudentProfileInput = {
@@ -1260,6 +1662,7 @@ export type UserCreateWithoutStudentProfileInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1267,7 +1670,12 @@ export type UserCreateWithoutStudentProfileInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1282,6 +1690,7 @@ export type UserCreateWithoutStudentProfileInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutStudentProfileInput = {
@@ -1291,6 +1700,7 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1298,7 +1708,12 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1313,6 +1728,7 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutStudentProfileInput = {
@@ -1338,6 +1754,7 @@ export type UserUpdateWithoutStudentProfileInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1345,7 +1762,12 @@ export type UserUpdateWithoutStudentProfileInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1360,6 +1782,7 @@ export type UserUpdateWithoutStudentProfileInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStudentProfileInput = {
@@ -1369,6 +1792,7 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1376,7 +1800,12 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1391,6 +1820,7 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReceivedPaymentsInput = {
@@ -1400,6 +1830,7 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1407,7 +1838,12 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1422,6 +1858,7 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
@@ -1431,6 +1868,7 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1438,7 +1876,12 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1453,6 +1896,7 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReceivedPaymentsInput = {
@@ -1478,6 +1922,7 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1485,7 +1930,12 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1500,6 +1950,7 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
@@ -1509,6 +1960,7 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1516,7 +1968,12 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1531,6 +1988,7 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRecordedRefundsInput = {
@@ -1540,6 +1998,7 @@ export type UserCreateWithoutRecordedRefundsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1547,7 +2006,12 @@ export type UserCreateWithoutRecordedRefundsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1562,6 +2026,7 @@ export type UserCreateWithoutRecordedRefundsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRecordedRefundsInput = {
@@ -1571,6 +2036,7 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1578,7 +2044,12 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1593,6 +2064,7 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRecordedRefundsInput = {
@@ -1618,6 +2090,7 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1625,7 +2098,12 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1640,6 +2118,7 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
@@ -1649,6 +2128,7 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1656,7 +2136,12 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1671,6 +2156,7 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignedEnquiriesInput = {
@@ -1680,6 +2166,7 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1687,7 +2174,12 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
@@ -1702,6 +2194,7 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
@@ -1711,6 +2204,7 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1718,7 +2212,12 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1733,6 +2232,7 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignedEnquiriesInput = {
@@ -1758,6 +2258,7 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1765,7 +2266,12 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
@@ -1780,6 +2286,7 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
@@ -1789,6 +2296,7 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1796,7 +2304,12 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1811,6 +2324,7 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutProfileUpdateRequestsInput = {
@@ -1820,6 +2334,7 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1827,7 +2342,12 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1842,6 +2362,7 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
@@ -1851,6 +2372,7 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1858,7 +2380,12 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -1873,6 +2400,7 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileUpdateRequestsInput = {
@@ -1898,6 +2426,7 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1905,7 +2434,12 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -1920,6 +2454,7 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
@@ -1929,6 +2464,7 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1936,7 +2472,12 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -1951,6 +2492,7 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailChangeRequestsInput = {
@@ -1960,6 +2502,7 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1967,7 +2510,12 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -1982,6 +2530,7 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
@@ -1991,6 +2540,7 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -1998,7 +2548,12 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2013,6 +2568,7 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailChangeRequestsInput = {
@@ -2027,6 +2583,7 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2034,7 +2591,12 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2049,6 +2611,7 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
@@ -2058,6 +2621,7 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2065,7 +2629,12 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2080,6 +2649,7 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedEmailChangeRequestsInput = {
@@ -2105,6 +2675,7 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2112,7 +2683,12 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2127,6 +2703,7 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
@@ -2136,6 +2713,7 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2143,7 +2721,12 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2158,6 +2741,7 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutReviewedEmailChangeRequestsInput = {
@@ -2178,6 +2762,7 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2185,7 +2770,12 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2200,6 +2790,7 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
@@ -2209,6 +2800,7 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2216,7 +2808,12 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2231,6 +2828,7 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmailChangeOtpsInput = {
@@ -2240,6 +2838,7 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2247,7 +2846,12 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2262,6 +2866,7 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
@@ -2271,6 +2876,7 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2278,7 +2884,12 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2293,6 +2904,7 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmailChangeOtpsInput = {
@@ -2318,6 +2930,7 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2325,7 +2938,12 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2340,6 +2958,7 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
@@ -2349,6 +2968,7 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2356,7 +2976,12 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2371,6 +2996,7 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAdminEmailChangeOtpsInput = {
@@ -2380,6 +3006,7 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2387,7 +3014,12 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2402,6 +3034,7 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
@@ -2411,6 +3044,7 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2418,7 +3052,12 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2433,6 +3072,7 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAdminEmailChangeOtpsInput = {
@@ -2458,6 +3098,7 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2465,7 +3106,12 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2480,6 +3126,7 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
@@ -2489,6 +3136,7 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2496,7 +3144,12 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2511,6 +3164,7 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutWorkspaceRecordsInput = {
@@ -2520,6 +3174,7 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2527,7 +3182,12 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2542,6 +3202,7 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
@@ -2551,6 +3212,7 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2558,7 +3220,12 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2573,6 +3240,7 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutWorkspaceRecordsInput = {
@@ -2598,6 +3266,7 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2605,7 +3274,12 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2620,6 +3294,7 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
@@ -2629,6 +3304,7 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2636,7 +3312,12 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2651,6 +3332,7 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -2660,6 +3342,7 @@ export type UserCreateWithoutAuditLogsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2667,7 +3350,12 @@ export type UserCreateWithoutAuditLogsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2682,6 +3370,7 @@ export type UserCreateWithoutAuditLogsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -2691,6 +3380,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2698,7 +3388,12 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2713,6 +3408,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -2738,6 +3434,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2745,7 +3442,12 @@ export type UserUpdateWithoutAuditLogsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2760,6 +3462,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -2769,6 +3472,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2776,7 +3480,12 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2791,6 +3500,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAttendanceRecordsInput = {
@@ -2800,6 +3510,7 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2807,7 +3518,12 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2822,6 +3538,7 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
@@ -2831,6 +3548,7 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2838,7 +3556,12 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2853,6 +3576,7 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAttendanceRecordsInput = {
@@ -2878,6 +3602,7 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2885,7 +3610,12 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -2900,6 +3630,7 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
@@ -2909,6 +3640,7 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2916,7 +3648,12 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -2931,6 +3668,7 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationsInput = {
@@ -2940,6 +3678,7 @@ export type UserCreateWithoutNotificationsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2947,7 +3686,12 @@ export type UserCreateWithoutNotificationsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -2962,6 +3706,7 @@ export type UserCreateWithoutNotificationsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -2971,6 +3716,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -2978,7 +3724,12 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -2993,6 +3744,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -3018,6 +3770,7 @@ export type UserUpdateWithoutNotificationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3025,7 +3778,12 @@ export type UserUpdateWithoutNotificationsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -3040,6 +3798,7 @@ export type UserUpdateWithoutNotificationsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -3049,6 +3808,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3056,7 +3816,12 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -3071,6 +3836,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
@@ -3080,6 +3846,7 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3087,6 +3854,11 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -3102,6 +3874,7 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
@@ -3111,6 +3884,7 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3118,6 +3892,11 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -3133,11 +3912,93 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutCreatedNgoLedgerEntriesInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutCreatedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput>
+}
+
+export type UserCreateWithoutReviewedNgoLedgerEntriesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedNgoLedgerEntriesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput>
 }
 
 export type UserUpsertWithoutCreatedNgoLedgerEntriesInput = {
@@ -3158,6 +4019,7 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3165,6 +4027,11 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -3180,6 +4047,7 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
@@ -3189,6 +4057,7 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3196,6 +4065,11 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -3211,6 +4085,94 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedNgoLedgerEntriesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedNgoLedgerEntriesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedNgoLedgerEntriesInput, Prisma.UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput>
+}
+
+export type UserUpdateWithoutReviewedNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutReviewedSubmissionsInput = {
@@ -3220,6 +4182,7 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3227,7 +4190,12 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
@@ -3242,6 +4210,7 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
@@ -3251,6 +4220,7 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3258,7 +4228,12 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3273,6 +4248,7 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedSubmissionsInput = {
@@ -3298,6 +4274,7 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3305,7 +4282,12 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
@@ -3320,6 +4302,7 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
@@ -3329,6 +4312,7 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3336,7 +4320,12 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3351,6 +4340,7 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutIssuedCredentialsInput = {
@@ -3360,13 +4350,19 @@ export type UserCreateWithoutIssuedCredentialsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
@@ -3382,6 +4378,7 @@ export type UserCreateWithoutIssuedCredentialsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
@@ -3391,13 +4388,19 @@ export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
@@ -3413,6 +4416,7 @@ export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutIssuedCredentialsInput = {
@@ -3438,13 +4442,19 @@ export type UserUpdateWithoutIssuedCredentialsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
@@ -3460,6 +4470,7 @@ export type UserUpdateWithoutIssuedCredentialsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
@@ -3469,13 +4480,19 @@ export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
@@ -3491,6 +4508,7 @@ export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEnquiryActivitiesInput = {
@@ -3500,6 +4518,7 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3507,7 +4526,12 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
@@ -3522,6 +4546,7 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
@@ -3531,6 +4556,7 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   phone?: string | null
   passwordHash?: string | null
   status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   authUserId?: string | null
@@ -3538,7 +4564,12 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3553,6 +4584,7 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
   studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEnquiryActivitiesInput = {
@@ -3578,6 +4610,7 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3585,7 +4618,12 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
@@ -3600,6 +4638,7 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
@@ -3609,6 +4648,7 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -3616,7 +4656,12 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3631,6 +4676,679 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
   adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
   studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutUploadedMediaInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutUploadedMediaInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutUploadedMediaInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedMediaInput, Prisma.UserUncheckedCreateWithoutUploadedMediaInput>
+}
+
+export type UserUpsertWithoutUploadedMediaInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUploadedMediaInput, Prisma.UserUncheckedUpdateWithoutUploadedMediaInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUploadedMediaInput, Prisma.UserUncheckedCreateWithoutUploadedMediaInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUploadedMediaInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUploadedMediaInput, Prisma.UserUncheckedUpdateWithoutUploadedMediaInput>
+}
+
+export type UserUpdateWithoutUploadedMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUploadedMediaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAttendanceSessionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAttendanceSessionsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAttendanceSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendanceSessionsInput, Prisma.UserUncheckedCreateWithoutAttendanceSessionsInput>
+}
+
+export type UserUpsertWithoutAttendanceSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAttendanceSessionsInput, Prisma.UserUncheckedUpdateWithoutAttendanceSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAttendanceSessionsInput, Prisma.UserUncheckedCreateWithoutAttendanceSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAttendanceSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAttendanceSessionsInput, Prisma.UserUncheckedUpdateWithoutAttendanceSessionsInput>
+}
+
+export type UserUpdateWithoutAttendanceSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAttendanceSessionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReceivedScheduledNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReceivedScheduledNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReceivedScheduledNoticesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutReceivedScheduledNoticesInput>
+}
+
+export type UserCreateWithoutScheduledNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutScheduledNoticesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutScheduledNoticesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutScheduledNoticesInput>
+}
+
+export type UserUpsertWithoutReceivedScheduledNoticesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedUpdateWithoutReceivedScheduledNoticesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutReceivedScheduledNoticesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceivedScheduledNoticesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceivedScheduledNoticesInput, Prisma.UserUncheckedUpdateWithoutReceivedScheduledNoticesInput>
+}
+
+export type UserUpdateWithoutReceivedScheduledNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceivedScheduledNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutScheduledNoticesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutScheduledNoticesInput, Prisma.UserUncheckedUpdateWithoutScheduledNoticesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutScheduledNoticesInput, Prisma.UserUncheckedCreateWithoutScheduledNoticesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutScheduledNoticesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutScheduledNoticesInput, Prisma.UserUncheckedUpdateWithoutScheduledNoticesInput>
+}
+
+export type UserUpdateWithoutScheduledNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutScheduledNoticesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -3643,7 +5361,12 @@ export type UserCountOutputType = {
   branchMemberships: number
   teachingBatches: number
   issuedCredentials: number
+  uploadedMedia: number
+  attendanceSessions: number
   createdNgoLedgerEntries: number
+  reviewedNgoLedgerEntries: number
+  scheduledNotices: number
+  receivedScheduledNotices: number
   reviewedSubmissions: number
   assignedEnquiries: number
   enquiryActivities: number
@@ -3665,7 +5388,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   branchMemberships?: boolean | UserCountOutputTypeCountBranchMembershipsArgs
   teachingBatches?: boolean | UserCountOutputTypeCountTeachingBatchesArgs
   issuedCredentials?: boolean | UserCountOutputTypeCountIssuedCredentialsArgs
+  uploadedMedia?: boolean | UserCountOutputTypeCountUploadedMediaArgs
+  attendanceSessions?: boolean | UserCountOutputTypeCountAttendanceSessionsArgs
   createdNgoLedgerEntries?: boolean | UserCountOutputTypeCountCreatedNgoLedgerEntriesArgs
+  reviewedNgoLedgerEntries?: boolean | UserCountOutputTypeCountReviewedNgoLedgerEntriesArgs
+  scheduledNotices?: boolean | UserCountOutputTypeCountScheduledNoticesArgs
+  receivedScheduledNotices?: boolean | UserCountOutputTypeCountReceivedScheduledNoticesArgs
   reviewedSubmissions?: boolean | UserCountOutputTypeCountReviewedSubmissionsArgs
   assignedEnquiries?: boolean | UserCountOutputTypeCountAssignedEnquiriesArgs
   enquiryActivities?: boolean | UserCountOutputTypeCountEnquiryActivitiesArgs
@@ -3723,8 +5451,43 @@ export type UserCountOutputTypeCountIssuedCredentialsArgs<ExtArgs extends runtim
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountUploadedMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MediaAssetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAttendanceSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AttendanceSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountCreatedNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NgoLedgerEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoLedgerEntryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountScheduledNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduledNoticeWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceivedScheduledNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScheduledNoticeWhereInput
 }
 
 /**
@@ -3833,6 +5596,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   phone?: boolean
   passwordHash?: boolean
   status?: boolean
+  allowOptionalReminders?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   authUserId?: boolean
@@ -3840,7 +5604,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   branchMemberships?: boolean | Prisma.User$branchMembershipsArgs<ExtArgs>
   teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
   issuedCredentials?: boolean | Prisma.User$issuedCredentialsArgs<ExtArgs>
+  uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
+  attendanceSessions?: boolean | Prisma.User$attendanceSessionsArgs<ExtArgs>
   createdNgoLedgerEntries?: boolean | Prisma.User$createdNgoLedgerEntriesArgs<ExtArgs>
+  reviewedNgoLedgerEntries?: boolean | Prisma.User$reviewedNgoLedgerEntriesArgs<ExtArgs>
+  scheduledNotices?: boolean | Prisma.User$scheduledNoticesArgs<ExtArgs>
+  receivedScheduledNotices?: boolean | Prisma.User$receivedScheduledNoticesArgs<ExtArgs>
   reviewedSubmissions?: boolean | Prisma.User$reviewedSubmissionsArgs<ExtArgs>
   assignedEnquiries?: boolean | Prisma.User$assignedEnquiriesArgs<ExtArgs>
   enquiryActivities?: boolean | Prisma.User$enquiryActivitiesArgs<ExtArgs>
@@ -3856,6 +5625,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emailChangeOtps?: boolean | Prisma.User$emailChangeOtpsArgs<ExtArgs>
   adminEmailChangeOtps?: boolean | Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>
   studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
+  activation?: boolean | Prisma.User$activationArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -3866,6 +5636,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   status?: boolean
+  allowOptionalReminders?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   authUserId?: boolean
@@ -3878,6 +5649,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   phone?: boolean
   passwordHash?: boolean
   status?: boolean
+  allowOptionalReminders?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   authUserId?: boolean
@@ -3890,18 +5662,24 @@ export type UserSelectScalar = {
   phone?: boolean
   passwordHash?: boolean
   status?: boolean
+  allowOptionalReminders?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   authUserId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "status" | "createdAt" | "updatedAt" | "authUserId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "passwordHash" | "status" | "allowOptionalReminders" | "createdAt" | "updatedAt" | "authUserId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organizationRoles?: boolean | Prisma.User$organizationRolesArgs<ExtArgs>
   branchMemberships?: boolean | Prisma.User$branchMembershipsArgs<ExtArgs>
   teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
   issuedCredentials?: boolean | Prisma.User$issuedCredentialsArgs<ExtArgs>
+  uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
+  attendanceSessions?: boolean | Prisma.User$attendanceSessionsArgs<ExtArgs>
   createdNgoLedgerEntries?: boolean | Prisma.User$createdNgoLedgerEntriesArgs<ExtArgs>
+  reviewedNgoLedgerEntries?: boolean | Prisma.User$reviewedNgoLedgerEntriesArgs<ExtArgs>
+  scheduledNotices?: boolean | Prisma.User$scheduledNoticesArgs<ExtArgs>
+  receivedScheduledNotices?: boolean | Prisma.User$receivedScheduledNoticesArgs<ExtArgs>
   reviewedSubmissions?: boolean | Prisma.User$reviewedSubmissionsArgs<ExtArgs>
   assignedEnquiries?: boolean | Prisma.User$assignedEnquiriesArgs<ExtArgs>
   enquiryActivities?: boolean | Prisma.User$enquiryActivitiesArgs<ExtArgs>
@@ -3917,6 +5695,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emailChangeOtps?: boolean | Prisma.User$emailChangeOtpsArgs<ExtArgs>
   adminEmailChangeOtps?: boolean | Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>
   studentProfile?: boolean | Prisma.User$studentProfileArgs<ExtArgs>
+  activation?: boolean | Prisma.User$activationArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -3929,7 +5708,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     branchMemberships: Prisma.$BranchMembershipPayload<ExtArgs>[]
     teachingBatches: Prisma.$BatchTeacherPayload<ExtArgs>[]
     issuedCredentials: Prisma.$CompletionCredentialPayload<ExtArgs>[]
+    uploadedMedia: Prisma.$MediaAssetPayload<ExtArgs>[]
+    attendanceSessions: Prisma.$AttendanceSessionPayload<ExtArgs>[]
     createdNgoLedgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
+    reviewedNgoLedgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
+    scheduledNotices: Prisma.$ScheduledNoticePayload<ExtArgs>[]
+    receivedScheduledNotices: Prisma.$ScheduledNoticePayload<ExtArgs>[]
     reviewedSubmissions: Prisma.$LearningSubmissionPayload<ExtArgs>[]
     assignedEnquiries: Prisma.$ContactMessagePayload<ExtArgs>[]
     enquiryActivities: Prisma.$EnquiryActivityPayload<ExtArgs>[]
@@ -3945,6 +5729,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emailChangeOtps: Prisma.$StudentEmailChangeOtpPayload<ExtArgs>[]
     adminEmailChangeOtps: Prisma.$AdminEmailChangeOtpPayload<ExtArgs>[]
     studentProfile: Prisma.$StudentProfilePayload<ExtArgs> | null
+    activation: Prisma.$AccountActivationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -3953,6 +5738,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     phone: string | null
     passwordHash: string | null
     status: $Enums.UserStatus
+    allowOptionalReminders: boolean
     createdAt: Date
     updatedAt: Date
     authUserId: string | null
@@ -4354,7 +6140,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   branchMemberships<T extends Prisma.User$branchMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingBatches<T extends Prisma.User$teachingBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BatchTeacherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   issuedCredentials<T extends Prisma.User$issuedCredentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issuedCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompletionCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  uploadedMedia<T extends Prisma.User$uploadedMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedMediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  attendanceSessions<T extends Prisma.User$attendanceSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdNgoLedgerEntries<T extends Prisma.User$createdNgoLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdNgoLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedNgoLedgerEntries<T extends Prisma.User$reviewedNgoLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedNgoLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  scheduledNotices<T extends Prisma.User$scheduledNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$scheduledNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receivedScheduledNotices<T extends Prisma.User$receivedScheduledNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedScheduledNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedSubmissions<T extends Prisma.User$reviewedSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedEnquiries<T extends Prisma.User$assignedEnquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedEnquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enquiryActivities<T extends Prisma.User$enquiryActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enquiryActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4370,6 +6161,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emailChangeOtps<T extends Prisma.User$emailChangeOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailChangeOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentEmailChangeOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   adminEmailChangeOtps<T extends Prisma.User$adminEmailChangeOtpsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$adminEmailChangeOtpsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminEmailChangeOtpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentProfile<T extends Prisma.User$studentProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentProfileArgs<ExtArgs>>): Prisma.Prisma__StudentProfileClient<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  activation<T extends Prisma.User$activationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activationArgs<ExtArgs>>): Prisma.Prisma__AccountActivationClient<runtime.Types.Result.GetResult<Prisma.$AccountActivationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4405,6 +6197,7 @@ export interface UserFieldRefs {
   readonly phone: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
+  readonly allowOptionalReminders: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly authUserId: Prisma.FieldRef<"User", 'String'>
@@ -4897,6 +6690,54 @@ export type User$issuedCredentialsArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
+ * User.uploadedMedia
+ */
+export type User$uploadedMediaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MediaAsset
+   */
+  select?: Prisma.MediaAssetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MediaAsset
+   */
+  omit?: Prisma.MediaAssetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MediaAssetInclude<ExtArgs> | null
+  where?: Prisma.MediaAssetWhereInput
+  orderBy?: Prisma.MediaAssetOrderByWithRelationInput | Prisma.MediaAssetOrderByWithRelationInput[]
+  cursor?: Prisma.MediaAssetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MediaAssetScalarFieldEnum | Prisma.MediaAssetScalarFieldEnum[]
+}
+
+/**
+ * User.attendanceSessions
+ */
+export type User$attendanceSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AttendanceSession
+   */
+  select?: Prisma.AttendanceSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AttendanceSession
+   */
+  omit?: Prisma.AttendanceSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AttendanceSessionInclude<ExtArgs> | null
+  where?: Prisma.AttendanceSessionWhereInput
+  orderBy?: Prisma.AttendanceSessionOrderByWithRelationInput | Prisma.AttendanceSessionOrderByWithRelationInput[]
+  cursor?: Prisma.AttendanceSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AttendanceSessionScalarFieldEnum | Prisma.AttendanceSessionScalarFieldEnum[]
+}
+
+/**
  * User.createdNgoLedgerEntries
  */
 export type User$createdNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -4918,6 +6759,78 @@ export type User$createdNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.NgoLedgerEntryScalarFieldEnum | Prisma.NgoLedgerEntryScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedNgoLedgerEntries
+ */
+export type User$reviewedNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoLedgerEntry
+   */
+  select?: Prisma.NgoLedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoLedgerEntry
+   */
+  omit?: Prisma.NgoLedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoLedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.NgoLedgerEntryWhereInput
+  orderBy?: Prisma.NgoLedgerEntryOrderByWithRelationInput | Prisma.NgoLedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.NgoLedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoLedgerEntryScalarFieldEnum | Prisma.NgoLedgerEntryScalarFieldEnum[]
+}
+
+/**
+ * User.scheduledNotices
+ */
+export type User$scheduledNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduledNotice
+   */
+  select?: Prisma.ScheduledNoticeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduledNotice
+   */
+  omit?: Prisma.ScheduledNoticeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduledNoticeInclude<ExtArgs> | null
+  where?: Prisma.ScheduledNoticeWhereInput
+  orderBy?: Prisma.ScheduledNoticeOrderByWithRelationInput | Prisma.ScheduledNoticeOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduledNoticeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduledNoticeScalarFieldEnum | Prisma.ScheduledNoticeScalarFieldEnum[]
+}
+
+/**
+ * User.receivedScheduledNotices
+ */
+export type User$receivedScheduledNoticesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ScheduledNotice
+   */
+  select?: Prisma.ScheduledNoticeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ScheduledNotice
+   */
+  omit?: Prisma.ScheduledNoticeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScheduledNoticeInclude<ExtArgs> | null
+  where?: Prisma.ScheduledNoticeWhereInput
+  orderBy?: Prisma.ScheduledNoticeOrderByWithRelationInput | Prisma.ScheduledNoticeOrderByWithRelationInput[]
+  cursor?: Prisma.ScheduledNoticeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScheduledNoticeScalarFieldEnum | Prisma.ScheduledNoticeScalarFieldEnum[]
 }
 
 /**
@@ -5273,6 +7186,25 @@ export type User$studentProfileArgs<ExtArgs extends runtime.Types.Extensions.Int
    */
   include?: Prisma.StudentProfileInclude<ExtArgs> | null
   where?: Prisma.StudentProfileWhereInput
+}
+
+/**
+ * User.activation
+ */
+export type User$activationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountActivation
+   */
+  select?: Prisma.AccountActivationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountActivation
+   */
+  omit?: Prisma.AccountActivationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountActivationInclude<ExtArgs> | null
+  where?: Prisma.AccountActivationWhereInput
 }
 
 /**

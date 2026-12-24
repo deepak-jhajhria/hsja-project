@@ -149,7 +149,11 @@ export async function PATCH(
 
     const updatedMembership = await prisma.$transaction(async (tx) => {
       await tx.user.update({
-        where: { id: membership.userId },
+        // Check at write time in case profile sync linked the account during this edit.
+        where: {
+          id: membership.userId,
+          OR: [{ authUserId: null }, { email: { equals: email, mode: "insensitive" } }],
+        },
         data: {
           name: data.name,
           email,
@@ -181,6 +185,13 @@ export async function PATCH(
       membership: updatedMembership,
     });
   } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "P2025") {
+      return NextResponse.json(
+        { success: false, message: "Refresh the staff record. A linked sign-in email can only be changed through verified account support." },
+        { status: 409 }
+      );
+    }
+
     if (
       typeof error === "object" &&
       error !== null &&

@@ -2,10 +2,12 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
+import { checkBranchAccess } from "@/lib/auth/branch-access";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
 
 const paymentSchema = z.object({
   admissionId: z.string().uuid(),
+  requestId: z.string().uuid().optional(),
   amount: z.string().regex(/^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/, {
     message: "Enter a valid amount with up to 2 decimal places.",
   }),
@@ -31,13 +33,15 @@ export async function POST(request: Request) {
       "CENTRAL_ADMIN",
     ]);
 
-    if (!permission.authorized) {
+    const branchAccess = permission.authorized ? null : await checkBranchAccess("BRANCH_ADMIN");
+    if (!permission.authorized && !branchAccess) {
       return NextResponse.json(
         { error: permission.message },
         { status: permission.status }
       );
     }
 
+    const actor = permission.authorized ? { organizationId: permission.organizationId, userId: permission.user.id } : { organizationId: branchAccess!.organizationId, userId: branchAccess!.user.id };
     const body: unknown = await request.json();
     const validation = paymentSchema.safeParse(body);
 
@@ -53,6 +57,7 @@ export async function POST(request: Request) {
     }
 
     const data = validation.data;
+    if (branchAccess && (data.status !== "PENDING" || !data.requestId)) return NextResponse.json({error:"Branch Admin may only submit pending payment requests with a request ID."},{status:403});
     const amountInPaise = toPaise(data.amount);
 
     if (!Number.isSafeInteger(amountInPaise) || amountInPaise <= 0) {
@@ -75,14 +80,18 @@ export async function POST(request: Request) {
   where: {
     id: data.admissionId,
     branch: {
-      organizationId: permission.organizationId,
+      organizationId: actor.organizationId,
+      ...(branchAccess ? {id:{in:branchAccess.branchIds},status:"ACTIVE" as const,allowPaymentRequest:true,memberships:{some:{userId:actor.userId,role:"BRANCH_ADMIN" as const,status:"ACTIVE" as const,user:{status:"ACTIVE" as const}}}} : {}),
     },
+    ...(branchAccess ? {student:{organizationId:actor.organizationId},status:{in:["CONFIRMED","PENDING"] as ("CONFIRMED"|"PENDING")[]}} : {}),
   },
   select: {
     id: true,
     courseFee: true,
     status: true,
-    student: {select:{userId:true}},
+    student: {select:{userId:true,user:{select:{status:true}}}},
+    branchId:true,
+    batch:{select:{branchId:true}},
     payments: {
       select: {
         amount: true,
@@ -98,7 +107,11 @@ export async function POST(request: Request) {
   },
 });
 
-        if (!admission) throw new Error("ADMISSION_NOT_FOUND");
+        if (!admission || (branchAccess && (admission.branchId!==admission.batch.branchId || admission.student.user.status!=="ACTIVE"))) throw new Error("ADMISSION_NOT_FOUND");
+        if (branchAccess && data.requestId) {
+          const previous=await tx.payment.findUnique({where:{id:data.requestId}});
+          if(previous){if(previous.admissionId!==admission.id||previous.recordedById!==actor.userId||toPaise(previous.amount)!==amountInPaise||previous.method!==data.method||previous.transactionReference!==(data.transactionReference||null)||previous.notes!==(data.notes||null))throw new Error("REQUEST_CONFLICT");return previous;}
+        }
 
         if (["CANCELLED", "DROPPED"].includes(admission.status)) {
           throw new Error("ADMISSION_NOT_PAYABLE");
@@ -125,14 +138,16 @@ export async function POST(request: Request) {
           completedPayments +
           completedRefunds;
 
-        if (amountInPaise > balanceInPaise) {
-          throw new Error(`PAYMENT_EXCEEDS_BALANCE:${Math.max(0, balanceInPaise)}`);
+        const pendingReservation = branchAccess ? admission.payments.filter(item=>item.status==="PENDING").reduce((sum,item)=>sum+toPaise(item.amount),0) : 0;
+        if (amountInPaise > balanceInPaise - pendingReservation) {
+          throw new Error(`PAYMENT_EXCEEDS_BALANCE:${Math.max(0, balanceInPaise - pendingReservation)}`);
         }
 
         const created = await tx.payment.create({
           data: {
+            ...(branchAccess && data.requestId ? {id:data.requestId} : {}),
             admissionId: data.admissionId,
-            recordedById: permission.user.id,
+            recordedById: actor.userId,
             amount: data.amount,
             method: data.method,
             status: data.status,
@@ -142,8 +157,8 @@ export async function POST(request: Request) {
             paidAt: data.status === "COMPLETED" ? new Date() : null,
           },
         });
-        await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:"CREATE_PAYMENT",entity:"Payment",entityId:created.id}});
-        if(data.status==="COMPLETED")await tx.notification.create({data:{organizationId:permission.organizationId,userId:admission.student.userId,title:"Payment recorded",body:"A payment has been recorded. View your fees for details."}});
+        await tx.auditLog.create({data:{organizationId:actor.organizationId,actorId:actor.userId,action:"CREATE_PAYMENT",entity:"Payment",entityId:created.id}});
+        if(data.status==="COMPLETED")await tx.notification.create({data:{organizationId:actor.organizationId,userId:admission.student.userId,title:"Payment recorded",body:"A payment has been recorded. View your fees for details."}});
         return created;
       },
       { isolationLevel: "Serializable" }
@@ -155,6 +170,7 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     if (error instanceof Error) {
+      if (error.message === "REQUEST_CONFLICT") return NextResponse.json({error:"Request already used for a different payment. Refresh the page."},{status:409});
       if (error.message === "ADMISSION_NOT_FOUND") {
         return NextResponse.json(
           { error: "Admission not found." },

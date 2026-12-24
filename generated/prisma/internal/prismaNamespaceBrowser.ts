@@ -54,6 +54,7 @@ export const ModelName = {
   Organization: 'Organization',
   Branch: 'Branch',
   User: 'User',
+  AccountActivation: 'AccountActivation',
   OrganizationRole: 'OrganizationRole',
   BranchMembership: 'BranchMembership',
   CourseCategory: 'CourseCategory',
@@ -82,7 +83,20 @@ export const ModelName = {
   NgoLedgerEntry: 'NgoLedgerEntry',
   LearningSubmission: 'LearningSubmission',
   CompletionCredential: 'CompletionCredential',
-  EnquiryActivity: 'EnquiryActivity'
+  EnquiryActivity: 'EnquiryActivity',
+  PublicApplication: 'PublicApplication',
+  AcademicQuiz: 'AcademicQuiz',
+  QuizAttempt: 'QuizAttempt',
+  MediaAsset: 'MediaAsset',
+  CourseSubject: 'CourseSubject',
+  CourseLesson: 'CourseLesson',
+  LessonProgress: 'LessonProgress',
+  AttendanceSession: 'AttendanceSession',
+  ApplicationResume: 'ApplicationResume',
+  NgoActivity: 'NgoActivity',
+  NgoParticipation: 'NgoParticipation',
+  NgoGrant: 'NgoGrant',
+  ScheduledNotice: 'ScheduledNotice'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -114,6 +128,8 @@ export const OrganizationScalarFieldEnum = {
   postalCode: 'postalCode',
   country: 'country',
   publicContactApproved: 'publicContactApproved',
+  websitePresentation: 'websitePresentation',
+  websiteLogoId: 'websiteLogoId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -128,6 +144,9 @@ export const BranchScalarFieldEnum = {
   code: 'code',
   type: 'type',
   status: 'status',
+  allowAdmissionConfirmation: 'allowAdmissionConfirmation',
+  allowPaymentRequest: 'allowPaymentRequest',
+  allowBatchEditing: 'allowBatchEditing',
   address: 'address',
   city: 'city',
   district: 'district',
@@ -149,12 +168,28 @@ export const UserScalarFieldEnum = {
   phone: 'phone',
   passwordHash: 'passwordHash',
   status: 'status',
+  allowOptionalReminders: 'allowOptionalReminders',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   authUserId: 'authUserId'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AccountActivationScalarFieldEnum = {
+  userId: 'userId',
+  organizationId: 'organizationId',
+  authUserId: 'authUserId',
+  profileEmail: 'profileEmail',
+  email: 'email',
+  approvedById: 'approvedById',
+  assignment: 'assignment',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type AccountActivationScalarFieldEnum = (typeof AccountActivationScalarFieldEnum)[keyof typeof AccountActivationScalarFieldEnum]
 
 
 export const OrganizationRoleScalarFieldEnum = {
@@ -581,6 +616,10 @@ export const NgoLedgerEntryScalarFieldEnum = {
   notes: 'notes',
   status: 'status',
   voidReason: 'voidReason',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  grantId: 'grantId',
   createdAt: 'createdAt'
 } as const
 
@@ -630,6 +669,205 @@ export const EnquiryActivityScalarFieldEnum = {
 export type EnquiryActivityScalarFieldEnum = (typeof EnquiryActivityScalarFieldEnum)[keyof typeof EnquiryActivityScalarFieldEnum]
 
 
+export const PublicApplicationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  batchId: 'batchId',
+  jobId: 'jobId',
+  admissionId: 'admissionId',
+  kind: 'kind',
+  reference: 'reference',
+  trackingHash: 'trackingHash',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  qualification: 'qualification',
+  statement: 'statement',
+  consentAt: 'consentAt',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  volunteerId: 'volunteerId'
+} as const
+
+export type PublicApplicationScalarFieldEnum = (typeof PublicApplicationScalarFieldEnum)[keyof typeof PublicApplicationScalarFieldEnum]
+
+
+export const AcademicQuizScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  title: 'title',
+  instructions: 'instructions',
+  questions: 'questions',
+  closesAt: 'closesAt',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AcademicQuizScalarFieldEnum = (typeof AcademicQuizScalarFieldEnum)[keyof typeof AcademicQuizScalarFieldEnum]
+
+
+export const QuizAttemptScalarFieldEnum = {
+  id: 'id',
+  quizId: 'quizId',
+  admissionId: 'admissionId',
+  answers: 'answers',
+  correct: 'correct',
+  total: 'total',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizAttemptScalarFieldEnum = (typeof QuizAttemptScalarFieldEnum)[keyof typeof QuizAttemptScalarFieldEnum]
+
+
+export const MediaAssetScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  uploadedById: 'uploadedById',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileData: 'fileData',
+  altText: 'altText',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MediaAssetScalarFieldEnum = (typeof MediaAssetScalarFieldEnum)[keyof typeof MediaAssetScalarFieldEnum]
+
+
+export const CourseSubjectScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  courseId: 'courseId',
+  title: 'title',
+  position: 'position',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseSubjectScalarFieldEnum = (typeof CourseSubjectScalarFieldEnum)[keyof typeof CourseSubjectScalarFieldEnum]
+
+
+export const CourseLessonScalarFieldEnum = {
+  id: 'id',
+  subjectId: 'subjectId',
+  title: 'title',
+  body: 'body',
+  position: 'position',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CourseLessonScalarFieldEnum = (typeof CourseLessonScalarFieldEnum)[keyof typeof CourseLessonScalarFieldEnum]
+
+
+export const LessonProgressScalarFieldEnum = {
+  id: 'id',
+  lessonId: 'lessonId',
+  admissionId: 'admissionId',
+  completedAt: 'completedAt'
+} as const
+
+export type LessonProgressScalarFieldEnum = (typeof LessonProgressScalarFieldEnum)[keyof typeof LessonProgressScalarFieldEnum]
+
+
+export const AttendanceSessionScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  createdById: 'createdById',
+  tokenHash: 'tokenHash',
+  day: 'day',
+  expiresAt: 'expiresAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type AttendanceSessionScalarFieldEnum = (typeof AttendanceSessionScalarFieldEnum)[keyof typeof AttendanceSessionScalarFieldEnum]
+
+
+export const ApplicationResumeScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  fileName: 'fileName',
+  sizeBytes: 'sizeBytes',
+  fileData: 'fileData',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApplicationResumeScalarFieldEnum = (typeof ApplicationResumeScalarFieldEnum)[keyof typeof ApplicationResumeScalarFieldEnum]
+
+
+export const NgoActivityScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  title: 'title',
+  kind: 'kind',
+  day: 'day',
+  status: 'status',
+  outcome: 'outcome',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NgoActivityScalarFieldEnum = (typeof NgoActivityScalarFieldEnum)[keyof typeof NgoActivityScalarFieldEnum]
+
+
+export const NgoParticipationScalarFieldEnum = {
+  id: 'id',
+  activityId: 'activityId',
+  participantId: 'participantId',
+  status: 'status',
+  minutes: 'minutes',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NgoParticipationScalarFieldEnum = (typeof NgoParticipationScalarFieldEnum)[keyof typeof NgoParticipationScalarFieldEnum]
+
+
+export const NgoGrantScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  projectId: 'projectId',
+  title: 'title',
+  funder: 'funder',
+  kind: 'kind',
+  status: 'status',
+  awarded: 'awarded',
+  received: 'received',
+  reportDue: 'reportDue',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NgoGrantScalarFieldEnum = (typeof NgoGrantScalarFieldEnum)[keyof typeof NgoGrantScalarFieldEnum]
+
+
+export const ScheduledNoticeScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  authorId: 'authorId',
+  title: 'title',
+  body: 'body',
+  dueAt: 'dueAt',
+  status: 'status',
+  processedAt: 'processedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ScheduledNoticeScalarFieldEnum = (typeof ScheduledNoticeScalarFieldEnum)[keyof typeof ScheduledNoticeScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -638,12 +876,36 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {

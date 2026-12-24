@@ -87,6 +87,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const extraRoutes = ["mission","initiatives","education","career","join","faq","events","volunteer","collaboration","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
+  const extraRoutes = ["hi","mission","initiatives","education","career","join","faq","events","volunteer","collaboration","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
   return Array.from(new Map([...staticRoutes, ...extraRoutes, ...newsRoutes, ...cmsRoutes, ...courses.map(c=>({url:`${siteUrl}/courses/${encodeURIComponent(c.code)}`,lastModified:c.updatedAt}))].map(item=>[item.url,item])).values());
 }

@@ -1,0 +1,2 @@
+// Interpret datetime-local values as India Standard Time, never the server's timezone.
+export function parseIndiaDateTime(value:string):Date|null{if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))return null;const date=new Date(value+":00+05:30");if(!Number.isFinite(date.getTime()))return null;const local=new Date(date.getTime()+330*60000).toISOString().slice(0,16);return local===value?date:null;}

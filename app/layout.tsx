@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import {PwaRegistration} from "@/components/portal/pwa-registration";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -93,6 +94,7 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         {children}
+        <PwaRegistration/>
       </body>
     </html>
   );

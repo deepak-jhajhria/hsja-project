@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "**/.claude/**",
     "**/.cursor/**",
     "**/.devin/**",
+    "lib/vendor/qrcode/**", // preserved third-party QR encoder and license
+
   ]),
 ]);
 

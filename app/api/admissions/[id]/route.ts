@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { checkBranchAccess } from "@/lib/auth/branch-access";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
 
 const admissionSchema = z.object({
@@ -18,13 +19,15 @@ export async function PATCH(
       "CENTRAL_ADMIN",
     ]);
 
-    if (!permission.authorized) {
+    const branchAccess = permission.authorized ? null : await checkBranchAccess("BRANCH_ADMIN");
+    if (!permission.authorized && !branchAccess) {
       return NextResponse.json(
         { error: permission.message },
         { status: permission.status }
       );
     }
 
+    const actor = permission.authorized ? { organizationId: permission.organizationId, userId: permission.user.id } : { organizationId: branchAccess!.organizationId, userId: branchAccess!.user.id };
     const { id } = await params;
 
     if (!z.string().uuid().safeParse(id).success) {
@@ -49,20 +52,23 @@ export async function PATCH(
 
     const { status, remarks } = validation.data;
 
+    if (branchAccess && status !== "CONFIRMED") return NextResponse.json({error:"Branch Admin may only confirm pending admissions."},{status:403});
     const result = await prisma.$transaction(async (tx) => {
       const existingAdmission = await tx.admission.findFirst({
         where: {
           id,
           branch: {
-            organizationId: permission.organizationId,
+            organizationId: actor.organizationId,
+            ...(branchAccess ? {id:{in:branchAccess.branchIds},status:"ACTIVE" as const,allowAdmissionConfirmation:true,memberships:{some:{userId:actor.userId,role:"BRANCH_ADMIN" as const,status:"ACTIVE" as const,user:{status:"ACTIVE" as const}}}} : {}),
           },
+          ...(branchAccess ? {student:{organizationId:actor.organizationId},status:"PENDING" as const} : {}),
         },
         select: {
           id: true,
           branchId: true,
           batchId: true,
           status: true,
-          batch: {select:{capacity:true,status:true,course:{select:{status:true}},branch:{select:{status:true}}}},
+          batch: {select:{branchId:true,capacity:true,status:true,course:{select:{status:true}},branch:{select:{status:true}}}},
           student: {
             select: {
               userId: true,
@@ -72,7 +78,7 @@ export async function PATCH(
         },
       });
 
-      if (!existingAdmission) {
+      if (!existingAdmission || (branchAccess && existingAdmission.batch.branchId!==existingAdmission.branchId)) {
         throw new Error("ADMISSION_NOT_FOUND");
       }
 
@@ -139,8 +145,8 @@ export async function PATCH(
         });
       }
 
-      await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:`ADMISSION_${status}`,entity:"Admission",entityId:id}});
-      if(existingAdmission.status!==status)await tx.notification.create({data:{organizationId:permission.organizationId,userId:existingAdmission.student.userId,title:"Admission status updated",body:`Your admission is now ${status}. Open My Courses for details.`}});
+      await tx.auditLog.create({data:{organizationId:actor.organizationId,actorId:actor.userId,action:`ADMISSION_${status}`,entity:"Admission",entityId:id}});
+      if(existingAdmission.status!==status)await tx.notification.create({data:{organizationId:actor.organizationId,userId:existingAdmission.student.userId,title:"Admission status updated",body:`Your admission is now ${status}. Open My Courses for details.`}});
       return updatedAdmission;
     }, {isolationLevel:"Serializable"});
 

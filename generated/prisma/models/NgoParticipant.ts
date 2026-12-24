@@ -233,6 +233,8 @@ export type NgoParticipantWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   project?: Prisma.XOR<Prisma.NgoProjectNullableScalarRelationFilter, Prisma.NgoProjectWhereInput> | null
   ledgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  participation?: Prisma.NgoParticipationListRelationFilter
+  volunteerApplication?: Prisma.XOR<Prisma.PublicApplicationNullableScalarRelationFilter, Prisma.PublicApplicationWhereInput> | null
 }
 
 export type NgoParticipantOrderByWithRelationInput = {
@@ -250,6 +252,8 @@ export type NgoParticipantOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   project?: Prisma.NgoProjectOrderByWithRelationInput
   ledgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
+  participation?: Prisma.NgoParticipationOrderByRelationAggregateInput
+  volunteerApplication?: Prisma.PublicApplicationOrderByWithRelationInput
 }
 
 export type NgoParticipantWhereUniqueInput = Prisma.AtLeast<{
@@ -270,6 +274,8 @@ export type NgoParticipantWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   project?: Prisma.XOR<Prisma.NgoProjectNullableScalarRelationFilter, Prisma.NgoProjectWhereInput> | null
   ledgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
+  participation?: Prisma.NgoParticipationListRelationFilter
+  volunteerApplication?: Prisma.XOR<Prisma.PublicApplicationNullableScalarRelationFilter, Prisma.PublicApplicationWhereInput> | null
 }, "id">
 
 export type NgoParticipantOrderByWithAggregationInput = {
@@ -319,6 +325,8 @@ export type NgoParticipantCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoParticipantsInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutParticipantsInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantUncheckedCreateInput = {
@@ -334,6 +342,8 @@ export type NgoParticipantUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationUncheckedCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantUpdateInput = {
@@ -349,6 +359,8 @@ export type NgoParticipantUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutParticipantsNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateInput = {
@@ -364,6 +376,8 @@ export type NgoParticipantUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUncheckedUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantCreateManyInput = {
@@ -461,6 +475,11 @@ export type NgoParticipantMinOrderByAggregateInput = {
 export type NgoParticipantNullableScalarRelationFilter = {
   is?: Prisma.NgoParticipantWhereInput | null
   isNot?: Prisma.NgoParticipantWhereInput | null
+}
+
+export type NgoParticipantScalarRelationFilter = {
+  is?: Prisma.NgoParticipantWhereInput
+  isNot?: Prisma.NgoParticipantWhereInput
 }
 
 export type NgoParticipantCreateNestedManyWithoutOrganizationInput = {
@@ -563,6 +582,36 @@ export type NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.NgoParticipantUpdateToOneWithWhereWithoutLedgerEntriesInput, Prisma.NgoParticipantUpdateWithoutLedgerEntriesInput>, Prisma.NgoParticipantUncheckedUpdateWithoutLedgerEntriesInput>
 }
 
+export type NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput = {
+  create?: Prisma.XOR<Prisma.NgoParticipantCreateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedCreateWithoutVolunteerApplicationInput>
+  connectOrCreate?: Prisma.NgoParticipantCreateOrConnectWithoutVolunteerApplicationInput
+  connect?: Prisma.NgoParticipantWhereUniqueInput
+}
+
+export type NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoParticipantCreateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedCreateWithoutVolunteerApplicationInput>
+  connectOrCreate?: Prisma.NgoParticipantCreateOrConnectWithoutVolunteerApplicationInput
+  upsert?: Prisma.NgoParticipantUpsertWithoutVolunteerApplicationInput
+  disconnect?: Prisma.NgoParticipantWhereInput | boolean
+  delete?: Prisma.NgoParticipantWhereInput | boolean
+  connect?: Prisma.NgoParticipantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NgoParticipantUpdateToOneWithWhereWithoutVolunteerApplicationInput, Prisma.NgoParticipantUpdateWithoutVolunteerApplicationInput>, Prisma.NgoParticipantUncheckedUpdateWithoutVolunteerApplicationInput>
+}
+
+export type NgoParticipantCreateNestedOneWithoutParticipationInput = {
+  create?: Prisma.XOR<Prisma.NgoParticipantCreateWithoutParticipationInput, Prisma.NgoParticipantUncheckedCreateWithoutParticipationInput>
+  connectOrCreate?: Prisma.NgoParticipantCreateOrConnectWithoutParticipationInput
+  connect?: Prisma.NgoParticipantWhereUniqueInput
+}
+
+export type NgoParticipantUpdateOneRequiredWithoutParticipationNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoParticipantCreateWithoutParticipationInput, Prisma.NgoParticipantUncheckedCreateWithoutParticipationInput>
+  connectOrCreate?: Prisma.NgoParticipantCreateOrConnectWithoutParticipationInput
+  upsert?: Prisma.NgoParticipantUpsertWithoutParticipationInput
+  connect?: Prisma.NgoParticipantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NgoParticipantUpdateToOneWithWhereWithoutParticipationInput, Prisma.NgoParticipantUpdateWithoutParticipationInput>, Prisma.NgoParticipantUncheckedUpdateWithoutParticipationInput>
+}
+
 export type NgoParticipantCreateWithoutOrganizationInput = {
   id?: string
   kind: string
@@ -575,6 +624,8 @@ export type NgoParticipantCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   project?: Prisma.NgoProjectCreateNestedOneWithoutParticipantsInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantUncheckedCreateWithoutOrganizationInput = {
@@ -589,6 +640,8 @@ export type NgoParticipantUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationUncheckedCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantCreateOrConnectWithoutOrganizationInput = {
@@ -646,6 +699,8 @@ export type NgoParticipantCreateWithoutProjectInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoParticipantsInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantUncheckedCreateWithoutProjectInput = {
@@ -660,6 +715,8 @@ export type NgoParticipantUncheckedCreateWithoutProjectInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationUncheckedCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantCreateOrConnectWithoutProjectInput = {
@@ -700,6 +757,8 @@ export type NgoParticipantCreateWithoutLedgerEntriesInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoParticipantsInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutParticipantsInput
+  participation?: Prisma.NgoParticipationCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantUncheckedCreateWithoutLedgerEntriesInput = {
@@ -714,6 +773,8 @@ export type NgoParticipantUncheckedCreateWithoutLedgerEntriesInput = {
   consentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  participation?: Prisma.NgoParticipationUncheckedCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutVolunteerInput
 }
 
 export type NgoParticipantCreateOrConnectWithoutLedgerEntriesInput = {
@@ -744,6 +805,8 @@ export type NgoParticipantUpdateWithoutLedgerEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutParticipantsNestedInput
+  participation?: Prisma.NgoParticipationUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateWithoutLedgerEntriesInput = {
@@ -758,6 +821,168 @@ export type NgoParticipantUncheckedUpdateWithoutLedgerEntriesInput = {
   consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  participation?: Prisma.NgoParticipationUncheckedUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutVolunteerNestedInput
+}
+
+export type NgoParticipantCreateWithoutVolunteerApplicationInput = {
+  id?: string
+  kind: string
+  name: string
+  contact?: string | null
+  notes?: string | null
+  status?: string
+  consentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoParticipantsInput
+  project?: Prisma.NgoProjectCreateNestedOneWithoutParticipantsInput
+  ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationCreateNestedManyWithoutParticipantInput
+}
+
+export type NgoParticipantUncheckedCreateWithoutVolunteerApplicationInput = {
+  id?: string
+  organizationId: string
+  projectId?: string | null
+  kind: string
+  name: string
+  contact?: string | null
+  notes?: string | null
+  status?: string
+  consentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutParticipantInput
+  participation?: Prisma.NgoParticipationUncheckedCreateNestedManyWithoutParticipantInput
+}
+
+export type NgoParticipantCreateOrConnectWithoutVolunteerApplicationInput = {
+  where: Prisma.NgoParticipantWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoParticipantCreateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedCreateWithoutVolunteerApplicationInput>
+}
+
+export type NgoParticipantUpsertWithoutVolunteerApplicationInput = {
+  update: Prisma.XOR<Prisma.NgoParticipantUpdateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedUpdateWithoutVolunteerApplicationInput>
+  create: Prisma.XOR<Prisma.NgoParticipantCreateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedCreateWithoutVolunteerApplicationInput>
+  where?: Prisma.NgoParticipantWhereInput
+}
+
+export type NgoParticipantUpdateToOneWithWhereWithoutVolunteerApplicationInput = {
+  where?: Prisma.NgoParticipantWhereInput
+  data: Prisma.XOR<Prisma.NgoParticipantUpdateWithoutVolunteerApplicationInput, Prisma.NgoParticipantUncheckedUpdateWithoutVolunteerApplicationInput>
+}
+
+export type NgoParticipantUpdateWithoutVolunteerApplicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput
+  project?: Prisma.NgoProjectUpdateOneWithoutParticipantsNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUpdateManyWithoutParticipantNestedInput
+}
+
+export type NgoParticipantUncheckedUpdateWithoutVolunteerApplicationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUncheckedUpdateManyWithoutParticipantNestedInput
+}
+
+export type NgoParticipantCreateWithoutParticipationInput = {
+  id?: string
+  kind: string
+  name: string
+  contact?: string | null
+  notes?: string | null
+  status?: string
+  consentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoParticipantsInput
+  project?: Prisma.NgoProjectCreateNestedOneWithoutParticipantsInput
+  ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationCreateNestedOneWithoutVolunteerInput
+}
+
+export type NgoParticipantUncheckedCreateWithoutParticipationInput = {
+  id?: string
+  organizationId: string
+  projectId?: string | null
+  kind: string
+  name: string
+  contact?: string | null
+  notes?: string | null
+  status?: string
+  consentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutParticipantInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutVolunteerInput
+}
+
+export type NgoParticipantCreateOrConnectWithoutParticipationInput = {
+  where: Prisma.NgoParticipantWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoParticipantCreateWithoutParticipationInput, Prisma.NgoParticipantUncheckedCreateWithoutParticipationInput>
+}
+
+export type NgoParticipantUpsertWithoutParticipationInput = {
+  update: Prisma.XOR<Prisma.NgoParticipantUpdateWithoutParticipationInput, Prisma.NgoParticipantUncheckedUpdateWithoutParticipationInput>
+  create: Prisma.XOR<Prisma.NgoParticipantCreateWithoutParticipationInput, Prisma.NgoParticipantUncheckedCreateWithoutParticipationInput>
+  where?: Prisma.NgoParticipantWhereInput
+}
+
+export type NgoParticipantUpdateToOneWithWhereWithoutParticipationInput = {
+  where?: Prisma.NgoParticipantWhereInput
+  data: Prisma.XOR<Prisma.NgoParticipantUpdateWithoutParticipationInput, Prisma.NgoParticipantUncheckedUpdateWithoutParticipationInput>
+}
+
+export type NgoParticipantUpdateWithoutParticipationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput
+  project?: Prisma.NgoProjectUpdateOneWithoutParticipantsNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUpdateOneWithoutVolunteerNestedInput
+}
+
+export type NgoParticipantUncheckedUpdateWithoutParticipationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  contact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantCreateManyOrganizationInput = {
@@ -785,6 +1010,8 @@ export type NgoParticipantUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   project?: Prisma.NgoProjectUpdateOneWithoutParticipantsNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateWithoutOrganizationInput = {
@@ -799,6 +1026,8 @@ export type NgoParticipantUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUncheckedUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateManyWithoutOrganizationInput = {
@@ -839,6 +1068,8 @@ export type NgoParticipantUpdateWithoutProjectInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateWithoutProjectInput = {
@@ -853,6 +1084,8 @@ export type NgoParticipantUncheckedUpdateWithoutProjectInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput
+  participation?: Prisma.NgoParticipationUncheckedUpdateManyWithoutParticipantNestedInput
+  volunteerApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutVolunteerNestedInput
 }
 
 export type NgoParticipantUncheckedUpdateManyWithoutProjectInput = {
@@ -875,10 +1108,12 @@ export type NgoParticipantUncheckedUpdateManyWithoutProjectInput = {
 
 export type NgoParticipantCountOutputType = {
   ledgerEntries: number
+  participation: number
 }
 
 export type NgoParticipantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   ledgerEntries?: boolean | NgoParticipantCountOutputTypeCountLedgerEntriesArgs
+  participation?: boolean | NgoParticipantCountOutputTypeCountParticipationArgs
 }
 
 /**
@@ -898,6 +1133,13 @@ export type NgoParticipantCountOutputTypeCountLedgerEntriesArgs<ExtArgs extends 
   where?: Prisma.NgoLedgerEntryWhereInput
 }
 
+/**
+ * NgoParticipantCountOutputType without action
+ */
+export type NgoParticipantCountOutputTypeCountParticipationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoParticipationWhereInput
+}
+
 
 export type NgoParticipantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -914,6 +1156,8 @@ export type NgoParticipantSelect<ExtArgs extends runtime.Types.Extensions.Intern
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   project?: boolean | Prisma.NgoParticipant$projectArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.NgoParticipant$ledgerEntriesArgs<ExtArgs>
+  participation?: boolean | Prisma.NgoParticipant$participationArgs<ExtArgs>
+  volunteerApplication?: boolean | Prisma.NgoParticipant$volunteerApplicationArgs<ExtArgs>
   _count?: boolean | Prisma.NgoParticipantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ngoParticipant"]>
 
@@ -968,6 +1212,8 @@ export type NgoParticipantInclude<ExtArgs extends runtime.Types.Extensions.Inter
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   project?: boolean | Prisma.NgoParticipant$projectArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.NgoParticipant$ledgerEntriesArgs<ExtArgs>
+  participation?: boolean | Prisma.NgoParticipant$participationArgs<ExtArgs>
+  volunteerApplication?: boolean | Prisma.NgoParticipant$volunteerApplicationArgs<ExtArgs>
   _count?: boolean | Prisma.NgoParticipantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type NgoParticipantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -985,6 +1231,8 @@ export type $NgoParticipantPayload<ExtArgs extends runtime.Types.Extensions.Inte
     organization: Prisma.$OrganizationPayload<ExtArgs>
     project: Prisma.$NgoProjectPayload<ExtArgs> | null
     ledgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
+    participation: Prisma.$NgoParticipationPayload<ExtArgs>[]
+    volunteerApplication: Prisma.$PublicApplicationPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1395,6 +1643,8 @@ export interface Prisma__NgoParticipantClient<T, Null = never, ExtArgs extends r
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   project<T extends Prisma.NgoParticipant$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoParticipant$projectArgs<ExtArgs>>): Prisma.Prisma__NgoProjectClient<runtime.Types.Result.GetResult<Prisma.$NgoProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ledgerEntries<T extends Prisma.NgoParticipant$ledgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoParticipant$ledgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  participation<T extends Prisma.NgoParticipant$participationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoParticipant$participationArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoParticipationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  volunteerApplication<T extends Prisma.NgoParticipant$volunteerApplicationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoParticipant$volunteerApplicationArgs<ExtArgs>>): Prisma.Prisma__PublicApplicationClient<runtime.Types.Result.GetResult<Prisma.$PublicApplicationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1876,6 +2126,49 @@ export type NgoParticipant$ledgerEntriesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.NgoLedgerEntryScalarFieldEnum | Prisma.NgoLedgerEntryScalarFieldEnum[]
+}
+
+/**
+ * NgoParticipant.participation
+ */
+export type NgoParticipant$participationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoParticipation
+   */
+  select?: Prisma.NgoParticipationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoParticipation
+   */
+  omit?: Prisma.NgoParticipationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoParticipationInclude<ExtArgs> | null
+  where?: Prisma.NgoParticipationWhereInput
+  orderBy?: Prisma.NgoParticipationOrderByWithRelationInput | Prisma.NgoParticipationOrderByWithRelationInput[]
+  cursor?: Prisma.NgoParticipationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoParticipationScalarFieldEnum | Prisma.NgoParticipationScalarFieldEnum[]
+}
+
+/**
+ * NgoParticipant.volunteerApplication
+ */
+export type NgoParticipant$volunteerApplicationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PublicApplication
+   */
+  select?: Prisma.PublicApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PublicApplication
+   */
+  omit?: Prisma.PublicApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PublicApplicationInclude<ExtArgs> | null
+  where?: Prisma.PublicApplicationWhereInput
 }
 
 /**

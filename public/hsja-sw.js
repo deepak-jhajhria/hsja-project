@@ -1,0 +1,5 @@
+/* Only the static offline notice is stored. Never cache navigations, authenticated pages, API responses, or student records. */
+const CACHE="hsja-offline-v5";
+self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.add(new Request("/hsja-offline.html",{cache:"reload"}))).then(()=>self.skipWaiting()));});
+self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("hsja-offline-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener("fetch",event=>{if(event.request.method!=="GET"||event.request.mode!=="navigate")return;const url=new URL(event.request.url);if(url.origin!==self.location.origin)return;event.respondWith(fetch(event.request).catch(async()=>{const offline=await caches.match("/hsja-offline.html");return offline||new Response("Connection unavailable. Reconnect to access HSJA.",{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});}));});

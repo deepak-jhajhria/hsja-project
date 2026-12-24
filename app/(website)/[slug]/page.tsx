@@ -65,13 +65,13 @@ async function PublishedPage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="mx-auto max-w-5xl px-6 py-16">
-        <h1 className="mb-8 text-3xl font-bold text-gray-900 md:text-4xl">
+    <main className="min-h-screen bg-background">
+      <section className="hsja-container hsja-section">
+        <h1 className="hsja-heading mb-8">
           {page.title}
         </h1>
 
-        <article className="whitespace-pre-wrap text-base leading-8 text-gray-700">
+        <article className="hsja-card whitespace-pre-wrap break-words p-5 text-base leading-8 text-foreground sm:p-8">
           {page.content}
         </article>
       </section>

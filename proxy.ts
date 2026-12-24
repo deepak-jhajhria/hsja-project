@@ -60,7 +60,7 @@ export function proxy(request: NextRequest) {
         );
       }
 
-      const isDocumentUpload = pathname === "/api/student/documents" && method === "POST";
+      const isDocumentUpload = (pathname === "/api/student/documents" || pathname === "/api/admin/media" || pathname === "/api/applications/resume") && method === "POST";
       const maxBodyBytes = isDocumentUpload ? MAX_DOCUMENT_BODY_BYTES : MAX_API_BODY_BYTES;
       if (Number(contentLength) > maxBodyBytes) {
         return NextResponse.json(
@@ -75,7 +75,7 @@ export function proxy(request: NextRequest) {
       request.headers.has("transfer-encoding");
 
     const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
-    const isDocumentUpload = pathname === "/api/student/documents" && method === "POST";
+    const isDocumentUpload = (pathname === "/api/student/documents" || pathname === "/api/admin/media" || pathname === "/api/applications/resume") && method === "POST";
     const validType = contentType.includes("application/json") ||
       (isDocumentUpload && contentType.startsWith("multipart/form-data;"));
     if (hasDeclaredBody && !validType) {

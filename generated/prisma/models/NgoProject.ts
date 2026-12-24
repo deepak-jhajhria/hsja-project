@@ -266,6 +266,8 @@ export type NgoProjectWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"NgoProject"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   participants?: Prisma.NgoParticipantListRelationFilter
+  activities?: Prisma.NgoActivityListRelationFilter
+  grants?: Prisma.NgoGrantListRelationFilter
   ledgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
 }
 
@@ -283,6 +285,8 @@ export type NgoProjectOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   participants?: Prisma.NgoParticipantOrderByRelationAggregateInput
+  activities?: Prisma.NgoActivityOrderByRelationAggregateInput
+  grants?: Prisma.NgoGrantOrderByRelationAggregateInput
   ledgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
 }
 
@@ -303,6 +307,8 @@ export type NgoProjectWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"NgoProject"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   participants?: Prisma.NgoParticipantListRelationFilter
+  activities?: Prisma.NgoActivityListRelationFilter
+  grants?: Prisma.NgoGrantListRelationFilter
   ledgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
 }, "id">
 
@@ -355,6 +361,8 @@ export type NgoProjectCreateInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoProjectsInput
   participants?: Prisma.NgoParticipantCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutProjectInput
 }
 
@@ -371,6 +379,8 @@ export type NgoProjectUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityUncheckedCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -387,6 +397,8 @@ export type NgoProjectUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput
   participants?: Prisma.NgoParticipantUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutProjectNestedInput
 }
 
@@ -403,6 +415,8 @@ export type NgoProjectUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUncheckedUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUncheckedUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -512,6 +526,11 @@ export type NgoProjectNullableScalarRelationFilter = {
   isNot?: Prisma.NgoProjectWhereInput | null
 }
 
+export type NgoProjectScalarRelationFilter = {
+  is?: Prisma.NgoProjectWhereInput
+  isNot?: Prisma.NgoProjectWhereInput
+}
+
 export type NgoProjectCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.NgoProjectCreateWithoutOrganizationInput, Prisma.NgoProjectUncheckedCreateWithoutOrganizationInput> | Prisma.NgoProjectCreateWithoutOrganizationInput[] | Prisma.NgoProjectUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.NgoProjectCreateOrConnectWithoutOrganizationInput | Prisma.NgoProjectCreateOrConnectWithoutOrganizationInput[]
@@ -594,6 +613,34 @@ export type NgoProjectUpdateOneWithoutLedgerEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.NgoProjectUpdateToOneWithWhereWithoutLedgerEntriesInput, Prisma.NgoProjectUpdateWithoutLedgerEntriesInput>, Prisma.NgoProjectUncheckedUpdateWithoutLedgerEntriesInput>
 }
 
+export type NgoProjectCreateNestedOneWithoutActivitiesInput = {
+  create?: Prisma.XOR<Prisma.NgoProjectCreateWithoutActivitiesInput, Prisma.NgoProjectUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.NgoProjectCreateOrConnectWithoutActivitiesInput
+  connect?: Prisma.NgoProjectWhereUniqueInput
+}
+
+export type NgoProjectUpdateOneRequiredWithoutActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoProjectCreateWithoutActivitiesInput, Prisma.NgoProjectUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.NgoProjectCreateOrConnectWithoutActivitiesInput
+  upsert?: Prisma.NgoProjectUpsertWithoutActivitiesInput
+  connect?: Prisma.NgoProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NgoProjectUpdateToOneWithWhereWithoutActivitiesInput, Prisma.NgoProjectUpdateWithoutActivitiesInput>, Prisma.NgoProjectUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type NgoProjectCreateNestedOneWithoutGrantsInput = {
+  create?: Prisma.XOR<Prisma.NgoProjectCreateWithoutGrantsInput, Prisma.NgoProjectUncheckedCreateWithoutGrantsInput>
+  connectOrCreate?: Prisma.NgoProjectCreateOrConnectWithoutGrantsInput
+  connect?: Prisma.NgoProjectWhereUniqueInput
+}
+
+export type NgoProjectUpdateOneRequiredWithoutGrantsNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoProjectCreateWithoutGrantsInput, Prisma.NgoProjectUncheckedCreateWithoutGrantsInput>
+  connectOrCreate?: Prisma.NgoProjectCreateOrConnectWithoutGrantsInput
+  upsert?: Prisma.NgoProjectUpsertWithoutGrantsInput
+  connect?: Prisma.NgoProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.NgoProjectUpdateToOneWithWhereWithoutGrantsInput, Prisma.NgoProjectUpdateWithoutGrantsInput>, Prisma.NgoProjectUncheckedUpdateWithoutGrantsInput>
+}
+
 export type NgoProjectCreateWithoutOrganizationInput = {
   id?: string
   title: string
@@ -606,6 +653,8 @@ export type NgoProjectCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.NgoParticipantCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutProjectInput
 }
 
@@ -621,6 +670,8 @@ export type NgoProjectUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityUncheckedCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -679,6 +730,8 @@ export type NgoProjectCreateWithoutParticipantsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoProjectsInput
+  activities?: Prisma.NgoActivityCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutProjectInput
 }
 
@@ -694,6 +747,8 @@ export type NgoProjectUncheckedCreateWithoutParticipantsInput = {
   budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  activities?: Prisma.NgoActivityUncheckedCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutProjectInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutProjectInput
 }
 
@@ -725,6 +780,8 @@ export type NgoProjectUpdateWithoutParticipantsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput
+  activities?: Prisma.NgoActivityUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutProjectNestedInput
 }
 
@@ -740,6 +797,8 @@ export type NgoProjectUncheckedUpdateWithoutParticipantsInput = {
   budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activities?: Prisma.NgoActivityUncheckedUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUncheckedUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -756,6 +815,8 @@ export type NgoProjectCreateWithoutLedgerEntriesInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoProjectsInput
   participants?: Prisma.NgoParticipantCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantCreateNestedManyWithoutProjectInput
 }
 
 export type NgoProjectUncheckedCreateWithoutLedgerEntriesInput = {
@@ -771,6 +832,8 @@ export type NgoProjectUncheckedCreateWithoutLedgerEntriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityUncheckedCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type NgoProjectCreateOrConnectWithoutLedgerEntriesInput = {
@@ -802,6 +865,8 @@ export type NgoProjectUpdateWithoutLedgerEntriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput
   participants?: Prisma.NgoParticipantUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUpdateManyWithoutProjectNestedInput
 }
 
 export type NgoProjectUncheckedUpdateWithoutLedgerEntriesInput = {
@@ -817,6 +882,176 @@ export type NgoProjectUncheckedUpdateWithoutLedgerEntriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUncheckedUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type NgoProjectCreateWithoutActivitiesInput = {
+  id?: string
+  title: string
+  objective: string
+  location?: string | null
+  status?: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoProjectsInput
+  participants?: Prisma.NgoParticipantCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantCreateNestedManyWithoutProjectInput
+  ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutProjectInput
+}
+
+export type NgoProjectUncheckedCreateWithoutActivitiesInput = {
+  id?: string
+  organizationId: string
+  title: string
+  objective: string
+  location?: string | null
+  status?: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  participants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutProjectInput
+  grants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutProjectInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type NgoProjectCreateOrConnectWithoutActivitiesInput = {
+  where: Prisma.NgoProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoProjectCreateWithoutActivitiesInput, Prisma.NgoProjectUncheckedCreateWithoutActivitiesInput>
+}
+
+export type NgoProjectUpsertWithoutActivitiesInput = {
+  update: Prisma.XOR<Prisma.NgoProjectUpdateWithoutActivitiesInput, Prisma.NgoProjectUncheckedUpdateWithoutActivitiesInput>
+  create: Prisma.XOR<Prisma.NgoProjectCreateWithoutActivitiesInput, Prisma.NgoProjectUncheckedCreateWithoutActivitiesInput>
+  where?: Prisma.NgoProjectWhereInput
+}
+
+export type NgoProjectUpdateToOneWithWhereWithoutActivitiesInput = {
+  where?: Prisma.NgoProjectWhereInput
+  data: Prisma.XOR<Prisma.NgoProjectUpdateWithoutActivitiesInput, Prisma.NgoProjectUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type NgoProjectUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput
+  participants?: Prisma.NgoParticipantUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUpdateManyWithoutProjectNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutProjectNestedInput
+}
+
+export type NgoProjectUncheckedUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  participants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUncheckedUpdateManyWithoutProjectNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutProjectNestedInput
+}
+
+export type NgoProjectCreateWithoutGrantsInput = {
+  id?: string
+  title: string
+  objective: string
+  location?: string | null
+  status?: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoProjectsInput
+  participants?: Prisma.NgoParticipantCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityCreateNestedManyWithoutProjectInput
+  ledgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutProjectInput
+}
+
+export type NgoProjectUncheckedCreateWithoutGrantsInput = {
+  id?: string
+  organizationId: string
+  title: string
+  objective: string
+  location?: string | null
+  status?: string
+  startDate?: Date | string | null
+  endDate?: Date | string | null
+  budget?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  participants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutProjectInput
+  activities?: Prisma.NgoActivityUncheckedCreateNestedManyWithoutProjectInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutProjectInput
+}
+
+export type NgoProjectCreateOrConnectWithoutGrantsInput = {
+  where: Prisma.NgoProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoProjectCreateWithoutGrantsInput, Prisma.NgoProjectUncheckedCreateWithoutGrantsInput>
+}
+
+export type NgoProjectUpsertWithoutGrantsInput = {
+  update: Prisma.XOR<Prisma.NgoProjectUpdateWithoutGrantsInput, Prisma.NgoProjectUncheckedUpdateWithoutGrantsInput>
+  create: Prisma.XOR<Prisma.NgoProjectCreateWithoutGrantsInput, Prisma.NgoProjectUncheckedCreateWithoutGrantsInput>
+  where?: Prisma.NgoProjectWhereInput
+}
+
+export type NgoProjectUpdateToOneWithWhereWithoutGrantsInput = {
+  where?: Prisma.NgoProjectWhereInput
+  data: Prisma.XOR<Prisma.NgoProjectUpdateWithoutGrantsInput, Prisma.NgoProjectUncheckedUpdateWithoutGrantsInput>
+}
+
+export type NgoProjectUpdateWithoutGrantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput
+  participants?: Prisma.NgoParticipantUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUpdateManyWithoutProjectNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutProjectNestedInput
+}
+
+export type NgoProjectUncheckedUpdateWithoutGrantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  objective?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  budget?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  participants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUncheckedUpdateManyWithoutProjectNestedInput
+  ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type NgoProjectCreateManyOrganizationInput = {
@@ -844,6 +1079,8 @@ export type NgoProjectUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.NgoParticipantUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutProjectNestedInput
 }
 
@@ -859,6 +1096,8 @@ export type NgoProjectUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutProjectNestedInput
+  activities?: Prisma.NgoActivityUncheckedUpdateManyWithoutProjectNestedInput
+  grants?: Prisma.NgoGrantUncheckedUpdateManyWithoutProjectNestedInput
   ledgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutProjectNestedInput
 }
 
@@ -882,11 +1121,15 @@ export type NgoProjectUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type NgoProjectCountOutputType = {
   participants: number
+  activities: number
+  grants: number
   ledgerEntries: number
 }
 
 export type NgoProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   participants?: boolean | NgoProjectCountOutputTypeCountParticipantsArgs
+  activities?: boolean | NgoProjectCountOutputTypeCountActivitiesArgs
+  grants?: boolean | NgoProjectCountOutputTypeCountGrantsArgs
   ledgerEntries?: boolean | NgoProjectCountOutputTypeCountLedgerEntriesArgs
 }
 
@@ -905,6 +1148,20 @@ export type NgoProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.E
  */
 export type NgoProjectCountOutputTypeCountParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.NgoParticipantWhereInput
+}
+
+/**
+ * NgoProjectCountOutputType without action
+ */
+export type NgoProjectCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoActivityWhereInput
+}
+
+/**
+ * NgoProjectCountOutputType without action
+ */
+export type NgoProjectCountOutputTypeCountGrantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoGrantWhereInput
 }
 
 /**
@@ -929,6 +1186,8 @@ export type NgoProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   participants?: boolean | Prisma.NgoProject$participantsArgs<ExtArgs>
+  activities?: boolean | Prisma.NgoProject$activitiesArgs<ExtArgs>
+  grants?: boolean | Prisma.NgoProject$grantsArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.NgoProject$ledgerEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.NgoProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ngoProject"]>
@@ -981,6 +1240,8 @@ export type NgoProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type NgoProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   participants?: boolean | Prisma.NgoProject$participantsArgs<ExtArgs>
+  activities?: boolean | Prisma.NgoProject$activitiesArgs<ExtArgs>
+  grants?: boolean | Prisma.NgoProject$grantsArgs<ExtArgs>
   ledgerEntries?: boolean | Prisma.NgoProject$ledgerEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.NgoProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -996,6 +1257,8 @@ export type $NgoProjectPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     participants: Prisma.$NgoParticipantPayload<ExtArgs>[]
+    activities: Prisma.$NgoActivityPayload<ExtArgs>[]
+    grants: Prisma.$NgoGrantPayload<ExtArgs>[]
     ledgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1406,6 +1669,8 @@ export interface Prisma__NgoProjectClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   participants<T extends Prisma.NgoProject$participantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoProject$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activities<T extends Prisma.NgoProject$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoProject$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  grants<T extends Prisma.NgoProject$grantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoProject$grantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ledgerEntries<T extends Prisma.NgoProject$ledgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoProject$ledgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1869,6 +2134,54 @@ export type NgoProject$participantsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.NgoParticipantScalarFieldEnum | Prisma.NgoParticipantScalarFieldEnum[]
+}
+
+/**
+ * NgoProject.activities
+ */
+export type NgoProject$activitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoActivity
+   */
+  select?: Prisma.NgoActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoActivity
+   */
+  omit?: Prisma.NgoActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoActivityInclude<ExtArgs> | null
+  where?: Prisma.NgoActivityWhereInput
+  orderBy?: Prisma.NgoActivityOrderByWithRelationInput | Prisma.NgoActivityOrderByWithRelationInput[]
+  cursor?: Prisma.NgoActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoActivityScalarFieldEnum | Prisma.NgoActivityScalarFieldEnum[]
+}
+
+/**
+ * NgoProject.grants
+ */
+export type NgoProject$grantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoGrant
+   */
+  select?: Prisma.NgoGrantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoGrant
+   */
+  omit?: Prisma.NgoGrantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoGrantInclude<ExtArgs> | null
+  where?: Prisma.NgoGrantWhereInput
+  orderBy?: Prisma.NgoGrantOrderByWithRelationInput | Prisma.NgoGrantOrderByWithRelationInput[]
+  cursor?: Prisma.NgoGrantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoGrantScalarFieldEnum | Prisma.NgoGrantScalarFieldEnum[]
 }
 
 /**

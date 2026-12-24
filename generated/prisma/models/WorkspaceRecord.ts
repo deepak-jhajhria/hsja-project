@@ -259,6 +259,7 @@ export type WorkspaceRecordWhereInput = {
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   submissions?: Prisma.LearningSubmissionListRelationFilter
+  jobApplications?: Prisma.PublicApplicationListRelationFilter
 }
 
 export type WorkspaceRecordOrderByWithRelationInput = {
@@ -281,6 +282,7 @@ export type WorkspaceRecordOrderByWithRelationInput = {
   batch?: Prisma.BatchOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
   submissions?: Prisma.LearningSubmissionOrderByRelationAggregateInput
+  jobApplications?: Prisma.PublicApplicationOrderByRelationAggregateInput
 }
 
 export type WorkspaceRecordWhereUniqueInput = Prisma.AtLeast<{
@@ -306,6 +308,7 @@ export type WorkspaceRecordWhereUniqueInput = Prisma.AtLeast<{
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   submissions?: Prisma.LearningSubmissionListRelationFilter
+  jobApplications?: Prisma.PublicApplicationListRelationFilter
 }, "id">
 
 export type WorkspaceRecordOrderByWithAggregationInput = {
@@ -364,6 +367,7 @@ export type WorkspaceRecordCreateInput = {
   batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
   createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
   submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateInput = {
@@ -382,6 +386,7 @@ export type WorkspaceRecordUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUpdateInput = {
@@ -400,6 +405,7 @@ export type WorkspaceRecordUpdateInput = {
   batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
   submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateInput = {
@@ -418,6 +424,7 @@ export type WorkspaceRecordUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordCreateManyInput = {
@@ -531,6 +538,11 @@ export type WorkspaceRecordMinOrderByAggregateInput = {
 export type WorkspaceRecordScalarRelationFilter = {
   is?: Prisma.WorkspaceRecordWhereInput
   isNot?: Prisma.WorkspaceRecordWhereInput
+}
+
+export type WorkspaceRecordNullableScalarRelationFilter = {
+  is?: Prisma.WorkspaceRecordWhereInput | null
+  isNot?: Prisma.WorkspaceRecordWhereInput | null
 }
 
 export type WorkspaceRecordCreateNestedManyWithoutOrganizationInput = {
@@ -715,6 +727,22 @@ export type WorkspaceRecordUpdateOneRequiredWithoutSubmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceRecordUpdateToOneWithWhereWithoutSubmissionsInput, Prisma.WorkspaceRecordUpdateWithoutSubmissionsInput>, Prisma.WorkspaceRecordUncheckedUpdateWithoutSubmissionsInput>
 }
 
+export type WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceRecordCreateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedCreateWithoutJobApplicationsInput>
+  connectOrCreate?: Prisma.WorkspaceRecordCreateOrConnectWithoutJobApplicationsInput
+  connect?: Prisma.WorkspaceRecordWhereUniqueInput
+}
+
+export type WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkspaceRecordCreateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedCreateWithoutJobApplicationsInput>
+  connectOrCreate?: Prisma.WorkspaceRecordCreateOrConnectWithoutJobApplicationsInput
+  upsert?: Prisma.WorkspaceRecordUpsertWithoutJobApplicationsInput
+  disconnect?: Prisma.WorkspaceRecordWhereInput | boolean
+  delete?: Prisma.WorkspaceRecordWhereInput | boolean
+  connect?: Prisma.WorkspaceRecordWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkspaceRecordUpdateToOneWithWhereWithoutJobApplicationsInput, Prisma.WorkspaceRecordUpdateWithoutJobApplicationsInput>, Prisma.WorkspaceRecordUncheckedUpdateWithoutJobApplicationsInput>
+}
+
 export type WorkspaceRecordCreateWithoutOrganizationInput = {
   id?: string
   kind: string
@@ -730,6 +758,7 @@ export type WorkspaceRecordCreateWithoutOrganizationInput = {
   batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
   createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
   submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateWithoutOrganizationInput = {
@@ -747,6 +776,7 @@ export type WorkspaceRecordUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordCreateOrConnectWithoutOrganizationInput = {
@@ -810,6 +840,7 @@ export type WorkspaceRecordCreateWithoutBranchInput = {
   batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
   createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
   submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateWithoutBranchInput = {
@@ -827,6 +858,7 @@ export type WorkspaceRecordUncheckedCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordCreateOrConnectWithoutBranchInput = {
@@ -870,6 +902,7 @@ export type WorkspaceRecordCreateWithoutCreatedByInput = {
   branch?: Prisma.BranchCreateNestedOneWithoutWorkspaceRecordsInput
   batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
   submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateWithoutCreatedByInput = {
@@ -887,6 +920,7 @@ export type WorkspaceRecordUncheckedCreateWithoutCreatedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordCreateOrConnectWithoutCreatedByInput = {
@@ -930,6 +964,7 @@ export type WorkspaceRecordCreateWithoutBatchInput = {
   branch?: Prisma.BranchCreateNestedOneWithoutWorkspaceRecordsInput
   createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
   submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateWithoutBatchInput = {
@@ -947,6 +982,7 @@ export type WorkspaceRecordUncheckedCreateWithoutBatchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordCreateOrConnectWithoutBatchInput = {
@@ -990,6 +1026,7 @@ export type WorkspaceRecordCreateWithoutSubmissionsInput = {
   branch?: Prisma.BranchCreateNestedOneWithoutWorkspaceRecordsInput
   batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
   createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
+  jobApplications?: Prisma.PublicApplicationCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordUncheckedCreateWithoutSubmissionsInput = {
@@ -1007,6 +1044,7 @@ export type WorkspaceRecordUncheckedCreateWithoutSubmissionsInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutJobInput
 }
 
 export type WorkspaceRecordCreateOrConnectWithoutSubmissionsInput = {
@@ -1040,6 +1078,7 @@ export type WorkspaceRecordUpdateWithoutSubmissionsInput = {
   branch?: Prisma.BranchUpdateOneWithoutWorkspaceRecordsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateWithoutSubmissionsInput = {
@@ -1057,6 +1096,95 @@ export type WorkspaceRecordUncheckedUpdateWithoutSubmissionsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type WorkspaceRecordCreateWithoutJobApplicationsInput = {
+  id?: string
+  kind: string
+  title: string
+  body: string
+  status?: string
+  eventDate?: Date | string | null
+  imageUrl?: string | null
+  targetPage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutWorkspaceRecordsInput
+  branch?: Prisma.BranchCreateNestedOneWithoutWorkspaceRecordsInput
+  batch?: Prisma.BatchCreateNestedOneWithoutWorkspaceRecordsInput
+  createdBy: Prisma.UserCreateNestedOneWithoutWorkspaceRecordsInput
+  submissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAssignmentInput
+}
+
+export type WorkspaceRecordUncheckedCreateWithoutJobApplicationsInput = {
+  id?: string
+  organizationId: string
+  kind: string
+  title: string
+  body: string
+  status?: string
+  branchId?: string | null
+  batchId?: string | null
+  eventDate?: Date | string | null
+  imageUrl?: string | null
+  targetPage?: string | null
+  createdById: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  submissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAssignmentInput
+}
+
+export type WorkspaceRecordCreateOrConnectWithoutJobApplicationsInput = {
+  where: Prisma.WorkspaceRecordWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkspaceRecordCreateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedCreateWithoutJobApplicationsInput>
+}
+
+export type WorkspaceRecordUpsertWithoutJobApplicationsInput = {
+  update: Prisma.XOR<Prisma.WorkspaceRecordUpdateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedUpdateWithoutJobApplicationsInput>
+  create: Prisma.XOR<Prisma.WorkspaceRecordCreateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedCreateWithoutJobApplicationsInput>
+  where?: Prisma.WorkspaceRecordWhereInput
+}
+
+export type WorkspaceRecordUpdateToOneWithWhereWithoutJobApplicationsInput = {
+  where?: Prisma.WorkspaceRecordWhereInput
+  data: Prisma.XOR<Prisma.WorkspaceRecordUpdateWithoutJobApplicationsInput, Prisma.WorkspaceRecordUncheckedUpdateWithoutJobApplicationsInput>
+}
+
+export type WorkspaceRecordUpdateWithoutJobApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  eventDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutWorkspaceRecordsNestedInput
+  batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
+  createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
+  submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+}
+
+export type WorkspaceRecordUncheckedUpdateWithoutJobApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  body?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  targetPage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdById?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
 }
 
 export type WorkspaceRecordCreateManyOrganizationInput = {
@@ -1090,6 +1218,7 @@ export type WorkspaceRecordUpdateWithoutOrganizationInput = {
   batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
   submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateWithoutOrganizationInput = {
@@ -1107,6 +1236,7 @@ export type WorkspaceRecordUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1156,6 +1286,7 @@ export type WorkspaceRecordUpdateWithoutBranchInput = {
   batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
   submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateWithoutBranchInput = {
@@ -1173,6 +1304,7 @@ export type WorkspaceRecordUncheckedUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateManyWithoutBranchInput = {
@@ -1222,6 +1354,7 @@ export type WorkspaceRecordUpdateWithoutCreatedByInput = {
   branch?: Prisma.BranchUpdateOneWithoutWorkspaceRecordsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutWorkspaceRecordsNestedInput
   submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateWithoutCreatedByInput = {
@@ -1239,6 +1372,7 @@ export type WorkspaceRecordUncheckedUpdateWithoutCreatedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateManyWithoutCreatedByInput = {
@@ -1288,6 +1422,7 @@ export type WorkspaceRecordUpdateWithoutBatchInput = {
   branch?: Prisma.BranchUpdateOneWithoutWorkspaceRecordsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutWorkspaceRecordsNestedInput
   submissions?: Prisma.LearningSubmissionUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateWithoutBatchInput = {
@@ -1305,6 +1440,7 @@ export type WorkspaceRecordUncheckedUpdateWithoutBatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAssignmentNestedInput
+  jobApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutJobNestedInput
 }
 
 export type WorkspaceRecordUncheckedUpdateManyWithoutBatchInput = {
@@ -1330,10 +1466,12 @@ export type WorkspaceRecordUncheckedUpdateManyWithoutBatchInput = {
 
 export type WorkspaceRecordCountOutputType = {
   submissions: number
+  jobApplications: number
 }
 
 export type WorkspaceRecordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   submissions?: boolean | WorkspaceRecordCountOutputTypeCountSubmissionsArgs
+  jobApplications?: boolean | WorkspaceRecordCountOutputTypeCountJobApplicationsArgs
 }
 
 /**
@@ -1351,6 +1489,13 @@ export type WorkspaceRecordCountOutputTypeDefaultArgs<ExtArgs extends runtime.Ty
  */
 export type WorkspaceRecordCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LearningSubmissionWhereInput
+}
+
+/**
+ * WorkspaceRecordCountOutputType without action
+ */
+export type WorkspaceRecordCountOutputTypeCountJobApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PublicApplicationWhereInput
 }
 
 
@@ -1374,6 +1519,7 @@ export type WorkspaceRecordSelect<ExtArgs extends runtime.Types.Extensions.Inter
   batch?: boolean | Prisma.WorkspaceRecord$batchArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   submissions?: boolean | Prisma.WorkspaceRecord$submissionsArgs<ExtArgs>
+  jobApplications?: boolean | Prisma.WorkspaceRecord$jobApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceRecordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workspaceRecord"]>
 
@@ -1443,6 +1589,7 @@ export type WorkspaceRecordInclude<ExtArgs extends runtime.Types.Extensions.Inte
   batch?: boolean | Prisma.WorkspaceRecord$batchArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   submissions?: boolean | Prisma.WorkspaceRecord$submissionsArgs<ExtArgs>
+  jobApplications?: boolean | Prisma.WorkspaceRecord$jobApplicationsArgs<ExtArgs>
   _count?: boolean | Prisma.WorkspaceRecordCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkspaceRecordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1466,6 +1613,7 @@ export type $WorkspaceRecordPayload<ExtArgs extends runtime.Types.Extensions.Int
     batch: Prisma.$BatchPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
     submissions: Prisma.$LearningSubmissionPayload<ExtArgs>[]
+    jobApplications: Prisma.$PublicApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1881,6 +2029,7 @@ export interface Prisma__WorkspaceRecordClient<T, Null = never, ExtArgs extends 
   batch<T extends Prisma.WorkspaceRecord$batchArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkspaceRecord$batchArgs<ExtArgs>>): Prisma.Prisma__BatchClient<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   submissions<T extends Prisma.WorkspaceRecord$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkspaceRecord$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobApplications<T extends Prisma.WorkspaceRecord$jobApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkspaceRecord$jobApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PublicApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2384,6 +2533,30 @@ export type WorkspaceRecord$submissionsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.LearningSubmissionScalarFieldEnum | Prisma.LearningSubmissionScalarFieldEnum[]
+}
+
+/**
+ * WorkspaceRecord.jobApplications
+ */
+export type WorkspaceRecord$jobApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PublicApplication
+   */
+  select?: Prisma.PublicApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PublicApplication
+   */
+  omit?: Prisma.PublicApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PublicApplicationInclude<ExtArgs> | null
+  where?: Prisma.PublicApplicationWhereInput
+  orderBy?: Prisma.PublicApplicationOrderByWithRelationInput | Prisma.PublicApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.PublicApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PublicApplicationScalarFieldEnum | Prisma.PublicApplicationScalarFieldEnum[]
 }
 
 /**

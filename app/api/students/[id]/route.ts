@@ -158,7 +158,14 @@ export async function PATCH(
 
         await prisma.$transaction([
             prisma.user.update({
-                where: { id: student.userId },
+                // Once linked, only the verified email-change flow may change this address.
+                where: {
+                    id: student.userId,
+                    OR: [
+                        { authUserId: null },
+                        { email: email === null ? null : { equals: email, mode: "insensitive" } },
+                    ],
+                },
                 data: {
                     name: data.name,
                     email,
@@ -190,6 +197,13 @@ export async function PATCH(
             message: "Student updated successfully!",
         });
     } catch (error) {
+        if (error instanceof Error && "code" in error && error.code === "P2025") {
+            return NextResponse.json(
+                { error: "Refresh the student record. For a linked account, request an email change from the student portal and verify the new address." },
+                { status: 409 }
+            );
+        }
+
         console.error("Student update error:", error);
 
         if (

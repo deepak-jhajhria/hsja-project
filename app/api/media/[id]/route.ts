@@ -1,0 +1,5 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {getPublicOrganizationId} from "@/lib/public-organization";
+export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;if(!z.string().uuid().safeParse(id).success)return new NextResponse(null,{status:404});const organizationId=await getPublicOrganizationId();if(!organizationId)return new NextResponse(null,{status:404});const image=await prisma.mediaAsset.findFirst({where:{id,organizationId,status:"PUBLISHED"},select:{fileData:true,mimeType:true}});if(!image||!["image/jpeg","image/png"].includes(image.mimeType))return new NextResponse(null,{status:404});return new NextResponse(Buffer.from(image.fileData),{headers:{"Content-Type":image.mimeType,"Content-Length":String(image.fileData.byteLength),"Content-Disposition":"inline","X-Content-Type-Options":"nosniff","Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; sandbox"}});}

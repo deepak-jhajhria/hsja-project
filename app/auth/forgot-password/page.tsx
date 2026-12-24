@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
+import { recoveryErrorKind } from "@/lib/auth/recovery-error";
 
 export default function ForgotPasswordPage() {
     const [email, setEmail] = useState("");
@@ -13,29 +14,30 @@ export default function ForgotPasswordPage() {
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (loading) return;
 
         setLoading(true);
         setMessage("");
         setError("");
 
         try {
-            const { error } = await authClient.requestPasswordReset({
+            const { data, error } = await authClient.requestPasswordReset({
                 email: email.trim().toLowerCase(),
                 redirectTo: `${window.location.origin}/auth/reset-password`,
             });
 
-            if (error) {
-                setError(
-                    error.message || "Unable to process your request. Please try again."
-                );
-                return;
-            }
+            if (error || !data?.status) throw error;
 
             setMessage(
-                "If an account exists with this email, a password reset link has been sent. Please check your inbox and spam folder."
+                "If this address is eligible, check your inbox and spam folder for a reset link. It may take a few minutes."
             );
-        } catch {
-            setError("Something went wrong. Please try again.");
+        } catch (cause) {
+            const kind = recoveryErrorKind(cause);
+            setError(kind === "limited"
+                ? "Too many requests. Wait a few minutes before trying again."
+                : kind === "invalid-email"
+                    ? "Enter a valid email address."
+                    : "Password recovery is temporarily unavailable. Please try again later.");
         } finally {
             setLoading(false);
         }
@@ -53,29 +55,36 @@ export default function ForgotPasswordPage() {
                     </h1>
 
                     <p className="text-sm text-gray-600">
-                        Enter your registered HSJA email address.
-                        We will send you a password reset link if an account exists.
+                        Enter the email address you use to sign in to HSJA.
                     </p>
                 </div>
 
+                <label htmlFor="email" className="block text-sm font-medium">Sign-in email</label>
                 <input
+                    id="email"
                     type="email"
+                    maxLength={254}
+                    disabled={loading}
                     placeholder="Registered Email Address"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                        setEmail(e.target.value);
+                        setMessage("");
+                        setError("");
+                    }}
                     className="w-full rounded-md border p-3"
                     autoComplete="email"
                     required
                 />
 
                 {message && (
-                    <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
+                    <p role="status" className="rounded-md bg-green-50 p-3 text-sm text-green-700">
                         {message}
                     </p>
                 )}
 
                 {error && (
-                    <p className="rounded-md bg-red-50 p-3 text-sm text-red-600">
+                    <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600">
                         {error}
                     </p>
                 )}
@@ -87,6 +96,11 @@ export default function ForgotPasswordPage() {
                 >
                     {loading ? "Sending..." : "Send Reset Link"}
                 </button>
+
+                <p className="text-sm text-gray-600">
+                    First time signing in, or no email after a few minutes? Ask your HSJA
+                    administrator to check your account activation and sign-in email.
+                </p>
 
                 <div className="text-center">
                     <Link

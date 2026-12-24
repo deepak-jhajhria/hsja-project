@@ -1,8 +1,13 @@
 
 import { Suspense } from "react";
-
+import {connection} from "next/server";
+import {loadWebsiteLogo} from "@/lib/load-website-logo";
+import {loadWebsitePresentation} from "@/lib/load-website-presentation";
 import { WebsiteHeader } from "@/components/website/header";
 import { WebsiteFooter } from "@/components/website/footer";
+
+async function ManagedHeader(){await connection();const [presentation,logoUrl]=await Promise.all([loadWebsitePresentation(),loadWebsiteLogo()]);return <WebsiteHeader navigation={presentation.navigation} logoUrl={logoUrl}/>;}
+async function ManagedFooter(){await connection();const [presentation,logoUrl]=await Promise.all([loadWebsitePresentation(),loadWebsiteLogo()]);return <WebsiteFooter presentation={presentation} logoUrl={logoUrl}/>;}
 
 export default function WebsiteLayout({
   children,
@@ -19,12 +24,12 @@ export default function WebsiteLayout({
           />
         }
       >
-        <WebsiteHeader />
+        <ManagedHeader />
       </Suspense>
 
       <div className="flex-1">{children}</div>
 
-      <WebsiteFooter />
+      <Suspense fallback={<WebsiteFooter/>}><ManagedFooter/></Suspense>
     </div>
   );
 }

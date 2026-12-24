@@ -1,0 +1,4 @@
+export function canReviewExpense(entry:{kind:string;status:string;recordedById:string},actorId:string,isSuperAdmin:boolean){return isSuperAdmin&&entry.kind==="EXPENSE"&&entry.status==="PENDING"&&entry.recordedById!==actorId;}
+export function validParticipation(status:string,minutes:number,activityStatus:string){return ["ASSIGNED","PRESENT","ABSENT","CANCELLED"].includes(status)&&["PLANNED","COMPLETED"].includes(activityStatus)&&Number.isInteger(minutes)&&minutes>=0&&minutes<=1440&&(status==="PRESENT"?activityStatus==="COMPLETED":minutes===0);}
+export function moneyPaise(v:string){if(!/^\d{1,12}(?:\.\d{1,2})?$/.test(v))return null;const [whole,frac=""]=v.split(".");return BigInt(whole)*BigInt(100)+BigInt(frac.padEnd(2,"0"));}
+export function validGrantAmounts(awarded:string,received:string){const a=moneyPaise(awarded),r=moneyPaise(received);return a!==null&&r!==null&&r<=a;}

@@ -12,8 +12,10 @@ const navigation = [
     { name: "My Profile", href: "/student/profile", active: true },
     { name: "Notifications", href: "/student/notifications", active: true },
     { name: "Attendance", href: "/student/attendance", active: true },
+    { name: "My curriculum", href: "/student/curriculum", active: true },
     { name: "Learning & notices", href: "/student/resources", active: true },
     { name: "Assignments & progress", href: "/student/assignments", active: true },
+    { name: "Quizzes & results", href: "/student/quizzes", active: true },
     { name: "Student ID & certificates", href: "/student/credentials", active: true },
     { name: "Settings", href: "/student/settings", active: true },
 ];
@@ -39,7 +41,7 @@ export default function StudentSidebar() {
     }
 
     return (
-        <aside className="flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:min-h-screen md:w-60 print:hidden">
+        <aside className="flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto print:hidden">
             <div className="border-b p-6">
                 <h2 className="text-xl font-bold">HSJA</h2>
                 <p className="mt-1 text-sm text-white/75">

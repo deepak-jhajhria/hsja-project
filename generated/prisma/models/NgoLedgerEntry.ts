@@ -49,6 +49,10 @@ export type NgoLedgerEntryMinAggregateOutputType = {
   notes: string | null
   status: string | null
   voidReason: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  grantId: string | null
   createdAt: Date | null
 }
 
@@ -67,6 +71,10 @@ export type NgoLedgerEntryMaxAggregateOutputType = {
   notes: string | null
   status: string | null
   voidReason: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  grantId: string | null
   createdAt: Date | null
 }
 
@@ -85,6 +93,10 @@ export type NgoLedgerEntryCountAggregateOutputType = {
   notes: number
   status: number
   voidReason: number
+  reviewedById: number
+  reviewedAt: number
+  reviewNote: number
+  grantId: number
   createdAt: number
   _all: number
 }
@@ -113,6 +125,10 @@ export type NgoLedgerEntryMinAggregateInputType = {
   notes?: true
   status?: true
   voidReason?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  grantId?: true
   createdAt?: true
 }
 
@@ -131,6 +147,10 @@ export type NgoLedgerEntryMaxAggregateInputType = {
   notes?: true
   status?: true
   voidReason?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  grantId?: true
   createdAt?: true
 }
 
@@ -149,6 +169,10 @@ export type NgoLedgerEntryCountAggregateInputType = {
   notes?: true
   status?: true
   voidReason?: true
+  reviewedById?: true
+  reviewedAt?: true
+  reviewNote?: true
+  grantId?: true
   createdAt?: true
   _all?: true
 }
@@ -254,6 +278,10 @@ export type NgoLedgerEntryGroupByOutputType = {
   notes: string | null
   status: string
   voidReason: string | null
+  reviewedById: string | null
+  reviewedAt: Date | null
+  reviewNote: string | null
+  grantId: string | null
   createdAt: Date
   _count: NgoLedgerEntryCountAggregateOutputType | null
   _avg: NgoLedgerEntryAvgAggregateOutputType | null
@@ -295,12 +323,18 @@ export type NgoLedgerEntryWhereInput = {
   notes?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
   status?: Prisma.StringFilter<"NgoLedgerEntry"> | string
   voidReason?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"NgoLedgerEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  grantId?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"NgoLedgerEntry"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   project?: Prisma.XOR<Prisma.NgoProjectNullableScalarRelationFilter, Prisma.NgoProjectWhereInput> | null
   participant?: Prisma.XOR<Prisma.NgoParticipantNullableScalarRelationFilter, Prisma.NgoParticipantWhereInput> | null
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  grant?: Prisma.XOR<Prisma.NgoGrantNullableScalarRelationFilter, Prisma.NgoGrantWhereInput> | null
 }
 
 export type NgoLedgerEntryOrderByWithRelationInput = {
@@ -318,12 +352,18 @@ export type NgoLedgerEntryOrderByWithRelationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  grantId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   branch?: Prisma.BranchOrderByWithRelationInput
   project?: Prisma.NgoProjectOrderByWithRelationInput
   participant?: Prisma.NgoParticipantOrderByWithRelationInput
   recordedBy?: Prisma.UserOrderByWithRelationInput
+  reviewedBy?: Prisma.UserOrderByWithRelationInput
+  grant?: Prisma.NgoGrantOrderByWithRelationInput
 }
 
 export type NgoLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -344,12 +384,18 @@ export type NgoLedgerEntryWhereUniqueInput = Prisma.AtLeast<{
   notes?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
   status?: Prisma.StringFilter<"NgoLedgerEntry"> | string
   voidReason?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"NgoLedgerEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  grantId?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"NgoLedgerEntry"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   branch?: Prisma.XOR<Prisma.BranchNullableScalarRelationFilter, Prisma.BranchWhereInput> | null
   project?: Prisma.XOR<Prisma.NgoProjectNullableScalarRelationFilter, Prisma.NgoProjectWhereInput> | null
   participant?: Prisma.XOR<Prisma.NgoParticipantNullableScalarRelationFilter, Prisma.NgoParticipantWhereInput> | null
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  grant?: Prisma.XOR<Prisma.NgoGrantNullableScalarRelationFilter, Prisma.NgoGrantWhereInput> | null
 }, "id" | "reference">
 
 export type NgoLedgerEntryOrderByWithAggregationInput = {
@@ -367,6 +413,10 @@ export type NgoLedgerEntryOrderByWithAggregationInput = {
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   voidReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
+  grantId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.NgoLedgerEntryCountOrderByAggregateInput
   _avg?: Prisma.NgoLedgerEntryAvgOrderByAggregateInput
@@ -393,6 +443,10 @@ export type NgoLedgerEntryScalarWhereWithAggregatesInput = {
   notes?: Prisma.StringNullableWithAggregatesFilter<"NgoLedgerEntry"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"NgoLedgerEntry"> | string
   voidReason?: Prisma.StringNullableWithAggregatesFilter<"NgoLedgerEntry"> | string | null
+  reviewedById?: Prisma.UuidNullableWithAggregatesFilter<"NgoLedgerEntry"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"NgoLedgerEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableWithAggregatesFilter<"NgoLedgerEntry"> | string | null
+  grantId?: Prisma.UuidNullableWithAggregatesFilter<"NgoLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"NgoLedgerEntry"> | Date | string
 }
 
@@ -406,12 +460,16 @@ export type NgoLedgerEntryCreateInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
   branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
   participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateInput = {
@@ -429,6 +487,10 @@ export type NgoLedgerEntryUncheckedCreateInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -442,12 +504,16 @@ export type NgoLedgerEntryUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
   branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
   participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateInput = {
@@ -465,6 +531,10 @@ export type NgoLedgerEntryUncheckedUpdateInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -483,6 +553,10 @@ export type NgoLedgerEntryCreateManyInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -496,6 +570,8 @@ export type NgoLedgerEntryUpdateManyMutationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -514,6 +590,10 @@ export type NgoLedgerEntryUncheckedUpdateManyInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -542,6 +622,10 @@ export type NgoLedgerEntryCountOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  grantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -564,6 +648,10 @@ export type NgoLedgerEntryMaxOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  grantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -582,6 +670,10 @@ export type NgoLedgerEntryMinOrderByAggregateInput = {
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   voidReason?: Prisma.SortOrder
+  reviewedById?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
+  reviewNote?: Prisma.SortOrder
+  grantId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -680,10 +772,24 @@ export type NgoLedgerEntryCreateNestedManyWithoutRecordedByInput = {
   connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
 }
 
+export type NgoLedgerEntryCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput> | Prisma.NgoLedgerEntryCreateWithoutReviewedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyReviewedByInputEnvelope
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+}
+
 export type NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput = {
   create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutRecordedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutRecordedByInput> | Prisma.NgoLedgerEntryCreateWithoutRecordedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutRecordedByInput[]
   connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutRecordedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutRecordedByInput[]
   createMany?: Prisma.NgoLedgerEntryCreateManyRecordedByInputEnvelope
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+}
+
+export type NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput> | Prisma.NgoLedgerEntryCreateWithoutReviewedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyReviewedByInputEnvelope
   connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
 }
 
@@ -701,6 +807,20 @@ export type NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput = {
   deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
 }
 
+export type NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput> | Prisma.NgoLedgerEntryCreateWithoutReviewedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyReviewedByInputEnvelope
+  set?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  update?: Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutReviewedByInput | Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutReviewedByInput[]
+  deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
+}
+
 export type NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput = {
   create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutRecordedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutRecordedByInput> | Prisma.NgoLedgerEntryCreateWithoutRecordedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutRecordedByInput[]
   connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutRecordedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutRecordedByInput[]
@@ -712,6 +832,20 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput = {
   connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
   update?: Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutRecordedByInput | Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutRecordedByInput[]
   updateMany?: Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutRecordedByInput | Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutRecordedByInput[]
+  deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
+}
+
+export type NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput> | Prisma.NgoLedgerEntryCreateWithoutReviewedByInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutReviewedByInput[]
+  upsert?: Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutReviewedByInput | Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutReviewedByInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyReviewedByInputEnvelope
+  set?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  update?: Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutReviewedByInput | Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutReviewedByInput[]
+  updateMany?: Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutReviewedByInput | Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutReviewedByInput[]
   deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
 }
 
@@ -799,6 +933,48 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutParticipantNestedInput = {
   deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
 }
 
+export type NgoLedgerEntryCreateNestedManyWithoutGrantInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput> | Prisma.NgoLedgerEntryCreateWithoutGrantInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyGrantInputEnvelope
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+}
+
+export type NgoLedgerEntryUncheckedCreateNestedManyWithoutGrantInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput> | Prisma.NgoLedgerEntryCreateWithoutGrantInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyGrantInputEnvelope
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+}
+
+export type NgoLedgerEntryUpdateManyWithoutGrantNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput> | Prisma.NgoLedgerEntryCreateWithoutGrantInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput[]
+  upsert?: Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutGrantInput | Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutGrantInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyGrantInputEnvelope
+  set?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  update?: Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutGrantInput | Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutGrantInput[]
+  updateMany?: Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutGrantInput | Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutGrantInput[]
+  deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
+}
+
+export type NgoLedgerEntryUncheckedUpdateManyWithoutGrantNestedInput = {
+  create?: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput> | Prisma.NgoLedgerEntryCreateWithoutGrantInput[] | Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput[]
+  connectOrCreate?: Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput | Prisma.NgoLedgerEntryCreateOrConnectWithoutGrantInput[]
+  upsert?: Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutGrantInput | Prisma.NgoLedgerEntryUpsertWithWhereUniqueWithoutGrantInput[]
+  createMany?: Prisma.NgoLedgerEntryCreateManyGrantInputEnvelope
+  set?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  disconnect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  delete?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  connect?: Prisma.NgoLedgerEntryWhereUniqueInput | Prisma.NgoLedgerEntryWhereUniqueInput[]
+  update?: Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutGrantInput | Prisma.NgoLedgerEntryUpdateWithWhereUniqueWithoutGrantInput[]
+  updateMany?: Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutGrantInput | Prisma.NgoLedgerEntryUpdateManyWithWhereWithoutGrantInput[]
+  deleteMany?: Prisma.NgoLedgerEntryScalarWhereInput | Prisma.NgoLedgerEntryScalarWhereInput[]
+}
+
 export type NgoLedgerEntryCreateWithoutOrganizationInput = {
   id?: string
   kind: string
@@ -809,11 +985,15 @@ export type NgoLedgerEntryCreateWithoutOrganizationInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
   participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateWithoutOrganizationInput = {
@@ -830,6 +1010,10 @@ export type NgoLedgerEntryUncheckedCreateWithoutOrganizationInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -877,6 +1061,10 @@ export type NgoLedgerEntryScalarWhereInput = {
   notes?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
   status?: Prisma.StringFilter<"NgoLedgerEntry"> | string
   voidReason?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedById?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"NgoLedgerEntry"> | Date | string | null
+  reviewNote?: Prisma.StringNullableFilter<"NgoLedgerEntry"> | string | null
+  grantId?: Prisma.UuidNullableFilter<"NgoLedgerEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"NgoLedgerEntry"> | Date | string
 }
 
@@ -890,11 +1078,15 @@ export type NgoLedgerEntryCreateWithoutBranchInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
   participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateWithoutBranchInput = {
@@ -911,6 +1103,10 @@ export type NgoLedgerEntryUncheckedCreateWithoutBranchInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -950,11 +1146,15 @@ export type NgoLedgerEntryCreateWithoutRecordedByInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
   branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
   participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateWithoutRecordedByInput = {
@@ -971,6 +1171,10 @@ export type NgoLedgerEntryUncheckedCreateWithoutRecordedByInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -981,6 +1185,58 @@ export type NgoLedgerEntryCreateOrConnectWithoutRecordedByInput = {
 
 export type NgoLedgerEntryCreateManyRecordedByInputEnvelope = {
   data: Prisma.NgoLedgerEntryCreateManyRecordedByInput | Prisma.NgoLedgerEntryCreateManyRecordedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type NgoLedgerEntryCreateWithoutReviewedByInput = {
+  id?: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
+  branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
+  project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
+  participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
+}
+
+export type NgoLedgerEntryUncheckedCreateWithoutReviewedByInput = {
+  id?: string
+  organizationId: string
+  branchId?: string | null
+  projectId?: string | null
+  participantId?: string | null
+  recordedById: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
+  createdAt?: Date | string
+}
+
+export type NgoLedgerEntryCreateOrConnectWithoutReviewedByInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput>
+}
+
+export type NgoLedgerEntryCreateManyReviewedByInputEnvelope = {
+  data: Prisma.NgoLedgerEntryCreateManyReviewedByInput | Prisma.NgoLedgerEntryCreateManyReviewedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1000,6 +1256,22 @@ export type NgoLedgerEntryUpdateManyWithWhereWithoutRecordedByInput = {
   data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateManyMutationInput, Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByInput>
 }
 
+export type NgoLedgerEntryUpsertWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.NgoLedgerEntryUpdateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedUpdateWithoutReviewedByInput>
+  create: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutReviewedByInput>
+}
+
+export type NgoLedgerEntryUpdateWithWhereUniqueWithoutReviewedByInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateWithoutReviewedByInput, Prisma.NgoLedgerEntryUncheckedUpdateWithoutReviewedByInput>
+}
+
+export type NgoLedgerEntryUpdateManyWithWhereWithoutReviewedByInput = {
+  where: Prisma.NgoLedgerEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateManyMutationInput, Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByInput>
+}
+
 export type NgoLedgerEntryCreateWithoutProjectInput = {
   id?: string
   kind: string
@@ -1010,11 +1282,15 @@ export type NgoLedgerEntryCreateWithoutProjectInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
   branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
   participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateWithoutProjectInput = {
@@ -1031,6 +1307,10 @@ export type NgoLedgerEntryUncheckedCreateWithoutProjectInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1070,11 +1350,15 @@ export type NgoLedgerEntryCreateWithoutParticipantInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
   branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
   project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
   recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+  grant?: Prisma.NgoGrantCreateNestedOneWithoutLedgerEntriesInput
 }
 
 export type NgoLedgerEntryUncheckedCreateWithoutParticipantInput = {
@@ -1091,6 +1375,10 @@ export type NgoLedgerEntryUncheckedCreateWithoutParticipantInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1120,6 +1408,74 @@ export type NgoLedgerEntryUpdateManyWithWhereWithoutParticipantInput = {
   data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateManyMutationInput, Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutParticipantInput>
 }
 
+export type NgoLedgerEntryCreateWithoutGrantInput = {
+  id?: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput
+  branch?: Prisma.BranchCreateNestedOneWithoutNgoLedgerEntriesInput
+  project?: Prisma.NgoProjectCreateNestedOneWithoutLedgerEntriesInput
+  participant?: Prisma.NgoParticipantCreateNestedOneWithoutLedgerEntriesInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutCreatedNgoLedgerEntriesInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedNgoLedgerEntriesInput
+}
+
+export type NgoLedgerEntryUncheckedCreateWithoutGrantInput = {
+  id?: string
+  organizationId: string
+  branchId?: string | null
+  projectId?: string | null
+  participantId?: string | null
+  recordedById: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+}
+
+export type NgoLedgerEntryCreateOrConnectWithoutGrantInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  create: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput>
+}
+
+export type NgoLedgerEntryCreateManyGrantInputEnvelope = {
+  data: Prisma.NgoLedgerEntryCreateManyGrantInput | Prisma.NgoLedgerEntryCreateManyGrantInput[]
+  skipDuplicates?: boolean
+}
+
+export type NgoLedgerEntryUpsertWithWhereUniqueWithoutGrantInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  update: Prisma.XOR<Prisma.NgoLedgerEntryUpdateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedUpdateWithoutGrantInput>
+  create: Prisma.XOR<Prisma.NgoLedgerEntryCreateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedCreateWithoutGrantInput>
+}
+
+export type NgoLedgerEntryUpdateWithWhereUniqueWithoutGrantInput = {
+  where: Prisma.NgoLedgerEntryWhereUniqueInput
+  data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateWithoutGrantInput, Prisma.NgoLedgerEntryUncheckedUpdateWithoutGrantInput>
+}
+
+export type NgoLedgerEntryUpdateManyWithWhereWithoutGrantInput = {
+  where: Prisma.NgoLedgerEntryScalarWhereInput
+  data: Prisma.XOR<Prisma.NgoLedgerEntryUpdateManyMutationInput, Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutGrantInput>
+}
+
 export type NgoLedgerEntryCreateManyOrganizationInput = {
   id?: string
   branchId?: string | null
@@ -1134,6 +1490,10 @@ export type NgoLedgerEntryCreateManyOrganizationInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1147,11 +1507,15 @@ export type NgoLedgerEntryUpdateWithoutOrganizationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
   participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateWithoutOrganizationInput = {
@@ -1168,6 +1532,10 @@ export type NgoLedgerEntryUncheckedUpdateWithoutOrganizationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1185,6 +1553,10 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1202,6 +1574,10 @@ export type NgoLedgerEntryCreateManyBranchInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1215,11 +1591,15 @@ export type NgoLedgerEntryUpdateWithoutBranchInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
   participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateWithoutBranchInput = {
@@ -1236,6 +1616,10 @@ export type NgoLedgerEntryUncheckedUpdateWithoutBranchInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1253,6 +1637,10 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutBranchInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1270,6 +1658,31 @@ export type NgoLedgerEntryCreateManyRecordedByInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
+  createdAt?: Date | string
+}
+
+export type NgoLedgerEntryCreateManyReviewedByInput = {
+  id?: string
+  organizationId: string
+  branchId?: string | null
+  projectId?: string | null
+  participantId?: string | null
+  recordedById: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1283,11 +1696,15 @@ export type NgoLedgerEntryUpdateWithoutRecordedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
   branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
   participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateWithoutRecordedByInput = {
@@ -1304,6 +1721,10 @@ export type NgoLedgerEntryUncheckedUpdateWithoutRecordedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1321,6 +1742,73 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NgoLedgerEntryUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
+  project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
+  participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
+}
+
+export type NgoLedgerEntryUncheckedUpdateWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1338,6 +1826,10 @@ export type NgoLedgerEntryCreateManyProjectInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1351,11 +1843,15 @@ export type NgoLedgerEntryUpdateWithoutProjectInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
   branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
   participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateWithoutProjectInput = {
@@ -1372,6 +1868,10 @@ export type NgoLedgerEntryUncheckedUpdateWithoutProjectInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1389,6 +1889,10 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutProjectInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1406,6 +1910,10 @@ export type NgoLedgerEntryCreateManyParticipantInput = {
   notes?: string | null
   status?: string
   voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  grantId?: string | null
   createdAt?: Date | string
 }
 
@@ -1419,11 +1927,15 @@ export type NgoLedgerEntryUpdateWithoutParticipantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
   branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
   project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+  grant?: Prisma.NgoGrantUpdateOneWithoutLedgerEntriesNestedInput
 }
 
 export type NgoLedgerEntryUncheckedUpdateWithoutParticipantInput = {
@@ -1440,6 +1952,10 @@ export type NgoLedgerEntryUncheckedUpdateWithoutParticipantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1457,6 +1973,94 @@ export type NgoLedgerEntryUncheckedUpdateManyWithoutParticipantInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  grantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NgoLedgerEntryCreateManyGrantInput = {
+  id?: string
+  organizationId: string
+  branchId?: string | null
+  projectId?: string | null
+  participantId?: string | null
+  recordedById: string
+  kind: string
+  category: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  day: Date | string
+  reference: string
+  notes?: string | null
+  status?: string
+  voidReason?: string | null
+  reviewedById?: string | null
+  reviewedAt?: Date | string | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+}
+
+export type NgoLedgerEntryUpdateWithoutGrantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput
+  branch?: Prisma.BranchUpdateOneWithoutNgoLedgerEntriesNestedInput
+  project?: Prisma.NgoProjectUpdateOneWithoutLedgerEntriesNestedInput
+  participant?: Prisma.NgoParticipantUpdateOneWithoutLedgerEntriesNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutCreatedNgoLedgerEntriesNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedNgoLedgerEntriesNestedInput
+}
+
+export type NgoLedgerEntryUncheckedUpdateWithoutGrantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type NgoLedgerEntryUncheckedUpdateManyWithoutGrantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  participantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  day?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  voidReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1477,12 +2081,18 @@ export type NgoLedgerEntrySelect<ExtArgs extends runtime.Types.Extensions.Intern
   notes?: boolean
   status?: boolean
   voidReason?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  grantId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.NgoLedgerEntry$branchArgs<ExtArgs>
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }, ExtArgs["result"]["ngoLedgerEntry"]>
 
 export type NgoLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1500,12 +2110,18 @@ export type NgoLedgerEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Type
   notes?: boolean
   status?: boolean
   voidReason?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  grantId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.NgoLedgerEntry$branchArgs<ExtArgs>
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }, ExtArgs["result"]["ngoLedgerEntry"]>
 
 export type NgoLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1523,12 +2139,18 @@ export type NgoLedgerEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   notes?: boolean
   status?: boolean
   voidReason?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  grantId?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.NgoLedgerEntry$branchArgs<ExtArgs>
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }, ExtArgs["result"]["ngoLedgerEntry"]>
 
 export type NgoLedgerEntrySelectScalar = {
@@ -1546,16 +2168,22 @@ export type NgoLedgerEntrySelectScalar = {
   notes?: boolean
   status?: boolean
   voidReason?: boolean
+  reviewedById?: boolean
+  reviewedAt?: boolean
+  reviewNote?: boolean
+  grantId?: boolean
   createdAt?: boolean
 }
 
-export type NgoLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "branchId" | "projectId" | "participantId" | "recordedById" | "kind" | "category" | "amount" | "day" | "reference" | "notes" | "status" | "voidReason" | "createdAt", ExtArgs["result"]["ngoLedgerEntry"]>
+export type NgoLedgerEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "branchId" | "projectId" | "participantId" | "recordedById" | "kind" | "category" | "amount" | "day" | "reference" | "notes" | "status" | "voidReason" | "reviewedById" | "reviewedAt" | "reviewNote" | "grantId" | "createdAt", ExtArgs["result"]["ngoLedgerEntry"]>
 export type NgoLedgerEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   branch?: boolean | Prisma.NgoLedgerEntry$branchArgs<ExtArgs>
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }
 export type NgoLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1563,6 +2191,8 @@ export type NgoLedgerEntryIncludeCreateManyAndReturn<ExtArgs extends runtime.Typ
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }
 export type NgoLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1570,6 +2200,8 @@ export type NgoLedgerEntryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Typ
   project?: boolean | Prisma.NgoLedgerEntry$projectArgs<ExtArgs>
   participant?: boolean | Prisma.NgoLedgerEntry$participantArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  reviewedBy?: boolean | Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>
+  grant?: boolean | Prisma.NgoLedgerEntry$grantArgs<ExtArgs>
 }
 
 export type $NgoLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1580,6 +2212,8 @@ export type $NgoLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.Inte
     project: Prisma.$NgoProjectPayload<ExtArgs> | null
     participant: Prisma.$NgoParticipantPayload<ExtArgs> | null
     recordedBy: Prisma.$UserPayload<ExtArgs>
+    reviewedBy: Prisma.$UserPayload<ExtArgs> | null
+    grant: Prisma.$NgoGrantPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1596,6 +2230,10 @@ export type $NgoLedgerEntryPayload<ExtArgs extends runtime.Types.Extensions.Inte
     notes: string | null
     status: string
     voidReason: string | null
+    reviewedById: string | null
+    reviewedAt: Date | null
+    reviewNote: string | null
+    grantId: string | null
     createdAt: Date
   }, ExtArgs["result"]["ngoLedgerEntry"]>
   composites: {}
@@ -1996,6 +2634,8 @@ export interface Prisma__NgoLedgerEntryClient<T, Null = never, ExtArgs extends r
   project<T extends Prisma.NgoLedgerEntry$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoLedgerEntry$projectArgs<ExtArgs>>): Prisma.Prisma__NgoProjectClient<runtime.Types.Result.GetResult<Prisma.$NgoProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   participant<T extends Prisma.NgoLedgerEntry$participantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoLedgerEntry$participantArgs<ExtArgs>>): Prisma.Prisma__NgoParticipantClient<runtime.Types.Result.GetResult<Prisma.$NgoParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recordedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  reviewedBy<T extends Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoLedgerEntry$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  grant<T extends Prisma.NgoLedgerEntry$grantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.NgoLedgerEntry$grantArgs<ExtArgs>>): Prisma.Prisma__NgoGrantClient<runtime.Types.Result.GetResult<Prisma.$NgoGrantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2039,6 +2679,10 @@ export interface NgoLedgerEntryFieldRefs {
   readonly notes: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
   readonly status: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
   readonly voidReason: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
+  readonly reviewedById: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"NgoLedgerEntry", 'DateTime'>
+  readonly reviewNote: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
+  readonly grantId: Prisma.FieldRef<"NgoLedgerEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"NgoLedgerEntry", 'DateTime'>
 }
     
@@ -2495,6 +3139,44 @@ export type NgoLedgerEntry$participantArgs<ExtArgs extends runtime.Types.Extensi
    */
   include?: Prisma.NgoParticipantInclude<ExtArgs> | null
   where?: Prisma.NgoParticipantWhereInput
+}
+
+/**
+ * NgoLedgerEntry.reviewedBy
+ */
+export type NgoLedgerEntry$reviewedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * NgoLedgerEntry.grant
+ */
+export type NgoLedgerEntry$grantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoGrant
+   */
+  select?: Prisma.NgoGrantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoGrant
+   */
+  omit?: Prisma.NgoGrantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoGrantInclude<ExtArgs> | null
+  where?: Prisma.NgoGrantWhereInput
 }
 
 /**

@@ -326,6 +326,7 @@ export type CourseWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   category?: Prisma.XOR<Prisma.CourseCategoryScalarRelationFilter, Prisma.CourseCategoryWhereInput>
   batches?: Prisma.BatchListRelationFilter
+  subjects?: Prisma.CourseSubjectListRelationFilter
 }
 
 export type CourseOrderByWithRelationInput = {
@@ -349,6 +350,7 @@ export type CourseOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   category?: Prisma.CourseCategoryOrderByWithRelationInput
   batches?: Prisma.BatchOrderByRelationAggregateInput
+  subjects?: Prisma.CourseSubjectOrderByRelationAggregateInput
 }
 
 export type CourseWhereUniqueInput = Prisma.AtLeast<{
@@ -375,6 +377,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   category?: Prisma.XOR<Prisma.CourseCategoryScalarRelationFilter, Prisma.CourseCategoryWhereInput>
   batches?: Prisma.BatchListRelationFilter
+  subjects?: Prisma.CourseSubjectListRelationFilter
 }, "id" | "code">
 
 export type CourseOrderByWithAggregationInput = {
@@ -447,6 +450,7 @@ export type CourseCreateInput = {
   updatedAt?: Date | string
   category: Prisma.CourseCategoryCreateNestedOneWithoutCoursesInput
   batches?: Prisma.BatchCreateNestedManyWithoutCourseInput
+  subjects?: Prisma.CourseSubjectCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateInput = {
@@ -469,6 +473,7 @@ export type CourseUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutCourseInput
+  subjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUpdateInput = {
@@ -491,6 +496,7 @@ export type CourseUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CourseCategoryUpdateOneRequiredWithoutCoursesNestedInput
   batches?: Prisma.BatchUpdateManyWithoutCourseNestedInput
+  subjects?: Prisma.CourseSubjectUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateInput = {
@@ -513,6 +519,7 @@ export type CourseUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.BatchUncheckedUpdateManyWithoutCourseNestedInput
+  subjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyInput = {
@@ -741,6 +748,20 @@ export type CourseUpdateOneRequiredWithoutBatchesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutBatchesInput, Prisma.CourseUpdateWithoutBatchesInput>, Prisma.CourseUncheckedUpdateWithoutBatchesInput>
 }
 
+export type CourseCreateNestedOneWithoutSubjectsInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutSubjectsInput, Prisma.CourseUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutSubjectsInput
+  connect?: Prisma.CourseWhereUniqueInput
+}
+
+export type CourseUpdateOneRequiredWithoutSubjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.CourseCreateWithoutSubjectsInput, Prisma.CourseUncheckedCreateWithoutSubjectsInput>
+  connectOrCreate?: Prisma.CourseCreateOrConnectWithoutSubjectsInput
+  upsert?: Prisma.CourseUpsertWithoutSubjectsInput
+  connect?: Prisma.CourseWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CourseUpdateToOneWithWhereWithoutSubjectsInput, Prisma.CourseUpdateWithoutSubjectsInput>, Prisma.CourseUncheckedUpdateWithoutSubjectsInput>
+}
+
 export type CourseCreateWithoutCategoryInput = {
   id?: string
   name: string
@@ -760,6 +781,7 @@ export type CourseCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   batches?: Prisma.BatchCreateNestedManyWithoutCourseInput
+  subjects?: Prisma.CourseSubjectCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutCategoryInput = {
@@ -781,6 +803,7 @@ export type CourseUncheckedCreateWithoutCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutCourseInput
+  subjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutCategoryInput = {
@@ -852,6 +875,7 @@ export type CourseCreateWithoutBatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CourseCategoryCreateNestedOneWithoutCoursesInput
+  subjects?: Prisma.CourseSubjectCreateNestedManyWithoutCourseInput
 }
 
 export type CourseUncheckedCreateWithoutBatchesInput = {
@@ -873,6 +897,7 @@ export type CourseUncheckedCreateWithoutBatchesInput = {
   ogImageUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  subjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutCourseInput
 }
 
 export type CourseCreateOrConnectWithoutBatchesInput = {
@@ -910,6 +935,7 @@ export type CourseUpdateWithoutBatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CourseCategoryUpdateOneRequiredWithoutCoursesNestedInput
+  subjects?: Prisma.CourseSubjectUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutBatchesInput = {
@@ -931,6 +957,111 @@ export type CourseUncheckedUpdateWithoutBatchesInput = {
   ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseCreateWithoutSubjectsInput = {
+  id?: string
+  name: string
+  code: string
+  description?: string | null
+  durationMonths: number
+  fees: runtime.Decimal | runtime.DecimalJsLike | number | string
+  syllabus?: string | null
+  status?: $Enums.CourseStatus
+  prerequisites?: string | null
+  learningOutcomes?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+  ogTitle?: string | null
+  ogDescription?: string | null
+  ogImageUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CourseCategoryCreateNestedOneWithoutCoursesInput
+  batches?: Prisma.BatchCreateNestedManyWithoutCourseInput
+}
+
+export type CourseUncheckedCreateWithoutSubjectsInput = {
+  id?: string
+  categoryId: string
+  name: string
+  code: string
+  description?: string | null
+  durationMonths: number
+  fees: runtime.Decimal | runtime.DecimalJsLike | number | string
+  syllabus?: string | null
+  status?: $Enums.CourseStatus
+  prerequisites?: string | null
+  learningOutcomes?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
+  ogTitle?: string | null
+  ogDescription?: string | null
+  ogImageUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  batches?: Prisma.BatchUncheckedCreateNestedManyWithoutCourseInput
+}
+
+export type CourseCreateOrConnectWithoutSubjectsInput = {
+  where: Prisma.CourseWhereUniqueInput
+  create: Prisma.XOR<Prisma.CourseCreateWithoutSubjectsInput, Prisma.CourseUncheckedCreateWithoutSubjectsInput>
+}
+
+export type CourseUpsertWithoutSubjectsInput = {
+  update: Prisma.XOR<Prisma.CourseUpdateWithoutSubjectsInput, Prisma.CourseUncheckedUpdateWithoutSubjectsInput>
+  create: Prisma.XOR<Prisma.CourseCreateWithoutSubjectsInput, Prisma.CourseUncheckedCreateWithoutSubjectsInput>
+  where?: Prisma.CourseWhereInput
+}
+
+export type CourseUpdateToOneWithWhereWithoutSubjectsInput = {
+  where?: Prisma.CourseWhereInput
+  data: Prisma.XOR<Prisma.CourseUpdateWithoutSubjectsInput, Prisma.CourseUncheckedUpdateWithoutSubjectsInput>
+}
+
+export type CourseUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMonths?: Prisma.IntFieldUpdateOperationsInput | number
+  fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  syllabus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  prerequisites?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CourseCategoryUpdateOneRequiredWithoutCoursesNestedInput
+  batches?: Prisma.BatchUpdateManyWithoutCourseNestedInput
+}
+
+export type CourseUncheckedUpdateWithoutSubjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  durationMonths?: Prisma.IntFieldUpdateOperationsInput | number
+  fees?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  syllabus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCourseStatusFieldUpdateOperationsInput | $Enums.CourseStatus
+  prerequisites?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  learningOutcomes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metaDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogDescription?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ogImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  batches?: Prisma.BatchUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseCreateManyCategoryInput = {
@@ -972,6 +1103,7 @@ export type CourseUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.BatchUpdateManyWithoutCourseNestedInput
+  subjects?: Prisma.CourseSubjectUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateWithoutCategoryInput = {
@@ -993,6 +1125,7 @@ export type CourseUncheckedUpdateWithoutCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   batches?: Prisma.BatchUncheckedUpdateManyWithoutCourseNestedInput
+  subjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutCourseNestedInput
 }
 
 export type CourseUncheckedUpdateManyWithoutCategoryInput = {
@@ -1022,10 +1155,12 @@ export type CourseUncheckedUpdateManyWithoutCategoryInput = {
 
 export type CourseCountOutputType = {
   batches: number
+  subjects: number
 }
 
 export type CourseCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   batches?: boolean | CourseCountOutputTypeCountBatchesArgs
+  subjects?: boolean | CourseCountOutputTypeCountSubjectsArgs
 }
 
 /**
@@ -1043,6 +1178,13 @@ export type CourseCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type CourseCountOutputTypeCountBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BatchWhereInput
+}
+
+/**
+ * CourseCountOutputType without action
+ */
+export type CourseCountOutputTypeCountSubjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CourseSubjectWhereInput
 }
 
 
@@ -1067,6 +1209,7 @@ export type CourseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   category?: boolean | Prisma.CourseCategoryDefaultArgs<ExtArgs>
   batches?: boolean | Prisma.Course$batchesArgs<ExtArgs>
+  subjects?: boolean | Prisma.Course$subjectsArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["course"]>
 
@@ -1139,6 +1282,7 @@ export type CourseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type CourseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CourseCategoryDefaultArgs<ExtArgs>
   batches?: boolean | Prisma.Course$batchesArgs<ExtArgs>
+  subjects?: boolean | Prisma.Course$subjectsArgs<ExtArgs>
   _count?: boolean | Prisma.CourseCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CourseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1153,6 +1297,7 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     category: Prisma.$CourseCategoryPayload<ExtArgs>
     batches: Prisma.$BatchPayload<ExtArgs>[]
+    subjects: Prisma.$CourseSubjectPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1569,6 +1714,7 @@ export interface Prisma__CourseClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.CourseCategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CourseCategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CourseCategoryClient<runtime.Types.Result.GetResult<Prisma.$CourseCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   batches<T extends Prisma.Course$batchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$batchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  subjects<T extends Prisma.Course$subjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Course$subjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CourseSubjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2038,6 +2184,30 @@ export type Course$batchesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.BatchScalarFieldEnum | Prisma.BatchScalarFieldEnum[]
+}
+
+/**
+ * Course.subjects
+ */
+export type Course$subjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CourseSubject
+   */
+  select?: Prisma.CourseSubjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CourseSubject
+   */
+  omit?: Prisma.CourseSubjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CourseSubjectInclude<ExtArgs> | null
+  where?: Prisma.CourseSubjectWhereInput
+  orderBy?: Prisma.CourseSubjectOrderByWithRelationInput | Prisma.CourseSubjectOrderByWithRelationInput[]
+  cursor?: Prisma.CourseSubjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CourseSubjectScalarFieldEnum | Prisma.CourseSubjectScalarFieldEnum[]
 }
 
 /**

@@ -1,15 +1,26 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
+import { recoveryErrorKind } from "@/lib/auth/recovery-error";
 
 export default function ResetPasswordPage() {
-    const router = useRouter();
+    return (
+        <Suspense fallback={<p role="status" className="p-6 text-center">Opening reset link…</p>}>
+            <ResetPasswordForm />
+        </Suspense>
+    );
+}
 
-    const [token, setToken] = useState("");
+function ResetPasswordForm() {
+    const router = useRouter();
+    const params = useSearchParams();
+    const token = params.get("token");
+
+    const [rejected, setRejected] = useState(false);
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [loading, setLoading] = useState(false);
@@ -17,36 +28,34 @@ export default function ResetPasswordPage() {
     const [message, setMessage] = useState("");
 
     useEffect(() => {
-        // Read the URL after mount; defer state updates to avoid cascading renders.
-        const timer = window.setTimeout(() => {
-            const params = new URLSearchParams(window.location.search);
-            const resetToken = params.get("token");
-            const tokenError = params.get("error");
-
-            if (resetToken) {
-                setToken(resetToken);
-            } else if (tokenError) {
-                setError(
-                    "Reset link is invalid or expired. Please request a new link."
-                );
-            } else {
-                setError("Password reset token is missing.");
-            }
-        }, 0);
-
+        if (!message) return;
+        const timer = window.setTimeout(() => router.replace("/auth/sign-in"), 2000);
         return () => window.clearTimeout(timer);
-    }, []);
+    }, [message, router]);
+
+    const invalidLink = !token || params.has("error") || rejected;
+    if (invalidLink || message) {
+        return (
+            <main className="flex min-h-screen items-center justify-center p-6">
+                <div className="hsja-card w-full max-w-md space-y-5 p-6 text-center">
+                    <h1 className="text-2xl font-bold">{invalidLink ? "Request a new link" : "Password updated"}</h1>
+                    <p role={invalidLink ? "alert" : "status"}>
+                        {invalidLink ? "This reset link is missing, invalid, expired or already used." : message}
+                    </p>
+                    <Link className="hsja-button hsja-button-primary w-full"
+                        href={invalidLink ? "/auth/forgot-password" : "/auth/sign-in"}>
+                        {invalidLink ? "Request a new reset link" : "Sign in"}
+                    </Link>
+                </div>
+            </main>
+        );
+    }
 
     async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (loading || !token) return;
 
         setError("");
-        setMessage("");
-
-        if (!token) {
-            setError("Invalid or expired reset link.");
-            return;
-        }
 
         if (password.length < 8) {
             setError("Password must be at least 8 characters long.");
@@ -66,30 +75,24 @@ export default function ResetPasswordPage() {
         setLoading(true);
 
         try {
-            const { error } = await authClient.resetPassword({
+            const { data, error } = await authClient.resetPassword({
                 newPassword: password,
                 token,
             });
 
-            if (error) {
-                setError(
-                    error.message ||
-                    "Unable to reset password. Please request a new link."
-                );
-                return;
+            if (error || !data?.status) throw error;
+            setPassword("");
+            setConfirmPassword("");
+            setMessage("Redirecting to sign in with your new password…");
+        } catch (cause) {
+            const kind = recoveryErrorKind(cause);
+            if (kind === "invalid-link") {
+                setRejected(true);
+            } else {
+                setError(kind === "limited"
+                    ? "Too many attempts. Wait a few minutes before trying again."
+                    : "We couldn’t confirm the password update. Try signing in or request a new link.");
             }
-
-            setMessage(
-                "Password updated successfully. Redirecting to login..."
-            );
-
-            setTimeout(() => {
-                router.replace("/auth/sign-in");
-            }, 2000);
-        } catch {
-            setError(
-                "Something went wrong. Please request a new reset link."
-            );
         } finally {
             setLoading(false);
         }
@@ -107,13 +110,15 @@ export default function ResetPasswordPage() {
                     </h1>
 
                     <p className="text-sm text-gray-600">
-                        Enter your new password below to secure your HSJA account.
+                        Choose a new password with 8 to 128 characters.
                     </p>
                 </div>
 
                 <input
                     className="w-full rounded-md border p-3"
                     type="password"
+                    aria-label="New password"
+                    disabled={loading}
                     placeholder="New Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -126,6 +131,8 @@ export default function ResetPasswordPage() {
                 <input
                     className="w-full rounded-md border p-3"
                     type="password"
+                    aria-label="Confirm new password"
+                    disabled={loading}
                     placeholder="Confirm New Password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -136,26 +143,23 @@ export default function ResetPasswordPage() {
                 />
 
                 {error && (
-                    <p className="rounded-md bg-red-50 p-3 text-sm text-red-600">
+                    <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-600">
                         {error}
-                    </p>
-                )}
-
-                {message && (
-                    <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
-                        {message}
                     </p>
                 )}
 
                 <button
                     type="submit"
-                    disabled={loading || !token || !!message}
+                    disabled={loading}
                     className="w-full rounded-md bg-primary p-3 text-white disabled:opacity-50"
                 >
                     {loading ? "Updating Password..." : "Update Password"}
                 </button>
 
-                <div className="text-center">
+                <div className="flex flex-wrap justify-center gap-4 text-center">
+                    <Link href="/auth/forgot-password" className="text-sm text-primary hover:underline">
+                        Request a new link
+                    </Link>
                     <Link
                         href="/auth/sign-in"
                         className="text-sm text-primary hover:underline"

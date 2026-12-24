@@ -33,6 +33,11 @@ export type Branch = Prisma.BranchModel
  */
 export type User = Prisma.UserModel
 /**
+ * Model AccountActivation
+ * 
+ */
+export type AccountActivation = Prisma.AccountActivationModel
+/**
  * Model OrganizationRole
  * 
  */
@@ -177,3 +182,68 @@ export type CompletionCredential = Prisma.CompletionCredentialModel
  * 
  */
 export type EnquiryActivity = Prisma.EnquiryActivityModel
+/**
+ * Model PublicApplication
+ * 
+ */
+export type PublicApplication = Prisma.PublicApplicationModel
+/**
+ * Model AcademicQuiz
+ * 
+ */
+export type AcademicQuiz = Prisma.AcademicQuizModel
+/**
+ * Model QuizAttempt
+ * 
+ */
+export type QuizAttempt = Prisma.QuizAttemptModel
+/**
+ * Model MediaAsset
+ * 
+ */
+export type MediaAsset = Prisma.MediaAssetModel
+/**
+ * Model CourseSubject
+ * 
+ */
+export type CourseSubject = Prisma.CourseSubjectModel
+/**
+ * Model CourseLesson
+ * 
+ */
+export type CourseLesson = Prisma.CourseLessonModel
+/**
+ * Model LessonProgress
+ * 
+ */
+export type LessonProgress = Prisma.LessonProgressModel
+/**
+ * Model AttendanceSession
+ * 
+ */
+export type AttendanceSession = Prisma.AttendanceSessionModel
+/**
+ * Model ApplicationResume
+ * 
+ */
+export type ApplicationResume = Prisma.ApplicationResumeModel
+/**
+ * Model NgoActivity
+ * 
+ */
+export type NgoActivity = Prisma.NgoActivityModel
+/**
+ * Model NgoParticipation
+ * 
+ */
+export type NgoParticipation = Prisma.NgoParticipationModel
+/**
+ * Model NgoGrant
+ * 
+ */
+export type NgoGrant = Prisma.NgoGrantModel
+/**
+ * Model ScheduledNotice
+ * 
+ */
+export type ScheduledNotice = Prisma.ScheduledNoticeModel

@@ -31,6 +31,9 @@ export type BranchMinAggregateOutputType = {
   code: string | null
   type: $Enums.BranchType | null
   status: $Enums.BranchStatus | null
+  allowAdmissionConfirmation: boolean | null
+  allowPaymentRequest: boolean | null
+  allowBatchEditing: boolean | null
   address: string | null
   city: string | null
   district: string | null
@@ -49,6 +52,9 @@ export type BranchMaxAggregateOutputType = {
   code: string | null
   type: $Enums.BranchType | null
   status: $Enums.BranchStatus | null
+  allowAdmissionConfirmation: boolean | null
+  allowPaymentRequest: boolean | null
+  allowBatchEditing: boolean | null
   address: string | null
   city: string | null
   district: string | null
@@ -67,6 +73,9 @@ export type BranchCountAggregateOutputType = {
   code: number
   type: number
   status: number
+  allowAdmissionConfirmation: number
+  allowPaymentRequest: number
+  allowBatchEditing: number
   address: number
   city: number
   district: number
@@ -87,6 +96,9 @@ export type BranchMinAggregateInputType = {
   code?: true
   type?: true
   status?: true
+  allowAdmissionConfirmation?: true
+  allowPaymentRequest?: true
+  allowBatchEditing?: true
   address?: true
   city?: true
   district?: true
@@ -105,6 +117,9 @@ export type BranchMaxAggregateInputType = {
   code?: true
   type?: true
   status?: true
+  allowAdmissionConfirmation?: true
+  allowPaymentRequest?: true
+  allowBatchEditing?: true
   address?: true
   city?: true
   district?: true
@@ -123,6 +138,9 @@ export type BranchCountAggregateInputType = {
   code?: true
   type?: true
   status?: true
+  allowAdmissionConfirmation?: true
+  allowPaymentRequest?: true
+  allowBatchEditing?: true
   address?: true
   city?: true
   district?: true
@@ -214,6 +232,9 @@ export type BranchGroupByOutputType = {
   code: string
   type: $Enums.BranchType
   status: $Enums.BranchStatus
+  allowAdmissionConfirmation: boolean
+  allowPaymentRequest: boolean
+  allowBatchEditing: boolean
   address: string | null
   city: string | null
   district: string | null
@@ -253,6 +274,9 @@ export type BranchWhereInput = {
   code?: Prisma.StringFilter<"Branch"> | string
   type?: Prisma.EnumBranchTypeFilter<"Branch"> | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFilter<"Branch"> | boolean
+  allowPaymentRequest?: Prisma.BoolFilter<"Branch"> | boolean
+  allowBatchEditing?: Prisma.BoolFilter<"Branch"> | boolean
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
   city?: Prisma.StringNullableFilter<"Branch"> | string | null
   district?: Prisma.StringNullableFilter<"Branch"> | string | null
@@ -277,6 +301,9 @@ export type BranchOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowAdmissionConfirmation?: Prisma.SortOrder
+  allowPaymentRequest?: Prisma.SortOrder
+  allowBatchEditing?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   district?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -304,6 +331,9 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Branch"> | string
   type?: Prisma.EnumBranchTypeFilter<"Branch"> | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFilter<"Branch"> | boolean
+  allowPaymentRequest?: Prisma.BoolFilter<"Branch"> | boolean
+  allowBatchEditing?: Prisma.BoolFilter<"Branch"> | boolean
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
   city?: Prisma.StringNullableFilter<"Branch"> | string | null
   district?: Prisma.StringNullableFilter<"Branch"> | string | null
@@ -328,6 +358,9 @@ export type BranchOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowAdmissionConfirmation?: Prisma.SortOrder
+  allowPaymentRequest?: Prisma.SortOrder
+  allowBatchEditing?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   city?: Prisma.SortOrderInput | Prisma.SortOrder
   district?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -352,6 +385,9 @@ export type BranchScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"Branch"> | string
   type?: Prisma.EnumBranchTypeWithAggregatesFilter<"Branch"> | $Enums.BranchType
   status?: Prisma.EnumBranchStatusWithAggregatesFilter<"Branch"> | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
+  allowPaymentRequest?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
+  allowBatchEditing?: Prisma.BoolWithAggregatesFilter<"Branch"> | boolean
   address?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   city?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
   district?: Prisma.StringNullableWithAggregatesFilter<"Branch"> | string | null
@@ -369,6 +405,9 @@ export type BranchCreateInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -393,6 +432,9 @@ export type BranchUncheckedCreateInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -415,6 +457,9 @@ export type BranchUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -439,6 +484,9 @@ export type BranchUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -462,6 +510,9 @@ export type BranchCreateManyInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -479,6 +530,9 @@ export type BranchUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -497,6 +551,9 @@ export type BranchUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -525,6 +582,9 @@ export type BranchCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowAdmissionConfirmation?: Prisma.SortOrder
+  allowPaymentRequest?: Prisma.SortOrder
+  allowBatchEditing?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   district?: Prisma.SortOrder
@@ -543,6 +603,9 @@ export type BranchMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowAdmissionConfirmation?: Prisma.SortOrder
+  allowPaymentRequest?: Prisma.SortOrder
+  allowBatchEditing?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   district?: Prisma.SortOrder
@@ -561,6 +624,9 @@ export type BranchMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  allowAdmissionConfirmation?: Prisma.SortOrder
+  allowPaymentRequest?: Prisma.SortOrder
+  allowBatchEditing?: Prisma.SortOrder
   address?: Prisma.SortOrder
   city?: Prisma.SortOrder
   district?: Prisma.SortOrder
@@ -712,6 +778,9 @@ export type BranchCreateWithoutOrganizationInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -734,6 +803,9 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -786,6 +858,9 @@ export type BranchScalarWhereInput = {
   code?: Prisma.StringFilter<"Branch"> | string
   type?: Prisma.EnumBranchTypeFilter<"Branch"> | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFilter<"Branch"> | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFilter<"Branch"> | boolean
+  allowPaymentRequest?: Prisma.BoolFilter<"Branch"> | boolean
+  allowBatchEditing?: Prisma.BoolFilter<"Branch"> | boolean
   address?: Prisma.StringNullableFilter<"Branch"> | string | null
   city?: Prisma.StringNullableFilter<"Branch"> | string | null
   district?: Prisma.StringNullableFilter<"Branch"> | string | null
@@ -803,6 +878,9 @@ export type BranchCreateWithoutMembershipsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -826,6 +904,9 @@ export type BranchUncheckedCreateWithoutMembershipsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -863,6 +944,9 @@ export type BranchUpdateWithoutMembershipsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -886,6 +970,9 @@ export type BranchUncheckedUpdateWithoutMembershipsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -907,6 +994,9 @@ export type BranchCreateWithoutBatchesInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -930,6 +1020,9 @@ export type BranchUncheckedCreateWithoutBatchesInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -967,6 +1060,9 @@ export type BranchUpdateWithoutBatchesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -990,6 +1086,9 @@ export type BranchUncheckedUpdateWithoutBatchesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1011,6 +1110,9 @@ export type BranchCreateWithoutAdmissionsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1034,6 +1136,9 @@ export type BranchUncheckedCreateWithoutAdmissionsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1071,6 +1176,9 @@ export type BranchUpdateWithoutAdmissionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1094,6 +1202,9 @@ export type BranchUncheckedUpdateWithoutAdmissionsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1115,6 +1226,9 @@ export type BranchCreateWithoutWorkspaceRecordsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1138,6 +1252,9 @@ export type BranchUncheckedCreateWithoutWorkspaceRecordsInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1175,6 +1292,9 @@ export type BranchUpdateWithoutWorkspaceRecordsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1198,6 +1318,9 @@ export type BranchUncheckedUpdateWithoutWorkspaceRecordsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1219,6 +1342,9 @@ export type BranchCreateWithoutNgoLedgerEntriesInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1242,6 +1368,9 @@ export type BranchUncheckedCreateWithoutNgoLedgerEntriesInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1279,6 +1408,9 @@ export type BranchUpdateWithoutNgoLedgerEntriesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1302,6 +1434,9 @@ export type BranchUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1323,6 +1458,9 @@ export type BranchCreateManyOrganizationInput = {
   code: string
   type: $Enums.BranchType
   status?: $Enums.BranchStatus
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: string | null
   city?: string | null
   district?: string | null
@@ -1340,6 +1478,9 @@ export type BranchUpdateWithoutOrganizationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1362,6 +1503,9 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1384,6 +1528,9 @@ export type BranchUncheckedUpdateManyWithoutOrganizationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
   status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  allowAdmissionConfirmation?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowPaymentRequest?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  allowBatchEditing?: Prisma.BoolFieldUpdateOperationsInput | boolean
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1469,6 +1616,9 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   code?: boolean
   type?: boolean
   status?: boolean
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: boolean
   city?: boolean
   district?: boolean
@@ -1494,6 +1644,9 @@ export type BranchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   code?: boolean
   type?: boolean
   status?: boolean
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: boolean
   city?: boolean
   district?: boolean
@@ -1513,6 +1666,9 @@ export type BranchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   code?: boolean
   type?: boolean
   status?: boolean
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: boolean
   city?: boolean
   district?: boolean
@@ -1532,6 +1688,9 @@ export type BranchSelectScalar = {
   code?: boolean
   type?: boolean
   status?: boolean
+  allowAdmissionConfirmation?: boolean
+  allowPaymentRequest?: boolean
+  allowBatchEditing?: boolean
   address?: boolean
   city?: boolean
   district?: boolean
@@ -1543,7 +1702,7 @@ export type BranchSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "code" | "type" | "status" | "address" | "city" | "district" | "state" | "postalCode" | "phone" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
+export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "name" | "code" | "type" | "status" | "allowAdmissionConfirmation" | "allowPaymentRequest" | "allowBatchEditing" | "address" | "city" | "district" | "state" | "postalCode" | "phone" | "email" | "createdAt" | "updatedAt", ExtArgs["result"]["branch"]>
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.Branch$membershipsArgs<ExtArgs>
@@ -1577,6 +1736,9 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     code: string
     type: $Enums.BranchType
     status: $Enums.BranchStatus
+    allowAdmissionConfirmation: boolean
+    allowPaymentRequest: boolean
+    allowBatchEditing: boolean
     address: string | null
     city: string | null
     district: string | null
@@ -2021,6 +2183,9 @@ export interface BranchFieldRefs {
   readonly code: Prisma.FieldRef<"Branch", 'String'>
   readonly type: Prisma.FieldRef<"Branch", 'BranchType'>
   readonly status: Prisma.FieldRef<"Branch", 'BranchStatus'>
+  readonly allowAdmissionConfirmation: Prisma.FieldRef<"Branch", 'Boolean'>
+  readonly allowPaymentRequest: Prisma.FieldRef<"Branch", 'Boolean'>
+  readonly allowBatchEditing: Prisma.FieldRef<"Branch", 'Boolean'>
   readonly address: Prisma.FieldRef<"Branch", 'String'>
   readonly city: Prisma.FieldRef<"Branch", 'String'>
   readonly district: Prisma.FieldRef<"Branch", 'String'>

@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
         "/admin", "/student", "/teacher", "/staff", "/branch",
         "/api/",
         "/auth/",
-        "/unauthorized", "/verify/",
+        "/identity-check", "/career/resume", "/unauthorized", "/verify/", "/application-status",
       ],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
