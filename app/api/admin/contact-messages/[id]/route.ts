@@ -1,23 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
-import { prisma } from "@/lib/prisma";
-import { checkApiPermission } from "@/lib/auth/api-permissions";
-
-const schema = z.object({ status: z.enum(["NEW", "READ", "RESOLVED"]) });
-export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  try {
-    const permission = await checkApiPermission(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
-    if (!permission.authorized) return NextResponse.json({ success: false, message: permission.message }, { status: permission.status });
-    const { id } = await params;
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) return NextResponse.json({ success: false, message: "Invalid message ID." }, { status: 400 });
-    const body: unknown = await request.json();
-    const parsed = schema.safeParse(body);
-    if (!parsed.success) return NextResponse.json({ success: false, message: "Invalid message status." }, { status: 400 });
-    const result = await prisma.contactMessage.updateMany({ where: { id }, data: { status: parsed.data.status } });
-    if (!result.count) return NextResponse.json({ success: false, message: "Message not found." }, { status: 404 });
-    return NextResponse.json({ success: true, message: "Message status updated." });
-  } catch (error) {
-    console.error("Contact message status update failed:", error);
-    return NextResponse.json({ success: false, message: "Unable to update message." }, { status: 500 });
-  }
-}
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {checkApiPermission} from "@/lib/auth/api-permissions";
+import {enquiryStatuses} from "@/lib/enquiry-categories";
+import {optionalDay,optionalId} from "@/lib/operations-validation";
+const schema=z.object({status:z.enum(enquiryStatuses),internalNotes:z.string().trim().max(10000).optional(),followUpAt:optionalDay.optional(),assignedToId:optionalId.optional(),activityNote:z.string().trim().max(1000).optional()});
+export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}){const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const {id}=await params;if(!z.string().uuid().safeParse(id).success)return NextResponse.json({message:"Invalid ID."},{status:400});const parsed=schema.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({message:"Invalid enquiry update."},{status:400});const {status,internalNotes,followUpAt,assignedToId,activityNote}=parsed.data;try{const found=await prisma.$transaction(async tx=>{if(assignedToId&&!await tx.user.findFirst({where:{id:assignedToId,status:"ACTIVE",branchMemberships:{some:{role:"STAFF",status:"ACTIVE",branch:{organizationId:p.organizationId,status:"ACTIVE"}}}}}))throw new Error("STAFF");const result=await tx.contactMessage.updateMany({where:{id,organizationId:p.organizationId},data:{status,...(internalNotes!==undefined?{internalNotes}:{}),...(followUpAt!==undefined?{followUpAt}:{}),...(assignedToId!==undefined?{assignedToId}:{})}});if(result.count){await tx.enquiryActivity.create({data:{enquiryId:id,actorId:p.user.id,status,note:activityNote||null}});await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"UPDATE_ENQUIRY",entity:"ContactMessage",entityId:id}});}return result.count;},{isolationLevel:"Serializable"});return NextResponse.json(found?{success:true}:{message:"Not found."},{status:found?200:404});}catch(e){return NextResponse.json({message:e instanceof Error&&e.message==="STAFF"?"Choose an active staff member in this organisation.":"Unable to update enquiry."},{status:409});}}

@@ -17,7 +17,7 @@ type Staff = {
     email: string;
     phone: string;
     branchId: string;
-    role: "TEACHER" | "BRANCH_ADMIN";
+    role: "TEACHER" | "BRANCH_ADMIN" | "STAFF";
     status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
 };
 
@@ -158,13 +158,14 @@ export function EditStaffForm({
                                         ...form,
                                         role: e.target.value as
                                             | "TEACHER"
-                                            | "BRANCH_ADMIN",
+                                            | "BRANCH_ADMIN" | "STAFF",
                                     })
                                 }
                                 className="w-full rounded-lg border px-3 py-2 text-sm"
                             >
                                 <option value="TEACHER">Teacher</option>
                                 <option value="BRANCH_ADMIN">Branch Admin</option>
+                                <option value="STAFF">Staff</option>
                             </select>
 
                             <select
@@ -195,7 +196,7 @@ export function EditStaffForm({
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
+                                    className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
                                 >
                                     {loading ? "Saving..." : "Update Staff"}
                                 </button>

@@ -7,7 +7,7 @@ const statusStyles: Record<string, string> = {
     PENDING: "bg-yellow-100 text-yellow-700",
     CONFIRMED: "bg-green-100 text-green-700",
     CANCELLED: "bg-red-100 text-red-700",
-    COMPLETED: "bg-blue-100 text-blue-700",
+    COMPLETED: "bg-emerald-100 text-emerald-700",
     DROPPED: "bg-gray-100 text-gray-700",
 };
 
@@ -58,7 +58,7 @@ export async function RecentAdmissions() {
 
                 <Link
                     href="/admin/admissions"
-                    className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+                    className="flex items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-700"
                 >
                     View All
                     <ArrowRight size={16} />

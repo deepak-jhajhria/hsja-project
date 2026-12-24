@@ -77,7 +77,7 @@ export default async function BatchesPage() {
                         All Batches
                     </h3>
 
-                    <span className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700">
+                    <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
                         {batches.length} Batches
                     </span>
                 </div>
@@ -143,7 +143,7 @@ export default async function BatchesPage() {
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+                                            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
                                                 {batch.status}
                                             </span>
                                         </td>

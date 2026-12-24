@@ -150,7 +150,7 @@ export default function ResetPasswordPage() {
                 <button
                     type="submit"
                     disabled={loading || !token || !!message}
-                    className="w-full rounded-md bg-black p-3 text-white disabled:opacity-50"
+                    className="w-full rounded-md bg-primary p-3 text-white disabled:opacity-50"
                 >
                     {loading ? "Updating Password..." : "Update Password"}
                 </button>
@@ -158,7 +158,7 @@ export default function ResetPasswordPage() {
                 <div className="text-center">
                     <Link
                         href="/auth/sign-in"
-                        className="text-sm text-blue-600 hover:underline"
+                        className="text-sm text-primary hover:underline"
                     >
                         Back to Sign In
                     </Link>

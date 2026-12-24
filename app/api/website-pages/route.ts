@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import { reservedSlugs } from "@/lib/reserved-slugs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
@@ -14,7 +15,7 @@ const pageSchema = z.object({
     .regex(
       /^[a-z0-9-]+$/,
       "Use lowercase letters, numbers and hyphens"
-    ),
+    ).refine(v=>!reservedSlugs.has(v),"Reserved route"),
   content: z
     .string()
     .trim()

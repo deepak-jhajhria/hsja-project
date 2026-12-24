@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {checkBranchAccess} from "@/lib/auth/branch-access";
+import {optionalDay,uuid,text} from "@/lib/operations-validation";
+import {enquiryStatuses} from "@/lib/enquiry-categories";
+export async function POST(req:Request){const p=await checkBranchAccess("STAFF");if(!p)return NextResponse.json({message:"Access denied."},{status:403});const result=z.object({id:uuid,status:z.enum(enquiryStatuses),followUpAt:optionalDay,note:text(1000).min(1)}).safeParse(await req.json().catch(()=>null));if(!result.success)return NextResponse.json({message:"Invalid follow-up."},{status:400});const d=result.data;try{await prisma.$transaction(async tx=>{const updated=await tx.contactMessage.updateMany({where:{id:d.id,organizationId:p.organizationId,assignedToId:p.user.id},data:{status:d.status,followUpAt:d.followUpAt}});if(!updated.count)throw new Error("DENIED");await tx.enquiryActivity.create({data:{enquiryId:d.id,actorId:p.user.id,status:d.status,note:d.note}});await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"STAFF_FOLLOW_UP",entity:"ContactMessage",entityId:d.id}});},{isolationLevel:"Serializable"});return NextResponse.json({success:true});}catch{return NextResponse.json({message:"Unable to save. Confirm this enquiry is still assigned to you."},{status:409});}}

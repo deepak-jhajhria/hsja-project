@@ -14,7 +14,7 @@ export default function WebsiteLayout({
       <Suspense
         fallback={
           <header
-            className="sticky top-0 z-50 min-h-19.5 border-b border-[#E4E8E5] bg-white"
+            className="sticky top-0 z-50 min-h-19.5 border-b border-border bg-white"
             aria-label="Loading navigation"
           />
         }

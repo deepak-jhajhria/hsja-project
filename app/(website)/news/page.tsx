@@ -1,3 +1,4 @@
+import { ManagedSections } from "@/components/website/managed-sections";
 
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -31,9 +32,9 @@ async function NewsList() {
     <main className="min-h-screen bg-gray-50 px-4 py-16 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 text-center">
-          <Newspaper className="mx-auto mb-4 h-14 w-14 text-blue-700" />
+          <Newspaper className="mx-auto mb-4 h-14 w-14 text-primary" />
 
-          <p className="font-semibold tracking-widest text-blue-600">
+          <p className="font-semibold tracking-widest text-primary">
             HSJA UPDATES
           </p>
 
@@ -73,8 +74,8 @@ async function NewsList() {
                     className="h-56 w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-56 items-center justify-center bg-[#E8F0EC]">
-                    <Newspaper className="h-16 w-16 text-blue-200" />
+                  <div className="flex h-56 items-center justify-center bg-secondary">
+                    <Newspaper className="h-16 w-16 text-primary/30" />
                   </div>
                 )}
 
@@ -102,7 +103,7 @@ async function NewsList() {
 
                   <Link
                     href={`/news/${item.slug}`}
-                    className="inline-flex items-center gap-2 font-semibold text-blue-600 hover:text-[#123D32]"
+                    className="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary"
                   >
                     Read More <ArrowRight size={17} />
                   </Link>
@@ -116,7 +117,7 @@ async function NewsList() {
   );
 }
 
-export default function NewsPage() {
+function NewsPageOriginal() {
   return (
     <Suspense
       fallback={
@@ -129,3 +130,5 @@ export default function NewsPage() {
     </Suspense>
   );
 }
+
+export default function NewsPage(){return <><NewsPageOriginal/><Suspense fallback={null}><ManagedSections page="news"/></Suspense></>}

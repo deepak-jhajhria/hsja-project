@@ -42,7 +42,7 @@ export default async function CoursesPage() {
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2 rounded-lg bg-blue-50 px-4 py-2 text-blue-700">
+                <div className="flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-2 text-emerald-700">
                     <BookOpen size={20} />
                     <span className="text-sm font-medium">
                         {courses.length} Courses

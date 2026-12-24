@@ -21,6 +21,7 @@ export async function POST() {
     }
 
     const authUserId = session.user.id;
+    const emailVerified = session.user.emailVerified === true;
     const email = session.user.email?.trim().toLowerCase();
 
     if (!email) {
@@ -33,8 +34,10 @@ export async function POST() {
       );
     }
 
-    // Never link an unverified authentication email to an HSJA account.
-    if (session.user.emailVerified !== true) {
+    // Existing HSJA identities are bound by immutable Neon Auth ID, not email.
+    // Email verification is required before a NEW identity can be linked by email.
+    const alreadyLinked = await prisma.user.findUnique({where:{authUserId},select:{id:true}});
+    if (!alreadyLinked && !emailVerified) {
       return NextResponse.json(
         {
           success: false,
@@ -58,6 +61,8 @@ export async function POST() {
           return linkedUser;
         }
 
+        // Re-check within the transaction: an existing link may have been removed.
+        if (!emailVerified) throw new Error("EMAIL_NOT_VERIFIED");
         // Find the pre-registered HSJA account by verified email.
         const existingUser = await tx.user.findFirst({
           where: {
@@ -119,7 +124,6 @@ export async function POST() {
         },
         branchMemberships: {
           where: {
-            role: "STUDENT",
             status: "ACTIVE",
             branch: {
               status: "ACTIVE",
@@ -127,12 +131,13 @@ export async function POST() {
           },
           select: {
             branchId: true,
+            role: true,
           },
         },
       },
     });
 
-    let role = "NONE";
+    const roles: string[] = [];
 
     if (profile?.status === "ACTIVE") {
       const isAdmin = profile.organizationRoles.some(
@@ -143,19 +148,21 @@ export async function POST() {
 
       const isStudent =
         !!profile.studentProfile &&
-        profile.branchMemberships.length > 0;
+        profile.branchMemberships.some(item => item.role === "STUDENT");
 
-      if (isAdmin) {
-        role = "ADMIN";
-      } else if (isStudent) {
-        role = "STUDENT";
+      if (isAdmin) roles.push("ADMIN");
+      for (const branchRole of ["BRANCH_ADMIN", "TEACHER", "STAFF"] as const) {
+        if (profile.branchMemberships.some(item => item.role === branchRole)) roles.push(branchRole);
       }
+      if (isStudent) roles.push("STUDENT");
     }
 
+    if (!roles.length) return NextResponse.json({success:false,message:"Your HSJA account is inactive or has no active portal assignment."},{status:403});
     return NextResponse.json({
       success: true,
       message: "HSJA profile synchronized",
-      role,
+      role: roles[0],
+      roles,
       user: {
         id: user.id,
         name: user.name,
@@ -164,6 +171,7 @@ export async function POST() {
     });
   } catch (error) {
     if (error instanceof Error) {
+      if (error.message === "EMAIL_NOT_VERIFIED") return NextResponse.json({success:false,code:"EMAIL_NOT_VERIFIED",message:"Verify your email before linking a new HSJA account."},{status:403});
       if (error.message === "HSJA_ACCOUNT_NOT_FOUND") {
         return NextResponse.json(
           {

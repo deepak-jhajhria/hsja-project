@@ -239,7 +239,7 @@ export function BatchForm({ courses, branches }: BatchFormProps) {
             <button
                 type="submit"
                 disabled={loading || courses.length === 0 || branches.length === 0}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
             >
                 {loading ? "Creating Batch..." : "Create Batch"}
             </button>

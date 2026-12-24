@@ -34,6 +34,7 @@ enum OrganizationRoleType {
 
 enum BranchRoleType {
   BRANCH_ADMIN
+  STAFF
   TEACHER
   STUDENT
 }
@@ -89,6 +90,9 @@ enum ContactMessageStatus {
   NEW
   READ
   RESOLVED
+  CONTACTED
+  IN_PROGRESS
+  CLOSED
 }
 
 // ==============================
@@ -108,10 +112,18 @@ model Organization {
   state      String?
   postalCode String?
   country    String  @default("India")
+  publicContactApproved Boolean @default(false)
 
   branches          Branch[]
   organizationRoles OrganizationRole[]
   studentProfiles   StudentProfile[]
+  workspaceRecords WorkspaceRecord[]
+  auditLogs AuditLog[]
+  notifications Notification[]
+  contactMessages ContactMessage[]
+  ngoProjects NgoProject[]
+  ngoParticipants NgoParticipant[]
+  ngoLedgerEntries NgoLedgerEntry[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -141,6 +153,8 @@ model Branch {
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
 
   memberships BranchMembership[]
+  workspaceRecords WorkspaceRecord[]
+  ngoLedgerEntries NgoLedgerEntry[]
   batches     Batch[]
 
   createdAt DateTime @default(now())
@@ -167,6 +181,15 @@ model User {
   organizationRoles     OrganizationRole[]
   branchMemberships     BranchMembership[]
   teachingBatches       BatchTeacher[]
+  issuedCredentials CompletionCredential[]
+  createdNgoLedgerEntries NgoLedgerEntry[]
+  reviewedSubmissions LearningSubmission[]
+  assignedEnquiries ContactMessage[] @relation("EnquiryAssignee")
+  enquiryActivities EnquiryActivity[]
+  workspaceRecords WorkspaceRecord[]
+  auditLogs AuditLog[]
+  notifications Notification[]
+  attendanceRecords AttendanceRecord[]
   profileUpdateRequests StudentProfileUpdateRequest[]
 
   receivedPayments Payment[]       @relation("PaymentRecordedBy")
@@ -294,6 +317,8 @@ model Batch {
   branch Branch @relation(fields: [branchId], references: [id], onDelete: Restrict)
 
   teachers BatchTeacher[]
+  workspaceRecords WorkspaceRecord[]
+  attendanceRecords AttendanceRecord[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -380,6 +405,9 @@ model Admission {
   updatedAt DateTime @updatedAt
 
   payments Payment[]
+  attendanceRecords AttendanceRecord[]
+  learningSubmissions LearningSubmission[]
+  completionCredential CompletionCredential?
 
   @@index([studentId])
   @@index([branchId])
@@ -506,8 +534,17 @@ model News {
 model ContactMessage {
   id        String               @id @default(uuid()) @db.Uuid
   name      String
-  email     String
+  email     String?
   phone     String?
+  organizationId String? @db.Uuid
+  organization Organization? @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  reference String? @unique
+  category String @default("GENERAL")
+  qualification String?
+  sourcePage String?
+  consentAt DateTime?
+  internalNotes String? @db.Text
+  followUpAt DateTime?
   subject   String
   message   String               @db.Text
   status    ContactMessageStatus @default(NEW)
@@ -515,7 +552,12 @@ model ContactMessage {
   updatedAt DateTime             @updatedAt
 
   @@index([status, createdAt])
+  @@index([organizationId, createdAt])
   @@index([createdAt])
+  assignedToId String? @db.Uuid
+  assignedTo User? @relation("EnquiryAssignee",fields:[assignedToId],references:[id],onDelete:SetNull)
+  activities EnquiryActivity[]
+  @@index([assignedToId])
 }
 
 model StudentProfileUpdateRequest {
@@ -621,4 +663,170 @@ model RateLimitBucket {
   expiresAt   DateTime
 
   @@index([expiresAt])
+}
+
+model WorkspaceRecord {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  kind String
+  title String
+  body String @db.Text
+  status String @default("DRAFT")
+  branchId String? @db.Uuid
+  batchId String? @db.Uuid
+  eventDate DateTime?
+  imageUrl String?
+  targetPage String?
+  createdById String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  branch Branch? @relation(fields:[branchId],references:[id],onDelete:Restrict)
+  batch Batch? @relation(fields:[batchId],references:[id],onDelete:Restrict)
+  createdBy User @relation(fields:[createdById],references:[id],onDelete:Restrict)
+  submissions LearningSubmission[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organizationId, kind, status])
+  @@index([branchId, batchId])
+}
+
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  actorId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  action String
+  entity String
+  entityId String
+  createdAt DateTime @default(now())
+  @@index([organizationId, createdAt])
+}
+
+model AttendanceRecord {
+ id String @id @default(uuid()) @db.Uuid
+ admissionId String @db.Uuid
+ batchId String @db.Uuid
+ day DateTime @db.Date
+ status String
+ recordedById String @db.Uuid
+ admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict,map:"AttendanceRecord_admission_fkey")
+ batch Batch @relation(fields:[batchId],references:[id],onDelete:Restrict,map:"AttendanceRecord_batch_fkey")
+ recordedBy User @relation(fields:[recordedById],references:[id],onDelete:Restrict,map:"AttendanceRecord_recorder_fkey")
+ updatedAt DateTime @updatedAt
+ @@unique([admissionId, day])
+ @@index([batchId, day])
+}
+
+model Notification {
+ id String @id @default(uuid()) @db.Uuid
+ organizationId String @db.Uuid
+ userId String @db.Uuid
+ title String
+ body String
+ readAt DateTime?
+ createdAt DateTime @default(now())
+ organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+ user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+ @@index([userId,createdAt])
+}
+
+
+// Private operational registers; never expose these through public CMS queries.
+model NgoProject {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  title String
+  objective String @db.Text
+  location String?
+  status String @default("PLANNED")
+  startDate DateTime? @db.Date
+  endDate DateTime? @db.Date
+  budget Decimal? @db.Decimal(14,2)
+  participants NgoParticipant[]
+  ledgerEntries NgoLedgerEntry[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organizationId,status])
+}
+model NgoParticipant {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  projectId String? @db.Uuid
+  project NgoProject? @relation(fields:[projectId],references:[id],onDelete:SetNull)
+  kind String
+  name String
+  contact String?
+  notes String? @db.Text
+  status String @default("ACTIVE")
+  consentAt DateTime?
+  ledgerEntries NgoLedgerEntry[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([organizationId,kind,status])
+}
+model NgoLedgerEntry {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  branchId String? @db.Uuid
+  branch Branch? @relation(fields:[branchId],references:[id],onDelete:Restrict)
+  projectId String? @db.Uuid
+  project NgoProject? @relation(fields:[projectId],references:[id],onDelete:Restrict)
+  participantId String? @db.Uuid
+  participant NgoParticipant? @relation(fields:[participantId],references:[id],onDelete:Restrict)
+  recordedById String @db.Uuid
+  recordedBy User @relation(fields:[recordedById],references:[id],onDelete:Restrict)
+  kind String
+  category String
+  amount Decimal @db.Decimal(14,2)
+  day DateTime @db.Date
+  reference String @unique
+  notes String? @db.Text
+  status String @default("POSTED")
+  voidReason String?
+  createdAt DateTime @default(now())
+  @@index([organizationId,day,status])
+}
+model LearningSubmission {
+  id String @id @default(uuid()) @db.Uuid
+  assignmentId String @db.Uuid
+  assignment WorkspaceRecord @relation(fields:[assignmentId],references:[id],onDelete:Restrict)
+  admissionId String @db.Uuid
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  answer String @db.Text
+  score Int?
+  feedback String? @db.Text
+  reviewedById String? @db.Uuid
+  reviewedBy User? @relation(fields:[reviewedById],references:[id],onDelete:SetNull)
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([assignmentId,admissionId])
+  @@index([admissionId])
+}
+model CompletionCredential {
+  id String @id @default(uuid()) @db.Uuid
+  admissionId String @unique @db.Uuid
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  issuedById String @db.Uuid
+  issuedBy User @relation(fields:[issuedById],references:[id],onDelete:Restrict)
+  verificationCode String @unique
+  courseName String
+  recipientName String
+  issuedAt DateTime @default(now())
+  revokedAt DateTime?
+  revokeReason String?
+}
+model EnquiryActivity {
+  id String @id @default(uuid()) @db.Uuid
+  enquiryId String @db.Uuid
+  enquiry ContactMessage @relation(fields:[enquiryId],references:[id],onDelete:Restrict)
+  actorId String @db.Uuid
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  status String
+  note String? @db.Text
+  createdAt DateTime @default(now())
+  @@index([enquiryId,createdAt])
 }

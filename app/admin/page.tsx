@@ -123,16 +123,16 @@ export default function AdminPage() {
                             <Link
                                 key={module.href}
                                 href={module.href}
-                                className="group rounded-xl border bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+                                className="group rounded-xl border bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm"
                             >
                                 <div className="flex items-center justify-between">
-                                    <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
+                                    <div className="rounded-lg bg-emerald-50 p-3 text-emerald-700">
                                         <Icon size={22} />
                                     </div>
 
                                     <ArrowRight
                                         size={18}
-                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
+                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-emerald-600"
                                     />
                                 </div>
 

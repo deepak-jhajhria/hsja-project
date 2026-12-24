@@ -71,7 +71,7 @@ export function DateReportFilter({
     return (
         <div className="rounded-xl border bg-white p-5">
             <div className="flex items-center gap-2">
-                <CalendarDays size={20} className="text-blue-600" />
+                <CalendarDays size={20} className="text-emerald-600" />
                 <h3 className="font-semibold text-gray-900">
                     Date-wise Reports
                 </h3>
@@ -90,7 +90,7 @@ export function DateReportFilter({
                         onClick={() => handlePreset(option.value)}
                         className={`rounded-lg border px-4 py-2 text-sm font-medium transition ${
                             filter === option.value
-                                ? "border-blue-600 bg-blue-600 text-white"
+                                ? "border-emerald-600 bg-emerald-600 text-white"
                                 : "border-gray-200 bg-white text-gray-700 hover:bg-gray-50"
                         }`}
                     >
@@ -129,7 +129,7 @@ export function DateReportFilter({
                     <button
                         type="button"
                         onClick={handleCustomApply}
-                        className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+                        className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
                     >
                         Apply Filter
                     </button>

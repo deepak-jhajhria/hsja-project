@@ -2,11 +2,9 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
 
-export function LogoutButton() {
-  const router = useRouter();
+export function LogoutButton({loginPath="/auth/sign-in"}:{loginPath?:string}) {
   const [loading, setLoading] = useState(false);
 
   async function handleLogout() {
@@ -20,8 +18,7 @@ export function LogoutButton() {
         return;
       }
 
-      router.replace("/auth/sign-in");
-      router.refresh();
+      window.location.replace(loginPath);
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
@@ -34,7 +31,7 @@ export function LogoutButton() {
       type="button"
       onClick={handleLogout}
       disabled={loading}
-      className="rounded-md bg-red-600 px-4 py-2 text-white disabled:opacity-50"
+      className="hsja-button border border-current disabled:opacity-50"
     >
       {loading ? "Logging out..." : "Logout"}
     </button>

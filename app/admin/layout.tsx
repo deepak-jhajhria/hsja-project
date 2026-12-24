@@ -1,4 +1,6 @@
 
+export const metadata = { robots: { index: false, follow: false } };
+
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
@@ -12,14 +14,14 @@ async function AdminContent({
 }) {
     await connection();
 
-    const { user } = await requireOrganizationRole([
+    const { user, roles } = await requireOrganizationRole([
         "SUPER_ADMIN",
         "CENTRAL_ADMIN",
     ]);
 
     return (
-        <div className="flex min-h-screen bg-gray-50">
-            <AdminSidebar />
+        <div className="min-h-screen bg-background lg:flex">
+            <AdminSidebar isSuper={roles.includes("SUPER_ADMIN")} />
 
             <div className="flex min-w-0 flex-1 flex-col">
                 <AdminHeader
@@ -27,7 +29,7 @@ async function AdminContent({
                     pageTitle="Admin Panel"
                 />
 
-                <main className="flex-1 p-6">
+                <main className="hsja-portal min-w-0 flex-1 overflow-x-auto p-3 sm:p-6">
                     {children}
                 </main>
             </div>

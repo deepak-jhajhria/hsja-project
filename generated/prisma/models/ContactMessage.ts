@@ -29,11 +29,20 @@ export type ContactMessageMinAggregateOutputType = {
   name: string | null
   email: string | null
   phone: string | null
+  organizationId: string | null
+  reference: string | null
+  category: string | null
+  qualification: string | null
+  sourcePage: string | null
+  consentAt: Date | null
+  internalNotes: string | null
+  followUpAt: Date | null
   subject: string | null
   message: string | null
   status: $Enums.ContactMessageStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  assignedToId: string | null
 }
 
 export type ContactMessageMaxAggregateOutputType = {
@@ -41,11 +50,20 @@ export type ContactMessageMaxAggregateOutputType = {
   name: string | null
   email: string | null
   phone: string | null
+  organizationId: string | null
+  reference: string | null
+  category: string | null
+  qualification: string | null
+  sourcePage: string | null
+  consentAt: Date | null
+  internalNotes: string | null
+  followUpAt: Date | null
   subject: string | null
   message: string | null
   status: $Enums.ContactMessageStatus | null
   createdAt: Date | null
   updatedAt: Date | null
+  assignedToId: string | null
 }
 
 export type ContactMessageCountAggregateOutputType = {
@@ -53,11 +71,20 @@ export type ContactMessageCountAggregateOutputType = {
   name: number
   email: number
   phone: number
+  organizationId: number
+  reference: number
+  category: number
+  qualification: number
+  sourcePage: number
+  consentAt: number
+  internalNotes: number
+  followUpAt: number
   subject: number
   message: number
   status: number
   createdAt: number
   updatedAt: number
+  assignedToId: number
   _all: number
 }
 
@@ -67,11 +94,20 @@ export type ContactMessageMinAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  organizationId?: true
+  reference?: true
+  category?: true
+  qualification?: true
+  sourcePage?: true
+  consentAt?: true
+  internalNotes?: true
+  followUpAt?: true
   subject?: true
   message?: true
   status?: true
   createdAt?: true
   updatedAt?: true
+  assignedToId?: true
 }
 
 export type ContactMessageMaxAggregateInputType = {
@@ -79,11 +115,20 @@ export type ContactMessageMaxAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  organizationId?: true
+  reference?: true
+  category?: true
+  qualification?: true
+  sourcePage?: true
+  consentAt?: true
+  internalNotes?: true
+  followUpAt?: true
   subject?: true
   message?: true
   status?: true
   createdAt?: true
   updatedAt?: true
+  assignedToId?: true
 }
 
 export type ContactMessageCountAggregateInputType = {
@@ -91,11 +136,20 @@ export type ContactMessageCountAggregateInputType = {
   name?: true
   email?: true
   phone?: true
+  organizationId?: true
+  reference?: true
+  category?: true
+  qualification?: true
+  sourcePage?: true
+  consentAt?: true
+  internalNotes?: true
+  followUpAt?: true
   subject?: true
   message?: true
   status?: true
   createdAt?: true
   updatedAt?: true
+  assignedToId?: true
   _all?: true
 }
 
@@ -174,13 +228,22 @@ export type ContactMessageGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type ContactMessageGroupByOutputType = {
   id: string
   name: string
-  email: string
+  email: string | null
   phone: string | null
+  organizationId: string | null
+  reference: string | null
+  category: string
+  qualification: string | null
+  sourcePage: string | null
+  consentAt: Date | null
+  internalNotes: string | null
+  followUpAt: Date | null
   subject: string
   message: string
   status: $Enums.ContactMessageStatus
   createdAt: Date
   updatedAt: Date
+  assignedToId: string | null
   _count: ContactMessageCountAggregateOutputType | null
   _min: ContactMessageMinAggregateOutputType | null
   _max: ContactMessageMaxAggregateOutputType | null
@@ -207,52 +270,97 @@ export type ContactMessageWhereInput = {
   NOT?: Prisma.ContactMessageWhereInput | Prisma.ContactMessageWhereInput[]
   id?: Prisma.UuidFilter<"ContactMessage"> | string
   name?: Prisma.StringFilter<"ContactMessage"> | string
-  email?: Prisma.StringFilter<"ContactMessage"> | string
+  email?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   phone?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  organizationId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+  reference?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  category?: Prisma.StringFilter<"ContactMessage"> | string
+  qualification?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  sourcePage?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  consentAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
+  internalNotes?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  followUpAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
   subject?: Prisma.StringFilter<"ContactMessage"> | string
   message?: Prisma.StringFilter<"ContactMessage"> | string
   status?: Prisma.EnumContactMessageStatusFilter<"ContactMessage"> | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
+  assignedToId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+  organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  activities?: Prisma.EnquiryActivityListRelationFilter
 }
 
 export type ContactMessageOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrder
+  qualification?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourcePage?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUpAt?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
+  organization?: Prisma.OrganizationOrderByWithRelationInput
+  assignedTo?: Prisma.UserOrderByWithRelationInput
+  activities?: Prisma.EnquiryActivityOrderByRelationAggregateInput
 }
 
 export type ContactMessageWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  reference?: string
   AND?: Prisma.ContactMessageWhereInput | Prisma.ContactMessageWhereInput[]
   OR?: Prisma.ContactMessageWhereInput[]
   NOT?: Prisma.ContactMessageWhereInput | Prisma.ContactMessageWhereInput[]
   name?: Prisma.StringFilter<"ContactMessage"> | string
-  email?: Prisma.StringFilter<"ContactMessage"> | string
+  email?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
   phone?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  organizationId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+  category?: Prisma.StringFilter<"ContactMessage"> | string
+  qualification?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  sourcePage?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  consentAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
+  internalNotes?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  followUpAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
   subject?: Prisma.StringFilter<"ContactMessage"> | string
   message?: Prisma.StringFilter<"ContactMessage"> | string
   status?: Prisma.EnumContactMessageStatusFilter<"ContactMessage"> | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
-}, "id">
+  assignedToId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+  organization?: Prisma.XOR<Prisma.OrganizationNullableScalarRelationFilter, Prisma.OrganizationWhereInput> | null
+  assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  activities?: Prisma.EnquiryActivityListRelationFilter
+}, "id" | "reference">
 
 export type ContactMessageOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
-  email?: Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  organizationId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reference?: Prisma.SortOrderInput | Prisma.SortOrder
+  category?: Prisma.SortOrder
+  qualification?: Prisma.SortOrderInput | Prisma.SortOrder
+  sourcePage?: Prisma.SortOrderInput | Prisma.SortOrder
+  consentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
+  followUpAt?: Prisma.SortOrderInput | Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignedToId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ContactMessageCountOrderByAggregateInput
   _max?: Prisma.ContactMessageMaxOrderByAggregateInput
   _min?: Prisma.ContactMessageMinOrderByAggregateInput
@@ -264,80 +372,145 @@ export type ContactMessageScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ContactMessageScalarWhereWithAggregatesInput | Prisma.ContactMessageScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"ContactMessage"> | string
   name?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
-  email?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  email?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  organizationId?: Prisma.UuidNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  reference?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  category?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
+  qualification?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  sourcePage?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  consentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ContactMessage"> | Date | string | null
+  internalNotes?: Prisma.StringNullableWithAggregatesFilter<"ContactMessage"> | string | null
+  followUpAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ContactMessage"> | Date | string | null
   subject?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
   message?: Prisma.StringWithAggregatesFilter<"ContactMessage"> | string
   status?: Prisma.EnumContactMessageStatusWithAggregatesFilter<"ContactMessage"> | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ContactMessage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ContactMessage"> | Date | string
+  assignedToId?: Prisma.UuidNullableWithAggregatesFilter<"ContactMessage"> | string | null
 }
 
 export type ContactMessageCreateInput = {
   id?: string
   name: string
-  email: string
+  email?: string | null
   phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
   subject: string
   message: string
   status?: $Enums.ContactMessageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutContactMessagesInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedEnquiriesInput
+  activities?: Prisma.EnquiryActivityCreateNestedManyWithoutEnquiryInput
 }
 
 export type ContactMessageUncheckedCreateInput = {
   id?: string
   name: string
-  email: string
+  email?: string | null
   phone?: string | null
+  organizationId?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
   subject: string
   message: string
   status?: $Enums.ContactMessageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignedToId?: string | null
+  activities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutEnquiryInput
 }
 
 export type ContactMessageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutContactMessagesNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedEnquiriesNestedInput
+  activities?: Prisma.EnquiryActivityUpdateManyWithoutEnquiryNestedInput
 }
 
 export type ContactMessageUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutEnquiryNestedInput
 }
 
 export type ContactMessageCreateManyInput = {
   id?: string
   name: string
-  email: string
+  email?: string | null
   phone?: string | null
+  organizationId?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
   subject: string
   message: string
   status?: $Enums.ContactMessageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignedToId?: string | null
 }
 
 export type ContactMessageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
@@ -348,13 +521,32 @@ export type ContactMessageUpdateManyMutationInput = {
 export type ContactMessageUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subject?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ContactMessageListRelationFilter = {
+  every?: Prisma.ContactMessageWhereInput
+  some?: Prisma.ContactMessageWhereInput
+  none?: Prisma.ContactMessageWhereInput
+}
+
+export type ContactMessageOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ContactMessageCountOrderByAggregateInput = {
@@ -362,11 +554,20 @@ export type ContactMessageCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
+  reference?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  qualification?: Prisma.SortOrder
+  sourcePage?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  internalNotes?: Prisma.SortOrder
+  followUpAt?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignedToId?: Prisma.SortOrder
 }
 
 export type ContactMessageMaxOrderByAggregateInput = {
@@ -374,11 +575,20 @@ export type ContactMessageMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
+  reference?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  qualification?: Prisma.SortOrder
+  sourcePage?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  internalNotes?: Prisma.SortOrder
+  followUpAt?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignedToId?: Prisma.SortOrder
 }
 
 export type ContactMessageMinOrderByAggregateInput = {
@@ -386,17 +596,582 @@ export type ContactMessageMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  organizationId?: Prisma.SortOrder
+  reference?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  qualification?: Prisma.SortOrder
+  sourcePage?: Prisma.SortOrder
+  consentAt?: Prisma.SortOrder
+  internalNotes?: Prisma.SortOrder
+  followUpAt?: Prisma.SortOrder
   subject?: Prisma.SortOrder
   message?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  assignedToId?: Prisma.SortOrder
+}
+
+export type ContactMessageScalarRelationFilter = {
+  is?: Prisma.ContactMessageWhereInput
+  isNot?: Prisma.ContactMessageWhereInput
+}
+
+export type ContactMessageCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput> | Prisma.ContactMessageCreateWithoutOrganizationInput[] | Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput | Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.ContactMessageCreateManyOrganizationInputEnvelope
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+}
+
+export type ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput> | Prisma.ContactMessageCreateWithoutOrganizationInput[] | Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput | Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput[]
+  createMany?: Prisma.ContactMessageCreateManyOrganizationInputEnvelope
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+}
+
+export type ContactMessageUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput> | Prisma.ContactMessageCreateWithoutOrganizationInput[] | Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput | Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.ContactMessageUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.ContactMessageUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.ContactMessageCreateManyOrganizationInputEnvelope
+  set?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  disconnect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  delete?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  update?: Prisma.ContactMessageUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.ContactMessageUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.ContactMessageUpdateManyWithWhereWithoutOrganizationInput | Prisma.ContactMessageUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
+}
+
+export type ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput> | Prisma.ContactMessageCreateWithoutOrganizationInput[] | Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput | Prisma.ContactMessageCreateOrConnectWithoutOrganizationInput[]
+  upsert?: Prisma.ContactMessageUpsertWithWhereUniqueWithoutOrganizationInput | Prisma.ContactMessageUpsertWithWhereUniqueWithoutOrganizationInput[]
+  createMany?: Prisma.ContactMessageCreateManyOrganizationInputEnvelope
+  set?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  disconnect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  delete?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  update?: Prisma.ContactMessageUpdateWithWhereUniqueWithoutOrganizationInput | Prisma.ContactMessageUpdateWithWhereUniqueWithoutOrganizationInput[]
+  updateMany?: Prisma.ContactMessageUpdateManyWithWhereWithoutOrganizationInput | Prisma.ContactMessageUpdateManyWithWhereWithoutOrganizationInput[]
+  deleteMany?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
+}
+
+export type ContactMessageCreateNestedManyWithoutAssignedToInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput> | Prisma.ContactMessageCreateWithoutAssignedToInput[] | Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput | Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput[]
+  createMany?: Prisma.ContactMessageCreateManyAssignedToInputEnvelope
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+}
+
+export type ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput> | Prisma.ContactMessageCreateWithoutAssignedToInput[] | Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput | Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput[]
+  createMany?: Prisma.ContactMessageCreateManyAssignedToInputEnvelope
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+}
+
+export type ContactMessageUpdateManyWithoutAssignedToNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput> | Prisma.ContactMessageCreateWithoutAssignedToInput[] | Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput | Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput[]
+  upsert?: Prisma.ContactMessageUpsertWithWhereUniqueWithoutAssignedToInput | Prisma.ContactMessageUpsertWithWhereUniqueWithoutAssignedToInput[]
+  createMany?: Prisma.ContactMessageCreateManyAssignedToInputEnvelope
+  set?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  disconnect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  delete?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  update?: Prisma.ContactMessageUpdateWithWhereUniqueWithoutAssignedToInput | Prisma.ContactMessageUpdateWithWhereUniqueWithoutAssignedToInput[]
+  updateMany?: Prisma.ContactMessageUpdateManyWithWhereWithoutAssignedToInput | Prisma.ContactMessageUpdateManyWithWhereWithoutAssignedToInput[]
+  deleteMany?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
+}
+
+export type ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput> | Prisma.ContactMessageCreateWithoutAssignedToInput[] | Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput[]
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput | Prisma.ContactMessageCreateOrConnectWithoutAssignedToInput[]
+  upsert?: Prisma.ContactMessageUpsertWithWhereUniqueWithoutAssignedToInput | Prisma.ContactMessageUpsertWithWhereUniqueWithoutAssignedToInput[]
+  createMany?: Prisma.ContactMessageCreateManyAssignedToInputEnvelope
+  set?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  disconnect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  delete?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  connect?: Prisma.ContactMessageWhereUniqueInput | Prisma.ContactMessageWhereUniqueInput[]
+  update?: Prisma.ContactMessageUpdateWithWhereUniqueWithoutAssignedToInput | Prisma.ContactMessageUpdateWithWhereUniqueWithoutAssignedToInput[]
+  updateMany?: Prisma.ContactMessageUpdateManyWithWhereWithoutAssignedToInput | Prisma.ContactMessageUpdateManyWithWhereWithoutAssignedToInput[]
+  deleteMany?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
 }
 
 export type EnumContactMessageStatusFieldUpdateOperationsInput = {
   set?: $Enums.ContactMessageStatus
 }
 
+export type ContactMessageCreateNestedOneWithoutActivitiesInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutActivitiesInput, Prisma.ContactMessageUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutActivitiesInput
+  connect?: Prisma.ContactMessageWhereUniqueInput
+}
+
+export type ContactMessageUpdateOneRequiredWithoutActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.ContactMessageCreateWithoutActivitiesInput, Prisma.ContactMessageUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.ContactMessageCreateOrConnectWithoutActivitiesInput
+  upsert?: Prisma.ContactMessageUpsertWithoutActivitiesInput
+  connect?: Prisma.ContactMessageWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ContactMessageUpdateToOneWithWhereWithoutActivitiesInput, Prisma.ContactMessageUpdateWithoutActivitiesInput>, Prisma.ContactMessageUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type ContactMessageCreateWithoutOrganizationInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedEnquiriesInput
+  activities?: Prisma.EnquiryActivityCreateNestedManyWithoutEnquiryInput
+}
+
+export type ContactMessageUncheckedCreateWithoutOrganizationInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedToId?: string | null
+  activities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutEnquiryInput
+}
+
+export type ContactMessageCreateOrConnectWithoutOrganizationInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput>
+}
+
+export type ContactMessageCreateManyOrganizationInputEnvelope = {
+  data: Prisma.ContactMessageCreateManyOrganizationInput | Prisma.ContactMessageCreateManyOrganizationInput[]
+  skipDuplicates?: boolean
+}
+
+export type ContactMessageUpsertWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  update: Prisma.XOR<Prisma.ContactMessageUpdateWithoutOrganizationInput, Prisma.ContactMessageUncheckedUpdateWithoutOrganizationInput>
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutOrganizationInput, Prisma.ContactMessageUncheckedCreateWithoutOrganizationInput>
+}
+
+export type ContactMessageUpdateWithWhereUniqueWithoutOrganizationInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  data: Prisma.XOR<Prisma.ContactMessageUpdateWithoutOrganizationInput, Prisma.ContactMessageUncheckedUpdateWithoutOrganizationInput>
+}
+
+export type ContactMessageUpdateManyWithWhereWithoutOrganizationInput = {
+  where: Prisma.ContactMessageScalarWhereInput
+  data: Prisma.XOR<Prisma.ContactMessageUpdateManyMutationInput, Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationInput>
+}
+
+export type ContactMessageScalarWhereInput = {
+  AND?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
+  OR?: Prisma.ContactMessageScalarWhereInput[]
+  NOT?: Prisma.ContactMessageScalarWhereInput | Prisma.ContactMessageScalarWhereInput[]
+  id?: Prisma.UuidFilter<"ContactMessage"> | string
+  name?: Prisma.StringFilter<"ContactMessage"> | string
+  email?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  phone?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  organizationId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+  reference?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  category?: Prisma.StringFilter<"ContactMessage"> | string
+  qualification?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  sourcePage?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  consentAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
+  internalNotes?: Prisma.StringNullableFilter<"ContactMessage"> | string | null
+  followUpAt?: Prisma.DateTimeNullableFilter<"ContactMessage"> | Date | string | null
+  subject?: Prisma.StringFilter<"ContactMessage"> | string
+  message?: Prisma.StringFilter<"ContactMessage"> | string
+  status?: Prisma.EnumContactMessageStatusFilter<"ContactMessage"> | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"ContactMessage"> | Date | string
+  assignedToId?: Prisma.UuidNullableFilter<"ContactMessage"> | string | null
+}
+
+export type ContactMessageCreateWithoutAssignedToInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutContactMessagesInput
+  activities?: Prisma.EnquiryActivityCreateNestedManyWithoutEnquiryInput
+}
+
+export type ContactMessageUncheckedCreateWithoutAssignedToInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  organizationId?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  activities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutEnquiryInput
+}
+
+export type ContactMessageCreateOrConnectWithoutAssignedToInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput>
+}
+
+export type ContactMessageCreateManyAssignedToInputEnvelope = {
+  data: Prisma.ContactMessageCreateManyAssignedToInput | Prisma.ContactMessageCreateManyAssignedToInput[]
+  skipDuplicates?: boolean
+}
+
+export type ContactMessageUpsertWithWhereUniqueWithoutAssignedToInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  update: Prisma.XOR<Prisma.ContactMessageUpdateWithoutAssignedToInput, Prisma.ContactMessageUncheckedUpdateWithoutAssignedToInput>
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutAssignedToInput, Prisma.ContactMessageUncheckedCreateWithoutAssignedToInput>
+}
+
+export type ContactMessageUpdateWithWhereUniqueWithoutAssignedToInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  data: Prisma.XOR<Prisma.ContactMessageUpdateWithoutAssignedToInput, Prisma.ContactMessageUncheckedUpdateWithoutAssignedToInput>
+}
+
+export type ContactMessageUpdateManyWithWhereWithoutAssignedToInput = {
+  where: Prisma.ContactMessageScalarWhereInput
+  data: Prisma.XOR<Prisma.ContactMessageUpdateManyMutationInput, Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToInput>
+}
+
+export type ContactMessageCreateWithoutActivitiesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization?: Prisma.OrganizationCreateNestedOneWithoutContactMessagesInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedEnquiriesInput
+}
+
+export type ContactMessageUncheckedCreateWithoutActivitiesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  organizationId?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedToId?: string | null
+}
+
+export type ContactMessageCreateOrConnectWithoutActivitiesInput = {
+  where: Prisma.ContactMessageWhereUniqueInput
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutActivitiesInput, Prisma.ContactMessageUncheckedCreateWithoutActivitiesInput>
+}
+
+export type ContactMessageUpsertWithoutActivitiesInput = {
+  update: Prisma.XOR<Prisma.ContactMessageUpdateWithoutActivitiesInput, Prisma.ContactMessageUncheckedUpdateWithoutActivitiesInput>
+  create: Prisma.XOR<Prisma.ContactMessageCreateWithoutActivitiesInput, Prisma.ContactMessageUncheckedCreateWithoutActivitiesInput>
+  where?: Prisma.ContactMessageWhereInput
+}
+
+export type ContactMessageUpdateToOneWithWhereWithoutActivitiesInput = {
+  where?: Prisma.ContactMessageWhereInput
+  data: Prisma.XOR<Prisma.ContactMessageUpdateWithoutActivitiesInput, Prisma.ContactMessageUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type ContactMessageUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutContactMessagesNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedEnquiriesNestedInput
+}
+
+export type ContactMessageUncheckedUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ContactMessageCreateManyOrganizationInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignedToId?: string | null
+}
+
+export type ContactMessageUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedEnquiriesNestedInput
+  activities?: Prisma.EnquiryActivityUpdateManyWithoutEnquiryNestedInput
+}
+
+export type ContactMessageUncheckedUpdateWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutEnquiryNestedInput
+}
+
+export type ContactMessageUncheckedUpdateManyWithoutOrganizationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ContactMessageCreateManyAssignedToInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  organizationId?: string | null
+  reference?: string | null
+  category?: string
+  qualification?: string | null
+  sourcePage?: string | null
+  consentAt?: Date | string | null
+  internalNotes?: string | null
+  followUpAt?: Date | string | null
+  subject: string
+  message: string
+  status?: $Enums.ContactMessageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ContactMessageUpdateWithoutAssignedToInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneWithoutContactMessagesNestedInput
+  activities?: Prisma.EnquiryActivityUpdateManyWithoutEnquiryNestedInput
+}
+
+export type ContactMessageUncheckedUpdateWithoutAssignedToInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutEnquiryNestedInput
+}
+
+export type ContactMessageUncheckedUpdateManyWithoutAssignedToInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sourcePage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  followUpAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  subject?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumContactMessageStatusFieldUpdateOperationsInput | $Enums.ContactMessageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type ContactMessageCountOutputType
+ */
+
+export type ContactMessageCountOutputType = {
+  activities: number
+}
+
+export type ContactMessageCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  activities?: boolean | ContactMessageCountOutputTypeCountActivitiesArgs
+}
+
+/**
+ * ContactMessageCountOutputType without action
+ */
+export type ContactMessageCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactMessageCountOutputType
+   */
+  select?: Prisma.ContactMessageCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ContactMessageCountOutputType without action
+ */
+export type ContactMessageCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EnquiryActivityWhereInput
+}
 
 
 export type ContactMessageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -404,11 +1179,24 @@ export type ContactMessageSelect<ExtArgs extends runtime.Types.Extensions.Intern
   name?: boolean
   email?: boolean
   phone?: boolean
+  organizationId?: boolean
+  reference?: boolean
+  category?: boolean
+  qualification?: boolean
+  sourcePage?: boolean
+  consentAt?: boolean
+  internalNotes?: boolean
+  followUpAt?: boolean
   subject?: boolean
   message?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  assignedToId?: boolean
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
+  activities?: boolean | Prisma.ContactMessage$activitiesArgs<ExtArgs>
+  _count?: boolean | Prisma.ContactMessageCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["contactMessage"]>
 
 export type ContactMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -416,11 +1204,22 @@ export type ContactMessageSelectCreateManyAndReturn<ExtArgs extends runtime.Type
   name?: boolean
   email?: boolean
   phone?: boolean
+  organizationId?: boolean
+  reference?: boolean
+  category?: boolean
+  qualification?: boolean
+  sourcePage?: boolean
+  consentAt?: boolean
+  internalNotes?: boolean
+  followUpAt?: boolean
   subject?: boolean
   message?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  assignedToId?: boolean
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
 }, ExtArgs["result"]["contactMessage"]>
 
 export type ContactMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -428,11 +1227,22 @@ export type ContactMessageSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   name?: boolean
   email?: boolean
   phone?: boolean
+  organizationId?: boolean
+  reference?: boolean
+  category?: boolean
+  qualification?: boolean
+  sourcePage?: boolean
+  consentAt?: boolean
+  internalNotes?: boolean
+  followUpAt?: boolean
   subject?: boolean
   message?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  assignedToId?: boolean
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
 }, ExtArgs["result"]["contactMessage"]>
 
 export type ContactMessageSelectScalar = {
@@ -440,28 +1250,64 @@ export type ContactMessageSelectScalar = {
   name?: boolean
   email?: boolean
   phone?: boolean
+  organizationId?: boolean
+  reference?: boolean
+  category?: boolean
+  qualification?: boolean
+  sourcePage?: boolean
+  consentAt?: boolean
+  internalNotes?: boolean
+  followUpAt?: boolean
   subject?: boolean
   message?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  assignedToId?: boolean
 }
 
-export type ContactMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "subject" | "message" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["contactMessage"]>
+export type ContactMessageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "organizationId" | "reference" | "category" | "qualification" | "sourcePage" | "consentAt" | "internalNotes" | "followUpAt" | "subject" | "message" | "status" | "createdAt" | "updatedAt" | "assignedToId", ExtArgs["result"]["contactMessage"]>
+export type ContactMessageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
+  activities?: boolean | Prisma.ContactMessage$activitiesArgs<ExtArgs>
+  _count?: boolean | Prisma.ContactMessageCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type ContactMessageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
+}
+export type ContactMessageIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  organization?: boolean | Prisma.ContactMessage$organizationArgs<ExtArgs>
+  assignedTo?: boolean | Prisma.ContactMessage$assignedToArgs<ExtArgs>
+}
 
 export type $ContactMessagePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ContactMessage"
-  objects: {}
+  objects: {
+    organization: Prisma.$OrganizationPayload<ExtArgs> | null
+    assignedTo: Prisma.$UserPayload<ExtArgs> | null
+    activities: Prisma.$EnquiryActivityPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
-    email: string
+    email: string | null
     phone: string | null
+    organizationId: string | null
+    reference: string | null
+    category: string
+    qualification: string | null
+    sourcePage: string | null
+    consentAt: Date | null
+    internalNotes: string | null
+    followUpAt: Date | null
     subject: string
     message: string
     status: $Enums.ContactMessageStatus
     createdAt: Date
     updatedAt: Date
+    assignedToId: string | null
   }, ExtArgs["result"]["contactMessage"]>
   composites: {}
 }
@@ -856,6 +1702,9 @@ readonly fields: ContactMessageFieldRefs;
  */
 export interface Prisma__ContactMessageClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  organization<T extends Prisma.ContactMessage$organizationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactMessage$organizationArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  assignedTo<T extends Prisma.ContactMessage$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactMessage$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  activities<T extends Prisma.ContactMessage$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ContactMessage$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -889,11 +1738,20 @@ export interface ContactMessageFieldRefs {
   readonly name: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly email: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly phone: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly organizationId: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly reference: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly category: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly qualification: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly sourcePage: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly consentAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
+  readonly internalNotes: Prisma.FieldRef<"ContactMessage", 'String'>
+  readonly followUpAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
   readonly subject: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly message: Prisma.FieldRef<"ContactMessage", 'String'>
   readonly status: Prisma.FieldRef<"ContactMessage", 'ContactMessageStatus'>
   readonly createdAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ContactMessage", 'DateTime'>
+  readonly assignedToId: Prisma.FieldRef<"ContactMessage", 'String'>
 }
     
 
@@ -910,6 +1768,10 @@ export type ContactMessageFindUniqueArgs<ExtArgs extends runtime.Types.Extension
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
   /**
    * Filter, which ContactMessage to fetch.
    */
@@ -929,6 +1791,10 @@ export type ContactMessageFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Ex
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  /**
    * Filter, which ContactMessage to fetch.
    */
   where: Prisma.ContactMessageWhereUniqueInput
@@ -946,6 +1812,10 @@ export type ContactMessageFindFirstArgs<ExtArgs extends runtime.Types.Extensions
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
   /**
    * Filter, which ContactMessage to fetch.
    */
@@ -995,6 +1865,10 @@ export type ContactMessageFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ext
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  /**
    * Filter, which ContactMessage to fetch.
    */
   where?: Prisma.ContactMessageWhereInput
@@ -1042,6 +1916,10 @@ export type ContactMessageFindManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
   /**
    * Filter, which ContactMessages to fetch.
    */
@@ -1091,6 +1969,10 @@ export type ContactMessageCreateArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  /**
    * The data needed to create a ContactMessage.
    */
   data: Prisma.XOR<Prisma.ContactMessageCreateInput, Prisma.ContactMessageUncheckedCreateInput>
@@ -1124,6 +2006,10 @@ export type ContactMessageCreateManyAndReturnArgs<ExtArgs extends runtime.Types.
    */
   data: Prisma.ContactMessageCreateManyInput | Prisma.ContactMessageCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1138,6 +2024,10 @@ export type ContactMessageUpdateArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
   /**
    * The data needed to update a ContactMessage.
    */
@@ -1190,6 +2080,10 @@ export type ContactMessageUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.
    * Limit how many ContactMessages to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1204,6 +2098,10 @@ export type ContactMessageUpsertArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
   /**
    * The filter to search for the ContactMessage to update in case it exists.
    */
@@ -1231,6 +2129,10 @@ export type ContactMessageDeleteArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  /**
    * Filter which ContactMessage to delete.
    */
   where: Prisma.ContactMessageWhereUniqueInput
@@ -1251,6 +2153,68 @@ export type ContactMessageDeleteManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
+ * ContactMessage.organization
+ */
+export type ContactMessage$organizationArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Organization
+   */
+  select?: Prisma.OrganizationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Organization
+   */
+  omit?: Prisma.OrganizationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrganizationInclude<ExtArgs> | null
+  where?: Prisma.OrganizationWhereInput
+}
+
+/**
+ * ContactMessage.assignedTo
+ */
+export type ContactMessage$assignedToArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * ContactMessage.activities
+ */
+export type ContactMessage$activitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EnquiryActivity
+   */
+  select?: Prisma.EnquiryActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EnquiryActivity
+   */
+  omit?: Prisma.EnquiryActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EnquiryActivityInclude<ExtArgs> | null
+  where?: Prisma.EnquiryActivityWhereInput
+  orderBy?: Prisma.EnquiryActivityOrderByWithRelationInput | Prisma.EnquiryActivityOrderByWithRelationInput[]
+  cursor?: Prisma.EnquiryActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EnquiryActivityScalarFieldEnum | Prisma.EnquiryActivityScalarFieldEnum[]
+}
+
+/**
  * ContactMessage without action
  */
 export type ContactMessageDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1262,4 +2226,8 @@ export type ContactMessageDefaultArgs<ExtArgs extends runtime.Types.Extensions.I
    * Omit specific fields from the ContactMessage
    */
   omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
 }

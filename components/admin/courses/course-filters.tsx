@@ -75,13 +75,13 @@ export function CourseFilters({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search course name or code..."
-          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue-500"
+          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-emerald-500"
         />
 
         <select
           value={categoryId}
           onChange={(e) => setCategoryId(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue-500"
+          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-emerald-500"
         >
           <option value="">All Categories</option>
 
@@ -95,7 +95,7 @@ export function CourseFilters({
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue-500"
+          className="rounded-lg border px-3 py-2 text-sm outline-none focus:border-emerald-500"
         >
           <option value="">All Statuses</option>
           <option value="DRAFT">Draft</option>

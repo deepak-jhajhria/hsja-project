@@ -56,7 +56,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-body { min-height: 100%; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+body { min-height: 100%; background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 ::selection { background: #D8A63B55; color: #123D32; }
@@ -78,3 +78,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
 :lang(hi), [lang="hi"] { font-family: var(--font-hindi), sans-serif; }
+
+.hsja-form label { display:block; font-size:.875rem; font-weight:600; }
+.hsja-form input:not([type=checkbox]), .hsja-form select, .hsja-form textarea {display:block;width:100%;min-width:0;border:1px solid var(--input);border-radius:8px;padding:.7rem;margin-top:.35rem;background:white;color:var(--foreground);font-weight:400;}
+.hsja-form textarea {resize:vertical;}
+.hsja-form button:disabled {opacity:.55;cursor:not-allowed;}
+.hsja-portal {min-width:0;overflow-wrap:anywhere;}
+.hsja-portal table {max-width:100%;}
+
+.hsja-card, .hsja-portal, .hsja-form { overflow-wrap: anywhere; }
+.hsja-button { max-width:100%; text-align:center; }
+@media print { body { background:white!important; color:black!important; } .print\:hidden {display:none!important;} }

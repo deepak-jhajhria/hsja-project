@@ -68,23 +68,23 @@ export async function generateMetadata({
 
   const title =
     course.metaTitle?.trim() ||
-    `${course.name} | HSJA Computer Training Centre`;
+    `${course.name} | HSJA Education & Training`;
 
   const description =
     course.metaDescription?.trim() ||
     course.description ||
-    `${course.name} course at HSJA Computer Training Centre. Learn practical computer skills with HSJA.`;
+    `${course.name} course at HSJA Education & Training. Learn practical computer skills with HSJA.`;
 
   const ogTitle =
     course.ogTitle?.trim() ||
     course.metaTitle?.trim() ||
-    `${course.name} | HSJA Computer Training Centre`;
+    `${course.name} | HSJA Education & Training`;
 
   const ogDescription =
     course.ogDescription?.trim() ||
     course.metaDescription?.trim() ||
     course.description ||
-    `${course.name} course at HSJA Computer Training Centre.`;
+    `${course.name} course at HSJA Education & Training.`;
 
   const ogImage = course.ogImageUrl?.trim();
 
@@ -96,7 +96,7 @@ export async function generateMetadata({
       type: "website",
       title: ogTitle,
       description: ogDescription,
-      siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
+      siteName: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
       ...(ogImage
         ? {
             images: [
@@ -153,7 +153,7 @@ async function CourseDetailsContent({ params }: Props) {
     description:
       course.metaDescription ||
       course.description ||
-      `${course.name} course at HSJA Computer Training Centre.`,
+      `${course.name} course at HSJA Education & Training.`,
     courseCode: course.code,
     courseCategory: course.category.name,
     ...(prerequisites.length > 0
@@ -168,7 +168,7 @@ async function CourseDetailsContent({ params }: Props) {
       : {}),
     provider: {
       "@type": "Organization",
-      name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
+      name: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
     },
     ...(process.env.NEXT_PUBLIC_SITE_URL
       ? {
@@ -186,19 +186,19 @@ async function CourseDetailsContent({ params }: Props) {
         }}
       />
 
-      <main className="min-h-screen bg-[#F7F8F5]">
+      <main className="min-h-screen bg-background">
         {/* Course Header */}
-        <section className="bg-slate-900 px-4 py-16 text-white">
-          <div className="mx-auto max-w-6xl">
+        <section className="bg-primary px-4 py-16 text-white">
+          <div className="hsja-container">
             <Link
               href="/courses"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-slate-300 hover:text-white"
+              className="mb-8 inline-flex items-center gap-2 text-sm text-white/80 hover:text-white"
             >
               <ArrowLeft size={16} />
               Back to Courses
             </Link>
 
-            <div className="mb-4 inline-flex rounded-full bg-[#E8F0EC]0/20 px-4 py-2 text-sm text-blue-300">
+            <div className="mb-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm text-accent">
               {course.category.name}
             </div>
 
@@ -206,9 +206,9 @@ async function CourseDetailsContent({ params }: Props) {
               {course.name}
             </h1>
 
-            <p className="max-w-2xl text-slate-300">
+            <p className="max-w-2xl text-white/80">
               {course.description ||
-                "Learn essential computer skills with practical training at HSJA Computer Training Centre."}
+                "Learn essential computer skills with practical training at HSJA Education & Training."}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-6 text-sm">
@@ -230,26 +230,26 @@ async function CourseDetailsContent({ params }: Props) {
 
             <Link
               href="/admission"
-              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+              className="mt-8 inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-semibold text-primary hover:bg-accent/90"
             >
-              Apply for Admission
+              Enquire about admission
               <GraduationCap size={18} />
             </Link>
           </div>
         </section>
 
         {/* Course Details */}
-        <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-3">
+        <section className="hsja-container grid gap-8 px-4 py-12 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
             {/* Prerequisites */}
             {prerequisites.length > 0 && (
-              <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="hsja-card min-w-0 p-4 sm:p-6">
                 <div className="mb-5 flex items-center gap-3">
                   <ClipboardCheck
-                    className="text-blue-600"
+                    className="text-primary"
                     size={24}
                   />
-                  <h2 className="text-2xl font-bold text-[#263238]">
+                  <h2 className="text-xl font-bold text-primary sm:text-2xl">
                     Prerequisites
                   </h2>
                 </div>
@@ -267,7 +267,7 @@ async function CourseDetailsContent({ params }: Props) {
                     >
                       <CheckCircle2
                         size={18}
-                        className="mt-1 shrink-0 text-green-600"
+                        className="mt-1 shrink-0 text-primary"
                       />
                       <span>{item}</span>
                     </li>
@@ -278,10 +278,10 @@ async function CourseDetailsContent({ params }: Props) {
 
             {/* Learning Outcomes */}
             {learningOutcomes.length > 0 && (
-              <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="hsja-card min-w-0 p-4 sm:p-6">
                 <div className="mb-5 flex items-center gap-3">
-                  <Target className="text-blue-600" size={24} />
-                  <h2 className="text-2xl font-bold text-[#263238]">
+                  <Target className="text-primary" size={24} />
+                  <h2 className="text-xl font-bold text-primary sm:text-2xl">
                     What You Will Learn
                   </h2>
                 </div>
@@ -299,7 +299,7 @@ async function CourseDetailsContent({ params }: Props) {
                     >
                       <CheckCircle2
                         size={18}
-                        className="mt-1 shrink-0 text-green-600"
+                        className="mt-1 shrink-0 text-primary"
                       />
                       <span>{item}</span>
                     </li>
@@ -309,10 +309,10 @@ async function CourseDetailsContent({ params }: Props) {
             )}
 
             {/* Course Syllabus */}
-            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <div className="hsja-card min-w-0 p-4 sm:p-6">
               <div className="mb-5 flex items-center gap-3">
-                <BookOpen className="text-blue-600" size={24} />
-                <h2 className="text-2xl font-bold text-[#263238]">
+                <BookOpen className="text-primary" size={24} />
+                <h2 className="text-xl font-bold text-primary sm:text-2xl">
                   Course Syllabus
                 </h2>
               </div>
@@ -322,19 +322,19 @@ async function CourseDetailsContent({ params }: Props) {
                   {syllabusModules.map((module, index) => (
                     <div
                       key={index}
-                      className="rounded-xl border border-[#E4E8E5] p-5"
+                      className="rounded-xl border border-border p-3 sm:p-5"
                     >
-                      <div className="mb-3 flex items-center gap-2 font-semibold text-[#263238]">
+                      <div className="mb-3 flex items-center gap-2 font-semibold text-foreground">
                         <CheckCircle2
                           size={19}
-                          className="shrink-0 text-green-600"
+                          className="shrink-0 text-primary"
                         />
                         <span>
                           {module.split("\n")[0].replace(/^#+\s*/, "")}
                         </span>
                       </div>
 
-                      <div className="whitespace-pre-line pl-7 text-sm leading-7 text-[#65736D]">
+                      <div className="whitespace-pre-line break-words sm:pl-7 text-sm leading-7 text-[#65736D]">
                         {module
                           .split("\n")
                           .slice(1)
@@ -345,7 +345,7 @@ async function CourseDetailsContent({ params }: Props) {
                   ))}
                 </div>
               ) : (
-                <p className="text-slate-500">
+                <p className="text-muted-foreground">
                   Course syllabus will be available soon.
                 </p>
               )}
@@ -354,43 +354,43 @@ async function CourseDetailsContent({ params }: Props) {
 
           {/* Course Information */}
           <aside>
-            <div className="rounded-2xl border bg-white p-6 shadow-sm">
-              <h2 className="mb-5 text-xl font-bold text-[#263238]">
+            <div className="hsja-card min-w-0 p-4 sm:p-6">
+              <h2 className="mb-5 text-xl font-bold text-foreground">
                 Course Information
               </h2>
 
               <div className="space-y-4 text-sm">
                 <div>
-                  <p className="text-slate-500">Course Name</p>
-                  <p className="mt-1 font-semibold text-[#263238]">
+                  <p className="text-muted-foreground">Course Name</p>
+                  <p className="mt-1 font-semibold text-foreground">
                     {course.name}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-slate-500">Course Code</p>
-                  <p className="mt-1 font-semibold text-[#263238]">
+                  <p className="text-muted-foreground">Course Code</p>
+                  <p className="mt-1 font-semibold text-foreground">
                     {course.code}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-slate-500">Category</p>
-                  <p className="mt-1 font-semibold text-[#263238]">
+                  <p className="text-muted-foreground">Category</p>
+                  <p className="mt-1 font-semibold text-foreground">
                     {course.category.name}
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-slate-500">Duration</p>
-                  <p className="mt-1 font-semibold text-[#263238]">
+                  <p className="text-muted-foreground">Duration</p>
+                  <p className="mt-1 font-semibold text-foreground">
                     {course.durationMonths} Months
                   </p>
                 </div>
 
                 <div>
-                  <p className="text-slate-500">Course Fees</p>
-                  <p className="mt-1 text-2xl font-bold text-blue-700">
+                  <p className="text-muted-foreground">Course Fees</p>
+                  <p className="mt-1 text-2xl font-bold text-primary">
                     ₹{Number(course.fees).toLocaleString("en-IN")}
                   </p>
                 </div>
@@ -398,9 +398,9 @@ async function CourseDetailsContent({ params }: Props) {
 
               <Link
                 href="/admission"
-                className="mt-7 block w-full rounded-lg bg-blue-600 px-5 py-3 text-center font-semibold text-white hover:bg-blue-700"
+                className="mt-7 block w-full rounded-lg bg-accent px-5 py-3 text-center font-semibold text-primary hover:bg-accent/90"
               >
-                Apply Now
+                Admission enquiry
               </Link>
             </div>
           </aside>
@@ -412,12 +412,12 @@ async function CourseDetailsContent({ params }: Props) {
 
 function CourseDetailsLoading() {
   return (
-    <main className="min-h-screen bg-[#F7F8F5] px-4 py-16">
-      <div className="mx-auto max-w-6xl animate-pulse">
-        <div className="h-8 w-48 rounded bg-slate-200" />
-        <div className="mt-8 h-12 w-2/3 rounded bg-slate-200" />
-        <div className="mt-5 h-5 w-1/2 rounded bg-slate-200" />
-        <div className="mt-12 h-64 rounded-xl bg-slate-200" />
+    <main className="min-h-screen bg-background px-4 py-16">
+      <div className="hsja-container animate-pulse">
+        <div className="h-8 w-48 rounded bg-secondary" />
+        <div className="mt-8 h-12 w-2/3 rounded bg-secondary" />
+        <div className="mt-5 h-5 w-1/2 rounded bg-secondary" />
+        <div className="mt-12 h-64 rounded-xl bg-secondary" />
       </div>
     </main>
   );

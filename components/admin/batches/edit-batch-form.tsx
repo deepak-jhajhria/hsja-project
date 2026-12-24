@@ -100,7 +100,7 @@ export function EditBatchForm({ batch }: EditBatchFormProps) {
                     setError("");
                     setSuccess("");
                 }}
-                className="rounded-lg border border-blue-200 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-50"
+                className="rounded-lg border border-emerald-200 px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-50"
             >
                 {open ? "Close" : "Edit"}
             </button>
@@ -249,7 +249,7 @@ export function EditBatchForm({ batch }: EditBatchFormProps) {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                                    className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
                                 >
                                     {loading ? "Updating..." : "Update Batch"}
                                 </button>

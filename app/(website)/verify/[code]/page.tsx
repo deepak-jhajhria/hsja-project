@@ -1,0 +1,7 @@
+import {Suspense} from "react";
+import {connection} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {getPublicOrganizationId} from "@/lib/public-organization";
+export const metadata={title:"Completion record verification",robots:{index:false,follow:false}};
+async function Content({params}:{params:Promise<{code:string}>}){await connection();const {code}=await params;const org=await getPublicOrganizationId();const record=org&&/^[a-f0-9]{48}$/.test(code)?await prisma.completionCredential.findFirst({where:{verificationCode:code,admission:{branch:{organizationId:org}}},select:{courseName:true,issuedAt:true,revokedAt:true,admission:{select:{status:true}}}}):null;const valid=!!record&&!record.revokedAt&&record.admission.status==="COMPLETED";return <main className="hsja-container hsja-section"><article className="hsja-card max-w-2xl p-6"><h1 className="hsja-heading">Completion verification</h1><h2 className="mt-5 text-xl font-bold text-primary">{valid?"Valid HSJA completion record":"No valid completion record found"}</h2>{valid&&record&&<><p className="mt-3">Course: {record.courseName}</p><p>Issued: {record.issuedAt.toISOString().slice(0,10)}</p></>}<p className="mt-5 text-sm text-muted-foreground">The public verifier checks record validity without publishing student identities. It does not establish external accreditation.</p></article></main>}
+export default function Page({params}:{params:Promise<{code:string}>}){return <Suspense fallback={<p>Checking record…</p>}><Content params={params}/></Suspense>}

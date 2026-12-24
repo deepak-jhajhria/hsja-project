@@ -84,7 +84,7 @@ export function CourseForm({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
       >
         + Add New Course
       </button>
@@ -226,7 +226,7 @@ export function CourseForm({
             </div>
 
             {/* SEO Settings */}
-            <div className="space-y-4 rounded-xl border border-blue-200 bg-blue-50/50 p-5">
+            <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-5">
               <div>
                 <h4 className="font-semibold text-gray-900">
                   SEO Settings
@@ -255,7 +255,7 @@ export function CourseForm({
                 className="w-full rounded-lg border bg-white px-3 py-2"
               />
 
-              <div className="border-t border-blue-200 pt-4">
+              <div className="border-t border-emerald-200 pt-4">
                 <h4 className="mb-3 font-semibold text-gray-900">
                   Social Sharing (Open Graph)
                 </h4>
@@ -297,7 +297,7 @@ export function CourseForm({
               <button
                 type="submit"
                 disabled={loading || categories.length === 0}
-                className="rounded-lg bg-blue-600 px-5 py-2 text-white disabled:opacity-50"
+                className="rounded-lg bg-emerald-600 px-5 py-2 text-white disabled:opacity-50"
               >
                 {loading ? "Saving..." : "Save Course"}
               </button>

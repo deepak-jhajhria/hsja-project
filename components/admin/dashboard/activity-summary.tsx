@@ -79,7 +79,7 @@ export async function ActivitySummary() {
             value: upcomingBatches,
             href: "/admin/batches",
             icon: CalendarDays,
-            color: "text-blue-700 bg-blue-50",
+            color: "text-emerald-700 bg-emerald-50",
         },
         {
             title: "Completed Admissions",
@@ -109,7 +109,7 @@ export async function ActivitySummary() {
                         <Link
                             key={activity.title}
                             href={activity.href}
-                            className="flex items-center justify-between rounded-xl border bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
+                            className="flex items-center justify-between rounded-xl border bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm"
                         >
                             <div className="flex items-center gap-3">
                                 <div className={`rounded-lg p-3 ${activity.color}`}>

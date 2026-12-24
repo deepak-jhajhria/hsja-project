@@ -24,8 +24,8 @@ export default async function WebsitePagesPage() {
         <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                    <div className="rounded-lg bg-blue-100 p-3">
-                        <FileText className="h-6 w-6 text-blue-600" />
+                    <div className="rounded-lg bg-emerald-100 p-3">
+                        <FileText className="h-6 w-6 text-emerald-600" />
                     </div>
 
                     <div>

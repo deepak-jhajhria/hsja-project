@@ -1,0 +1,5 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {checkStudentPermission} from "@/lib/auth/student-permissions";
+export async function PATCH(req:Request){const p=await checkStudentPermission();if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});try{const parsed=z.object({id:z.string().uuid()}).safeParse(await req.json());if(!parsed.success)return NextResponse.json({message:"Invalid notification."},{status:400});const profile=await prisma.studentProfile.findUnique({where:{id:p.user.studentProfile.id},select:{organizationId:true}});if(!profile?.organizationId)return NextResponse.json({message:"Access denied."},{status:403});const result=await prisma.notification.updateMany({where:{id:parsed.data.id,userId:p.user.id,organizationId:profile.organizationId},data:{readAt:new Date()}});return NextResponse.json(result.count?{success:true}:{message:"Not found."},{status:result.count?200:404});}catch{return NextResponse.json({message:"Could not update notification."},{status:500});}}

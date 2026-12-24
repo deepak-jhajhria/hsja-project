@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from "next/server";
+import { reservedSlugs } from "@/lib/reserved-slugs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
@@ -11,7 +12,7 @@ const pageSchema = z.object({
     .trim()
     .min(2)
     .max(150)
-    .regex(/^[a-z0-9-]+$/),
+    .regex(/^[a-z0-9-]+$/).refine(v=>!reservedSlugs.has(v),"Reserved route"),
   content: z
     .string()
     .trim()

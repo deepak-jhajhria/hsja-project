@@ -1,3 +1,5 @@
+export const metadata = { robots: { index: false, follow: false } };
+
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
@@ -15,23 +17,23 @@ async function AuthenticatedStudentLayout({
 
   if (!result.authorized) {
     if (result.status === 401) {
-      redirect("/auth/sign-in");
+      redirect("/auth/student");
     }
 
     redirect("/unauthorized");
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 md:flex">
+    <div className="min-h-screen bg-background md:flex">
       <StudentSidebar />
-      <main className="min-w-0 flex-1">{children}</main>
+      <main className="hsja-portal min-w-0 flex-1 overflow-x-auto">{children}</main>
     </div>
   );
 }
 
 function StudentLayoutLoading() {
   return (
-    <div className="min-h-screen bg-gray-50 md:flex">
+    <div className="min-h-screen bg-background md:flex">
       <aside className="hidden w-64 shrink-0 border-r bg-white md:block" />
       <main className="min-w-0 flex-1 p-8">
         <div className="h-8 w-48 animate-pulse rounded bg-gray-200" />

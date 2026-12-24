@@ -151,7 +151,7 @@ export function AdmissionForm({
             <button
                 type="submit"
                 disabled={loading || students.length === 0 || batches.length === 0}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {loading ? "Processing..." : "Create Admission"}
             </button>

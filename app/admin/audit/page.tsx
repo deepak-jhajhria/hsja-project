@@ -1,0 +1,6 @@
+import {Suspense} from "react";
+import {connection} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {requireOrganizationRole} from "@/lib/auth/permissions";
+async function Content(){await connection();const {organizationId}=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);const logs=await prisma.auditLog.findMany({where:{organizationId},orderBy:{createdAt:"desc"},take:200});return <section className="space-y-4"><h1 className="text-2xl font-bold text-primary">Audit logs</h1><p>Latest 200 recorded actions. Older existing APIs are not all instrumented yet.</p><div className="hsja-card overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{["Time","Action","Entity","Record ID","Actor ID"].map(s=><th key={s} className="p-3">{s}</th>)}</tr></thead><tbody>{logs.map(l=><tr key={l.id} className="border-t"><td className="p-3">{l.createdAt.toISOString()}</td><td className="p-3">{l.action}</td><td className="p-3">{l.entity}</td><td className="p-3">{l.entityId}</td><td className="p-3">{l.actorId}</td></tr>)}</tbody></table>{!logs.length&&<p className="p-4">No logged actions yet.</p>}</div></section>}
+export default function Page(){return <Suspense fallback={<p>Loading audit log…</p>}><Content/></Suspense>}

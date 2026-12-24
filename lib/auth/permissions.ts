@@ -11,7 +11,7 @@ export async function requireOrganizationRole(
   const { data: session } = await auth.getSession();
 
   if (!session?.user) {
-    redirect("/auth/sign-in");
+    redirect("/auth/admin");
   }
 
   const user = await prisma.user.findUnique({

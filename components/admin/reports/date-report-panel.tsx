@@ -151,7 +151,7 @@ export function DateReportPanel() {
                             <button
                                 type="button"
                                 onClick={exportCSV}
-                                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
                             >
                                 <Download size={17} />
                                 Export CSV
@@ -186,11 +186,11 @@ export function DateReportPanel() {
                             </div>
 
                             <div className="rounded-lg border p-4">
-                                <TrendingUp className="text-blue-600" size={22} />
+                                <TrendingUp className="text-emerald-600" size={22} />
                                 <p className="mt-3 text-sm text-gray-500">
                                     Net Collection
                                 </p>
-                                <p className="mt-1 text-xl font-bold text-blue-700">
+                                <p className="mt-1 text-xl font-bold text-emerald-700">
                                     {formatAmount(report.netCollection)}
                                 </p>
                             </div>

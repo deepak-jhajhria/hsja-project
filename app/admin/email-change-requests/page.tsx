@@ -148,7 +148,7 @@ export default function EmailChangeRequestsPage() {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="mb-2 text-sm text-gray-500">
-            <Link href="/admin" className="hover:text-blue-600">
+            <Link href="/admin" className="hover:text-emerald-600">
               Admin Dashboard
             </Link>
             {" / "}Email Change Requests
@@ -245,11 +245,11 @@ export default function EmailChangeRequestsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg bg-blue-50 p-4">
-                  <p className="text-xs font-medium uppercase tracking-wide text-blue-600">
+                <div className="rounded-lg bg-emerald-50 p-4">
+                  <p className="text-xs font-medium uppercase tracking-wide text-emerald-600">
                     Requested New Email
                   </p>
-                  <p className="mt-2 break-all font-medium text-blue-900">
+                  <p className="mt-2 break-all font-medium text-emerald-900">
                     {request.newEmail}
                   </p>
                 </div>

@@ -117,7 +117,7 @@ export function EditCourseForm({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="rounded-md border border-blue-600 px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50"
+        className="rounded-md border border-emerald-600 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
       >
         Edit
       </button>
@@ -256,7 +256,7 @@ export function EditCourseForm({
             </div>
 
             {/* SEO Settings */}
-            <div className="space-y-4 rounded-xl border border-blue-200 bg-blue-50/50 p-5">
+            <div className="space-y-4 rounded-xl border border-emerald-200 bg-emerald-50/50 p-5">
               <div>
                 <h4 className="font-semibold text-gray-900">
                   SEO Settings
@@ -285,7 +285,7 @@ export function EditCourseForm({
                 placeholder="SEO Meta Description"
               />
 
-              <div className="border-t border-blue-200 pt-4">
+              <div className="border-t border-emerald-200 pt-4">
                 <h4 className="mb-3 font-semibold text-gray-900">
                   Social Sharing (Open Graph)
                 </h4>
@@ -332,7 +332,7 @@ export function EditCourseForm({
                     status: e.target.value as typeof form.status,
                   })
                 }
-                className="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:border-emerald-500"
               >
                 <option value="DRAFT">Draft</option>
                 <option value="ACTIVE">Active</option>
@@ -356,7 +356,7 @@ export function EditCourseForm({
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+                className="rounded-lg bg-emerald-600 px-4 py-2 text-white disabled:opacity-50"
               >
                 {loading ? "Updating..." : "Update Course"}
               </button>

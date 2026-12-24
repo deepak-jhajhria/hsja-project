@@ -151,3 +151,53 @@ export type AdminEmailChangeOtp = Prisma.AdminEmailChangeOtpModel
  * 
  */
 export type RateLimitBucket = Prisma.RateLimitBucketModel
+/**
+ * Model WorkspaceRecord
+ * 
+ */
+export type WorkspaceRecord = Prisma.WorkspaceRecordModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model AttendanceRecord
+ * 
+ */
+export type AttendanceRecord = Prisma.AttendanceRecordModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model NgoProject
+ * 
+ */
+export type NgoProject = Prisma.NgoProjectModel
+/**
+ * Model NgoParticipant
+ * 
+ */
+export type NgoParticipant = Prisma.NgoParticipantModel
+/**
+ * Model NgoLedgerEntry
+ * 
+ */
+export type NgoLedgerEntry = Prisma.NgoLedgerEntryModel
+/**
+ * Model LearningSubmission
+ * 
+ */
+export type LearningSubmission = Prisma.LearningSubmissionModel
+/**
+ * Model CompletionCredential
+ * 
+ */
+export type CompletionCredential = Prisma.CompletionCredentialModel
+/**
+ * Model EnquiryActivity
+ * 
+ */
+export type EnquiryActivity = Prisma.EnquiryActivityModel

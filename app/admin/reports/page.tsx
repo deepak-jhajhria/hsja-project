@@ -180,7 +180,7 @@ export default async function ReportsPage() {
                         <p className="text-sm text-gray-500">
                             Total Course Fees
                         </p>
-                        <IndianRupee className="text-blue-600" size={22} />
+                        <IndianRupee className="text-emerald-600" size={22} />
                     </div>
                     <h3 className="mt-3 text-2xl font-bold text-gray-900">
                         {formatAmount(totalFees)}
@@ -289,7 +289,7 @@ export default async function ReportsPage() {
 
             <div className="rounded-xl border bg-white">
                 <div className="flex items-center gap-2 border-b px-5 py-4">
-                    <Building2 size={20} className="text-blue-600" />
+                    <Building2 size={20} className="text-emerald-600" />
                     <h3 className="font-semibold text-gray-900">
                         Centre-wise Collection
                     </h3>

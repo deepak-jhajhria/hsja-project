@@ -10,6 +10,11 @@ const navigation = [
     { name: "My Courses", href: "/student/courses", active: true },
     { name: "My Fees", href: "/student/fees", active: true },
     { name: "My Profile", href: "/student/profile", active: true },
+    { name: "Notifications", href: "/student/notifications", active: true },
+    { name: "Attendance", href: "/student/attendance", active: true },
+    { name: "Learning & notices", href: "/student/resources", active: true },
+    { name: "Assignments & progress", href: "/student/assignments", active: true },
+    { name: "Student ID & certificates", href: "/student/credentials", active: true },
     { name: "Settings", href: "/student/settings", active: true },
 ];
 
@@ -26,7 +31,7 @@ export default function StudentSidebar() {
                 return;
             }
 
-            router.replace("/auth/sign-in");
+            router.replace("/auth/student");
             router.refresh();
         } catch {
             alert("Unable to logout. Please try again.");
@@ -34,23 +39,23 @@ export default function StudentSidebar() {
     }
 
     return (
-        <aside className="flex w-full flex-col border-r bg-white md:min-h-screen md:w-64">
+        <aside className="flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:min-h-screen md:w-60 print:hidden">
             <div className="border-b p-6">
                 <h2 className="text-xl font-bold">HSJA</h2>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-white/75">
                     Student Portal
                 </p>
             </div>
 
-            <nav className="flex-1 space-y-2 p-4">
+            <nav className="grid grid-cols-1 gap-1 min-[375px]:grid-cols-2 p-3 md:flex-1 md:grid-cols-1">
                 {navigation.map((item) => (
                     <div key={item.name}>
                         {item.active ? (
                             <Link
                                 href={item.href}
                                 className={`block rounded-lg px-4 py-3 text-sm font-medium ${pathname === item.href
-                                    ? "bg-black text-white"
-                                    : "text-gray-700 hover:bg-gray-100"
+                                    ? "bg-secondary text-primary"
+                                    : "text-white hover:bg-white/15"
                                     }`}
                             >
                                 {item.name}
@@ -68,7 +73,7 @@ export default function StudentSidebar() {
             <div className="border-t p-4">
                 <button
                     onClick={handleLogout}
-                    className="w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    className="w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-white hover:bg-white/15"
                 >
                     Logout
                 </button>

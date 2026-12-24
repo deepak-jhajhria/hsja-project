@@ -89,7 +89,7 @@ export function StudentForm() {
                     setMessage("");
                     setOpen(true);
                 }}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
             >
                 + Register Student
             </button>
@@ -236,7 +236,7 @@ export function StudentForm() {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
+                                    className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
                                 >
                                     {loading ? "Registering..." : "Register Student"}
                                 </button>

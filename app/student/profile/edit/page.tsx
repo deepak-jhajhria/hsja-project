@@ -378,7 +378,7 @@ export default function EditStudentProfilePage() {
                 name="gender"
                 value={form.gender}
                 onChange={handleChange}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
               >
                 <option value="">Select Gender</option>
                 <option value="Male">Male</option>
@@ -425,7 +425,7 @@ export default function EditStudentProfilePage() {
                 value={form.address}
                 onChange={handleChange}
                 rows={3}
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -461,7 +461,7 @@ export default function EditStudentProfilePage() {
           </div>
         </section>
 
-        <div className="rounded-lg bg-blue-50 p-4 text-sm text-blue-800">
+        <div className="rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800">
           Your existing profile will not change immediately. The updated
           information will be applied only after admin approval.
         </div>
@@ -469,7 +469,7 @@ export default function EditStudentProfilePage() {
         <button
           type="submit"
           disabled={submitting || !!success}
-          className="w-full rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-lg bg-emerald-600 px-5 py-3 font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting
             ? "Submitting..."
@@ -533,7 +533,7 @@ export default function EditStudentProfilePage() {
                 }}
                 disabled={otpSent || sendingOtp || verifyingOtp}
                 placeholder="Enter your new email address"
-                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 disabled:bg-gray-100"
+                className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500 disabled:bg-gray-100"
               />
             </div>
 
@@ -542,7 +542,7 @@ export default function EditStudentProfilePage() {
                 type="button"
                 onClick={handleSendOtp}
                 disabled={sendingOtp || !newEmail.trim()}
-                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {sendingOtp ? "Sending OTP..." : "Send Verification OTP"}
               </button>
@@ -564,7 +564,7 @@ export default function EditStudentProfilePage() {
                       )
                     }
                     placeholder="Enter OTP"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm tracking-widest outline-none focus:border-blue-500"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm tracking-widest outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -602,7 +602,7 @@ export default function EditStudentProfilePage() {
             )}
 
             {emailMessage && (
-              <div className="rounded-lg bg-blue-50 p-3 text-sm text-blue-800">
+              <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
                 {emailMessage}
               </div>
             )}
@@ -650,7 +650,7 @@ function Field({
         onChange={onChange}
         readOnly={readOnly}
         required={required}
-        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 read-only:bg-gray-100 read-only:text-gray-500"
+        className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-500 read-only:bg-gray-100 read-only:text-gray-500"
       />
     </div>
   );

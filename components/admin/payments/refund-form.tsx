@@ -128,7 +128,7 @@ export function RefundForm({
                             setAmount("");
                         }}
                         required
-                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
                     >
                         <option value="">Select a payment</option>
 
@@ -183,7 +183,7 @@ export function RefundForm({
                         onChange={(e) => setAmount(e.target.value)}
                         required
                         placeholder="Enter refund amount"
-                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
                     />
                 </div>
 
@@ -199,7 +199,7 @@ export function RefundForm({
                         maxLength={1000}
                         rows={3}
                         placeholder="Enter reason for refund..."
-                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+                        className="w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:border-emerald-500"
                     />
                 </div>
 

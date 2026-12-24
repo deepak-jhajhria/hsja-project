@@ -50,7 +50,7 @@ export default function SignUpPage() {
   if (success) {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
-        <div className="w-full max-w-md space-y-4 rounded-xl border p-6 text-center">
+        <div className="hsja-card w-full max-w-md space-y-4 p-6 text-center">
           <h1 className="text-2xl font-bold text-green-700">
             Account created
           </h1>
@@ -65,8 +65,8 @@ export default function SignUpPage() {
           </p>
 
           <Link
-            href="/auth/sign-in"
-            className="block w-full rounded-md bg-black p-3 text-white"
+            href="/auth/student"
+            className="block w-full rounded-md bg-primary p-3 text-white"
           >
             Go to Sign In
           </Link>
@@ -79,7 +79,7 @@ export default function SignUpPage() {
     <main className="flex min-h-screen items-center justify-center p-6">
       <form
         onSubmit={handleSignUp}
-        className="w-full max-w-md space-y-4 rounded-xl border p-6"
+        className="hsja-card w-full max-w-md space-y-4 p-6"
       >
         <h1 className="text-2xl font-bold">
           Create HSJA Account
@@ -127,7 +127,7 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-md bg-black p-3 text-white disabled:opacity-50"
+          className="w-full rounded-md bg-primary p-3 text-white disabled:opacity-50"
         >
           {loading ? "Creating account..." : "Create Account"}
         </button>
@@ -135,8 +135,8 @@ export default function SignUpPage() {
         <p className="text-center text-sm text-gray-600">
           Already have an account?{" "}
           <Link
-            href="/auth/sign-in"
-            className="text-blue-600 hover:underline"
+            href="/auth/student"
+            className="text-primary hover:underline"
           >
             Sign in
           </Link>

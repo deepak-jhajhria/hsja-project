@@ -112,11 +112,11 @@ export function MonthlyCollectionChart() {
                             </p>
                         </div>
 
-                        <div className="rounded-lg bg-blue-50 p-3">
+                        <div className="rounded-lg bg-emerald-50 p-3">
                             <p className="text-xs text-gray-500">
                                 Net Collection
                             </p>
-                            <p className="mt-1 font-bold text-blue-700">
+                            <p className="mt-1 font-bold text-emerald-700">
                                 {formatAmount(report.totals.netCollection)}
                             </p>
                         </div>

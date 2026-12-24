@@ -1,2 +1,6 @@
+import { ManagedSections } from "@/components/website/managed-sections";
+import { Suspense } from "react";
 import { InfoPage } from "@/components/website/info-page";
-export default function EducationPage() { return <InfoPage type="education"/>; }
+function EducationPageOriginal() { return <InfoPage type="education"/>; }
+
+export default function EducationPage(){return <><EducationPageOriginal/><Suspense fallback={null}><ManagedSections page="education"/></Suspense></>}

@@ -146,7 +146,7 @@ export function CentreWiseReport() {
                     type="button"
                     onClick={exportCSV}
                     disabled={!report || loading}
-                    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Download className="h-4 w-4" />
                     Export CSV
@@ -205,7 +205,7 @@ export function CentreWiseReport() {
                                 <p className="text-sm text-gray-500">
                                     Net Collection
                                 </p>
-                                <Wallet className="h-5 w-5 text-blue-600" />
+                                <Wallet className="h-5 w-5 text-emerald-600" />
                             </div>
                             <p className="mt-3 text-2xl font-bold text-gray-900">
                                 {formatCurrency(report.totals.netCollection)}

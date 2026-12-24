@@ -36,6 +36,7 @@ export type OrganizationMinAggregateOutputType = {
   state: string | null
   postalCode: string | null
   country: string | null
+  publicContactApproved: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +53,7 @@ export type OrganizationMaxAggregateOutputType = {
   state: string | null
   postalCode: string | null
   country: string | null
+  publicContactApproved: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +70,7 @@ export type OrganizationCountAggregateOutputType = {
   state: number
   postalCode: number
   country: number
+  publicContactApproved: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -86,6 +89,7 @@ export type OrganizationMinAggregateInputType = {
   state?: true
   postalCode?: true
   country?: true
+  publicContactApproved?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -102,6 +106,7 @@ export type OrganizationMaxAggregateInputType = {
   state?: true
   postalCode?: true
   country?: true
+  publicContactApproved?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +123,7 @@ export type OrganizationCountAggregateInputType = {
   state?: true
   postalCode?: true
   country?: true
+  publicContactApproved?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -207,6 +213,7 @@ export type OrganizationGroupByOutputType = {
   state: string | null
   postalCode: string | null
   country: string
+  publicContactApproved: boolean
   createdAt: Date
   updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
@@ -244,11 +251,19 @@ export type OrganizationWhereInput = {
   state?: Prisma.StringNullableFilter<"Organization"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   country?: Prisma.StringFilter<"Organization"> | string
+  publicContactApproved?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   branches?: Prisma.BranchListRelationFilter
   organizationRoles?: Prisma.OrganizationRoleListRelationFilter
   studentProfiles?: Prisma.StudentProfileListRelationFilter
+  workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  contactMessages?: Prisma.ContactMessageListRelationFilter
+  ngoProjects?: Prisma.NgoProjectListRelationFilter
+  ngoParticipants?: Prisma.NgoParticipantListRelationFilter
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -263,11 +278,19 @@ export type OrganizationOrderByWithRelationInput = {
   state?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
+  publicContactApproved?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   branches?: Prisma.BranchOrderByRelationAggregateInput
   organizationRoles?: Prisma.OrganizationRoleOrderByRelationAggregateInput
   studentProfiles?: Prisma.StudentProfileOrderByRelationAggregateInput
+  workspaceRecords?: Prisma.WorkspaceRecordOrderByRelationAggregateInput
+  auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  contactMessages?: Prisma.ContactMessageOrderByRelationAggregateInput
+  ngoProjects?: Prisma.NgoProjectOrderByRelationAggregateInput
+  ngoParticipants?: Prisma.NgoParticipantOrderByRelationAggregateInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -285,11 +308,19 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   state?: Prisma.StringNullableFilter<"Organization"> | string | null
   postalCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   country?: Prisma.StringFilter<"Organization"> | string
+  publicContactApproved?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   branches?: Prisma.BranchListRelationFilter
   organizationRoles?: Prisma.OrganizationRoleListRelationFilter
   studentProfiles?: Prisma.StudentProfileListRelationFilter
+  workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
+  auditLogs?: Prisma.AuditLogListRelationFilter
+  notifications?: Prisma.NotificationListRelationFilter
+  contactMessages?: Prisma.ContactMessageListRelationFilter
+  ngoProjects?: Prisma.NgoProjectListRelationFilter
+  ngoParticipants?: Prisma.NgoParticipantListRelationFilter
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
 }, "id" | "registrationNo">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -304,6 +335,7 @@ export type OrganizationOrderByWithAggregationInput = {
   state?: Prisma.SortOrderInput | Prisma.SortOrder
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
   country?: Prisma.SortOrder
+  publicContactApproved?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
@@ -326,6 +358,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   state?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   postalCode?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   country?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  publicContactApproved?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
@@ -342,11 +375,19 @@ export type OrganizationCreateInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -361,11 +402,19 @@ export type OrganizationUncheckedCreateInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -380,11 +429,19 @@ export type OrganizationUpdateInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -399,11 +456,19 @@ export type OrganizationUncheckedUpdateInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -418,6 +483,7 @@ export type OrganizationCreateManyInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -434,6 +500,7 @@ export type OrganizationUpdateManyMutationInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -450,6 +517,7 @@ export type OrganizationUncheckedUpdateManyInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -466,6 +534,7 @@ export type OrganizationCountOrderByAggregateInput = {
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  publicContactApproved?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -482,6 +551,7 @@ export type OrganizationMaxOrderByAggregateInput = {
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  publicContactApproved?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -498,6 +568,7 @@ export type OrganizationMinOrderByAggregateInput = {
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  publicContactApproved?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -518,6 +589,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -568,6 +643,106 @@ export type OrganizationUpdateOneWithoutStudentProfilesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutStudentProfilesInput, Prisma.OrganizationUpdateWithoutStudentProfilesInput>, Prisma.OrganizationUncheckedUpdateWithoutStudentProfilesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutContactMessagesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutContactMessagesInput, Prisma.OrganizationUncheckedCreateWithoutContactMessagesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutContactMessagesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneWithoutContactMessagesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutContactMessagesInput, Prisma.OrganizationUncheckedCreateWithoutContactMessagesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutContactMessagesInput
+  upsert?: Prisma.OrganizationUpsertWithoutContactMessagesInput
+  disconnect?: Prisma.OrganizationWhereInput | boolean
+  delete?: Prisma.OrganizationWhereInput | boolean
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutContactMessagesInput, Prisma.OrganizationUpdateWithoutContactMessagesInput>, Prisma.OrganizationUncheckedUpdateWithoutContactMessagesInput>
+}
+
+export type OrganizationCreateNestedOneWithoutWorkspaceRecordsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedCreateWithoutWorkspaceRecordsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWorkspaceRecordsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutWorkspaceRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedCreateWithoutWorkspaceRecordsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWorkspaceRecordsInput
+  upsert?: Prisma.OrganizationUpsertWithoutWorkspaceRecordsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutWorkspaceRecordsInput, Prisma.OrganizationUpdateWithoutWorkspaceRecordsInput>, Prisma.OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAuditLogsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAuditLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAuditLogsInput
+  upsert?: Prisma.OrganizationUpsertWithoutAuditLogsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.OrganizationUpdateWithoutAuditLogsInput>, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutNotificationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNotificationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNotificationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutNotificationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNotificationsInput, Prisma.OrganizationUpdateWithoutNotificationsInput>, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutNgoProjectsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedCreateWithoutNgoProjectsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoProjectsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutNgoProjectsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedCreateWithoutNgoProjectsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoProjectsInput
+  upsert?: Prisma.OrganizationUpsertWithoutNgoProjectsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNgoProjectsInput, Prisma.OrganizationUpdateWithoutNgoProjectsInput>, Prisma.OrganizationUncheckedUpdateWithoutNgoProjectsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutNgoParticipantsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutNgoParticipantsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoParticipantsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutNgoParticipantsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutNgoParticipantsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoParticipantsInput
+  upsert?: Prisma.OrganizationUpsertWithoutNgoParticipantsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNgoParticipantsInput, Prisma.OrganizationUpdateWithoutNgoParticipantsInput>, Prisma.OrganizationUncheckedUpdateWithoutNgoParticipantsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutNgoLedgerEntriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoLedgerEntriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutNgoLedgerEntriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutNgoLedgerEntriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNgoLedgerEntriesInput, Prisma.OrganizationUpdateWithoutNgoLedgerEntriesInput>, Prisma.OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput>
+}
+
 export type OrganizationCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -580,10 +755,18 @@ export type OrganizationCreateWithoutBranchesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBranchesInput = {
@@ -598,10 +781,18 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBranchesInput = {
@@ -632,10 +823,18 @@ export type OrganizationUpdateWithoutBranchesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBranchesInput = {
@@ -650,10 +849,18 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutOrganizationRolesInput = {
@@ -668,10 +875,18 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
@@ -686,10 +901,18 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
   studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutOrganizationRolesInput = {
@@ -720,10 +943,18 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
@@ -738,10 +969,18 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
   studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutStudentProfilesInput = {
@@ -756,10 +995,18 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
@@ -774,10 +1021,18 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   state?: string | null
   postalCode?: string | null
   country?: string
+  publicContactApproved?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutStudentProfilesInput = {
@@ -808,10 +1063,18 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
@@ -826,10 +1089,858 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutContactMessagesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutContactMessagesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutContactMessagesInput, Prisma.OrganizationUncheckedCreateWithoutContactMessagesInput>
+}
+
+export type OrganizationUpsertWithoutContactMessagesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutContactMessagesInput, Prisma.OrganizationUncheckedUpdateWithoutContactMessagesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutContactMessagesInput, Prisma.OrganizationUncheckedCreateWithoutContactMessagesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutContactMessagesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutContactMessagesInput, Prisma.OrganizationUncheckedUpdateWithoutContactMessagesInput>
+}
+
+export type OrganizationUpdateWithoutContactMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutWorkspaceRecordsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutWorkspaceRecordsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedCreateWithoutWorkspaceRecordsInput>
+}
+
+export type OrganizationUpsertWithoutWorkspaceRecordsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedCreateWithoutWorkspaceRecordsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutWorkspaceRecordsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWorkspaceRecordsInput, Prisma.OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput>
+}
+
+export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAuditLogsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+}
+
+export type OrganizationUpsertWithoutAuditLogsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuditLogsInput, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAuditLogsInput, Prisma.OrganizationUncheckedCreateWithoutAuditLogsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAuditLogsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAuditLogsInput, Prisma.OrganizationUncheckedUpdateWithoutAuditLogsInput>
+}
+
+export type OrganizationUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutNotificationsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutNotificationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+}
+
+export type OrganizationUpsertWithoutNotificationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutNotificationsInput, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNotificationsInput, Prisma.OrganizationUncheckedCreateWithoutNotificationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutNotificationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutNotificationsInput, Prisma.OrganizationUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type OrganizationUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutNgoProjectsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutNgoProjectsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedCreateWithoutNgoProjectsInput>
+}
+
+export type OrganizationUpsertWithoutNgoProjectsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedUpdateWithoutNgoProjectsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedCreateWithoutNgoProjectsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutNgoProjectsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoProjectsInput, Prisma.OrganizationUncheckedUpdateWithoutNgoProjectsInput>
+}
+
+export type OrganizationUpdateWithoutNgoProjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutNgoParticipantsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutNgoParticipantsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutNgoParticipantsInput>
+}
+
+export type OrganizationUpsertWithoutNgoParticipantsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedUpdateWithoutNgoParticipantsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedCreateWithoutNgoParticipantsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutNgoParticipantsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoParticipantsInput, Prisma.OrganizationUncheckedUpdateWithoutNgoParticipantsInput>
+}
+
+export type OrganizationUpdateWithoutNgoParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutNgoLedgerEntriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput>
+}
+
+export type OrganizationUpsertWithoutNgoLedgerEntriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutNgoLedgerEntriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutNgoLedgerEntriesInput, Prisma.OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput>
+}
+
+export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -841,12 +1952,26 @@ export type OrganizationCountOutputType = {
   branches: number
   organizationRoles: number
   studentProfiles: number
+  workspaceRecords: number
+  auditLogs: number
+  notifications: number
+  contactMessages: number
+  ngoProjects: number
+  ngoParticipants: number
+  ngoLedgerEntries: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | OrganizationCountOutputTypeCountBranchesArgs
   organizationRoles?: boolean | OrganizationCountOutputTypeCountOrganizationRolesArgs
   studentProfiles?: boolean | OrganizationCountOutputTypeCountStudentProfilesArgs
+  workspaceRecords?: boolean | OrganizationCountOutputTypeCountWorkspaceRecordsArgs
+  auditLogs?: boolean | OrganizationCountOutputTypeCountAuditLogsArgs
+  notifications?: boolean | OrganizationCountOutputTypeCountNotificationsArgs
+  contactMessages?: boolean | OrganizationCountOutputTypeCountContactMessagesArgs
+  ngoProjects?: boolean | OrganizationCountOutputTypeCountNgoProjectsArgs
+  ngoParticipants?: boolean | OrganizationCountOutputTypeCountNgoParticipantsArgs
+  ngoLedgerEntries?: boolean | OrganizationCountOutputTypeCountNgoLedgerEntriesArgs
 }
 
 /**
@@ -880,6 +2005,55 @@ export type OrganizationCountOutputTypeCountStudentProfilesArgs<ExtArgs extends 
   where?: Prisma.StudentProfileWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountWorkspaceRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkspaceRecordWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NotificationWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountContactMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ContactMessageWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountNgoProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoProjectWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountNgoParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoParticipantWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoLedgerEntryWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -893,11 +2067,19 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   state?: boolean
   postalCode?: boolean
   country?: boolean
+  publicContactApproved?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   branches?: boolean | Prisma.Organization$branchesArgs<ExtArgs>
   organizationRoles?: boolean | Prisma.Organization$organizationRolesArgs<ExtArgs>
   studentProfiles?: boolean | Prisma.Organization$studentProfilesArgs<ExtArgs>
+  workspaceRecords?: boolean | Prisma.Organization$workspaceRecordsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Organization$notificationsArgs<ExtArgs>
+  contactMessages?: boolean | Prisma.Organization$contactMessagesArgs<ExtArgs>
+  ngoProjects?: boolean | Prisma.Organization$ngoProjectsArgs<ExtArgs>
+  ngoParticipants?: boolean | Prisma.Organization$ngoParticipantsArgs<ExtArgs>
+  ngoLedgerEntries?: boolean | Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -913,6 +2095,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   state?: boolean
   postalCode?: boolean
   country?: boolean
+  publicContactApproved?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -929,6 +2112,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   state?: boolean
   postalCode?: boolean
   country?: boolean
+  publicContactApproved?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -945,15 +2129,23 @@ export type OrganizationSelectScalar = {
   state?: boolean
   postalCode?: boolean
   country?: boolean
+  publicContactApproved?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   branches?: boolean | Prisma.Organization$branchesArgs<ExtArgs>
   organizationRoles?: boolean | Prisma.Organization$organizationRolesArgs<ExtArgs>
   studentProfiles?: boolean | Prisma.Organization$studentProfilesArgs<ExtArgs>
+  workspaceRecords?: boolean | Prisma.Organization$workspaceRecordsArgs<ExtArgs>
+  auditLogs?: boolean | Prisma.Organization$auditLogsArgs<ExtArgs>
+  notifications?: boolean | Prisma.Organization$notificationsArgs<ExtArgs>
+  contactMessages?: boolean | Prisma.Organization$contactMessagesArgs<ExtArgs>
+  ngoProjects?: boolean | Prisma.Organization$ngoProjectsArgs<ExtArgs>
+  ngoParticipants?: boolean | Prisma.Organization$ngoParticipantsArgs<ExtArgs>
+  ngoLedgerEntries?: boolean | Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -965,6 +2157,13 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     branches: Prisma.$BranchPayload<ExtArgs>[]
     organizationRoles: Prisma.$OrganizationRolePayload<ExtArgs>[]
     studentProfiles: Prisma.$StudentProfilePayload<ExtArgs>[]
+    workspaceRecords: Prisma.$WorkspaceRecordPayload<ExtArgs>[]
+    auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    contactMessages: Prisma.$ContactMessagePayload<ExtArgs>[]
+    ngoProjects: Prisma.$NgoProjectPayload<ExtArgs>[]
+    ngoParticipants: Prisma.$NgoParticipantPayload<ExtArgs>[]
+    ngoLedgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -978,6 +2177,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     state: string | null
     postalCode: string | null
     country: string
+    publicContactApproved: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["organization"]>
@@ -1377,6 +2577,13 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   branches<T extends Prisma.Organization$branchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$branchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   organizationRoles<T extends Prisma.Organization$organizationRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$organizationRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentProfiles<T extends Prisma.Organization$studentProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$studentProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workspaceRecords<T extends Prisma.Organization$workspaceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$workspaceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogs<T extends Prisma.Organization$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications<T extends Prisma.Organization$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  contactMessages<T extends Prisma.Organization$contactMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$contactMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ngoProjects<T extends Prisma.Organization$ngoProjectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoProjectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ngoParticipants<T extends Prisma.Organization$ngoParticipantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoParticipantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoParticipantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ngoLedgerEntries<T extends Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1417,6 +2624,7 @@ export interface OrganizationFieldRefs {
   readonly state: Prisma.FieldRef<"Organization", 'String'>
   readonly postalCode: Prisma.FieldRef<"Organization", 'String'>
   readonly country: Prisma.FieldRef<"Organization", 'String'>
+  readonly publicContactApproved: Prisma.FieldRef<"Organization", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
@@ -1881,6 +3089,174 @@ export type Organization$studentProfilesArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.StudentProfileScalarFieldEnum | Prisma.StudentProfileScalarFieldEnum[]
+}
+
+/**
+ * Organization.workspaceRecords
+ */
+export type Organization$workspaceRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkspaceRecord
+   */
+  select?: Prisma.WorkspaceRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkspaceRecord
+   */
+  omit?: Prisma.WorkspaceRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkspaceRecordInclude<ExtArgs> | null
+  where?: Prisma.WorkspaceRecordWhereInput
+  orderBy?: Prisma.WorkspaceRecordOrderByWithRelationInput | Prisma.WorkspaceRecordOrderByWithRelationInput[]
+  cursor?: Prisma.WorkspaceRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkspaceRecordScalarFieldEnum | Prisma.WorkspaceRecordScalarFieldEnum[]
+}
+
+/**
+ * Organization.auditLogs
+ */
+export type Organization$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * Organization.notifications
+ */
+export type Organization$notificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Notification
+   */
+  select?: Prisma.NotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Notification
+   */
+  omit?: Prisma.NotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NotificationInclude<ExtArgs> | null
+  where?: Prisma.NotificationWhereInput
+  orderBy?: Prisma.NotificationOrderByWithRelationInput | Prisma.NotificationOrderByWithRelationInput[]
+  cursor?: Prisma.NotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * Organization.contactMessages
+ */
+export type Organization$contactMessagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ContactMessage
+   */
+  select?: Prisma.ContactMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ContactMessage
+   */
+  omit?: Prisma.ContactMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ContactMessageInclude<ExtArgs> | null
+  where?: Prisma.ContactMessageWhereInput
+  orderBy?: Prisma.ContactMessageOrderByWithRelationInput | Prisma.ContactMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ContactMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ContactMessageScalarFieldEnum | Prisma.ContactMessageScalarFieldEnum[]
+}
+
+/**
+ * Organization.ngoProjects
+ */
+export type Organization$ngoProjectsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoProject
+   */
+  select?: Prisma.NgoProjectSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoProject
+   */
+  omit?: Prisma.NgoProjectOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoProjectInclude<ExtArgs> | null
+  where?: Prisma.NgoProjectWhereInput
+  orderBy?: Prisma.NgoProjectOrderByWithRelationInput | Prisma.NgoProjectOrderByWithRelationInput[]
+  cursor?: Prisma.NgoProjectWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoProjectScalarFieldEnum | Prisma.NgoProjectScalarFieldEnum[]
+}
+
+/**
+ * Organization.ngoParticipants
+ */
+export type Organization$ngoParticipantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoParticipant
+   */
+  select?: Prisma.NgoParticipantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoParticipant
+   */
+  omit?: Prisma.NgoParticipantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoParticipantInclude<ExtArgs> | null
+  where?: Prisma.NgoParticipantWhereInput
+  orderBy?: Prisma.NgoParticipantOrderByWithRelationInput | Prisma.NgoParticipantOrderByWithRelationInput[]
+  cursor?: Prisma.NgoParticipantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoParticipantScalarFieldEnum | Prisma.NgoParticipantScalarFieldEnum[]
+}
+
+/**
+ * Organization.ngoLedgerEntries
+ */
+export type Organization$ngoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoLedgerEntry
+   */
+  select?: Prisma.NgoLedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoLedgerEntry
+   */
+  omit?: Prisma.NgoLedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoLedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.NgoLedgerEntryWhereInput
+  orderBy?: Prisma.NgoLedgerEntryOrderByWithRelationInput | Prisma.NgoLedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.NgoLedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoLedgerEntryScalarFieldEnum | Prisma.NgoLedgerEntryScalarFieldEnum[]
 }
 
 /**

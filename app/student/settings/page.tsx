@@ -73,7 +73,7 @@ export default function StudentSettingsPage() {
         try {
           await authClient.signOut();
         } finally {
-          router.replace("/auth/sign-in");
+          router.replace("/auth/student");
         }
       }, 1500);
     } catch {

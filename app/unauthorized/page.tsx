@@ -14,10 +14,11 @@ export default function UnauthorizedPage() {
 
                 <Link
                     href="/"
-                    className="mt-6 inline-block rounded-md bg-black px-5 py-2 text-white"
+                    className="mt-6 inline-block rounded-md bg-primary px-5 py-2 text-white"
                 >
                     Go to Homepage
                 </Link>
+                <Link href="/auth/sign-in" className="mt-4 block font-semibold text-primary underline">Choose the correct login portal</Link>
             </div>
         </main>
     );

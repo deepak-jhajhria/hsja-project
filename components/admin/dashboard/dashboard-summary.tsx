@@ -106,7 +106,7 @@ export function DashboardSummary() {
     }
 
     const colorClasses = {
-        blue: "bg-blue-50 text-blue-700",
+        blue: "bg-emerald-50 text-emerald-700",
         green: "bg-green-50 text-green-700",
         purple: "bg-purple-50 text-purple-700",
         orange: "bg-orange-50 text-orange-700",

@@ -96,7 +96,7 @@ export async function POST(request: Request) {
           .slice(0, 8)
           .toUpperCase()}`;
 
-        return tx.paymentRefund.create({
+        const created = await tx.paymentRefund.create({
           data: {
             paymentId: payment.id,
             recordedById: permission.user.id,
@@ -106,6 +106,8 @@ export async function POST(request: Request) {
             refundNumber,
           },
         });
+        await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:"CREATE_REFUND",entity:"PaymentRefund",entityId:created.id}});
+        return created;
       },
       {
         isolationLevel: "Serializable",

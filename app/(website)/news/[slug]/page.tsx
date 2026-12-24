@@ -77,7 +77,7 @@ async function NewsDetail({ params }: Props) {
             <article className="mx-auto max-w-4xl rounded-xl border bg-white p-6 shadow-sm md:p-10">
                 <Link
                     href="/news"
-                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
+                    className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to News
@@ -93,8 +93,8 @@ async function NewsDetail({ params }: Props) {
                         className="mb-8 max-h-[450px] w-full rounded-xl object-cover"
                     />
                 ) : (
-                    <div className="mb-8 flex h-64 items-center justify-center rounded-xl bg-[#E8F0EC]">
-                        <Newspaper className="h-20 w-20 text-blue-200" />
+                    <div className="mb-8 flex h-64 items-center justify-center rounded-xl bg-secondary">
+                        <Newspaper className="h-20 w-20 text-primary/30" />
                     </div>
                 )}
 
@@ -114,7 +114,7 @@ async function NewsDetail({ params }: Props) {
                 </h1>
 
                 {news.excerpt && (
-                    <p className="mb-8 border-l-4 border-blue-500 bg-[#E8F0EC] p-4 text-lg leading-7 text-gray-700">
+                    <p className="mb-8 border-l-4 border-accent bg-secondary p-4 text-lg leading-7 text-gray-700">
                         {news.excerpt}
                     </p>
                 )}
@@ -125,7 +125,7 @@ async function NewsDetail({ params }: Props) {
 
                 <div className="mt-10 border-t pt-6">
                     <p className="text-sm font-medium text-gray-700">
-                        HSJA HINDWAN SEVA JYOTI ASSOCIATION
+                        HSJA HINDWAN SEWA JYOTI ASSOCIATION
                     </p>
                     <p className="mt-1 text-xs text-gray-500">
                         Official News & Announcements

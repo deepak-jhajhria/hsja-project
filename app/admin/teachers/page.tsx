@@ -14,7 +14,7 @@ export default async function TeachersPage() {
                     some: {
                         branch: { organizationId },
                         role: {
-                            in: ["TEACHER", "BRANCH_ADMIN"],
+                            in: ["TEACHER", "BRANCH_ADMIN", "STAFF"],
                         },
                     },
                 },
@@ -24,7 +24,7 @@ export default async function TeachersPage() {
                     where: {
                         branch: { organizationId },
                         role: {
-                            in: ["TEACHER", "BRANCH_ADMIN"],
+                            in: ["TEACHER", "BRANCH_ADMIN", "STAFF"],
                         },
                     },
                     include: {
@@ -80,7 +80,7 @@ export default async function TeachersPage() {
                         All Teachers & Staff
                     </h3>
 
-                    <span className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700">
+                    <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
                         {staff.length} Staff
                     </span>
                 </div>
@@ -160,7 +160,7 @@ export default async function TeachersPage() {
                                                         branchId: membership.branchId,
                                                         role: membership.role as
                                                             | "TEACHER"
-                                                            | "BRANCH_ADMIN",
+                                                            | "BRANCH_ADMIN" | "STAFF",
                                                         status: membership.status,
                                                     }}
                                                     branches={branches}

@@ -60,9 +60,13 @@ export async function PATCH(
         select: {
           id: true,
           branchId: true,
+          batchId: true,
+          status: true,
+          batch: {select:{capacity:true,status:true,course:{select:{status:true}},branch:{select:{status:true}}}},
           student: {
             select: {
               userId: true,
+              user: {select:{status:true}},
             },
           },
         },
@@ -72,6 +76,11 @@ export async function PATCH(
         throw new Error("ADMISSION_NOT_FOUND");
       }
 
+      if (status === "CONFIRMED" && existingAdmission.status !== "CONFIRMED") {
+        const batch=existingAdmission.batch;
+        if(!["UPCOMING","RUNNING"].includes(batch.status)||batch.course.status!=="ACTIVE"||batch.branch.status!=="ACTIVE"||existingAdmission.student.user.status!=="ACTIVE")throw new Error("ADMISSION_INACTIVE");
+        if(batch.capacity!==null&&await tx.admission.count({where:{batchId:existingAdmission.batchId,id:{not:id},status:{in:["PENDING","CONFIRMED"]}}})>=batch.capacity)throw new Error("BATCH_FULL");
+      }
       if (status === "CONFIRMED") {
         const membership = await tx.branchMembership.findUnique({
           where: {
@@ -82,6 +91,7 @@ export async function PATCH(
           },
         });
 
+        if (membership?.status === "SUSPENDED") throw new Error("MEMBERSHIP_SUSPENDED");
         if (membership && membership.role !== "STUDENT") {
           throw new Error("MEMBERSHIP_ROLE_CONFLICT");
         }
@@ -125,12 +135,14 @@ export async function PATCH(
             userId: existingAdmission.student.userId,
             role: "STUDENT",
           },
-          update: {},
+          update: {status:"ACTIVE"},
         });
       }
 
+      await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:`ADMISSION_${status}`,entity:"Admission",entityId:id}});
+      if(existingAdmission.status!==status)await tx.notification.create({data:{organizationId:permission.organizationId,userId:existingAdmission.student.userId,title:"Admission status updated",body:`Your admission is now ${status}. Open My Courses for details.`}});
       return updatedAdmission;
-    });
+    }, {isolationLevel:"Serializable"});
 
     return NextResponse.json({
       message: "Admission updated successfully!",
@@ -138,6 +150,7 @@ export async function PATCH(
     });
   } catch (error) {
     if (error instanceof Error) {
+      if (["ADMISSION_INACTIVE","BATCH_FULL","MEMBERSHIP_SUSPENDED"].includes(error.message)) return NextResponse.json({error:"Cannot confirm: batch unavailable, full, or account suspended."},{status:409});
       if (error.message === "ADMISSION_NOT_FOUND") {
         return NextResponse.json(
           { error: "Admission not found." },

@@ -1,2 +1,6 @@
+import { ManagedSections } from "@/components/website/managed-sections";
+import { Suspense } from "react";
 import { InfoPage } from "@/components/website/info-page";
-export default function InitiativesPage() { return <InfoPage type="initiatives"/>; }
+function InitiativesPageOriginal() { return <InfoPage type="initiatives"/>; }
+
+export default function InitiativesPage(){return <><InitiativesPageOriginal/><Suspense fallback={null}><ManagedSections page="initiatives"/></Suspense></>}

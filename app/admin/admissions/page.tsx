@@ -126,7 +126,7 @@ export default async function AdmissionsPage() {
                         All Admissions
                     </h3>
 
-                    <span className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700">
+                    <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
                         {admissions.length} Admissions
                     </span>
                 </div>
@@ -207,7 +207,7 @@ export default async function AdmissionsPage() {
                                                             : admission.status === "CANCELLED"
                                                                 ? "bg-red-100 text-red-700"
                                                                 : admission.status === "COMPLETED"
-                                                                    ? "bg-blue-100 text-blue-700"
+                                                                    ? "bg-emerald-100 text-emerald-700"
                                                                     : "bg-gray-100 text-gray-700"
                                                     }`}
                                             >

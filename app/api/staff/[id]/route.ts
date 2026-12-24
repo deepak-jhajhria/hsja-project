@@ -8,7 +8,7 @@ const staffSchema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().max(20).optional(),
   branchId: z.string().uuid(),
-  role: z.enum(["TEACHER", "BRANCH_ADMIN"]),
+  role: z.enum(["TEACHER", "BRANCH_ADMIN", "STAFF"]),
   status: z.enum(["ACTIVE", "INACTIVE", "SUSPENDED"]),
 });
 
@@ -82,7 +82,7 @@ export async function PATCH(
       },
     });
 
-    if (!membership || !["TEACHER", "BRANCH_ADMIN"].includes(membership.role)) {
+    if (!membership || !["TEACHER", "BRANCH_ADMIN", "STAFF"].includes(membership.role)) {
       return NextResponse.json(
         { success: false, message: "Staff record not found." },
         { status: 404 }

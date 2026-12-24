@@ -1,0 +1,136 @@
+{
+  "notice": "Draft placeholders only. Replace lorem ipsum and 0000 with approved information before publication. Never use these values for real contacts, fees, registrations or credentials.",
+  "organisation": {
+    "name": "HINDWAN SEWA JYOTI ASSOCIATION",
+    "contact": "0000",
+    "approvedContent": "Lorem ipsum \u2014 draft, approval required"
+  },
+  "pageSections": [
+    {
+      "targetPage": "home",
+      "title": "Draft Home",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "about",
+      "title": "Draft About",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "mission",
+      "title": "Draft Mission",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "objectives",
+      "title": "Draft Objectives",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "our-work",
+      "title": "Draft Our-Work",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "initiatives",
+      "title": "Draft Initiatives",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "education",
+      "title": "Draft Education",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "computer-training",
+      "title": "Draft Computer-Training",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "courses",
+      "title": "Draft Courses",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "admission",
+      "title": "Draft Admission",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "career",
+      "title": "Draft Career",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "news",
+      "title": "Draft News",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "events",
+      "title": "Draft Events",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "gallery",
+      "title": "Draft Gallery",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "join",
+      "title": "Draft Join",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "volunteer",
+      "title": "Draft Volunteer",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "collaboration",
+      "title": "Draft Collaboration",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "faq",
+      "title": "Draft Faq",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "contact",
+      "title": "Draft Contact",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    },
+    {
+      "targetPage": "transparency",
+      "title": "Draft Transparency",
+      "body": "Lorem ipsum dolor sit amet. Approved organisational information to be supplied.",
+      "status": "DRAFT"
+    }
+  ],
+  "policySlugs": [
+    "privacy-policy",
+    "terms-and-conditions",
+    "disclaimer",
+    "refund-policy"
+  ]
+}

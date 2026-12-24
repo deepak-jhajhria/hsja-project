@@ -106,7 +106,7 @@ export function PaymentReceipt({ payment }: PaymentReceiptProps) {
             <div className="flex justify-end print:hidden">
                 <button
                     onClick={() => window.print()}
-                    className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+                    className="flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700"
                 >
                     <Printer size={18} />
                     Print Receipt
@@ -143,13 +143,13 @@ export function PaymentReceipt({ payment }: PaymentReceiptProps) {
             <div className="hsja-receipt mx-auto max-w-3xl border-2 border-gray-800 bg-white p-8 text-gray-900 shadow-sm">
                 <div className="border-b-2 border-gray-800 pb-5 text-center">
                     <div className="mb-3">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-blue-800 text-xl font-bold text-blue-800">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-emerald-800 text-xl font-bold text-emerald-800">
                             HSJA
                         </div>
                     </div>
 
                     <h1 className="text-xl font-bold uppercase">
-                        HSJA HINDWAN SEVA JYOTI ASSOCIATION
+                        HSJA HINDWAN SEWA JYOTI ASSOCIATION
                     </h1>
 
                     <p className="mt-2 text-xs">
@@ -187,7 +187,7 @@ export function PaymentReceipt({ payment }: PaymentReceiptProps) {
                 </div>
 
                 <div className="space-y-3 py-5 text-sm">
-                    <h3 className="font-bold uppercase text-blue-900">
+                    <h3 className="font-bold uppercase text-emerald-900">
                         Student Details
                     </h3>
 
@@ -226,7 +226,7 @@ export function PaymentReceipt({ payment }: PaymentReceiptProps) {
                 </div>
 
                 <div className="border-y border-gray-300 py-5">
-                    <h3 className="mb-3 font-bold uppercase text-blue-900">
+                    <h3 className="mb-3 font-bold uppercase text-emerald-900">
                         Payment Details
                     </h3>
 

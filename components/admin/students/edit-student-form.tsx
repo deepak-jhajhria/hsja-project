@@ -116,7 +116,7 @@ export function EditStudentForm({ student }: Props) {
                     setError("");
                     setIsOpen(true);
                 }}
-                className="rounded-md bg-blue-600 px-3 py-1.5 text-sm text-white hover:bg-blue-700"
+                className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm text-white hover:bg-emerald-700"
             >
                 Edit
             </button>
@@ -199,7 +199,7 @@ export function EditStudentForm({ student }: Props) {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="rounded-md bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:opacity-50"
+                                    className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700 disabled:opacity-50"
                                 >
                                     {loading ? "Updating..." : "Update Student"}
                                 </button>

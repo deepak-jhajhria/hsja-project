@@ -82,6 +82,7 @@ export async function POST(request: Request) {
     id: true,
     courseFee: true,
     status: true,
+    student: {select:{userId:true}},
     payments: {
       select: {
         amount: true,
@@ -128,7 +129,7 @@ export async function POST(request: Request) {
           throw new Error(`PAYMENT_EXCEEDS_BALANCE:${Math.max(0, balanceInPaise)}`);
         }
 
-        return tx.payment.create({
+        const created = await tx.payment.create({
           data: {
             admissionId: data.admissionId,
             recordedById: permission.user.id,
@@ -141,6 +142,9 @@ export async function POST(request: Request) {
             paidAt: data.status === "COMPLETED" ? new Date() : null,
           },
         });
+        await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:"CREATE_PAYMENT",entity:"Payment",entityId:created.id}});
+        if(data.status==="COMPLETED")await tx.notification.create({data:{organizationId:permission.organizationId,userId:admission.student.userId,title:"Payment recorded",body:"A payment has been recorded. View your fees for details."}});
+        return created;
       },
       { isolationLevel: "Serializable" }
     );

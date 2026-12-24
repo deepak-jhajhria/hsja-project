@@ -59,6 +59,8 @@ async function PublishedPage({ params }: PageProps) {
   });
 
   if (!page) {
+    const policies:Record<string,string>={"privacy-policy":"Privacy Policy","terms-and-conditions":"Terms & Conditions","disclaimer":"Disclaimer","refund-policy":"Refund Policy"};
+    if(policies[slug])return <section className="hsja-container hsja-section"><h1 className="hsja-heading">{policies[slug]}</h1><p className="mt-4">Approved policy content is not yet published. Please contact HSJA for clarification. The enquiry form collects the details you submit for responding to your enquiry; do not include sensitive documents or payment credentials.</p></section>;
     notFound();
   }
 

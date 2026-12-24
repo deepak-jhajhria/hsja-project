@@ -90,7 +90,7 @@ export function WebsitePageForm() {
                         setOpen(!open);
                         setMessage("");
                     }}
-                    className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                    className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
                 >
                     {open ? <X size={16} /> : <Plus size={16} />}
                     {open ? "Close" : "Add Page"}
@@ -98,7 +98,7 @@ export function WebsitePageForm() {
             </div>
 
             {message && (
-                <p className="mt-4 text-sm text-blue-600">{message}</p>
+                <p className="mt-4 text-sm text-emerald-600">{message}</p>
             )}
 
             {open && (
@@ -191,7 +191,7 @@ export function WebsitePageForm() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
+                        className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:opacity-50"
                     >
                         {loading ? "Saving..." : "Create Page"}
                     </button>

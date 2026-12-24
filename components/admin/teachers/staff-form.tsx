@@ -22,7 +22,7 @@ export function StaffForm({ branches }: { branches: Branch[] }) {
         email: "",
         phone: "",
         branchId: "",
-        role: "TEACHER" as "TEACHER" | "BRANCH_ADMIN",
+        role: "TEACHER" as "TEACHER" | "BRANCH_ADMIN" | "STAFF",
     });
 
     async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -71,7 +71,7 @@ export function StaffForm({ branches }: { branches: Branch[] }) {
                     setOpen(true);
                     setMessage("");
                 }}
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
             >
                 + Add Staff
             </button>
@@ -136,13 +136,14 @@ export function StaffForm({ branches }: { branches: Branch[] }) {
                                 onChange={(e) =>
                                     setForm({
                                         ...form,
-                                        role: e.target.value as "TEACHER" | "BRANCH_ADMIN",
+                                        role: e.target.value as "TEACHER" | "BRANCH_ADMIN" | "STAFF",
                                     })
                                 }
                                 className="w-full rounded-lg border px-3 py-2 text-sm"
                             >
                                 <option value="TEACHER">Teacher</option>
                                 <option value="BRANCH_ADMIN">Branch Admin</option>
+                                <option value="STAFF">Staff</option>
                             </select>
 
                             {message && (
@@ -153,7 +154,7 @@ export function StaffForm({ branches }: { branches: Branch[] }) {
                                 <button
                                     type="submit"
                                     disabled={loading || branches.length === 0}
-                                    className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
+                                    className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
                                 >
                                     {loading ? "Saving..." : "Add Staff"}
                                 </button>

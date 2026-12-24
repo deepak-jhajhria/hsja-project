@@ -201,7 +201,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
             <button
                 type="submit"
                 disabled={loading}
-                className="rounded-lg bg-blue-600 px-5 py-2 text-white hover:bg-blue-700 disabled:opacity-50"
+                className="rounded-lg bg-emerald-600 px-5 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
             >
                 {loading ? "Saving..." : "Save Changes"}
             </button>

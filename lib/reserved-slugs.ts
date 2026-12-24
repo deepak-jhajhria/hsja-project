@@ -1,0 +1,1 @@
+export const reservedSlugs=new Set(["admin","api","auth","student","teacher","staff","branch","unauthorized","about","mission","our-work","initiatives","education","computer-training","courses","admission","career","news","gallery","join","faq","transparency","contact","events","objectives","volunteer","collaboration","robots","sitemap","icon","manifest","verify"]);

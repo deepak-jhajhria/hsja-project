@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
           }
         }
 
-        return tx.admission.create({
+        const created = await tx.admission.create({
           data: {
             admissionNumber,
             studentId: student.id,
@@ -123,6 +123,8 @@ export async function POST(request: NextRequest) {
             branch: true,
           },
         });
+        await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:"CREATE_ADMISSION",entity:"Admission",entityId:created.id}});
+        return created;
       },
       { isolationLevel: "Serializable" }
     );

@@ -243,7 +243,7 @@ export default function ProfileUpdateRequestsPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border bg-white p-5">
           <div className="flex items-center gap-3">
-            <UserRoundCog className="text-blue-600" />
+            <UserRoundCog className="text-emerald-600" />
             <p className="text-sm text-gray-500">Total Requests</p>
           </div>
           <p className="mt-3 text-2xl font-bold">{requests.length}</p>
@@ -281,7 +281,7 @@ export default function ProfileUpdateRequestsPage() {
             onClick={() => setFilter(status)}
             className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
               filter === status
-                ? "bg-blue-700 text-white"
+                ? "bg-emerald-700 text-white"
                 : "border bg-white text-gray-600 hover:bg-gray-50"
             }`}
           >
@@ -370,7 +370,7 @@ export default function ProfileUpdateRequestsPage() {
                             <td className="px-5 py-3 font-medium text-gray-900">
                               {displayValue(newValue)}
                               {oldValue !== newValue && (
-                                <span className="ml-2 rounded bg-blue-50 px-2 py-0.5 text-xs text-blue-700">
+                                <span className="ml-2 rounded bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
                                   Changed
                                 </span>
                               )}

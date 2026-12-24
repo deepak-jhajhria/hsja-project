@@ -121,7 +121,7 @@ export default function StudentDashboardSummary() {
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-blue-50 px-3 py-1 text-sm text-blue-700">
+                  <span className="rounded-full bg-emerald-50 px-3 py-1 text-sm text-emerald-700">
                     {admission.status}
                   </span>
                 </div>

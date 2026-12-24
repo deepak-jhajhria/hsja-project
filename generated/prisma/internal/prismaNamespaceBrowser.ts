@@ -72,7 +72,17 @@ export const ModelName = {
   StudentEmailChangeRequest: 'StudentEmailChangeRequest',
   StudentEmailChangeOtp: 'StudentEmailChangeOtp',
   AdminEmailChangeOtp: 'AdminEmailChangeOtp',
-  RateLimitBucket: 'RateLimitBucket'
+  RateLimitBucket: 'RateLimitBucket',
+  WorkspaceRecord: 'WorkspaceRecord',
+  AuditLog: 'AuditLog',
+  AttendanceRecord: 'AttendanceRecord',
+  Notification: 'Notification',
+  NgoProject: 'NgoProject',
+  NgoParticipant: 'NgoParticipant',
+  NgoLedgerEntry: 'NgoLedgerEntry',
+  LearningSubmission: 'LearningSubmission',
+  CompletionCredential: 'CompletionCredential',
+  EnquiryActivity: 'EnquiryActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -103,6 +113,7 @@ export const OrganizationScalarFieldEnum = {
   state: 'state',
   postalCode: 'postalCode',
   country: 'country',
+  publicContactApproved: 'publicContactApproved',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -362,11 +373,20 @@ export const ContactMessageScalarFieldEnum = {
   name: 'name',
   email: 'email',
   phone: 'phone',
+  organizationId: 'organizationId',
+  reference: 'reference',
+  category: 'category',
+  qualification: 'qualification',
+  sourcePage: 'sourcePage',
+  consentAt: 'consentAt',
+  internalNotes: 'internalNotes',
+  followUpAt: 'followUpAt',
   subject: 'subject',
   message: 'message',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  assignedToId: 'assignedToId'
 } as const
 
 export type ContactMessageScalarFieldEnum = (typeof ContactMessageScalarFieldEnum)[keyof typeof ContactMessageScalarFieldEnum]
@@ -451,6 +471,163 @@ export const RateLimitBucketScalarFieldEnum = {
 } as const
 
 export type RateLimitBucketScalarFieldEnum = (typeof RateLimitBucketScalarFieldEnum)[keyof typeof RateLimitBucketScalarFieldEnum]
+
+
+export const WorkspaceRecordScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  title: 'title',
+  body: 'body',
+  status: 'status',
+  branchId: 'branchId',
+  batchId: 'batchId',
+  eventDate: 'eventDate',
+  imageUrl: 'imageUrl',
+  targetPage: 'targetPage',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkspaceRecordScalarFieldEnum = (typeof WorkspaceRecordScalarFieldEnum)[keyof typeof WorkspaceRecordScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  action: 'action',
+  entity: 'entity',
+  entityId: 'entityId',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
+export const AttendanceRecordScalarFieldEnum = {
+  id: 'id',
+  admissionId: 'admissionId',
+  batchId: 'batchId',
+  day: 'day',
+  status: 'status',
+  recordedById: 'recordedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AttendanceRecordScalarFieldEnum = (typeof AttendanceRecordScalarFieldEnum)[keyof typeof AttendanceRecordScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  title: 'title',
+  body: 'body',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const NgoProjectScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  title: 'title',
+  objective: 'objective',
+  location: 'location',
+  status: 'status',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  budget: 'budget',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NgoProjectScalarFieldEnum = (typeof NgoProjectScalarFieldEnum)[keyof typeof NgoProjectScalarFieldEnum]
+
+
+export const NgoParticipantScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  projectId: 'projectId',
+  kind: 'kind',
+  name: 'name',
+  contact: 'contact',
+  notes: 'notes',
+  status: 'status',
+  consentAt: 'consentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NgoParticipantScalarFieldEnum = (typeof NgoParticipantScalarFieldEnum)[keyof typeof NgoParticipantScalarFieldEnum]
+
+
+export const NgoLedgerEntryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  projectId: 'projectId',
+  participantId: 'participantId',
+  recordedById: 'recordedById',
+  kind: 'kind',
+  category: 'category',
+  amount: 'amount',
+  day: 'day',
+  reference: 'reference',
+  notes: 'notes',
+  status: 'status',
+  voidReason: 'voidReason',
+  createdAt: 'createdAt'
+} as const
+
+export type NgoLedgerEntryScalarFieldEnum = (typeof NgoLedgerEntryScalarFieldEnum)[keyof typeof NgoLedgerEntryScalarFieldEnum]
+
+
+export const LearningSubmissionScalarFieldEnum = {
+  id: 'id',
+  assignmentId: 'assignmentId',
+  admissionId: 'admissionId',
+  answer: 'answer',
+  score: 'score',
+  feedback: 'feedback',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LearningSubmissionScalarFieldEnum = (typeof LearningSubmissionScalarFieldEnum)[keyof typeof LearningSubmissionScalarFieldEnum]
+
+
+export const CompletionCredentialScalarFieldEnum = {
+  id: 'id',
+  admissionId: 'admissionId',
+  issuedById: 'issuedById',
+  verificationCode: 'verificationCode',
+  courseName: 'courseName',
+  recipientName: 'recipientName',
+  issuedAt: 'issuedAt',
+  revokedAt: 'revokedAt',
+  revokeReason: 'revokeReason'
+} as const
+
+export type CompletionCredentialScalarFieldEnum = (typeof CompletionCredentialScalarFieldEnum)[keyof typeof CompletionCredentialScalarFieldEnum]
+
+
+export const EnquiryActivityScalarFieldEnum = {
+  id: 'id',
+  enquiryId: 'enquiryId',
+  actorId: 'actorId',
+  status: 'status',
+  note: 'note',
+  createdAt: 'createdAt'
+} as const
+
+export type EnquiryActivityScalarFieldEnum = (typeof EnquiryActivityScalarFieldEnum)[keyof typeof EnquiryActivityScalarFieldEnum]
 
 
 export const SortOrder = {

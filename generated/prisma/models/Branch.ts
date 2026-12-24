@@ -264,6 +264,8 @@ export type BranchWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   memberships?: Prisma.BranchMembershipListRelationFilter
+  workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
   batches?: Prisma.BatchListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
 }
@@ -286,6 +288,8 @@ export type BranchOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   memberships?: Prisma.BranchMembershipOrderByRelationAggregateInput
+  workspaceRecords?: Prisma.WorkspaceRecordOrderByRelationAggregateInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
   batches?: Prisma.BatchOrderByRelationAggregateInput
   admissions?: Prisma.AdmissionOrderByRelationAggregateInput
 }
@@ -311,6 +315,8 @@ export type BranchWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Branch"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   memberships?: Prisma.BranchMembershipListRelationFilter
+  workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
   batches?: Prisma.BatchListRelationFilter
   admissions?: Prisma.AdmissionListRelationFilter
 }, "id" | "code">
@@ -374,6 +380,8 @@ export type BranchCreateInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
 }
@@ -395,6 +403,8 @@ export type BranchUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -416,6 +426,8 @@ export type BranchUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
 }
@@ -437,6 +449,8 @@ export type BranchUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
 }
@@ -563,6 +577,11 @@ export type BranchScalarRelationFilter = {
   isNot?: Prisma.BranchWhereInput
 }
 
+export type BranchNullableScalarRelationFilter = {
+  is?: Prisma.BranchWhereInput | null
+  isNot?: Prisma.BranchWhereInput | null
+}
+
 export type BranchCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.BranchCreateWithoutOrganizationInput, Prisma.BranchUncheckedCreateWithoutOrganizationInput> | Prisma.BranchCreateWithoutOrganizationInput[] | Prisma.BranchUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.BranchCreateOrConnectWithoutOrganizationInput | Prisma.BranchCreateOrConnectWithoutOrganizationInput[]
@@ -655,6 +674,38 @@ export type BranchUpdateOneRequiredWithoutAdmissionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutAdmissionsInput, Prisma.BranchUpdateWithoutAdmissionsInput>, Prisma.BranchUncheckedUpdateWithoutAdmissionsInput>
 }
 
+export type BranchCreateNestedOneWithoutWorkspaceRecordsInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedCreateWithoutWorkspaceRecordsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutWorkspaceRecordsInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutWorkspaceRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedCreateWithoutWorkspaceRecordsInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutWorkspaceRecordsInput
+  upsert?: Prisma.BranchUpsertWithoutWorkspaceRecordsInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutWorkspaceRecordsInput, Prisma.BranchUpdateWithoutWorkspaceRecordsInput>, Prisma.BranchUncheckedUpdateWithoutWorkspaceRecordsInput>
+}
+
+export type BranchCreateNestedOneWithoutNgoLedgerEntriesInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedCreateWithoutNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutNgoLedgerEntriesInput
+  connect?: Prisma.BranchWhereUniqueInput
+}
+
+export type BranchUpdateOneWithoutNgoLedgerEntriesNestedInput = {
+  create?: Prisma.XOR<Prisma.BranchCreateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedCreateWithoutNgoLedgerEntriesInput>
+  connectOrCreate?: Prisma.BranchCreateOrConnectWithoutNgoLedgerEntriesInput
+  upsert?: Prisma.BranchUpsertWithoutNgoLedgerEntriesInput
+  disconnect?: Prisma.BranchWhereInput | boolean
+  delete?: Prisma.BranchWhereInput | boolean
+  connect?: Prisma.BranchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BranchUpdateToOneWithWhereWithoutNgoLedgerEntriesInput, Prisma.BranchUpdateWithoutNgoLedgerEntriesInput>, Prisma.BranchUncheckedUpdateWithoutNgoLedgerEntriesInput>
+}
+
 export type BranchCreateWithoutOrganizationInput = {
   id?: string
   name: string
@@ -671,6 +722,8 @@ export type BranchCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
 }
@@ -691,6 +744,8 @@ export type BranchUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -758,6 +813,8 @@ export type BranchCreateWithoutMembershipsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
 }
@@ -778,6 +835,8 @@ export type BranchUncheckedCreateWithoutMembershipsInput = {
   email?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
 }
@@ -814,6 +873,8 @@ export type BranchUpdateWithoutMembershipsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
 }
@@ -834,6 +895,8 @@ export type BranchUncheckedUpdateWithoutMembershipsInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
 }
@@ -855,6 +918,8 @@ export type BranchCreateWithoutBatchesInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
 }
 
@@ -875,6 +940,8 @@ export type BranchUncheckedCreateWithoutBatchesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
 }
 
@@ -911,6 +978,8 @@ export type BranchUpdateWithoutBatchesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
 }
 
@@ -931,6 +1000,8 @@ export type BranchUncheckedUpdateWithoutBatchesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
 }
 
@@ -951,6 +1022,8 @@ export type BranchCreateWithoutAdmissionsInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
   memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
 }
 
@@ -971,6 +1044,8 @@ export type BranchUncheckedCreateWithoutAdmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
   batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
 }
 
@@ -1007,6 +1082,8 @@ export type BranchUpdateWithoutAdmissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
 }
 
@@ -1027,7 +1104,217 @@ export type BranchUncheckedUpdateWithoutAdmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutWorkspaceRecordsInput = {
+  id?: string
+  name: string
+  code: string
+  type: $Enums.BranchType
+  status?: $Enums.BranchStatus
+  address?: string | null
+  city?: string | null
+  district?: string | null
+  state?: string | null
+  postalCode?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutBranchInput
+  batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutWorkspaceRecordsInput = {
+  id?: string
+  organizationId: string
+  name: string
+  code: string
+  type: $Enums.BranchType
+  status?: $Enums.BranchStatus
+  address?: string | null
+  city?: string | null
+  district?: string | null
+  state?: string | null
+  postalCode?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutBranchInput
+  batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutWorkspaceRecordsInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedCreateWithoutWorkspaceRecordsInput>
+}
+
+export type BranchUpsertWithoutWorkspaceRecordsInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedUpdateWithoutWorkspaceRecordsInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedCreateWithoutWorkspaceRecordsInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutWorkspaceRecordsInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutWorkspaceRecordsInput, Prisma.BranchUncheckedUpdateWithoutWorkspaceRecordsInput>
+}
+
+export type BranchUpdateWithoutWorkspaceRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
+  batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutWorkspaceRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
+  batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchCreateWithoutNgoLedgerEntriesInput = {
+  id?: string
+  name: string
+  code: string
+  type: $Enums.BranchType
+  status?: $Enums.BranchStatus
+  address?: string | null
+  city?: string | null
+  district?: string | null
+  state?: string | null
+  postalCode?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutBranchesInput
+  memberships?: Prisma.BranchMembershipCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBranchInput
+  batches?: Prisma.BatchCreateNestedManyWithoutBranchInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutBranchInput
+}
+
+export type BranchUncheckedCreateWithoutNgoLedgerEntriesInput = {
+  id?: string
+  organizationId: string
+  name: string
+  code: string
+  type: $Enums.BranchType
+  status?: $Enums.BranchStatus
+  address?: string | null
+  city?: string | null
+  district?: string | null
+  state?: string | null
+  postalCode?: string | null
+  phone?: string | null
+  email?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  memberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutBranchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBranchInput
+  batches?: Prisma.BatchUncheckedCreateNestedManyWithoutBranchInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBranchInput
+}
+
+export type BranchCreateOrConnectWithoutNgoLedgerEntriesInput = {
+  where: Prisma.BranchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BranchCreateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedCreateWithoutNgoLedgerEntriesInput>
+}
+
+export type BranchUpsertWithoutNgoLedgerEntriesInput = {
+  update: Prisma.XOR<Prisma.BranchUpdateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedUpdateWithoutNgoLedgerEntriesInput>
+  create: Prisma.XOR<Prisma.BranchCreateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedCreateWithoutNgoLedgerEntriesInput>
+  where?: Prisma.BranchWhereInput
+}
+
+export type BranchUpdateToOneWithWhereWithoutNgoLedgerEntriesInput = {
+  where?: Prisma.BranchWhereInput
+  data: Prisma.XOR<Prisma.BranchUpdateWithoutNgoLedgerEntriesInput, Prisma.BranchUncheckedUpdateWithoutNgoLedgerEntriesInput>
+}
+
+export type BranchUpdateWithoutNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutBranchesNestedInput
+  memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
+}
+
+export type BranchUncheckedUpdateWithoutNgoLedgerEntriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumBranchTypeFieldUpdateOperationsInput | $Enums.BranchType
+  status?: Prisma.EnumBranchStatusFieldUpdateOperationsInput | $Enums.BranchStatus
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  district?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
 }
 
 export type BranchCreateManyOrganizationInput = {
@@ -1063,6 +1350,8 @@ export type BranchUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.BranchMembershipUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBranchNestedInput
 }
@@ -1083,6 +1372,8 @@ export type BranchUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   memberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutBranchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBranchNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutBranchNestedInput
   batches?: Prisma.BatchUncheckedUpdateManyWithoutBranchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBranchNestedInput
 }
@@ -1111,12 +1402,16 @@ export type BranchUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type BranchCountOutputType = {
   memberships: number
+  workspaceRecords: number
+  ngoLedgerEntries: number
   batches: number
   admissions: number
 }
 
 export type BranchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memberships?: boolean | BranchCountOutputTypeCountMembershipsArgs
+  workspaceRecords?: boolean | BranchCountOutputTypeCountWorkspaceRecordsArgs
+  ngoLedgerEntries?: boolean | BranchCountOutputTypeCountNgoLedgerEntriesArgs
   batches?: boolean | BranchCountOutputTypeCountBatchesArgs
   admissions?: boolean | BranchCountOutputTypeCountAdmissionsArgs
 }
@@ -1136,6 +1431,20 @@ export type BranchCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exten
  */
 export type BranchCountOutputTypeCountMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BranchMembershipWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountWorkspaceRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkspaceRecordWhereInput
+}
+
+/**
+ * BranchCountOutputType without action
+ */
+export type BranchCountOutputTypeCountNgoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.NgoLedgerEntryWhereInput
 }
 
 /**
@@ -1171,6 +1480,8 @@ export type BranchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.Branch$membershipsArgs<ExtArgs>
+  workspaceRecords?: boolean | Prisma.Branch$workspaceRecordsArgs<ExtArgs>
+  ngoLedgerEntries?: boolean | Prisma.Branch$ngoLedgerEntriesArgs<ExtArgs>
   batches?: boolean | Prisma.Branch$batchesArgs<ExtArgs>
   admissions?: boolean | Prisma.Branch$admissionsArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
@@ -1236,6 +1547,8 @@ export type BranchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type BranchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   memberships?: boolean | Prisma.Branch$membershipsArgs<ExtArgs>
+  workspaceRecords?: boolean | Prisma.Branch$workspaceRecordsArgs<ExtArgs>
+  ngoLedgerEntries?: boolean | Prisma.Branch$ngoLedgerEntriesArgs<ExtArgs>
   batches?: boolean | Prisma.Branch$batchesArgs<ExtArgs>
   admissions?: boolean | Prisma.Branch$admissionsArgs<ExtArgs>
   _count?: boolean | Prisma.BranchCountOutputTypeDefaultArgs<ExtArgs>
@@ -1252,6 +1565,8 @@ export type $BranchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     organization: Prisma.$OrganizationPayload<ExtArgs>
     memberships: Prisma.$BranchMembershipPayload<ExtArgs>[]
+    workspaceRecords: Prisma.$WorkspaceRecordPayload<ExtArgs>[]
+    ngoLedgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
     batches: Prisma.$BatchPayload<ExtArgs>[]
     admissions: Prisma.$AdmissionPayload<ExtArgs>[]
   }
@@ -1667,6 +1982,8 @@ export interface Prisma__BranchClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   memberships<T extends Prisma.Branch$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workspaceRecords<T extends Prisma.Branch$workspaceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$workspaceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ngoLedgerEntries<T extends Prisma.Branch$ngoLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$ngoLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   batches<T extends Prisma.Branch$batchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$batchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   admissions<T extends Prisma.Branch$admissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Branch$admissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -2135,6 +2452,54 @@ export type Branch$membershipsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.BranchMembershipScalarFieldEnum | Prisma.BranchMembershipScalarFieldEnum[]
+}
+
+/**
+ * Branch.workspaceRecords
+ */
+export type Branch$workspaceRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkspaceRecord
+   */
+  select?: Prisma.WorkspaceRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkspaceRecord
+   */
+  omit?: Prisma.WorkspaceRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkspaceRecordInclude<ExtArgs> | null
+  where?: Prisma.WorkspaceRecordWhereInput
+  orderBy?: Prisma.WorkspaceRecordOrderByWithRelationInput | Prisma.WorkspaceRecordOrderByWithRelationInput[]
+  cursor?: Prisma.WorkspaceRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkspaceRecordScalarFieldEnum | Prisma.WorkspaceRecordScalarFieldEnum[]
+}
+
+/**
+ * Branch.ngoLedgerEntries
+ */
+export type Branch$ngoLedgerEntriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the NgoLedgerEntry
+   */
+  select?: Prisma.NgoLedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the NgoLedgerEntry
+   */
+  omit?: Prisma.NgoLedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.NgoLedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.NgoLedgerEntryWhereInput
+  orderBy?: Prisma.NgoLedgerEntryOrderByWithRelationInput | Prisma.NgoLedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.NgoLedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NgoLedgerEntryScalarFieldEnum | Prisma.NgoLedgerEntryScalarFieldEnum[]
 }
 
 /**

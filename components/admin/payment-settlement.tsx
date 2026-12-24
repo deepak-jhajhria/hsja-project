@@ -1,0 +1,4 @@
+"use client";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+export function Settlement({id}:{id:string}){const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");const router=useRouter();async function update(status:string){if(!confirm(`Mark payment ${status.toLowerCase()}? Only confirm funds actually received.`))return;setBusy(true);try{const r=await fetch("/api/admin/payment-settlement",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,status})});const b=await r.json();if(!r.ok)throw new Error(b.message);router.refresh();}catch(e){setMessage(e instanceof Error?e.message:"Failed");}finally{setBusy(false);}}return <div className="flex flex-wrap gap-2">{["COMPLETED","FAILED","CANCELLED"].map(s=><button key={s} disabled={busy} onClick={()=>void update(s)} className="hsja-button hsja-button-outline">{s}</button>)}{message&&<p role="status">{message}</p>}</div>}

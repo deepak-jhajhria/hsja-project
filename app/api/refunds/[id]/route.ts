@@ -105,6 +105,7 @@ export async function PATCH(
           throw new Error("REFUND_ALREADY_PROCESSED");
         }
 
+        await tx.auditLog.create({data:{organizationId:permission.organizationId,actorId:permission.user.id,action:`REFUND_${data.status}`,entity:"PaymentRefund",entityId:id}});
         return tx.paymentRefund.findFirst({
           where: {
             id,

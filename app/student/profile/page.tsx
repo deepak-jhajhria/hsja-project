@@ -108,7 +108,7 @@ export default function MyProfilePage() {
 
         <Link
           href="/student/profile/edit"
-          className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+          className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700"
         >
           Edit Profile
         </Link>

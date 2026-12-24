@@ -1,0 +1,2 @@
+import {prisma} from "@/lib/prisma";
+export async function getPublicOrganizationId(){const configured=process.env.HSJA_PUBLIC_ORGANIZATION_ID;if(configured){if(!/^[0-9a-f-]{36}$/i.test(configured))return null;return (await prisma.organization.findUnique({where:{id:configured},select:{id:true}}))?.id||null;}const orgs=await prisma.organization.findMany({select:{id:true},take:2});return orgs.length===1?orgs[0].id:null;}

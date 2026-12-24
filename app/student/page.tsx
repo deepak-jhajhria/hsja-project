@@ -28,7 +28,7 @@ async function StudentDashboardContent() {
 
   if (!result.authorized) {
     if (result.status === 401) {
-      redirect("/auth/sign-in");
+      redirect("/auth/student");
     }
 
     return (

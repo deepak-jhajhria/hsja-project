@@ -21,22 +21,22 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "HSJA | Hindwan Seva Jyoti Association",
+    default: "HSJA | Hindwan Sewa Jyoti Association",
     template: "%s | HSJA",
   },
 
   description:
-    "Official website of HSJA Hindwan Sewa Jyoti Association, a Section 8 Company based in Haryana. Learn about the organisation, its work and Computer Training Programme.",
+    "Official website of Hindwan Sewa Jyoti Association (HSJA), Hisar, Haryana. Explore community welfare, social awareness, rural development, learning and opportunities to participate.",
 
   keywords: [
     "HSJA",
-    "Hindwan Seva Jyoti Association",
+    "Hindwan Sewa Jyoti Association",
     "Section 8 Company Haryana",
     "Computer Training Hisar",
     "Computer Education Haryana",
@@ -47,30 +47,30 @@ export const metadata: Metadata = {
 
   authors: [
     {
-      name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
+      name: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
     },
   ],
 
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
-    title: "HSJA | Hindwan Seva Jyoti Association",
+    siteName: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+    title: "HSJA | Hindwan Sewa Jyoti Association",
     description:
-      "Education, computer training, skill development and community welfare initiatives in Haryana, India.",
+      "Community welfare, rural development, social awareness, education and community participation in Haryana, India.",
     url: "/",
   },
 
   twitter: {
     card: "summary",
-    title: "HSJA | Hindwan Seva Jyoti Association",
+    title: "HSJA | Hindwan Sewa Jyoti Association",
     description:
-      "Education, computer training and skill development initiatives in Haryana, India.",
+      "Community development, social welfare, education and participation in Haryana, India.",
   },
 
   robots: {
-    index: true,
-    follow: true,
+    index: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
+    follow: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
   },
 };
 

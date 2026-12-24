@@ -1,0 +1,7 @@
+import {connection} from "next/server";
+import {getPublicOrganizationId} from "@/lib/public-organization";
+import {prisma} from "@/lib/prisma";
+import Image from "next/image";
+import Link from "next/link";
+import type {WorkspaceKind} from "@/lib/workspace-kinds";
+export async function PublishedWorkspace({kind}:{kind:WorkspaceKind}){await connection();const organizationId=await getPublicOrganizationId();if(!organizationId)return <p>No published updates at present.</p>;const records=await prisma.workspaceRecord.findMany({where:{organizationId,kind,status:"PUBLISHED",branchId:null,batchId:null},orderBy:[{eventDate:"desc"},{updatedAt:"desc"}],take:100});return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{records.map(r=><article className="hsja-card overflow-hidden" key={r.id}>{r.imageUrl&&<div className="relative aspect-[16/10]"><Image src={r.imageUrl} alt={r.title} fill unoptimized className="object-cover"/></div>}<div className="space-y-2 p-5"><h2 className="text-xl font-bold text-primary">{r.title}</h2>{r.eventDate&&<p className="text-sm">{r.eventDate.toLocaleDateString("en-IN",{timeZone:"UTC"})}</p>}<p className="whitespace-pre-wrap break-words">{r.body}</p>{kind==="JOB"&&<Link href={`/career/opportunities/${r.id}`} className="underline">View opportunity</Link>}{kind==="EVENT"&&<Link href={`/events/${r.id}`} className="underline">Event details</Link>}</div></article>)}{!records.length&&<p className="rounded-xl border border-dashed bg-white p-6 sm:col-span-2">No published updates at present.</p>}</div>}

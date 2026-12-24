@@ -3,10 +3,11 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://example.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [news, pages] = await Promise.all([
+  if (!process.env.NEXT_PUBLIC_SITE_URL) return [];
+  const [news, pages, courses] = await Promise.all([
     prisma.news.findMany({
       where: {
         isPublished: true,
@@ -28,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         updatedAt: true,
       },
     }),
+    prisma.course.findMany({where:{status:"ACTIVE"},select:{code:true,updatedAt:true}}),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -85,5 +87,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...newsRoutes, ...cmsRoutes];
+  const extraRoutes = ["mission","initiatives","education","career","join","faq","events","volunteer","collaboration","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
+  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...newsRoutes, ...cmsRoutes, ...courses.map(c=>({url:`${siteUrl}/courses/${encodeURIComponent(c.code)}`,lastModified:c.updatedAt}))].map(item=>[item.url,item])).values());
 }

@@ -99,7 +99,7 @@ export function EditBranchForm({ branch }: { branch: Branch }) {
                     setOpen(true);
                     setMessage("");
                 }}
-                className="rounded-lg border px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-50"
+                className="rounded-lg border px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-50"
             >
                 Edit
             </button>
@@ -217,7 +217,7 @@ export function EditBranchForm({ branch }: { branch: Branch }) {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
+                                    className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
                                 >
                                     {loading ? "Updating..." : "Update Centre"}
                                 </button>

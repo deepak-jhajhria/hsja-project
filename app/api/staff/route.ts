@@ -8,7 +8,7 @@ const staffSchema = z.object({
   email: z.string().trim().email().max(254),
   phone: z.string().trim().max(20).optional(),
   branchId: z.string().uuid(),
-  role: z.enum(["TEACHER", "BRANCH_ADMIN"]),
+  role: z.enum(["TEACHER", "BRANCH_ADMIN", "STAFF"]),
 });
 
 export async function POST(request: NextRequest) {

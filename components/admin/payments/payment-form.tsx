@@ -91,7 +91,7 @@ export function PaymentForm({ admissions }: PaymentFormProps) {
     return (
         <div className="rounded-xl border bg-white p-5">
             <div className="mb-5 flex items-center gap-2">
-                <IndianRupee className="text-blue-600" size={22} />
+                <IndianRupee className="text-emerald-600" size={22} />
                 <h3 className="text-lg font-semibold text-gray-900">
                     Record New Payment
                 </h3>
@@ -124,7 +124,7 @@ export function PaymentForm({ admissions }: PaymentFormProps) {
                 </div>
 
                 {selectedAdmission && (
-                    <div className="rounded-lg bg-blue-50 p-4 text-sm">
+                    <div className="rounded-lg bg-emerald-50 p-4 text-sm">
                         <p>
                             <strong>Student:</strong>{" "}
                             {selectedAdmission.student.user.name}
@@ -250,7 +250,7 @@ export function PaymentForm({ admissions }: PaymentFormProps) {
                 <button
                     type="submit"
                     disabled={loading || admissions.length === 0}
-                    className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {loading ? "Saving..." : "Record Payment"}
                 </button>

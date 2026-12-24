@@ -243,7 +243,7 @@ export default async function PaymentsPage() {
                         <p className="text-sm text-gray-500">
                             Total Admissions
                         </p>
-                        <CreditCard className="text-blue-600" size={22} />
+                        <CreditCard className="text-emerald-600" size={22} />
                     </div>
                     <h3 className="mt-3 text-2xl font-bold text-gray-900">
                         {admissions.length}
@@ -255,7 +255,7 @@ export default async function PaymentsPage() {
                         <p className="text-sm text-gray-500">
                             Total Course Fees
                         </p>
-                        <IndianRupee className="text-blue-600" size={22} />
+                        <IndianRupee className="text-emerald-600" size={22} />
                     </div>
                     <h3 className="mt-3 text-2xl font-bold text-gray-900">
                         {formatAmount(totalFees)}
@@ -427,7 +427,7 @@ export default async function PaymentsPage() {
                         All Payment Records
                     </h3>
 
-                    <span className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700">
+                    <span className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700">
                         {payments.length} Payments
                     </span>
                 </div>

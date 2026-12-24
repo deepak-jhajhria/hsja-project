@@ -1,2 +1,6 @@
+import { ManagedSections } from "@/components/website/managed-sections";
+import { Suspense } from "react";
 import { InfoPage } from "@/components/website/info-page";
-export default function MissionPage() { return <InfoPage type="mission"/>; }
+function MissionPageOriginal() { return <InfoPage type="mission"/>; }
+
+export default function MissionPage(){return <><MissionPageOriginal/><Suspense fallback={null}><ManagedSections page="mission"/></Suspense></>}

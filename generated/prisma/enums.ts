@@ -44,6 +44,7 @@ export type OrganizationRoleType = (typeof OrganizationRoleType)[keyof typeof Or
 
 export const BranchRoleType = {
   BRANCH_ADMIN: 'BRANCH_ADMIN',
+  STAFF: 'STAFF',
   TEACHER: 'TEACHER',
   STUDENT: 'STUDENT'
 } as const
@@ -122,7 +123,10 @@ export type EmailChangeRequestStatus = (typeof EmailChangeRequestStatus)[keyof t
 export const ContactMessageStatus = {
   NEW: 'NEW',
   READ: 'READ',
-  RESOLVED: 'RESOLVED'
+  RESOLVED: 'RESOLVED',
+  CONTACTED: 'CONTACTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  CLOSED: 'CLOSED'
 } as const
 
 export type ContactMessageStatus = (typeof ContactMessageStatus)[keyof typeof ContactMessageStatus]
