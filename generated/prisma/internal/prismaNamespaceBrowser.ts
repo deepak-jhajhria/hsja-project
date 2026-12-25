@@ -147,6 +147,7 @@ export const OrganizationScalarFieldEnum = {
   homepageLayout: 'homepageLayout',
   accountInviteTemplate: 'accountInviteTemplate',
   hindiContent: 'hindiContent',
+  websiteEditorial: 'websiteEditorial',
   communicationTemplate: 'communicationTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

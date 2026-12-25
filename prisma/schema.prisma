@@ -122,6 +122,7 @@ model Organization {
   bankPaymentClaims BankPaymentClaim[]
   sandboxCheckouts SandboxCheckout[]
   hindiContent Json?
+  websiteEditorial Json?
   communicationTemplate Json?
   communicationDeliveries CommunicationDelivery[]
   financeJournals FinanceJournal[]

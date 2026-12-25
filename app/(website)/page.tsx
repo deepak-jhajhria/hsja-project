@@ -1,3 +1,5 @@
+import {editorialMetadata} from "@/lib/editorial-server";
+import {readEditorial} from "@/lib/editorial-policy";
 import {Suspense} from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,7 +9,7 @@ import {prisma} from "@/lib/prisma";
 import {getPublicOrganizationId} from "@/lib/public-organization";
 import {readHomeLayout, type HomeBlock} from "@/lib/homepage-layout";
 import {ManagedSections} from "@/components/website/managed-sections";
-export const metadata={title:"Community welfare, education & opportunity",description:"Discover HSJA — Hindwan Sewa Jyoti Association. Our purpose, community development, social welfare, learning initiatives, transparency and ways to participate."};
+
 type Copy={title:string;body:string;imageUrl?:string|null};
 const defaultCopy:Record<string,Copy>={
  hero:{title:"Building stronger communities, together.",body:"Hindwan Sewa Jyoti Association is a social and educational organisation based in Hisar, Haryana. We aim to encourage awareness, community participation and opportunities for people to build a better future."},
@@ -39,9 +41,11 @@ async function HomeContent(){
   org?prisma.workspaceRecord.findMany({where:{organizationId:org,kind:"WEBSITE_SECTION",status:"PUBLISHED",targetPage:{in:Object.keys(defaultCopy).map(k=>`home-${k}`)},branchId:null,batchId:null},orderBy:[{updatedAt:"desc"},{id:"asc"}],select:{targetPage:true,title:true,body:true,imageUrl:true}}):[],
   prisma.news.findMany({where:{isPublished:true,isArchived:false},orderBy:{publishedAt:"desc"},take:3,select:{id:true,title:true,slug:true,excerpt:true,featuredImageUrl:true}}),
   org?prisma.workspaceRecord.findMany({where:{organizationId:org,kind:"EVENT",status:"PUBLISHED",branchId:null,batchId:null},orderBy:{eventDate:"desc"},take:3,select:{id:true,title:true,eventDate:true}}):[],
-  org?prisma.organization.findUnique({where:{id:org},select:{homepageLayout:true}}):null
+  org?prisma.organization.findUnique({where:{id:org},select:{homepageLayout:true,websiteEditorial:true}}):null
  ]);
  const copy={...defaultCopy};const seen=new Set<string>();for(const record of records){const k=record.targetPage?.slice(5);if(k&&k in copy&&!seen.has(k)){copy[k]=record;seen.add(k);}}
+ const published=readEditorial(layout?.websiteEditorial)["home"]?.published;
+ if(published)copy.hero={...copy.hero,title:published.title,body:published.body};
  const blocks:Record<HomeBlock,React.ReactNode>={
  "quick-links":(<section className="border-b border-border bg-white"><div className="hsja-container grid gap-3 py-5 sm:grid-cols-3">{[{href:"/transparency",label:"Transparency",icon:ShieldCheck},{href:"/volunteer",label:"Volunteer with HSJA",icon:Users},{href:"/collaboration",label:"Collaborate with us",icon:Globe2}].map(({href,label,icon:Icon})=><Link className="flex items-center gap-3 rounded-lg p-3 font-semibold text-primary hover:bg-secondary" href={href} key={href}><Icon className="text-primary" size={24}/>{label}<ArrowRight size={15} className="ml-auto shrink-0"/></Link>)}</div></section>),
  "about-mission":(<section className="hsja-container hsja-section grid gap-8 lg:grid-cols-2"><div><Heading eyebrow="About the Association" copy={copy.about}/><Action href="/about">Discover HSJA</Action></div><div className="hsja-card p-6 sm:p-8"><Heading eyebrow="Purpose & direction" copy={copy.mission}/><Link href="/mission" className="font-semibold text-primary underline">Read our mission & vision</Link></div></section>),
@@ -64,3 +68,5 @@ async function HomeContent(){
  <Suspense fallback={null}><ManagedSections page="home"/></Suspense></main>;
 }
 export default function Page(){return <Suspense fallback={<main className="bg-primary text-white"><div className="hsja-container py-24"><h1 className="text-4xl font-bold">Hindwan Sewa Jyoti Association</h1><p className="mt-4">Loading organisation updates…</p></div></main>}><HomeContent/></Suspense>}
+
+export async function generateMetadata(){return editorialMetadata("home");}

@@ -78,6 +78,7 @@ export type OrganizationCountAggregateOutputType = {
   homepageLayout: number
   accountInviteTemplate: number
   hindiContent: number
+  websiteEditorial: number
   communicationTemplate: number
   createdAt: number
   updatedAt: number
@@ -139,6 +140,7 @@ export type OrganizationCountAggregateInputType = {
   homepageLayout?: true
   accountInviteTemplate?: true
   hindiContent?: true
+  websiteEditorial?: true
   communicationTemplate?: true
   createdAt?: true
   updatedAt?: true
@@ -235,6 +237,7 @@ export type OrganizationGroupByOutputType = {
   homepageLayout: runtime.JsonValue | null
   accountInviteTemplate: runtime.JsonValue | null
   hindiContent: runtime.JsonValue | null
+  websiteEditorial: runtime.JsonValue | null
   communicationTemplate: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
@@ -279,6 +282,7 @@ export type OrganizationWhereInput = {
   homepageLayout?: Prisma.JsonNullableFilter<"Organization">
   accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   hindiContent?: Prisma.JsonNullableFilter<"Organization">
+  websiteEditorial?: Prisma.JsonNullableFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -326,6 +330,7 @@ export type OrganizationOrderByWithRelationInput = {
   homepageLayout?: Prisma.SortOrderInput | Prisma.SortOrder
   accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   hindiContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  websiteEditorial?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -376,6 +381,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   homepageLayout?: Prisma.JsonNullableFilter<"Organization">
   accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   hindiContent?: Prisma.JsonNullableFilter<"Organization">
+  websiteEditorial?: Prisma.JsonNullableFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -423,6 +429,7 @@ export type OrganizationOrderByWithAggregationInput = {
   homepageLayout?: Prisma.SortOrderInput | Prisma.SortOrder
   accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   hindiContent?: Prisma.SortOrderInput | Prisma.SortOrder
+  websiteEditorial?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -452,6 +459,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   homepageLayout?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   accountInviteTemplate?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   hindiContent?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
+  websiteEditorial?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
@@ -475,6 +483,7 @@ export type OrganizationCreateInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -522,6 +531,7 @@ export type OrganizationUncheckedCreateInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -569,6 +579,7 @@ export type OrganizationUpdateInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -616,6 +627,7 @@ export type OrganizationUncheckedUpdateInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -663,6 +675,7 @@ export type OrganizationCreateManyInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -686,6 +699,7 @@ export type OrganizationUpdateManyMutationInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -709,6 +723,7 @@ export type OrganizationUncheckedUpdateManyInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -732,6 +747,7 @@ export type OrganizationCountOrderByAggregateInput = {
   homepageLayout?: Prisma.SortOrder
   accountInviteTemplate?: Prisma.SortOrder
   hindiContent?: Prisma.SortOrder
+  websiteEditorial?: Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1157,6 +1173,7 @@ export type OrganizationCreateWithoutBranchesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1203,6 +1220,7 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1265,6 +1283,7 @@ export type OrganizationUpdateWithoutBranchesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1311,6 +1330,7 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1357,6 +1377,7 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1403,6 +1424,7 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1465,6 +1487,7 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1511,6 +1534,7 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1557,6 +1581,7 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1603,6 +1628,7 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1665,6 +1691,7 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1711,6 +1738,7 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1757,6 +1785,7 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1803,6 +1832,7 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1865,6 +1895,7 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1911,6 +1942,7 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1957,6 +1989,7 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2003,6 +2036,7 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2065,6 +2099,7 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2111,6 +2146,7 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2157,6 +2193,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2203,6 +2240,7 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2265,6 +2303,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2311,6 +2350,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2357,6 +2397,7 @@ export type OrganizationCreateWithoutNotificationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2403,6 +2444,7 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2465,6 +2507,7 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2511,6 +2554,7 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2557,6 +2601,7 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2603,6 +2648,7 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2665,6 +2711,7 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2711,6 +2758,7 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2757,6 +2805,7 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2803,6 +2852,7 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2865,6 +2915,7 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2911,6 +2962,7 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2957,6 +3009,7 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3003,6 +3056,7 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3065,6 +3119,7 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3111,6 +3166,7 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3157,6 +3213,7 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3203,6 +3260,7 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3265,6 +3323,7 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3311,6 +3370,7 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3357,6 +3417,7 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3403,6 +3464,7 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3465,6 +3527,7 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3511,6 +3574,7 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3557,6 +3621,7 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3603,6 +3668,7 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3665,6 +3731,7 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3711,6 +3778,7 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3757,6 +3825,7 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3803,6 +3872,7 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3865,6 +3935,7 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3911,6 +3982,7 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3957,6 +4029,7 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4003,6 +4076,7 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4065,6 +4139,7 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4111,6 +4186,7 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4157,6 +4233,7 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4203,6 +4280,7 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4265,6 +4343,7 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4311,6 +4390,7 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4357,6 +4437,7 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4403,6 +4484,7 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4465,6 +4547,7 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4511,6 +4594,7 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4557,6 +4641,7 @@ export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4603,6 +4688,7 @@ export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4665,6 +4751,7 @@ export type OrganizationUpdateWithoutAccountInviteDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4711,6 +4798,7 @@ export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4757,6 +4845,7 @@ export type OrganizationCreateWithoutLegalRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4803,6 +4892,7 @@ export type OrganizationUncheckedCreateWithoutLegalRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4865,6 +4955,7 @@ export type OrganizationUpdateWithoutLegalRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4911,6 +5002,7 @@ export type OrganizationUncheckedUpdateWithoutLegalRecordsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4957,6 +5049,7 @@ export type OrganizationCreateWithoutBankPaymentClaimsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5003,6 +5096,7 @@ export type OrganizationUncheckedCreateWithoutBankPaymentClaimsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5065,6 +5159,7 @@ export type OrganizationUpdateWithoutBankPaymentClaimsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5111,6 +5206,7 @@ export type OrganizationUncheckedUpdateWithoutBankPaymentClaimsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5157,6 +5253,7 @@ export type OrganizationCreateWithoutSandboxCheckoutsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5203,6 +5300,7 @@ export type OrganizationUncheckedCreateWithoutSandboxCheckoutsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5265,6 +5363,7 @@ export type OrganizationUpdateWithoutSandboxCheckoutsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5311,6 +5410,7 @@ export type OrganizationUncheckedUpdateWithoutSandboxCheckoutsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5357,6 +5457,7 @@ export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5403,6 +5504,7 @@ export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5465,6 +5567,7 @@ export type OrganizationUpdateWithoutCommunicationDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5511,6 +5614,7 @@ export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5557,6 +5661,7 @@ export type OrganizationCreateWithoutFinanceJournalsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5603,6 +5708,7 @@ export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5665,6 +5771,7 @@ export type OrganizationUpdateWithoutFinanceJournalsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5711,6 +5818,7 @@ export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5757,6 +5865,7 @@ export type OrganizationCreateWithoutBankStatementLinesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5803,6 +5912,7 @@ export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5865,6 +5975,7 @@ export type OrganizationUpdateWithoutBankStatementLinesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5911,6 +6022,7 @@ export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6195,6 +6307,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   homepageLayout?: boolean
   accountInviteTemplate?: boolean
   hindiContent?: boolean
+  websiteEditorial?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6243,6 +6356,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   homepageLayout?: boolean
   accountInviteTemplate?: boolean
   hindiContent?: boolean
+  websiteEditorial?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6266,6 +6380,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   homepageLayout?: boolean
   accountInviteTemplate?: boolean
   hindiContent?: boolean
+  websiteEditorial?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6289,12 +6404,13 @@ export type OrganizationSelectScalar = {
   homepageLayout?: boolean
   accountInviteTemplate?: boolean
   hindiContent?: boolean
+  websiteEditorial?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "accountInviteTemplate" | "hindiContent" | "communicationTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "accountInviteTemplate" | "hindiContent" | "websiteEditorial" | "communicationTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accountInviteDeliveries?: boolean | Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs>
   legalRecords?: boolean | Prisma.Organization$legalRecordsArgs<ExtArgs>
@@ -6371,6 +6487,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     homepageLayout: runtime.JsonValue | null
     accountInviteTemplate: runtime.JsonValue | null
     hindiContent: runtime.JsonValue | null
+    websiteEditorial: runtime.JsonValue | null
     communicationTemplate: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
@@ -6838,6 +6955,7 @@ export interface OrganizationFieldRefs {
   readonly homepageLayout: Prisma.FieldRef<"Organization", 'Json'>
   readonly accountInviteTemplate: Prisma.FieldRef<"Organization", 'Json'>
   readonly hindiContent: Prisma.FieldRef<"Organization", 'Json'>
+  readonly websiteEditorial: Prisma.FieldRef<"Organization", 'Json'>
   readonly communicationTemplate: Prisma.FieldRef<"Organization", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>

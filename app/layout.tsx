@@ -28,21 +28,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "HSJA | Hindwan Sewa Jyoti Association",
+    default: "HSJA | Hindwan Seva Jyoti Association",
     template: "%s | HSJA",
   },
 
   description:
-    "Official website of Hindwan Sewa Jyoti Association (HSJA), Hisar, Haryana. Explore community welfare, social awareness, rural development, learning and opportunities to participate.",
+    "Official website of Hindwan Seva Jyoti Association (HSJA), Hisar, Haryana. Explore community welfare, social awareness, rural development, learning and opportunities to participate.",
 
   keywords: [
     "HSJA",
-    "Hindwan Sewa Jyoti Association",
+    "Hindwan Seva Jyoti Association",
     "Section 8 Company Haryana",
     "Computer Training Hisar",
     "Computer Education Haryana",
     "Skill Development",
-    "Hindwan Sewa Jyoti Association",
+    "Hindwan Seva Jyoti Association",
     "Educational Organisation Hisar",
   ],
 
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
-    title: "HSJA | Hindwan Sewa Jyoti Association",
+    title: "HSJA | Hindwan Seva Jyoti Association",
     description:
       "Community welfare, rural development, social awareness, education and community participation in Haryana, India.",
     url: "/",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary",
-    title: "HSJA | Hindwan Sewa Jyoti Association",
+    title: "HSJA | Hindwan Seva Jyoti Association",
     description:
       "Community development, social welfare, education and participation in Haryana, India.",
   },
