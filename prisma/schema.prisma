@@ -124,6 +124,8 @@ model Organization {
   hindiContent Json?
   communicationTemplate Json?
   communicationDeliveries CommunicationDelivery[]
+  financeJournals FinanceJournal[]
+  bankStatementLines BankStatementLine[]
   staffTasks StaffTask[]
   branchBudgets BranchBudget[]
   ngoGrants NgoGrant[]
@@ -233,6 +235,11 @@ model User {
   reviewedLegalRecords LegalRecord[] @relation("LegalReviewer")
   sandboxCheckouts SandboxCheckout[]
   communicationDeliveries CommunicationDelivery[]
+  financeJournalDrafts FinanceJournal[] @relation("FinanceJournalMaker")
+  financeJournalReviews FinanceJournal[] @relation("FinanceJournalReviewer")
+  importedStatementLines BankStatementLine[] @relation("StatementImporter")
+  matchedStatementLines BankStatementLine[] @relation("StatementMatcher")
+  sandboxRefunds SandboxRefund[]
   authoredWrittenExams WrittenExam[] @relation("WrittenAuthor")
   gradedWrittenAttempts WrittenAttempt[] @relation("WrittenGrader")
   submittedBankClaims BankPaymentClaim[] @relation("BankClaimSubmitter")
@@ -1256,6 +1263,7 @@ model SandboxCheckout {
   checkedAt DateTime?
   createdAt DateTime @default(now())
   events SandboxWebhookEvent[]
+  refund SandboxRefund?
   @@index([organizationId,createdAt])
 }
 model SandboxWebhookEvent {
@@ -1312,4 +1320,59 @@ model CommunicationDelivery {
   createdAt DateTime @default(now())
   processedAt DateTime?
   @@index([organizationId,createdAt])
+}
+
+// Accountant-reviewed two-line journal. Sandbox transactions have no relation here.
+model FinanceJournal {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  sourceKey String
+  day DateTime @db.Date
+  debit String
+  credit String
+  amount Decimal @db.Decimal(14,2)
+  memo String
+  status String @default("DRAFT")
+  makerId String @db.Uuid
+  maker User @relation("FinanceJournalMaker",fields:[makerId],references:[id],onDelete:Restrict)
+  reviewerId String? @db.Uuid
+  reviewer User? @relation("FinanceJournalReviewer",fields:[reviewerId],references:[id],onDelete:Restrict)
+  reviewedAt DateTime?
+  reviewNote String?
+  createdAt DateTime @default(now())
+  statementLine BankStatementLine?
+  @@unique([organizationId,sourceKey])
+  @@index([organizationId,status,day])
+}
+model BankStatementLine {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  reference String
+  day DateTime @db.Date
+  direction String
+  amount Decimal @db.Decimal(14,2)
+  importerId String @db.Uuid
+  importer User @relation("StatementImporter",fields:[importerId],references:[id],onDelete:Restrict)
+  journalId String? @unique @db.Uuid
+  journal FinanceJournal? @relation(fields:[journalId],references:[id],onDelete:Restrict)
+  matcherId String? @db.Uuid
+  matcher User? @relation("StatementMatcher",fields:[matcherId],references:[id],onDelete:Restrict)
+  matchedAt DateTime?
+  matchNote String?
+  createdAt DateTime @default(now())
+  @@unique([organizationId,reference])
+  @@index([organizationId,day])
+}
+model SandboxRefund {
+  id String @id @default(uuid()) @db.Uuid
+  checkoutId String @unique @db.Uuid
+  checkout SandboxCheckout @relation(fields:[checkoutId],references:[id],onDelete:Restrict)
+  actorId String @db.Uuid
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  refundId String? @unique
+  status String @default("RESERVED")
+  checkedAt DateTime?
+  createdAt DateTime @default(now())
 }

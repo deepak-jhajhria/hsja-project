@@ -453,7 +453,10 @@ export const ModelName = {
   SandboxWebhookEvent: 'SandboxWebhookEvent',
   WrittenExam: 'WrittenExam',
   WrittenAttempt: 'WrittenAttempt',
-  CommunicationDelivery: 'CommunicationDelivery'
+  CommunicationDelivery: 'CommunicationDelivery',
+  FinanceJournal: 'FinanceJournal',
+  BankStatementLine: 'BankStatementLine',
+  SandboxRefund: 'SandboxRefund'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -469,7 +472,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery" | "financeJournal" | "bankStatementLine" | "sandboxRefund"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4691,6 +4694,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FinanceJournal: {
+      payload: Prisma.$FinanceJournalPayload<ExtArgs>
+      fields: Prisma.FinanceJournalFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FinanceJournalFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FinanceJournalFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        findFirst: {
+          args: Prisma.FinanceJournalFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FinanceJournalFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        findMany: {
+          args: Prisma.FinanceJournalFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>[]
+        }
+        create: {
+          args: Prisma.FinanceJournalCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        createMany: {
+          args: Prisma.FinanceJournalCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FinanceJournalCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>[]
+        }
+        delete: {
+          args: Prisma.FinanceJournalDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        update: {
+          args: Prisma.FinanceJournalUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        deleteMany: {
+          args: Prisma.FinanceJournalDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FinanceJournalUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FinanceJournalUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>[]
+        }
+        upsert: {
+          args: Prisma.FinanceJournalUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FinanceJournalPayload>
+        }
+        aggregate: {
+          args: Prisma.FinanceJournalAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFinanceJournal>
+        }
+        groupBy: {
+          args: Prisma.FinanceJournalGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceJournalGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FinanceJournalCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FinanceJournalCountAggregateOutputType> | number
+        }
+      }
+    }
+    BankStatementLine: {
+      payload: Prisma.$BankStatementLinePayload<ExtArgs>
+      fields: Prisma.BankStatementLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BankStatementLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BankStatementLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        findFirst: {
+          args: Prisma.BankStatementLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BankStatementLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        findMany: {
+          args: Prisma.BankStatementLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>[]
+        }
+        create: {
+          args: Prisma.BankStatementLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        createMany: {
+          args: Prisma.BankStatementLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BankStatementLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>[]
+        }
+        delete: {
+          args: Prisma.BankStatementLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        update: {
+          args: Prisma.BankStatementLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.BankStatementLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BankStatementLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BankStatementLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.BankStatementLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankStatementLinePayload>
+        }
+        aggregate: {
+          args: Prisma.BankStatementLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBankStatementLine>
+        }
+        groupBy: {
+          args: Prisma.BankStatementLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankStatementLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BankStatementLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankStatementLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    SandboxRefund: {
+      payload: Prisma.$SandboxRefundPayload<ExtArgs>
+      fields: Prisma.SandboxRefundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SandboxRefundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SandboxRefundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        findFirst: {
+          args: Prisma.SandboxRefundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SandboxRefundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        findMany: {
+          args: Prisma.SandboxRefundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>[]
+        }
+        create: {
+          args: Prisma.SandboxRefundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        createMany: {
+          args: Prisma.SandboxRefundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SandboxRefundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>[]
+        }
+        delete: {
+          args: Prisma.SandboxRefundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        update: {
+          args: Prisma.SandboxRefundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        deleteMany: {
+          args: Prisma.SandboxRefundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SandboxRefundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SandboxRefundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>[]
+        }
+        upsert: {
+          args: Prisma.SandboxRefundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxRefundPayload>
+        }
+        aggregate: {
+          args: Prisma.SandboxRefundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSandboxRefund>
+        }
+        groupBy: {
+          args: Prisma.SandboxRefundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxRefundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SandboxRefundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxRefundCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5667,6 +5892,57 @@ export const CommunicationDeliveryScalarFieldEnum = {
 export type CommunicationDeliveryScalarFieldEnum = (typeof CommunicationDeliveryScalarFieldEnum)[keyof typeof CommunicationDeliveryScalarFieldEnum]
 
 
+export const FinanceJournalScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  sourceKey: 'sourceKey',
+  day: 'day',
+  debit: 'debit',
+  credit: 'credit',
+  amount: 'amount',
+  memo: 'memo',
+  status: 'status',
+  makerId: 'makerId',
+  reviewerId: 'reviewerId',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt'
+} as const
+
+export type FinanceJournalScalarFieldEnum = (typeof FinanceJournalScalarFieldEnum)[keyof typeof FinanceJournalScalarFieldEnum]
+
+
+export const BankStatementLineScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  reference: 'reference',
+  day: 'day',
+  direction: 'direction',
+  amount: 'amount',
+  importerId: 'importerId',
+  journalId: 'journalId',
+  matcherId: 'matcherId',
+  matchedAt: 'matchedAt',
+  matchNote: 'matchNote',
+  createdAt: 'createdAt'
+} as const
+
+export type BankStatementLineScalarFieldEnum = (typeof BankStatementLineScalarFieldEnum)[keyof typeof BankStatementLineScalarFieldEnum]
+
+
+export const SandboxRefundScalarFieldEnum = {
+  id: 'id',
+  checkoutId: 'checkoutId',
+  actorId: 'actorId',
+  refundId: 'refundId',
+  status: 'status',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SandboxRefundScalarFieldEnum = (typeof SandboxRefundScalarFieldEnum)[keyof typeof SandboxRefundScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -6229,6 +6505,9 @@ export type GlobalOmitConfig = {
   writtenExam?: Prisma.WrittenExamOmit
   writtenAttempt?: Prisma.WrittenAttemptOmit
   communicationDelivery?: Prisma.CommunicationDeliveryOmit
+  financeJournal?: Prisma.FinanceJournalOmit
+  bankStatementLine?: Prisma.BankStatementLineOmit
+  sandboxRefund?: Prisma.SandboxRefundOmit
 }
 
 /* Types for Logging */

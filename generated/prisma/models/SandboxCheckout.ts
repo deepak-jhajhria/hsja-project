@@ -241,6 +241,7 @@ export type SandboxCheckoutWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   actor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.SandboxWebhookEventListRelationFilter
+  refund?: Prisma.XOR<Prisma.SandboxRefundNullableScalarRelationFilter, Prisma.SandboxRefundWhereInput> | null
 }
 
 export type SandboxCheckoutOrderByWithRelationInput = {
@@ -259,6 +260,7 @@ export type SandboxCheckoutOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   actor?: Prisma.UserOrderByWithRelationInput
   events?: Prisma.SandboxWebhookEventOrderByRelationAggregateInput
+  refund?: Prisma.SandboxRefundOrderByWithRelationInput
 }
 
 export type SandboxCheckoutWhereUniqueInput = Prisma.AtLeast<{
@@ -280,6 +282,7 @@ export type SandboxCheckoutWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   actor?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   events?: Prisma.SandboxWebhookEventListRelationFilter
+  refund?: Prisma.XOR<Prisma.SandboxRefundNullableScalarRelationFilter, Prisma.SandboxRefundWhereInput> | null
 }, "id" | "reference" | "sessionId" | "paymentId">
 
 export type SandboxCheckoutOrderByWithAggregationInput = {
@@ -332,6 +335,7 @@ export type SandboxCheckoutCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutSandboxCheckoutsInput
   actor: Prisma.UserCreateNestedOneWithoutSandboxCheckoutsInput
   events?: Prisma.SandboxWebhookEventCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutUncheckedCreateInput = {
@@ -348,6 +352,7 @@ export type SandboxCheckoutUncheckedCreateInput = {
   checkedAt?: Date | string | null
   createdAt?: Date | string
   events?: Prisma.SandboxWebhookEventUncheckedCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundUncheckedCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutUpdateInput = {
@@ -364,6 +369,7 @@ export type SandboxCheckoutUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
   actor?: Prisma.UserUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
   events?: Prisma.SandboxWebhookEventUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateInput = {
@@ -380,6 +386,7 @@ export type SandboxCheckoutUncheckedUpdateInput = {
   checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.SandboxWebhookEventUncheckedUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUncheckedUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutCreateManyInput = {
@@ -583,6 +590,20 @@ export type SandboxCheckoutUpdateOneRequiredWithoutEventsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SandboxCheckoutUpdateToOneWithWhereWithoutEventsInput, Prisma.SandboxCheckoutUpdateWithoutEventsInput>, Prisma.SandboxCheckoutUncheckedUpdateWithoutEventsInput>
 }
 
+export type SandboxCheckoutCreateNestedOneWithoutRefundInput = {
+  create?: Prisma.XOR<Prisma.SandboxCheckoutCreateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.SandboxCheckoutCreateOrConnectWithoutRefundInput
+  connect?: Prisma.SandboxCheckoutWhereUniqueInput
+}
+
+export type SandboxCheckoutUpdateOneRequiredWithoutRefundNestedInput = {
+  create?: Prisma.XOR<Prisma.SandboxCheckoutCreateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedCreateWithoutRefundInput>
+  connectOrCreate?: Prisma.SandboxCheckoutCreateOrConnectWithoutRefundInput
+  upsert?: Prisma.SandboxCheckoutUpsertWithoutRefundInput
+  connect?: Prisma.SandboxCheckoutWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SandboxCheckoutUpdateToOneWithWhereWithoutRefundInput, Prisma.SandboxCheckoutUpdateWithoutRefundInput>, Prisma.SandboxCheckoutUncheckedUpdateWithoutRefundInput>
+}
+
 export type SandboxCheckoutCreateWithoutOrganizationInput = {
   id: string
   accountId: string
@@ -596,6 +617,7 @@ export type SandboxCheckoutCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   actor: Prisma.UserCreateNestedOneWithoutSandboxCheckoutsInput
   events?: Prisma.SandboxWebhookEventCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutUncheckedCreateWithoutOrganizationInput = {
@@ -611,6 +633,7 @@ export type SandboxCheckoutUncheckedCreateWithoutOrganizationInput = {
   checkedAt?: Date | string | null
   createdAt?: Date | string
   events?: Prisma.SandboxWebhookEventUncheckedCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundUncheckedCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutCreateOrConnectWithoutOrganizationInput = {
@@ -670,6 +693,7 @@ export type SandboxCheckoutCreateWithoutActorInput = {
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSandboxCheckoutsInput
   events?: Prisma.SandboxWebhookEventCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutUncheckedCreateWithoutActorInput = {
@@ -685,6 +709,7 @@ export type SandboxCheckoutUncheckedCreateWithoutActorInput = {
   checkedAt?: Date | string | null
   createdAt?: Date | string
   events?: Prisma.SandboxWebhookEventUncheckedCreateNestedManyWithoutCheckoutInput
+  refund?: Prisma.SandboxRefundUncheckedCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutCreateOrConnectWithoutActorInput = {
@@ -726,6 +751,7 @@ export type SandboxCheckoutCreateWithoutEventsInput = {
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutSandboxCheckoutsInput
   actor: Prisma.UserCreateNestedOneWithoutSandboxCheckoutsInput
+  refund?: Prisma.SandboxRefundCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutUncheckedCreateWithoutEventsInput = {
@@ -741,6 +767,7 @@ export type SandboxCheckoutUncheckedCreateWithoutEventsInput = {
   providerStatus?: string | null
   checkedAt?: Date | string | null
   createdAt?: Date | string
+  refund?: Prisma.SandboxRefundUncheckedCreateNestedOneWithoutCheckoutInput
 }
 
 export type SandboxCheckoutCreateOrConnectWithoutEventsInput = {
@@ -772,6 +799,7 @@ export type SandboxCheckoutUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
   actor?: Prisma.UserUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
+  refund?: Prisma.SandboxRefundUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateWithoutEventsInput = {
@@ -787,6 +815,87 @@ export type SandboxCheckoutUncheckedUpdateWithoutEventsInput = {
   providerStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refund?: Prisma.SandboxRefundUncheckedUpdateOneWithoutCheckoutNestedInput
+}
+
+export type SandboxCheckoutCreateWithoutRefundInput = {
+  id: string
+  accountId: string
+  purpose: string
+  reference: string
+  sessionId?: string | null
+  paymentId?: string | null
+  status?: string
+  providerStatus?: string | null
+  checkedAt?: Date | string | null
+  createdAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutSandboxCheckoutsInput
+  actor: Prisma.UserCreateNestedOneWithoutSandboxCheckoutsInput
+  events?: Prisma.SandboxWebhookEventCreateNestedManyWithoutCheckoutInput
+}
+
+export type SandboxCheckoutUncheckedCreateWithoutRefundInput = {
+  id: string
+  organizationId: string
+  actorId: string
+  accountId: string
+  purpose: string
+  reference: string
+  sessionId?: string | null
+  paymentId?: string | null
+  status?: string
+  providerStatus?: string | null
+  checkedAt?: Date | string | null
+  createdAt?: Date | string
+  events?: Prisma.SandboxWebhookEventUncheckedCreateNestedManyWithoutCheckoutInput
+}
+
+export type SandboxCheckoutCreateOrConnectWithoutRefundInput = {
+  where: Prisma.SandboxCheckoutWhereUniqueInput
+  create: Prisma.XOR<Prisma.SandboxCheckoutCreateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedCreateWithoutRefundInput>
+}
+
+export type SandboxCheckoutUpsertWithoutRefundInput = {
+  update: Prisma.XOR<Prisma.SandboxCheckoutUpdateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedUpdateWithoutRefundInput>
+  create: Prisma.XOR<Prisma.SandboxCheckoutCreateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedCreateWithoutRefundInput>
+  where?: Prisma.SandboxCheckoutWhereInput
+}
+
+export type SandboxCheckoutUpdateToOneWithWhereWithoutRefundInput = {
+  where?: Prisma.SandboxCheckoutWhereInput
+  data: Prisma.XOR<Prisma.SandboxCheckoutUpdateWithoutRefundInput, Prisma.SandboxCheckoutUncheckedUpdateWithoutRefundInput>
+}
+
+export type SandboxCheckoutUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  providerStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
+  actor?: Prisma.UserUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
+  events?: Prisma.SandboxWebhookEventUpdateManyWithoutCheckoutNestedInput
+}
+
+export type SandboxCheckoutUncheckedUpdateWithoutRefundInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  actorId?: Prisma.StringFieldUpdateOperationsInput | string
+  accountId?: Prisma.StringFieldUpdateOperationsInput | string
+  purpose?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paymentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  providerStatus?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.SandboxWebhookEventUncheckedUpdateManyWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutCreateManyOrganizationInput = {
@@ -816,6 +925,7 @@ export type SandboxCheckoutUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   actor?: Prisma.UserUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
   events?: Prisma.SandboxWebhookEventUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateWithoutOrganizationInput = {
@@ -831,6 +941,7 @@ export type SandboxCheckoutUncheckedUpdateWithoutOrganizationInput = {
   checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.SandboxWebhookEventUncheckedUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUncheckedUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateManyWithoutOrganizationInput = {
@@ -874,6 +985,7 @@ export type SandboxCheckoutUpdateWithoutActorInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSandboxCheckoutsNestedInput
   events?: Prisma.SandboxWebhookEventUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateWithoutActorInput = {
@@ -889,6 +1001,7 @@ export type SandboxCheckoutUncheckedUpdateWithoutActorInput = {
   checkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   events?: Prisma.SandboxWebhookEventUncheckedUpdateManyWithoutCheckoutNestedInput
+  refund?: Prisma.SandboxRefundUncheckedUpdateOneWithoutCheckoutNestedInput
 }
 
 export type SandboxCheckoutUncheckedUpdateManyWithoutActorInput = {
@@ -952,6 +1065,7 @@ export type SandboxCheckoutSelect<ExtArgs extends runtime.Types.Extensions.Inter
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.SandboxCheckout$eventsArgs<ExtArgs>
+  refund?: boolean | Prisma.SandboxCheckout$refundArgs<ExtArgs>
   _count?: boolean | Prisma.SandboxCheckoutCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["sandboxCheckout"]>
 
@@ -1009,6 +1123,7 @@ export type SandboxCheckoutInclude<ExtArgs extends runtime.Types.Extensions.Inte
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   actor?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   events?: boolean | Prisma.SandboxCheckout$eventsArgs<ExtArgs>
+  refund?: boolean | Prisma.SandboxCheckout$refundArgs<ExtArgs>
   _count?: boolean | Prisma.SandboxCheckoutCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SandboxCheckoutIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1026,6 +1141,7 @@ export type $SandboxCheckoutPayload<ExtArgs extends runtime.Types.Extensions.Int
     organization: Prisma.$OrganizationPayload<ExtArgs>
     actor: Prisma.$UserPayload<ExtArgs>
     events: Prisma.$SandboxWebhookEventPayload<ExtArgs>[]
+    refund: Prisma.$SandboxRefundPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1437,6 +1553,7 @@ export interface Prisma__SandboxCheckoutClient<T, Null = never, ExtArgs extends 
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   actor<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   events<T extends Prisma.SandboxCheckout$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SandboxCheckout$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SandboxWebhookEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refund<T extends Prisma.SandboxCheckout$refundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SandboxCheckout$refundArgs<ExtArgs>>): Prisma.Prisma__SandboxRefundClient<runtime.Types.Result.GetResult<Prisma.$SandboxRefundPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1900,6 +2017,25 @@ export type SandboxCheckout$eventsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.SandboxWebhookEventScalarFieldEnum | Prisma.SandboxWebhookEventScalarFieldEnum[]
+}
+
+/**
+ * SandboxCheckout.refund
+ */
+export type SandboxCheckout$refundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SandboxRefund
+   */
+  select?: Prisma.SandboxRefundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SandboxRefund
+   */
+  omit?: Prisma.SandboxRefundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SandboxRefundInclude<ExtArgs> | null
+  where?: Prisma.SandboxRefundWhereInput
 }
 
 /**

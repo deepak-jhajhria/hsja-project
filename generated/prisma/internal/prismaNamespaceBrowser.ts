@@ -107,7 +107,10 @@ export const ModelName = {
   SandboxWebhookEvent: 'SandboxWebhookEvent',
   WrittenExam: 'WrittenExam',
   WrittenAttempt: 'WrittenAttempt',
-  CommunicationDelivery: 'CommunicationDelivery'
+  CommunicationDelivery: 'CommunicationDelivery',
+  FinanceJournal: 'FinanceJournal',
+  BankStatementLine: 'BankStatementLine',
+  SandboxRefund: 'SandboxRefund'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1061,6 +1064,57 @@ export const CommunicationDeliveryScalarFieldEnum = {
 } as const
 
 export type CommunicationDeliveryScalarFieldEnum = (typeof CommunicationDeliveryScalarFieldEnum)[keyof typeof CommunicationDeliveryScalarFieldEnum]
+
+
+export const FinanceJournalScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  sourceKey: 'sourceKey',
+  day: 'day',
+  debit: 'debit',
+  credit: 'credit',
+  amount: 'amount',
+  memo: 'memo',
+  status: 'status',
+  makerId: 'makerId',
+  reviewerId: 'reviewerId',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  createdAt: 'createdAt'
+} as const
+
+export type FinanceJournalScalarFieldEnum = (typeof FinanceJournalScalarFieldEnum)[keyof typeof FinanceJournalScalarFieldEnum]
+
+
+export const BankStatementLineScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  reference: 'reference',
+  day: 'day',
+  direction: 'direction',
+  amount: 'amount',
+  importerId: 'importerId',
+  journalId: 'journalId',
+  matcherId: 'matcherId',
+  matchedAt: 'matchedAt',
+  matchNote: 'matchNote',
+  createdAt: 'createdAt'
+} as const
+
+export type BankStatementLineScalarFieldEnum = (typeof BankStatementLineScalarFieldEnum)[keyof typeof BankStatementLineScalarFieldEnum]
+
+
+export const SandboxRefundScalarFieldEnum = {
+  id: 'id',
+  checkoutId: 'checkoutId',
+  actorId: 'actorId',
+  refundId: 'refundId',
+  status: 'status',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SandboxRefundScalarFieldEnum = (typeof SandboxRefundScalarFieldEnum)[keyof typeof SandboxRefundScalarFieldEnum]
 
 
 export const SortOrder = {

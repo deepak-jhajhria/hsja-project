@@ -41,7 +41,8 @@ export async function POST(req: Request) {
         return failure("Provider session was not confirmed. Inspect Sandbox dashboard before starting another test; no automatic retry.",502);
       }
     }
-    const row = await prisma.sandboxCheckout.findFirst({where:{id:d.id,organizationId:p.organizationId,accountId:config.account}});
+    const row = await prisma.sandboxCheckout.findFirst({where:{id:d.id,organizationId:p.organizationId,accountId:config.account},include:{refund:true}});
+    if (row?.refund) return failure("Refund testing started; check refund status instead.",409);
     if (!row?.sessionId) return failure("No confirmed session for this test.",404);
     const checkedAt = new Date();
     const s = await sandboxRequest(config,"paymentsessions",row.sessionId);
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
     }
     // Never accept a client-side success or a webhook as proof of payment.
     const status = verified ? "VERIFIED" : "UNVERIFIED";
-    await prisma.sandboxCheckout.updateMany({where:{id:row.id,OR:[{checkedAt:null},{checkedAt:{lt:checkedAt}}]},data:{status,providerStatus:snapshot.status,checkedAt,...(verified?{paymentId:snapshot.paymentId}:{})}});
+    await prisma.sandboxCheckout.updateMany({where:{id:row.id,refund:null,OR:[{checkedAt:null},{checkedAt:{lt:checkedAt}}]},data:{status,providerStatus:snapshot.status,checkedAt,...(verified?{paymentId:snapshot.paymentId}:{})}});
     return NextResponse.json({status,providerStatus:snapshot.status,verified});
   } catch { return failure("Sandbox request was not confirmed. Check credentials, scopes and provider dashboard. No real payment was posted.",502); }
 }

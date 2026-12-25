@@ -287,6 +287,8 @@ export type OrganizationWhereInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   sandboxCheckouts?: Prisma.SandboxCheckoutListRelationFilter
   communicationDeliveries?: Prisma.CommunicationDeliveryListRelationFilter
+  financeJournals?: Prisma.FinanceJournalListRelationFilter
+  bankStatementLines?: Prisma.BankStatementLineListRelationFilter
   staffTasks?: Prisma.StaffTaskListRelationFilter
   branchBudgets?: Prisma.BranchBudgetListRelationFilter
   ngoGrants?: Prisma.NgoGrantListRelationFilter
@@ -332,6 +334,8 @@ export type OrganizationOrderByWithRelationInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimOrderByRelationAggregateInput
   sandboxCheckouts?: Prisma.SandboxCheckoutOrderByRelationAggregateInput
   communicationDeliveries?: Prisma.CommunicationDeliveryOrderByRelationAggregateInput
+  financeJournals?: Prisma.FinanceJournalOrderByRelationAggregateInput
+  bankStatementLines?: Prisma.BankStatementLineOrderByRelationAggregateInput
   staffTasks?: Prisma.StaffTaskOrderByRelationAggregateInput
   branchBudgets?: Prisma.BranchBudgetOrderByRelationAggregateInput
   ngoGrants?: Prisma.NgoGrantOrderByRelationAggregateInput
@@ -380,6 +384,8 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   sandboxCheckouts?: Prisma.SandboxCheckoutListRelationFilter
   communicationDeliveries?: Prisma.CommunicationDeliveryListRelationFilter
+  financeJournals?: Prisma.FinanceJournalListRelationFilter
+  bankStatementLines?: Prisma.BankStatementLineListRelationFilter
   staffTasks?: Prisma.StaffTaskListRelationFilter
   branchBudgets?: Prisma.BranchBudgetListRelationFilter
   ngoGrants?: Prisma.NgoGrantListRelationFilter
@@ -477,6 +483,8 @@ export type OrganizationCreateInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -522,6 +530,8 @@ export type OrganizationUncheckedCreateInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -567,6 +577,8 @@ export type OrganizationUpdateInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -612,6 +624,8 @@ export type OrganizationUncheckedUpdateInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1097,6 +1111,34 @@ export type OrganizationUpdateOneRequiredWithoutCommunicationDeliveriesNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCommunicationDeliveriesInput, Prisma.OrganizationUpdateWithoutCommunicationDeliveriesInput>, Prisma.OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutFinanceJournalsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedCreateWithoutFinanceJournalsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutFinanceJournalsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutFinanceJournalsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedCreateWithoutFinanceJournalsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutFinanceJournalsInput
+  upsert?: Prisma.OrganizationUpsertWithoutFinanceJournalsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutFinanceJournalsInput, Prisma.OrganizationUpdateWithoutFinanceJournalsInput>, Prisma.OrganizationUncheckedUpdateWithoutFinanceJournalsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutBankStatementLinesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedCreateWithoutBankStatementLinesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutBankStatementLinesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutBankStatementLinesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedCreateWithoutBankStatementLinesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutBankStatementLinesInput
+  upsert?: Prisma.OrganizationUpsertWithoutBankStatementLinesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutBankStatementLinesInput, Prisma.OrganizationUpdateWithoutBankStatementLinesInput>, Prisma.OrganizationUncheckedUpdateWithoutBankStatementLinesInput>
+}
+
 export type OrganizationCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -1123,6 +1165,8 @@ export type OrganizationCreateWithoutBranchesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1167,6 +1211,8 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1227,6 +1273,8 @@ export type OrganizationUpdateWithoutBranchesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1271,6 +1319,8 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1315,6 +1365,8 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1359,6 +1411,8 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1419,6 +1473,8 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1463,6 +1519,8 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1507,6 +1565,8 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1551,6 +1611,8 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1611,6 +1673,8 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1655,6 +1719,8 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1699,6 +1765,8 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1743,6 +1811,8 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1803,6 +1873,8 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1847,6 +1919,8 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1891,6 +1965,8 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1935,6 +2011,8 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1995,6 +2073,8 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2039,6 +2119,8 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2083,6 +2165,8 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2127,6 +2211,8 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2187,6 +2273,8 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2231,6 +2319,8 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2275,6 +2365,8 @@ export type OrganizationCreateWithoutNotificationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2319,6 +2411,8 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2379,6 +2473,8 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2423,6 +2519,8 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2467,6 +2565,8 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2511,6 +2611,8 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2571,6 +2673,8 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2615,6 +2719,8 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2659,6 +2765,8 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2703,6 +2811,8 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2763,6 +2873,8 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2807,6 +2919,8 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2851,6 +2965,8 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2895,6 +3011,8 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2955,6 +3073,8 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2999,6 +3119,8 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3043,6 +3165,8 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -3087,6 +3211,8 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3147,6 +3273,8 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3191,6 +3319,8 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3235,6 +3365,8 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -3279,6 +3411,8 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3339,6 +3473,8 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3383,6 +3519,8 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3427,6 +3565,8 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -3471,6 +3611,8 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3531,6 +3673,8 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3575,6 +3719,8 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3619,6 +3765,8 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -3663,6 +3811,8 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3723,6 +3873,8 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -3767,6 +3919,8 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3811,6 +3965,8 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -3855,6 +4011,8 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3915,6 +4073,8 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3959,6 +4119,8 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4003,6 +4165,8 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -4047,6 +4211,8 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4107,6 +4273,8 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -4151,6 +4319,8 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4195,6 +4365,8 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -4239,6 +4411,8 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4299,6 +4473,8 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -4343,6 +4519,8 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4386,6 +4564,8 @@ export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -4430,6 +4610,8 @@ export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4490,6 +4672,8 @@ export type OrganizationUpdateWithoutAccountInviteDeliveriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -4534,6 +4718,8 @@ export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4578,6 +4764,8 @@ export type OrganizationCreateWithoutLegalRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -4622,6 +4810,8 @@ export type OrganizationUncheckedCreateWithoutLegalRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4682,6 +4872,8 @@ export type OrganizationUpdateWithoutLegalRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -4726,6 +4918,8 @@ export type OrganizationUncheckedUpdateWithoutLegalRecordsInput = {
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4770,6 +4964,8 @@ export type OrganizationCreateWithoutBankPaymentClaimsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -4814,6 +5010,8 @@ export type OrganizationUncheckedCreateWithoutBankPaymentClaimsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4874,6 +5072,8 @@ export type OrganizationUpdateWithoutBankPaymentClaimsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -4918,6 +5118,8 @@ export type OrganizationUncheckedUpdateWithoutBankPaymentClaimsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4962,6 +5164,8 @@ export type OrganizationCreateWithoutSandboxCheckoutsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -5006,6 +5210,8 @@ export type OrganizationUncheckedCreateWithoutSandboxCheckoutsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5066,6 +5272,8 @@ export type OrganizationUpdateWithoutSandboxCheckoutsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -5110,6 +5318,8 @@ export type OrganizationUncheckedUpdateWithoutSandboxCheckoutsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5154,6 +5364,8 @@ export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -5198,6 +5410,8 @@ export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5258,6 +5472,8 @@ export type OrganizationUpdateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -5302,6 +5518,408 @@ export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutFinanceJournalsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutFinanceJournalsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedCreateWithoutFinanceJournalsInput>
+}
+
+export type OrganizationUpsertWithoutFinanceJournalsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedUpdateWithoutFinanceJournalsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedCreateWithoutFinanceJournalsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutFinanceJournalsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutFinanceJournalsInput, Prisma.OrganizationUncheckedUpdateWithoutFinanceJournalsInput>
+}
+
+export type OrganizationUpdateWithoutFinanceJournalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutBankStatementLinesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutBankStatementLinesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedCreateWithoutBankStatementLinesInput>
+}
+
+export type OrganizationUpsertWithoutBankStatementLinesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedUpdateWithoutBankStatementLinesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedCreateWithoutBankStatementLinesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutBankStatementLinesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutBankStatementLinesInput, Prisma.OrganizationUncheckedUpdateWithoutBankStatementLinesInput>
+}
+
+export type OrganizationUpdateWithoutBankStatementLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5332,6 +5950,8 @@ export type OrganizationCountOutputType = {
   bankPaymentClaims: number
   sandboxCheckouts: number
   communicationDeliveries: number
+  financeJournals: number
+  bankStatementLines: number
   staffTasks: number
   branchBudgets: number
   ngoGrants: number
@@ -5357,6 +5977,8 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   bankPaymentClaims?: boolean | OrganizationCountOutputTypeCountBankPaymentClaimsArgs
   sandboxCheckouts?: boolean | OrganizationCountOutputTypeCountSandboxCheckoutsArgs
   communicationDeliveries?: boolean | OrganizationCountOutputTypeCountCommunicationDeliveriesArgs
+  financeJournals?: boolean | OrganizationCountOutputTypeCountFinanceJournalsArgs
+  bankStatementLines?: boolean | OrganizationCountOutputTypeCountBankStatementLinesArgs
   staffTasks?: boolean | OrganizationCountOutputTypeCountStaffTasksArgs
   branchBudgets?: boolean | OrganizationCountOutputTypeCountBranchBudgetsArgs
   ngoGrants?: boolean | OrganizationCountOutputTypeCountNgoGrantsArgs
@@ -5419,6 +6041,20 @@ export type OrganizationCountOutputTypeCountSandboxCheckoutsArgs<ExtArgs extends
  */
 export type OrganizationCountOutputTypeCountCommunicationDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CommunicationDeliveryWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountFinanceJournalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FinanceJournalWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountBankStatementLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankStatementLineWhereInput
 }
 
 /**
@@ -5567,6 +6203,8 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   bankPaymentClaims?: boolean | Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>
   sandboxCheckouts?: boolean | Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>
   communicationDeliveries?: boolean | Prisma.Organization$communicationDeliveriesArgs<ExtArgs>
+  financeJournals?: boolean | Prisma.Organization$financeJournalsArgs<ExtArgs>
+  bankStatementLines?: boolean | Prisma.Organization$bankStatementLinesArgs<ExtArgs>
   staffTasks?: boolean | Prisma.Organization$staffTasksArgs<ExtArgs>
   branchBudgets?: boolean | Prisma.Organization$branchBudgetsArgs<ExtArgs>
   ngoGrants?: boolean | Prisma.Organization$ngoGrantsArgs<ExtArgs>
@@ -5663,6 +6301,8 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   bankPaymentClaims?: boolean | Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>
   sandboxCheckouts?: boolean | Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>
   communicationDeliveries?: boolean | Prisma.Organization$communicationDeliveriesArgs<ExtArgs>
+  financeJournals?: boolean | Prisma.Organization$financeJournalsArgs<ExtArgs>
+  bankStatementLines?: boolean | Prisma.Organization$bankStatementLinesArgs<ExtArgs>
   staffTasks?: boolean | Prisma.Organization$staffTasksArgs<ExtArgs>
   branchBudgets?: boolean | Prisma.Organization$branchBudgetsArgs<ExtArgs>
   ngoGrants?: boolean | Prisma.Organization$ngoGrantsArgs<ExtArgs>
@@ -5693,6 +6333,8 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     bankPaymentClaims: Prisma.$BankPaymentClaimPayload<ExtArgs>[]
     sandboxCheckouts: Prisma.$SandboxCheckoutPayload<ExtArgs>[]
     communicationDeliveries: Prisma.$CommunicationDeliveryPayload<ExtArgs>[]
+    financeJournals: Prisma.$FinanceJournalPayload<ExtArgs>[]
+    bankStatementLines: Prisma.$BankStatementLinePayload<ExtArgs>[]
     staffTasks: Prisma.$StaffTaskPayload<ExtArgs>[]
     branchBudgets: Prisma.$BranchBudgetPayload<ExtArgs>[]
     ngoGrants: Prisma.$NgoGrantPayload<ExtArgs>[]
@@ -6131,6 +6773,8 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   bankPaymentClaims<T extends Prisma.Organization$bankPaymentClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sandboxCheckouts<T extends Prisma.Organization$sandboxCheckoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SandboxCheckoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   communicationDeliveries<T extends Prisma.Organization$communicationDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$communicationDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunicationDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  financeJournals<T extends Prisma.Organization$financeJournalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$financeJournalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceJournalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankStatementLines<T extends Prisma.Organization$bankStatementLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$bankStatementLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankStatementLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffTasks<T extends Prisma.Organization$staffTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$staffTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branchBudgets<T extends Prisma.Organization$branchBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$branchBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchBudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ngoGrants<T extends Prisma.Organization$ngoGrantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6707,6 +7351,54 @@ export type Organization$communicationDeliveriesArgs<ExtArgs extends runtime.Typ
   take?: number
   skip?: number
   distinct?: Prisma.CommunicationDeliveryScalarFieldEnum | Prisma.CommunicationDeliveryScalarFieldEnum[]
+}
+
+/**
+ * Organization.financeJournals
+ */
+export type Organization$financeJournalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FinanceJournal
+   */
+  select?: Prisma.FinanceJournalSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FinanceJournal
+   */
+  omit?: Prisma.FinanceJournalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FinanceJournalInclude<ExtArgs> | null
+  where?: Prisma.FinanceJournalWhereInput
+  orderBy?: Prisma.FinanceJournalOrderByWithRelationInput | Prisma.FinanceJournalOrderByWithRelationInput[]
+  cursor?: Prisma.FinanceJournalWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FinanceJournalScalarFieldEnum | Prisma.FinanceJournalScalarFieldEnum[]
+}
+
+/**
+ * Organization.bankStatementLines
+ */
+export type Organization$bankStatementLinesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankStatementLine
+   */
+  select?: Prisma.BankStatementLineSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankStatementLine
+   */
+  omit?: Prisma.BankStatementLineOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankStatementLineInclude<ExtArgs> | null
+  where?: Prisma.BankStatementLineWhereInput
+  orderBy?: Prisma.BankStatementLineOrderByWithRelationInput | Prisma.BankStatementLineOrderByWithRelationInput[]
+  cursor?: Prisma.BankStatementLineWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankStatementLineScalarFieldEnum | Prisma.BankStatementLineScalarFieldEnum[]
 }
 
 /**

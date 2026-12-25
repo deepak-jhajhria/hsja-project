@@ -302,3 +302,18 @@ export type WrittenAttempt = Prisma.WrittenAttemptModel
  * 
  */
 export type CommunicationDelivery = Prisma.CommunicationDeliveryModel
+/**
+ * Model FinanceJournal
+ * 
+ */
+export type FinanceJournal = Prisma.FinanceJournalModel
+/**
+ * Model BankStatementLine
+ * 
+ */
+export type BankStatementLine = Prisma.BankStatementLineModel
+/**
+ * Model SandboxRefund
+ * 
+ */
+export type SandboxRefund = Prisma.SandboxRefundModel

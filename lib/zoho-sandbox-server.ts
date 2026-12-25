@@ -48,3 +48,15 @@ export async function sandboxRequest(config: Config, resource: "paymentsessions"
   if (!result) throw new Error("PROVIDER_RESPONSE");
   return result;
 }
+
+// Only sandbox, full fixed INR 100 refund. No caller-controlled URL or arbitrary request body.
+export async function sandboxRefundRequest(config:Config,action:"create"|"read",id:string,reference?:string){
+ if(!providerId(id)|| (action==="create"&&(!reference||!/^HSJA-TEST-REFUND-[a-f0-9-]{36}$/i.test(reference))))throw new Error("INVALID_REFUND");
+ const path=action==="create"?`/api/v1/payments/${id}/refunds`:`/api/v1/refunds/${id}`;
+ const url=new URL(path,"https://paymentssandbox.zoho.in");url.searchParams.set("account_id",config.account);
+ const access=await token(config);
+ const response=await fetch(url,{method:action==="create"?"POST":"GET",headers:{Authorization:`Zoho-oauthtoken ${access}`,"Content-Type":"application/json"},...(action==="create"?{body:JSON.stringify({amount:100,reason:"requested_by_customer",type:"initiated_by_merchant",description:reference})}:{}),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(20000)});
+ if(response.status===401)cache=null;
+ const data=asObject(await response.json());const refund=asObject(data?.refund);
+ if(!response.ok||data?.code!==0||!refund)throw new Error("REFUND_REQUEST");return refund;
+}
