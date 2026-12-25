@@ -1,0 +1,20 @@
+New files:
+app/admin/automation/page.tsx
+app/api/admin/automation/route.ts
+app/api/system/automation/route.ts
+docs/HSJA-V13-RELEASE.md
+lib/automation-policy.ts
+lib/automation-server.ts
+prisma/migrations/20261225220000_automation_centre/migration.sql
+scripts/hsja-automation-dispatch.mjs
+scripts/hsja-v13-smoke.mjs
+docs/HSJA-V13-CHANGED-FILES.txt
+
+Modified files:
+components/admin/sidebar.tsx
+lib/auth/admin-read-policy.ts
+prisma/schema.prisma
+
+Excluded caches/private files:
+.neon
+tsconfig.tsbuildinfo

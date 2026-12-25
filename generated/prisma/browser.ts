@@ -317,3 +317,13 @@ export type BankStatementLine = Prisma.BankStatementLineModel
  * 
  */
 export type SandboxRefund = Prisma.SandboxRefundModel
+/**
+ * Model AutomationRun
+ * 
+ */
+export type AutomationRun = Prisma.AutomationRunModel
+/**
+ * Model AutomationDelivery
+ * 
+ */
+export type AutomationDelivery = Prisma.AutomationDeliveryModel

@@ -123,6 +123,9 @@ model Organization {
   sandboxCheckouts SandboxCheckout[]
   hindiContent Json?
   websiteEditorial Json?
+  automationSettings Json?
+  automationRuns AutomationRun[]
+  automationDeliveries AutomationDelivery[]
   communicationTemplate Json?
   communicationDeliveries CommunicationDelivery[]
   financeJournals FinanceJournal[]
@@ -235,6 +238,8 @@ model User {
   createdLegalRecords LegalRecord[] @relation("LegalRecorder")
   reviewedLegalRecords LegalRecord[] @relation("LegalReviewer")
   sandboxCheckouts SandboxCheckout[]
+  automationRuns AutomationRun[]
+  automationDeliveries AutomationDelivery[]
   communicationDeliveries CommunicationDelivery[]
   financeJournalDrafts FinanceJournal[] @relation("FinanceJournalMaker")
   financeJournalReviews FinanceJournal[] @relation("FinanceJournalReviewer")
@@ -1376,4 +1381,42 @@ model SandboxRefund {
   status String @default("RESERVED")
   checkedAt DateTime?
   createdAt DateTime @default(now())
+}
+
+// Explicitly enabled, organisation-scoped automation. No payment side effects.
+model AutomationRun {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  ownerId String @db.Uuid
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Restrict)
+  day String
+  trigger String
+  status String @default("RESERVED")
+  feeCount Int @default(0)
+  eligibleCount Int @default(0)
+  complianceStatus String @default("SKIPPED")
+  createdAt DateTime @default(now())
+  finishedAt DateTime?
+  deliveries AutomationDelivery[]
+  @@unique([organizationId,day])
+  @@index([organizationId,createdAt])
+}
+model AutomationDelivery {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  runId String @db.Uuid
+  run AutomationRun @relation(fields:[runId],references:[id],onDelete:Restrict)
+  userId String @db.Uuid
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  kind String
+  period String
+  status String @default("RESERVED")
+  providerId String?
+  createdAt DateTime @default(now())
+  processedAt DateTime?
+  @@unique([organizationId,kind,userId,period])
+  @@index([organizationId,createdAt])
+  @@index([runId])
 }

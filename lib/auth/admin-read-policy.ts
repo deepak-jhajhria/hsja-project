@@ -115,7 +115,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
     "NGO"
   ]
 };
-const superPages = ["roles", "action-permissions", "branch-access", "credentials", "branding", "audit", "accounts", "account", "legal", "zoho-sandbox", "communications"];
+const superPages = ["roles", "action-permissions", "branch-access", "credentials", "branding", "audit", "accounts", "account", "legal", "zoho-sandbox", "communications", "automation"];
 export function canViewAdminPath(path:string,isSuper:boolean,grants:readonly AdminAction[]){
  if(path==="/"||path==="/admin")return true;
  if(isSuper)return true;

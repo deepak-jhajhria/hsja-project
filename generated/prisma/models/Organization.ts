@@ -79,6 +79,7 @@ export type OrganizationCountAggregateOutputType = {
   accountInviteTemplate: number
   hindiContent: number
   websiteEditorial: number
+  automationSettings: number
   communicationTemplate: number
   createdAt: number
   updatedAt: number
@@ -141,6 +142,7 @@ export type OrganizationCountAggregateInputType = {
   accountInviteTemplate?: true
   hindiContent?: true
   websiteEditorial?: true
+  automationSettings?: true
   communicationTemplate?: true
   createdAt?: true
   updatedAt?: true
@@ -238,6 +240,7 @@ export type OrganizationGroupByOutputType = {
   accountInviteTemplate: runtime.JsonValue | null
   hindiContent: runtime.JsonValue | null
   websiteEditorial: runtime.JsonValue | null
+  automationSettings: runtime.JsonValue | null
   communicationTemplate: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
@@ -283,6 +286,7 @@ export type OrganizationWhereInput = {
   accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   hindiContent?: Prisma.JsonNullableFilter<"Organization">
   websiteEditorial?: Prisma.JsonNullableFilter<"Organization">
+  automationSettings?: Prisma.JsonNullableFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -290,6 +294,8 @@ export type OrganizationWhereInput = {
   legalRecords?: Prisma.LegalRecordListRelationFilter
   bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   sandboxCheckouts?: Prisma.SandboxCheckoutListRelationFilter
+  automationRuns?: Prisma.AutomationRunListRelationFilter
+  automationDeliveries?: Prisma.AutomationDeliveryListRelationFilter
   communicationDeliveries?: Prisma.CommunicationDeliveryListRelationFilter
   financeJournals?: Prisma.FinanceJournalListRelationFilter
   bankStatementLines?: Prisma.BankStatementLineListRelationFilter
@@ -331,6 +337,7 @@ export type OrganizationOrderByWithRelationInput = {
   accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   hindiContent?: Prisma.SortOrderInput | Prisma.SortOrder
   websiteEditorial?: Prisma.SortOrderInput | Prisma.SortOrder
+  automationSettings?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -338,6 +345,8 @@ export type OrganizationOrderByWithRelationInput = {
   legalRecords?: Prisma.LegalRecordOrderByRelationAggregateInput
   bankPaymentClaims?: Prisma.BankPaymentClaimOrderByRelationAggregateInput
   sandboxCheckouts?: Prisma.SandboxCheckoutOrderByRelationAggregateInput
+  automationRuns?: Prisma.AutomationRunOrderByRelationAggregateInput
+  automationDeliveries?: Prisma.AutomationDeliveryOrderByRelationAggregateInput
   communicationDeliveries?: Prisma.CommunicationDeliveryOrderByRelationAggregateInput
   financeJournals?: Prisma.FinanceJournalOrderByRelationAggregateInput
   bankStatementLines?: Prisma.BankStatementLineOrderByRelationAggregateInput
@@ -382,6 +391,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   hindiContent?: Prisma.JsonNullableFilter<"Organization">
   websiteEditorial?: Prisma.JsonNullableFilter<"Organization">
+  automationSettings?: Prisma.JsonNullableFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -389,6 +399,8 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   legalRecords?: Prisma.LegalRecordListRelationFilter
   bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   sandboxCheckouts?: Prisma.SandboxCheckoutListRelationFilter
+  automationRuns?: Prisma.AutomationRunListRelationFilter
+  automationDeliveries?: Prisma.AutomationDeliveryListRelationFilter
   communicationDeliveries?: Prisma.CommunicationDeliveryListRelationFilter
   financeJournals?: Prisma.FinanceJournalListRelationFilter
   bankStatementLines?: Prisma.BankStatementLineListRelationFilter
@@ -430,6 +442,7 @@ export type OrganizationOrderByWithAggregationInput = {
   accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   hindiContent?: Prisma.SortOrderInput | Prisma.SortOrder
   websiteEditorial?: Prisma.SortOrderInput | Prisma.SortOrder
+  automationSettings?: Prisma.SortOrderInput | Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -460,6 +473,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   accountInviteTemplate?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   hindiContent?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   websiteEditorial?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
+  automationSettings?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   communicationTemplate?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
@@ -484,6 +498,7 @@ export type OrganizationCreateInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -491,6 +506,8 @@ export type OrganizationCreateInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -532,6 +549,7 @@ export type OrganizationUncheckedCreateInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -539,6 +557,8 @@ export type OrganizationUncheckedCreateInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -580,6 +600,7 @@ export type OrganizationUpdateInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -587,6 +608,8 @@ export type OrganizationUpdateInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -628,6 +651,7 @@ export type OrganizationUncheckedUpdateInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -635,6 +659,8 @@ export type OrganizationUncheckedUpdateInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -676,6 +702,7 @@ export type OrganizationCreateManyInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -700,6 +727,7 @@ export type OrganizationUpdateManyMutationInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -724,6 +752,7 @@ export type OrganizationUncheckedUpdateManyInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -748,6 +777,7 @@ export type OrganizationCountOrderByAggregateInput = {
   accountInviteTemplate?: Prisma.SortOrder
   hindiContent?: Prisma.SortOrder
   websiteEditorial?: Prisma.SortOrder
+  automationSettings?: Prisma.SortOrder
   communicationTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -1155,6 +1185,34 @@ export type OrganizationUpdateOneRequiredWithoutBankStatementLinesNestedInput = 
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutBankStatementLinesInput, Prisma.OrganizationUpdateWithoutBankStatementLinesInput>, Prisma.OrganizationUncheckedUpdateWithoutBankStatementLinesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutAutomationRunsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedCreateWithoutAutomationRunsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAutomationRunsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAutomationRunsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedCreateWithoutAutomationRunsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAutomationRunsInput
+  upsert?: Prisma.OrganizationUpsertWithoutAutomationRunsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAutomationRunsInput, Prisma.OrganizationUpdateWithoutAutomationRunsInput>, Prisma.OrganizationUncheckedUpdateWithoutAutomationRunsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutAutomationDeliveriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAutomationDeliveriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAutomationDeliveriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAutomationDeliveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAutomationDeliveriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAutomationDeliveriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutAutomationDeliveriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAutomationDeliveriesInput, Prisma.OrganizationUpdateWithoutAutomationDeliveriesInput>, Prisma.OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput>
+}
+
 export type OrganizationCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -1174,6 +1232,7 @@ export type OrganizationCreateWithoutBranchesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1181,6 +1240,8 @@ export type OrganizationCreateWithoutBranchesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -1221,6 +1282,7 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1228,6 +1290,8 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1284,6 +1348,7 @@ export type OrganizationUpdateWithoutBranchesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1291,6 +1356,8 @@ export type OrganizationUpdateWithoutBranchesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -1331,6 +1398,7 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1338,6 +1406,8 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1378,6 +1448,7 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1385,6 +1456,8 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -1425,6 +1498,7 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1432,6 +1506,8 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1488,6 +1564,7 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1495,6 +1572,8 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -1535,6 +1614,7 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1542,6 +1622,8 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1582,6 +1664,7 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1589,6 +1672,8 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -1629,6 +1714,7 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1636,6 +1722,8 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1692,6 +1780,7 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1699,6 +1788,8 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -1739,6 +1830,7 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1746,6 +1838,8 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1786,6 +1880,7 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1793,6 +1888,8 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -1833,6 +1930,7 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1840,6 +1938,8 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1896,6 +1996,7 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1903,6 +2004,8 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -1943,6 +2046,7 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1950,6 +2054,8 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1990,6 +2096,7 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1997,6 +2104,8 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -2037,6 +2146,7 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2044,6 +2154,8 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2100,6 +2212,7 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2107,6 +2220,8 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -2147,6 +2262,7 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2154,6 +2270,8 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2194,6 +2312,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2201,6 +2320,8 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -2241,6 +2362,7 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2248,6 +2370,8 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2304,6 +2428,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2311,6 +2436,8 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -2351,6 +2478,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2358,6 +2486,8 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2398,6 +2528,7 @@ export type OrganizationCreateWithoutNotificationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2405,6 +2536,8 @@ export type OrganizationCreateWithoutNotificationsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -2445,6 +2578,7 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2452,6 +2586,8 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2508,6 +2644,7 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2515,6 +2652,8 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -2555,6 +2694,7 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2562,6 +2702,8 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2602,6 +2744,7 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2609,6 +2752,8 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -2649,6 +2794,7 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2656,6 +2802,8 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2712,6 +2860,7 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2719,6 +2868,8 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -2759,6 +2910,7 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2766,6 +2918,8 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2806,6 +2960,7 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2813,6 +2968,8 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -2853,6 +3010,7 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -2860,6 +3018,8 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2916,6 +3076,7 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2923,6 +3084,8 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -2963,6 +3126,7 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2970,6 +3134,8 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3010,6 +3176,7 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3017,6 +3184,8 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -3057,6 +3226,7 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3064,6 +3234,8 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3120,6 +3292,7 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3127,6 +3300,8 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -3167,6 +3342,7 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3174,6 +3350,8 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3214,6 +3392,7 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3221,6 +3400,8 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -3261,6 +3442,7 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3268,6 +3450,8 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3324,6 +3508,7 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3331,6 +3516,8 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -3371,6 +3558,7 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3378,6 +3566,8 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3418,6 +3608,7 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3425,6 +3616,8 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -3465,6 +3658,7 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3472,6 +3666,8 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3528,6 +3724,7 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3535,6 +3732,8 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -3575,6 +3774,7 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3582,6 +3782,8 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3622,6 +3824,7 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3629,6 +3832,8 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -3669,6 +3874,7 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3676,6 +3882,8 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3732,6 +3940,7 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3739,6 +3948,8 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -3779,6 +3990,7 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3786,6 +3998,8 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3826,6 +4040,7 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3833,6 +4048,8 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -3873,6 +4090,7 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -3880,6 +4098,8 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3936,6 +4156,7 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3943,6 +4164,8 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -3983,6 +4206,7 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -3990,6 +4214,8 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4030,6 +4256,7 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4037,6 +4264,8 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -4077,6 +4306,7 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4084,6 +4314,8 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4140,6 +4372,7 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4147,6 +4380,8 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -4187,6 +4422,7 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4194,6 +4430,8 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4234,6 +4472,7 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4241,6 +4480,8 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -4281,6 +4522,7 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4288,6 +4530,8 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4344,6 +4588,7 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4351,6 +4596,8 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -4391,6 +4638,7 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4398,6 +4646,8 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4438,6 +4688,7 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4445,6 +4696,8 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -4485,6 +4738,7 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -4492,6 +4746,8 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4548,6 +4804,7 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4555,6 +4812,8 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -4595,6 +4854,7 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -4602,6 +4862,8 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4642,12 +4904,15 @@ export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -4689,12 +4954,15 @@ export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4752,12 +5020,15 @@ export type OrganizationUpdateWithoutAccountInviteDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -4799,12 +5070,15 @@ export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -4846,12 +5120,15 @@ export type OrganizationCreateWithoutLegalRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -4893,12 +5170,15 @@ export type OrganizationUncheckedCreateWithoutLegalRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -4956,12 +5236,15 @@ export type OrganizationUpdateWithoutLegalRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -5003,12 +5286,15 @@ export type OrganizationUncheckedUpdateWithoutLegalRecordsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5050,12 +5336,15 @@ export type OrganizationCreateWithoutBankPaymentClaimsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -5097,12 +5386,15 @@ export type OrganizationUncheckedCreateWithoutBankPaymentClaimsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5160,12 +5452,15 @@ export type OrganizationUpdateWithoutBankPaymentClaimsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -5207,12 +5502,15 @@ export type OrganizationUncheckedUpdateWithoutBankPaymentClaimsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5254,12 +5552,15 @@ export type OrganizationCreateWithoutSandboxCheckoutsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
@@ -5301,12 +5602,15 @@ export type OrganizationUncheckedCreateWithoutSandboxCheckoutsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5364,12 +5668,15 @@ export type OrganizationUpdateWithoutSandboxCheckoutsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
@@ -5411,12 +5718,15 @@ export type OrganizationUncheckedUpdateWithoutSandboxCheckoutsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5458,6 +5768,7 @@ export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5465,6 +5776,8 @@ export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
@@ -5505,6 +5818,7 @@ export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5512,6 +5826,8 @@ export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5568,6 +5884,7 @@ export type OrganizationUpdateWithoutCommunicationDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5575,6 +5892,8 @@ export type OrganizationUpdateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
@@ -5615,6 +5934,7 @@ export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5622,6 +5942,8 @@ export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5662,6 +5984,7 @@ export type OrganizationCreateWithoutFinanceJournalsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5669,6 +5992,8 @@ export type OrganizationCreateWithoutFinanceJournalsInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
@@ -5709,6 +6034,7 @@ export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5716,6 +6042,8 @@ export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5772,6 +6100,7 @@ export type OrganizationUpdateWithoutFinanceJournalsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5779,6 +6108,8 @@ export type OrganizationUpdateWithoutFinanceJournalsInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
@@ -5819,6 +6150,7 @@ export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5826,6 +6158,8 @@ export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -5866,6 +6200,7 @@ export type OrganizationCreateWithoutBankStatementLinesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5873,6 +6208,8 @@ export type OrganizationCreateWithoutBankStatementLinesInput = {
   legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
@@ -5913,6 +6250,7 @@ export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -5920,6 +6258,8 @@ export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
@@ -5976,6 +6316,7 @@ export type OrganizationUpdateWithoutBankStatementLinesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -5983,6 +6324,8 @@ export type OrganizationUpdateWithoutBankStatementLinesInput = {
   legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
@@ -6023,6 +6366,7 @@ export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
   accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -6030,8 +6374,442 @@ export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
   legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
   bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
   sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAutomationRunsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAutomationRunsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAutomationRunsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedCreateWithoutAutomationRunsInput>
+}
+
+export type OrganizationUpsertWithoutAutomationRunsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedUpdateWithoutAutomationRunsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedCreateWithoutAutomationRunsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAutomationRunsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAutomationRunsInput, Prisma.OrganizationUncheckedUpdateWithoutAutomationRunsInput>
+}
+
+export type OrganizationUpdateWithoutAutomationRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAutomationRunsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAutomationDeliveriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAutomationDeliveriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAutomationDeliveriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAutomationDeliveriesInput>
+}
+
+export type OrganizationUpsertWithoutAutomationDeliveriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAutomationDeliveriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAutomationDeliveriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAutomationDeliveriesInput, Prisma.OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput>
+}
+
+export type OrganizationUpdateWithoutAutomationDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -6061,6 +6839,8 @@ export type OrganizationCountOutputType = {
   legalRecords: number
   bankPaymentClaims: number
   sandboxCheckouts: number
+  automationRuns: number
+  automationDeliveries: number
   communicationDeliveries: number
   financeJournals: number
   bankStatementLines: number
@@ -6088,6 +6868,8 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   legalRecords?: boolean | OrganizationCountOutputTypeCountLegalRecordsArgs
   bankPaymentClaims?: boolean | OrganizationCountOutputTypeCountBankPaymentClaimsArgs
   sandboxCheckouts?: boolean | OrganizationCountOutputTypeCountSandboxCheckoutsArgs
+  automationRuns?: boolean | OrganizationCountOutputTypeCountAutomationRunsArgs
+  automationDeliveries?: boolean | OrganizationCountOutputTypeCountAutomationDeliveriesArgs
   communicationDeliveries?: boolean | OrganizationCountOutputTypeCountCommunicationDeliveriesArgs
   financeJournals?: boolean | OrganizationCountOutputTypeCountFinanceJournalsArgs
   bankStatementLines?: boolean | OrganizationCountOutputTypeCountBankStatementLinesArgs
@@ -6146,6 +6928,20 @@ export type OrganizationCountOutputTypeCountBankPaymentClaimsArgs<ExtArgs extend
  */
 export type OrganizationCountOutputTypeCountSandboxCheckoutsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SandboxCheckoutWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAutomationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationRunWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAutomationDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AutomationDeliveryWhereInput
 }
 
 /**
@@ -6308,6 +7104,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   accountInviteTemplate?: boolean
   hindiContent?: boolean
   websiteEditorial?: boolean
+  automationSettings?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6315,6 +7112,8 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   legalRecords?: boolean | Prisma.Organization$legalRecordsArgs<ExtArgs>
   bankPaymentClaims?: boolean | Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>
   sandboxCheckouts?: boolean | Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>
+  automationRuns?: boolean | Prisma.Organization$automationRunsArgs<ExtArgs>
+  automationDeliveries?: boolean | Prisma.Organization$automationDeliveriesArgs<ExtArgs>
   communicationDeliveries?: boolean | Prisma.Organization$communicationDeliveriesArgs<ExtArgs>
   financeJournals?: boolean | Prisma.Organization$financeJournalsArgs<ExtArgs>
   bankStatementLines?: boolean | Prisma.Organization$bankStatementLinesArgs<ExtArgs>
@@ -6357,6 +7156,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   accountInviteTemplate?: boolean
   hindiContent?: boolean
   websiteEditorial?: boolean
+  automationSettings?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6381,6 +7181,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   accountInviteTemplate?: boolean
   hindiContent?: boolean
   websiteEditorial?: boolean
+  automationSettings?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -6405,17 +7206,20 @@ export type OrganizationSelectScalar = {
   accountInviteTemplate?: boolean
   hindiContent?: boolean
   websiteEditorial?: boolean
+  automationSettings?: boolean
   communicationTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "accountInviteTemplate" | "hindiContent" | "websiteEditorial" | "communicationTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "accountInviteTemplate" | "hindiContent" | "websiteEditorial" | "automationSettings" | "communicationTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accountInviteDeliveries?: boolean | Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs>
   legalRecords?: boolean | Prisma.Organization$legalRecordsArgs<ExtArgs>
   bankPaymentClaims?: boolean | Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>
   sandboxCheckouts?: boolean | Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>
+  automationRuns?: boolean | Prisma.Organization$automationRunsArgs<ExtArgs>
+  automationDeliveries?: boolean | Prisma.Organization$automationDeliveriesArgs<ExtArgs>
   communicationDeliveries?: boolean | Prisma.Organization$communicationDeliveriesArgs<ExtArgs>
   financeJournals?: boolean | Prisma.Organization$financeJournalsArgs<ExtArgs>
   bankStatementLines?: boolean | Prisma.Organization$bankStatementLinesArgs<ExtArgs>
@@ -6448,6 +7252,8 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     legalRecords: Prisma.$LegalRecordPayload<ExtArgs>[]
     bankPaymentClaims: Prisma.$BankPaymentClaimPayload<ExtArgs>[]
     sandboxCheckouts: Prisma.$SandboxCheckoutPayload<ExtArgs>[]
+    automationRuns: Prisma.$AutomationRunPayload<ExtArgs>[]
+    automationDeliveries: Prisma.$AutomationDeliveryPayload<ExtArgs>[]
     communicationDeliveries: Prisma.$CommunicationDeliveryPayload<ExtArgs>[]
     financeJournals: Prisma.$FinanceJournalPayload<ExtArgs>[]
     bankStatementLines: Prisma.$BankStatementLinePayload<ExtArgs>[]
@@ -6488,6 +7294,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     accountInviteTemplate: runtime.JsonValue | null
     hindiContent: runtime.JsonValue | null
     websiteEditorial: runtime.JsonValue | null
+    automationSettings: runtime.JsonValue | null
     communicationTemplate: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
@@ -6889,6 +7696,8 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   legalRecords<T extends Prisma.Organization$legalRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$legalRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegalRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bankPaymentClaims<T extends Prisma.Organization$bankPaymentClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$bankPaymentClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sandboxCheckouts<T extends Prisma.Organization$sandboxCheckoutsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$sandboxCheckoutsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SandboxCheckoutPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationRuns<T extends Prisma.Organization$automationRunsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$automationRunsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  automationDeliveries<T extends Prisma.Organization$automationDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$automationDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AutomationDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   communicationDeliveries<T extends Prisma.Organization$communicationDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$communicationDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommunicationDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   financeJournals<T extends Prisma.Organization$financeJournalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$financeJournalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FinanceJournalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bankStatementLines<T extends Prisma.Organization$bankStatementLinesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$bankStatementLinesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankStatementLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6956,6 +7765,7 @@ export interface OrganizationFieldRefs {
   readonly accountInviteTemplate: Prisma.FieldRef<"Organization", 'Json'>
   readonly hindiContent: Prisma.FieldRef<"Organization", 'Json'>
   readonly websiteEditorial: Prisma.FieldRef<"Organization", 'Json'>
+  readonly automationSettings: Prisma.FieldRef<"Organization", 'Json'>
   readonly communicationTemplate: Prisma.FieldRef<"Organization", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
@@ -7445,6 +8255,54 @@ export type Organization$sandboxCheckoutsArgs<ExtArgs extends runtime.Types.Exte
   take?: number
   skip?: number
   distinct?: Prisma.SandboxCheckoutScalarFieldEnum | Prisma.SandboxCheckoutScalarFieldEnum[]
+}
+
+/**
+ * Organization.automationRuns
+ */
+export type Organization$automationRunsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationRun
+   */
+  select?: Prisma.AutomationRunSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationRun
+   */
+  omit?: Prisma.AutomationRunOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationRunInclude<ExtArgs> | null
+  where?: Prisma.AutomationRunWhereInput
+  orderBy?: Prisma.AutomationRunOrderByWithRelationInput | Prisma.AutomationRunOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationRunWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationRunScalarFieldEnum | Prisma.AutomationRunScalarFieldEnum[]
+}
+
+/**
+ * Organization.automationDeliveries
+ */
+export type Organization$automationDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AutomationDelivery
+   */
+  select?: Prisma.AutomationDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AutomationDelivery
+   */
+  omit?: Prisma.AutomationDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AutomationDeliveryInclude<ExtArgs> | null
+  where?: Prisma.AutomationDeliveryWhereInput
+  orderBy?: Prisma.AutomationDeliveryOrderByWithRelationInput | Prisma.AutomationDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.AutomationDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AutomationDeliveryScalarFieldEnum | Prisma.AutomationDeliveryScalarFieldEnum[]
 }
 
 /**

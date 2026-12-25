@@ -110,7 +110,9 @@ export const ModelName = {
   CommunicationDelivery: 'CommunicationDelivery',
   FinanceJournal: 'FinanceJournal',
   BankStatementLine: 'BankStatementLine',
-  SandboxRefund: 'SandboxRefund'
+  SandboxRefund: 'SandboxRefund',
+  AutomationRun: 'AutomationRun',
+  AutomationDelivery: 'AutomationDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -148,6 +150,7 @@ export const OrganizationScalarFieldEnum = {
   accountInviteTemplate: 'accountInviteTemplate',
   hindiContent: 'hindiContent',
   websiteEditorial: 'websiteEditorial',
+  automationSettings: 'automationSettings',
   communicationTemplate: 'communicationTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1116,6 +1119,39 @@ export const SandboxRefundScalarFieldEnum = {
 } as const
 
 export type SandboxRefundScalarFieldEnum = (typeof SandboxRefundScalarFieldEnum)[keyof typeof SandboxRefundScalarFieldEnum]
+
+
+export const AutomationRunScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  ownerId: 'ownerId',
+  day: 'day',
+  trigger: 'trigger',
+  status: 'status',
+  feeCount: 'feeCount',
+  eligibleCount: 'eligibleCount',
+  complianceStatus: 'complianceStatus',
+  createdAt: 'createdAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type AutomationRunScalarFieldEnum = (typeof AutomationRunScalarFieldEnum)[keyof typeof AutomationRunScalarFieldEnum]
+
+
+export const AutomationDeliveryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  runId: 'runId',
+  userId: 'userId',
+  kind: 'kind',
+  period: 'period',
+  status: 'status',
+  providerId: 'providerId',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type AutomationDeliveryScalarFieldEnum = (typeof AutomationDeliveryScalarFieldEnum)[keyof typeof AutomationDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {
