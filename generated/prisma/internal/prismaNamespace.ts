@@ -446,7 +446,9 @@ export const ModelName = {
   StaffTask: 'StaffTask',
   BranchBudget: 'BranchBudget',
   ClassSession: 'ClassSession',
-  AccountInviteDelivery: 'AccountInviteDelivery'
+  AccountInviteDelivery: 'AccountInviteDelivery',
+  LegalRecord: 'LegalRecord',
+  BankPaymentClaim: 'BankPaymentClaim'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -462,7 +464,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4166,6 +4168,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LegalRecord: {
+      payload: Prisma.$LegalRecordPayload<ExtArgs>
+      fields: Prisma.LegalRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LegalRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LegalRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.LegalRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LegalRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        findMany: {
+          args: Prisma.LegalRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>[]
+        }
+        create: {
+          args: Prisma.LegalRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        createMany: {
+          args: Prisma.LegalRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LegalRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.LegalRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        update: {
+          args: Prisma.LegalRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.LegalRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LegalRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LegalRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.LegalRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LegalRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.LegalRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLegalRecord>
+        }
+        groupBy: {
+          args: Prisma.LegalRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LegalRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LegalRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LegalRecordCountAggregateOutputType> | number
+        }
+      }
+    }
+    BankPaymentClaim: {
+      payload: Prisma.$BankPaymentClaimPayload<ExtArgs>
+      fields: Prisma.BankPaymentClaimFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BankPaymentClaimFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BankPaymentClaimFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        findFirst: {
+          args: Prisma.BankPaymentClaimFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BankPaymentClaimFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        findMany: {
+          args: Prisma.BankPaymentClaimFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>[]
+        }
+        create: {
+          args: Prisma.BankPaymentClaimCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        createMany: {
+          args: Prisma.BankPaymentClaimCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BankPaymentClaimCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>[]
+        }
+        delete: {
+          args: Prisma.BankPaymentClaimDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        update: {
+          args: Prisma.BankPaymentClaimUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        deleteMany: {
+          args: Prisma.BankPaymentClaimDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BankPaymentClaimUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BankPaymentClaimUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>[]
+        }
+        upsert: {
+          args: Prisma.BankPaymentClaimUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BankPaymentClaimPayload>
+        }
+        aggregate: {
+          args: Prisma.BankPaymentClaimAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBankPaymentClaim>
+        }
+        groupBy: {
+          args: Prisma.BankPaymentClaimGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankPaymentClaimGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BankPaymentClaimCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BankPaymentClaimCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -5025,6 +5175,48 @@ export const AccountInviteDeliveryScalarFieldEnum = {
 export type AccountInviteDeliveryScalarFieldEnum = (typeof AccountInviteDeliveryScalarFieldEnum)[keyof typeof AccountInviteDeliveryScalarFieldEnum]
 
 
+export const LegalRecordScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  reference: 'reference',
+  authority: 'authority',
+  issuedOn: 'issuedOn',
+  validUntil: 'validUntil',
+  status: 'status',
+  publicApproved: 'publicApproved',
+  fileData: 'fileData',
+  sizeBytes: 'sizeBytes',
+  recordedById: 'recordedById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type LegalRecordScalarFieldEnum = (typeof LegalRecordScalarFieldEnum)[keyof typeof LegalRecordScalarFieldEnum]
+
+
+export const BankPaymentClaimScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  admissionId: 'admissionId',
+  submittedById: 'submittedById',
+  amount: 'amount',
+  bankReference: 'bankReference',
+  claimedDay: 'claimedDay',
+  status: 'status',
+  confirmedReference: 'confirmedReference',
+  creditedOn: 'creditedOn',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  paymentId: 'paymentId',
+  createdAt: 'createdAt'
+} as const
+
+export type BankPaymentClaimScalarFieldEnum = (typeof BankPaymentClaimScalarFieldEnum)[keyof typeof BankPaymentClaimScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5580,6 +5772,8 @@ export type GlobalOmitConfig = {
   branchBudget?: Prisma.BranchBudgetOmit
   classSession?: Prisma.ClassSessionOmit
   accountInviteDelivery?: Prisma.AccountInviteDeliveryOmit
+  legalRecord?: Prisma.LegalRecordOmit
+  bankPaymentClaim?: Prisma.BankPaymentClaimOmit
 }
 
 /* Types for Logging */

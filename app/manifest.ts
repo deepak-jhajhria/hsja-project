@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+    name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
     short_name: "HSJA",
     description:
       "Community welfare, rural development, education and community participation.",

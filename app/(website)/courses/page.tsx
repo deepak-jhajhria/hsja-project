@@ -129,7 +129,7 @@ function CoursesPageOriginal() {
 
           <p className="mx-auto mt-4 max-w-2xl text-[#65736D]">
             Explore educational and computer training opportunities
-            offered by HSJA HINDWAN SEWA JYOTI ASSOCIATION.
+            offered by HSJA HINDWAN SEVA JYOTI ASSOCIATION.
           </p>
         </div>
 

@@ -247,6 +247,10 @@ export type UserWhereInput = {
   notifications?: Prisma.NotificationListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestListRelationFilter
+  createdLegalRecords?: Prisma.LegalRecordListRelationFilter
+  reviewedLegalRecords?: Prisma.LegalRecordListRelationFilter
+  submittedBankClaims?: Prisma.BankPaymentClaimListRelationFilter
+  reviewedBankClaims?: Prisma.BankPaymentClaimListRelationFilter
   receivedPayments?: Prisma.PaymentListRelationFilter
   recordedRefunds?: Prisma.PaymentRefundListRelationFilter
   emailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
@@ -293,6 +297,10 @@ export type UserOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   attendanceRecords?: Prisma.AttendanceRecordOrderByRelationAggregateInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestOrderByRelationAggregateInput
+  createdLegalRecords?: Prisma.LegalRecordOrderByRelationAggregateInput
+  reviewedLegalRecords?: Prisma.LegalRecordOrderByRelationAggregateInput
+  submittedBankClaims?: Prisma.BankPaymentClaimOrderByRelationAggregateInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimOrderByRelationAggregateInput
   receivedPayments?: Prisma.PaymentOrderByRelationAggregateInput
   recordedRefunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestOrderByRelationAggregateInput
@@ -342,6 +350,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.NotificationListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestListRelationFilter
+  createdLegalRecords?: Prisma.LegalRecordListRelationFilter
+  reviewedLegalRecords?: Prisma.LegalRecordListRelationFilter
+  submittedBankClaims?: Prisma.BankPaymentClaimListRelationFilter
+  reviewedBankClaims?: Prisma.BankPaymentClaimListRelationFilter
   receivedPayments?: Prisma.PaymentListRelationFilter
   recordedRefunds?: Prisma.PaymentRefundListRelationFilter
   emailChangeRequests?: Prisma.StudentEmailChangeRequestListRelationFilter
@@ -420,6 +432,10 @@ export type UserCreateInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -466,6 +482,10 @@ export type UserUncheckedCreateInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -512,6 +532,10 @@ export type UserUpdateInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -558,6 +582,10 @@ export type UserUncheckedUpdateInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -1130,6 +1158,66 @@ export type UserUpdateOneRequiredWithoutSentAccountInvitesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentAccountInvitesInput, Prisma.UserUpdateWithoutSentAccountInvitesInput>, Prisma.UserUncheckedUpdateWithoutSentAccountInvitesInput>
 }
 
+export type UserCreateNestedOneWithoutCreatedLegalRecordsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutCreatedLegalRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedLegalRecordsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedLegalRecordsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutReviewedLegalRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedLegalRecordsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedLegalRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutCreatedLegalRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedLegalRecordsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedLegalRecordsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedLegalRecordsInput, Prisma.UserUpdateWithoutCreatedLegalRecordsInput>, Prisma.UserUncheckedUpdateWithoutCreatedLegalRecordsInput>
+}
+
+export type UserUpdateOneWithoutReviewedLegalRecordsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutReviewedLegalRecordsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedLegalRecordsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedLegalRecordsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedLegalRecordsInput, Prisma.UserUpdateWithoutReviewedLegalRecordsInput>, Prisma.UserUncheckedUpdateWithoutReviewedLegalRecordsInput>
+}
+
+export type UserCreateNestedOneWithoutSubmittedBankClaimsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedCreateWithoutSubmittedBankClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubmittedBankClaimsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutReviewedBankClaimsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedCreateWithoutReviewedBankClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedBankClaimsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSubmittedBankClaimsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedCreateWithoutSubmittedBankClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSubmittedBankClaimsInput
+  upsert?: Prisma.UserUpsertWithoutSubmittedBankClaimsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSubmittedBankClaimsInput, Prisma.UserUpdateWithoutSubmittedBankClaimsInput>, Prisma.UserUncheckedUpdateWithoutSubmittedBankClaimsInput>
+}
+
+export type UserUpdateOneWithoutReviewedBankClaimsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedCreateWithoutReviewedBankClaimsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedBankClaimsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedBankClaimsInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedBankClaimsInput, Prisma.UserUpdateWithoutReviewedBankClaimsInput>, Prisma.UserUncheckedUpdateWithoutReviewedBankClaimsInput>
+}
+
 export type UserCreateWithoutActivationInput = {
   id?: string
   name: string
@@ -1166,6 +1254,10 @@ export type UserCreateWithoutActivationInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -1211,6 +1303,10 @@ export type UserUncheckedCreateWithoutActivationInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -1272,6 +1368,10 @@ export type UserUpdateWithoutActivationInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -1317,6 +1417,10 @@ export type UserUncheckedUpdateWithoutActivationInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -1361,6 +1465,10 @@ export type UserCreateWithoutOrganizationRolesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -1406,6 +1514,10 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -1467,6 +1579,10 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -1512,6 +1628,10 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -1557,6 +1677,10 @@ export type UserCreateWithoutBranchMembershipsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -1602,6 +1726,10 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -1663,6 +1791,10 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -1708,6 +1840,10 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -1753,6 +1889,10 @@ export type UserCreateWithoutTeachingBatchesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -1798,6 +1938,10 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -1859,6 +2003,10 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -1904,6 +2052,10 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -1950,6 +2102,10 @@ export type UserCreateWithoutStudentProfileInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -1995,6 +2151,10 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -2056,6 +2216,10 @@ export type UserUpdateWithoutStudentProfileInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -2101,6 +2265,10 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -2146,6 +2314,10 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
@@ -2191,6 +2363,10 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2252,6 +2428,10 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
@@ -2297,6 +2477,10 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2342,6 +2526,10 @@ export type UserCreateWithoutRecordedRefundsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
@@ -2387,6 +2575,10 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -2448,6 +2640,10 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
@@ -2493,6 +2689,10 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -2537,6 +2737,10 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -2582,6 +2786,10 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -2643,6 +2851,10 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -2688,6 +2900,10 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -2733,6 +2949,10 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -2778,6 +2998,10 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -2839,6 +3063,10 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -2884,6 +3112,10 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -2930,6 +3162,10 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
@@ -2975,6 +3211,10 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
@@ -3025,6 +3265,10 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -3070,6 +3314,10 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -3131,6 +3379,10 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
@@ -3176,6 +3428,10 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
@@ -3232,6 +3488,10 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -3277,6 +3537,10 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -3322,6 +3586,10 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -3367,6 +3635,10 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -3428,6 +3700,10 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -3473,6 +3749,10 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -3518,6 +3798,10 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -3563,6 +3847,10 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -3624,6 +3912,10 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -3669,6 +3961,10 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -3713,6 +4009,10 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -3758,6 +4058,10 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -3819,6 +4123,10 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -3864,6 +4172,10 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -3909,6 +4221,10 @@ export type UserCreateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -3954,6 +4270,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4015,6 +4335,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -4060,6 +4384,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -4105,6 +4433,10 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -4150,6 +4482,10 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4211,6 +4547,10 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -4256,6 +4596,10 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -4301,6 +4645,10 @@ export type UserCreateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -4346,6 +4694,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4407,6 +4759,10 @@ export type UserUpdateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -4452,6 +4808,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -4497,6 +4857,10 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -4542,6 +4906,10 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4592,6 +4960,10 @@ export type UserCreateWithoutReviewedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -4637,6 +5009,10 @@ export type UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4698,6 +5074,10 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -4743,6 +5123,10 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -4799,6 +5183,10 @@ export type UserUpdateWithoutReviewedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -4844,6 +5232,10 @@ export type UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -4889,6 +5281,10 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -4934,6 +5330,10 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -4995,6 +5395,10 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -5040,6 +5444,10 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -5085,6 +5493,10 @@ export type UserCreateWithoutIssuedCredentialsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -5130,6 +5542,10 @@ export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -5191,6 +5607,10 @@ export type UserUpdateWithoutIssuedCredentialsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -5236,6 +5656,10 @@ export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -5281,6 +5705,10 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -5326,6 +5754,10 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -5387,6 +5819,10 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -5432,6 +5868,10 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -5477,6 +5917,10 @@ export type UserCreateWithoutUploadedMediaInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -5522,6 +5966,10 @@ export type UserUncheckedCreateWithoutUploadedMediaInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -5583,6 +6031,10 @@ export type UserUpdateWithoutUploadedMediaInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -5628,6 +6080,10 @@ export type UserUncheckedUpdateWithoutUploadedMediaInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -5673,6 +6129,10 @@ export type UserCreateWithoutAttendanceSessionsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -5718,6 +6178,10 @@ export type UserUncheckedCreateWithoutAttendanceSessionsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -5779,6 +6243,10 @@ export type UserUpdateWithoutAttendanceSessionsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -5824,6 +6292,10 @@ export type UserUncheckedUpdateWithoutAttendanceSessionsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -5869,6 +6341,10 @@ export type UserCreateWithoutReceivedScheduledNoticesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -5914,6 +6390,10 @@ export type UserUncheckedCreateWithoutReceivedScheduledNoticesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -5964,6 +6444,10 @@ export type UserCreateWithoutScheduledNoticesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6009,6 +6493,10 @@ export type UserUncheckedCreateWithoutScheduledNoticesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -6070,6 +6558,10 @@ export type UserUpdateWithoutReceivedScheduledNoticesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -6115,6 +6607,10 @@ export type UserUncheckedUpdateWithoutReceivedScheduledNoticesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -6171,6 +6667,10 @@ export type UserUpdateWithoutScheduledNoticesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -6216,6 +6716,10 @@ export type UserUncheckedUpdateWithoutScheduledNoticesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -6261,6 +6765,10 @@ export type UserCreateWithoutAssignedStaffTasksInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6306,6 +6814,10 @@ export type UserUncheckedCreateWithoutAssignedStaffTasksInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -6356,6 +6868,10 @@ export type UserCreateWithoutCreatedStaffTasksInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6401,6 +6917,10 @@ export type UserUncheckedCreateWithoutCreatedStaffTasksInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -6462,6 +6982,10 @@ export type UserUpdateWithoutAssignedStaffTasksInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -6507,6 +7031,10 @@ export type UserUncheckedUpdateWithoutAssignedStaffTasksInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -6563,6 +7091,10 @@ export type UserUpdateWithoutCreatedStaffTasksInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -6608,6 +7140,10 @@ export type UserUncheckedUpdateWithoutCreatedStaffTasksInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -6653,6 +7189,10 @@ export type UserCreateWithoutCreatedBranchBudgetsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6698,6 +7238,10 @@ export type UserUncheckedCreateWithoutCreatedBranchBudgetsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -6759,6 +7303,10 @@ export type UserUpdateWithoutCreatedBranchBudgetsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -6804,6 +7352,10 @@ export type UserUncheckedUpdateWithoutCreatedBranchBudgetsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -6849,6 +7401,10 @@ export type UserCreateWithoutTimetableClassesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6894,6 +7450,10 @@ export type UserUncheckedCreateWithoutTimetableClassesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -6944,6 +7504,10 @@ export type UserCreateWithoutCreatedClassesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -6989,6 +7553,10 @@ export type UserUncheckedCreateWithoutCreatedClassesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -7050,6 +7618,10 @@ export type UserUpdateWithoutTimetableClassesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -7095,6 +7667,10 @@ export type UserUncheckedUpdateWithoutTimetableClassesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -7151,6 +7727,10 @@ export type UserUpdateWithoutCreatedClassesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -7196,6 +7776,10 @@ export type UserUncheckedUpdateWithoutCreatedClassesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -7241,6 +7825,10 @@ export type UserCreateWithoutAccountInvitesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -7286,6 +7874,10 @@ export type UserUncheckedCreateWithoutAccountInvitesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -7336,6 +7928,10 @@ export type UserCreateWithoutSentAccountInvitesInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
@@ -7381,6 +7977,10 @@ export type UserUncheckedCreateWithoutSentAccountInvitesInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
   receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
@@ -7442,6 +8042,10 @@ export type UserUpdateWithoutAccountInvitesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -7487,6 +8091,10 @@ export type UserUncheckedUpdateWithoutAccountInvitesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -7543,6 +8151,10 @@ export type UserUpdateWithoutSentAccountInvitesInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
   receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
@@ -7588,6 +8200,858 @@ export type UserUncheckedUpdateWithoutSentAccountInvitesInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
   profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCreatedLegalRecordsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedLegalRecordsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedLegalRecordsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutCreatedLegalRecordsInput>
+}
+
+export type UserCreateWithoutReviewedLegalRecordsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedLegalRecordsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedLegalRecordsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutReviewedLegalRecordsInput>
+}
+
+export type UserUpsertWithoutCreatedLegalRecordsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedUpdateWithoutCreatedLegalRecordsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutCreatedLegalRecordsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedLegalRecordsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedLegalRecordsInput, Prisma.UserUncheckedUpdateWithoutCreatedLegalRecordsInput>
+}
+
+export type UserUpdateWithoutCreatedLegalRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedLegalRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedLegalRecordsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedUpdateWithoutReviewedLegalRecordsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedCreateWithoutReviewedLegalRecordsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedLegalRecordsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedLegalRecordsInput, Prisma.UserUncheckedUpdateWithoutReviewedLegalRecordsInput>
+}
+
+export type UserUpdateWithoutReviewedLegalRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedLegalRecordsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSubmittedBankClaimsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSubmittedBankClaimsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutReviewedByInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSubmittedBankClaimsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedCreateWithoutSubmittedBankClaimsInput>
+}
+
+export type UserCreateWithoutReviewedBankClaimsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutSubmittedByInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedBankClaimsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutReviewedByInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutSubmittedByInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedBankClaimsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedCreateWithoutReviewedBankClaimsInput>
+}
+
+export type UserUpsertWithoutSubmittedBankClaimsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedUpdateWithoutSubmittedBankClaimsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedCreateWithoutSubmittedBankClaimsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSubmittedBankClaimsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSubmittedBankClaimsInput, Prisma.UserUncheckedUpdateWithoutSubmittedBankClaimsInput>
+}
+
+export type UserUpdateWithoutSubmittedBankClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSubmittedBankClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  reviewedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutReviewedByNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutReviewedBankClaimsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedUpdateWithoutReviewedBankClaimsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedCreateWithoutReviewedBankClaimsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedBankClaimsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedBankClaimsInput, Prisma.UserUncheckedUpdateWithoutReviewedBankClaimsInput>
+}
+
+export type UserUpdateWithoutReviewedBankClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUpdateManyWithoutSubmittedByNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedBankClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  createdLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedLegalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutReviewedByNestedInput
+  submittedBankClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutSubmittedByNestedInput
   receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
   recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
   emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
@@ -7629,6 +9093,10 @@ export type UserCountOutputType = {
   notifications: number
   attendanceRecords: number
   profileUpdateRequests: number
+  createdLegalRecords: number
+  reviewedLegalRecords: number
+  submittedBankClaims: number
+  reviewedBankClaims: number
   receivedPayments: number
   recordedRefunds: number
   emailChangeRequests: number
@@ -7663,6 +9131,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
   attendanceRecords?: boolean | UserCountOutputTypeCountAttendanceRecordsArgs
   profileUpdateRequests?: boolean | UserCountOutputTypeCountProfileUpdateRequestsArgs
+  createdLegalRecords?: boolean | UserCountOutputTypeCountCreatedLegalRecordsArgs
+  reviewedLegalRecords?: boolean | UserCountOutputTypeCountReviewedLegalRecordsArgs
+  submittedBankClaims?: boolean | UserCountOutputTypeCountSubmittedBankClaimsArgs
+  reviewedBankClaims?: boolean | UserCountOutputTypeCountReviewedBankClaimsArgs
   receivedPayments?: boolean | UserCountOutputTypeCountReceivedPaymentsArgs
   recordedRefunds?: boolean | UserCountOutputTypeCountRecordedRefundsArgs
   emailChangeRequests?: boolean | UserCountOutputTypeCountEmailChangeRequestsArgs
@@ -7859,6 +9331,34 @@ export type UserCountOutputTypeCountProfileUpdateRequestsArgs<ExtArgs extends ru
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountCreatedLegalRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LegalRecordWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedLegalRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LegalRecordWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSubmittedBankClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankPaymentClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedBankClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankPaymentClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
 }
@@ -7935,6 +9435,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.User$attendanceRecordsArgs<ExtArgs>
   profileUpdateRequests?: boolean | Prisma.User$profileUpdateRequestsArgs<ExtArgs>
+  createdLegalRecords?: boolean | Prisma.User$createdLegalRecordsArgs<ExtArgs>
+  reviewedLegalRecords?: boolean | Prisma.User$reviewedLegalRecordsArgs<ExtArgs>
+  submittedBankClaims?: boolean | Prisma.User$submittedBankClaimsArgs<ExtArgs>
+  reviewedBankClaims?: boolean | Prisma.User$reviewedBankClaimsArgs<ExtArgs>
   receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
   recordedRefunds?: boolean | Prisma.User$recordedRefundsArgs<ExtArgs>
   emailChangeRequests?: boolean | Prisma.User$emailChangeRequestsArgs<ExtArgs>
@@ -8012,6 +9516,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.User$attendanceRecordsArgs<ExtArgs>
   profileUpdateRequests?: boolean | Prisma.User$profileUpdateRequestsArgs<ExtArgs>
+  createdLegalRecords?: boolean | Prisma.User$createdLegalRecordsArgs<ExtArgs>
+  reviewedLegalRecords?: boolean | Prisma.User$reviewedLegalRecordsArgs<ExtArgs>
+  submittedBankClaims?: boolean | Prisma.User$submittedBankClaimsArgs<ExtArgs>
+  reviewedBankClaims?: boolean | Prisma.User$reviewedBankClaimsArgs<ExtArgs>
   receivedPayments?: boolean | Prisma.User$receivedPaymentsArgs<ExtArgs>
   recordedRefunds?: boolean | Prisma.User$recordedRefundsArgs<ExtArgs>
   emailChangeRequests?: boolean | Prisma.User$emailChangeRequestsArgs<ExtArgs>
@@ -8053,6 +9561,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     attendanceRecords: Prisma.$AttendanceRecordPayload<ExtArgs>[]
     profileUpdateRequests: Prisma.$StudentProfileUpdateRequestPayload<ExtArgs>[]
+    createdLegalRecords: Prisma.$LegalRecordPayload<ExtArgs>[]
+    reviewedLegalRecords: Prisma.$LegalRecordPayload<ExtArgs>[]
+    submittedBankClaims: Prisma.$BankPaymentClaimPayload<ExtArgs>[]
+    reviewedBankClaims: Prisma.$BankPaymentClaimPayload<ExtArgs>[]
     receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
     recordedRefunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
     emailChangeRequests: Prisma.$StudentEmailChangeRequestPayload<ExtArgs>[]
@@ -8492,6 +10004,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceRecords<T extends Prisma.User$attendanceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   profileUpdateRequests<T extends Prisma.User$profileUpdateRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$profileUpdateRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentProfileUpdateRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdLegalRecords<T extends Prisma.User$createdLegalRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdLegalRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegalRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedLegalRecords<T extends Prisma.User$reviewedLegalRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedLegalRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegalRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  submittedBankClaims<T extends Prisma.User$submittedBankClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$submittedBankClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedBankClaims<T extends Prisma.User$reviewedBankClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedBankClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivedPayments<T extends Prisma.User$receivedPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recordedRefunds<T extends Prisma.User$recordedRefundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recordedRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   emailChangeRequests<T extends Prisma.User$emailChangeRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailChangeRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudentEmailChangeRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -9529,6 +11045,102 @@ export type User$profileUpdateRequestsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.StudentProfileUpdateRequestScalarFieldEnum | Prisma.StudentProfileUpdateRequestScalarFieldEnum[]
+}
+
+/**
+ * User.createdLegalRecords
+ */
+export type User$createdLegalRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LegalRecord
+   */
+  select?: Prisma.LegalRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LegalRecord
+   */
+  omit?: Prisma.LegalRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LegalRecordInclude<ExtArgs> | null
+  where?: Prisma.LegalRecordWhereInput
+  orderBy?: Prisma.LegalRecordOrderByWithRelationInput | Prisma.LegalRecordOrderByWithRelationInput[]
+  cursor?: Prisma.LegalRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LegalRecordScalarFieldEnum | Prisma.LegalRecordScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedLegalRecords
+ */
+export type User$reviewedLegalRecordsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LegalRecord
+   */
+  select?: Prisma.LegalRecordSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LegalRecord
+   */
+  omit?: Prisma.LegalRecordOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LegalRecordInclude<ExtArgs> | null
+  where?: Prisma.LegalRecordWhereInput
+  orderBy?: Prisma.LegalRecordOrderByWithRelationInput | Prisma.LegalRecordOrderByWithRelationInput[]
+  cursor?: Prisma.LegalRecordWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LegalRecordScalarFieldEnum | Prisma.LegalRecordScalarFieldEnum[]
+}
+
+/**
+ * User.submittedBankClaims
+ */
+export type User$submittedBankClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankPaymentClaim
+   */
+  select?: Prisma.BankPaymentClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankPaymentClaim
+   */
+  omit?: Prisma.BankPaymentClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankPaymentClaimInclude<ExtArgs> | null
+  where?: Prisma.BankPaymentClaimWhereInput
+  orderBy?: Prisma.BankPaymentClaimOrderByWithRelationInput | Prisma.BankPaymentClaimOrderByWithRelationInput[]
+  cursor?: Prisma.BankPaymentClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankPaymentClaimScalarFieldEnum | Prisma.BankPaymentClaimScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedBankClaims
+ */
+export type User$reviewedBankClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankPaymentClaim
+   */
+  select?: Prisma.BankPaymentClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankPaymentClaim
+   */
+  omit?: Prisma.BankPaymentClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankPaymentClaimInclude<ExtArgs> | null
+  where?: Prisma.BankPaymentClaimWhereInput
+  orderBy?: Prisma.BankPaymentClaimOrderByWithRelationInput | Prisma.BankPaymentClaimOrderByWithRelationInput[]
+  cursor?: Prisma.BankPaymentClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankPaymentClaimScalarFieldEnum | Prisma.BankPaymentClaimScalarFieldEnum[]
 }
 
 /**

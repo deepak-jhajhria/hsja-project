@@ -100,7 +100,9 @@ export const ModelName = {
   StaffTask: 'StaffTask',
   BranchBudget: 'BranchBudget',
   ClassSession: 'ClassSession',
-  AccountInviteDelivery: 'AccountInviteDelivery'
+  AccountInviteDelivery: 'AccountInviteDelivery',
+  LegalRecord: 'LegalRecord',
+  BankPaymentClaim: 'BankPaymentClaim'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -937,6 +939,48 @@ export const AccountInviteDeliveryScalarFieldEnum = {
 } as const
 
 export type AccountInviteDeliveryScalarFieldEnum = (typeof AccountInviteDeliveryScalarFieldEnum)[keyof typeof AccountInviteDeliveryScalarFieldEnum]
+
+
+export const LegalRecordScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  kind: 'kind',
+  reference: 'reference',
+  authority: 'authority',
+  issuedOn: 'issuedOn',
+  validUntil: 'validUntil',
+  status: 'status',
+  publicApproved: 'publicApproved',
+  fileData: 'fileData',
+  sizeBytes: 'sizeBytes',
+  recordedById: 'recordedById',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type LegalRecordScalarFieldEnum = (typeof LegalRecordScalarFieldEnum)[keyof typeof LegalRecordScalarFieldEnum]
+
+
+export const BankPaymentClaimScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  admissionId: 'admissionId',
+  submittedById: 'submittedById',
+  amount: 'amount',
+  bankReference: 'bankReference',
+  claimedDay: 'claimedDay',
+  status: 'status',
+  confirmedReference: 'confirmedReference',
+  creditedOn: 'creditedOn',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  paymentId: 'paymentId',
+  createdAt: 'createdAt'
+} as const
+
+export type BankPaymentClaimScalarFieldEnum = (typeof BankPaymentClaimScalarFieldEnum)[keyof typeof BankPaymentClaimScalarFieldEnum]
 
 
 export const SortOrder = {

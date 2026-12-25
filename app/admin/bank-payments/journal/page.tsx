@@ -1,0 +1,6 @@
+import {Suspense} from "react";
+import {connection} from "next/server";
+import {requireOrganizationRole} from "@/lib/auth/permissions";
+import {todayIndia} from "@/lib/timetable-policy";
+async function Content(){await connection();await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"FINANCE");return <section className="space-y-4"><h1 className="hsja-heading">Verified UPI fee credit journal</h1><p>Two balanced lines per verified bank credit: debit bank and credit student fee clearing. This is a proposed posting export for accountant review, not a general ledger or income recognition decision. Existing payments matched by a claim may already be in your accounts: import only once per receipt ID. Refunds, expenses, donations and unmatched credits are not included.</p><form action="/api/admin/bank-payments/journal" method="get" className="hsja-card hsja-form p-4"><label>Credit month (IST)<input name="month" type="month" defaultValue={todayIndia().slice(0,7)} required/></label><button className="hsja-button hsja-button-primary">Download CSV</button></form></section>}
+export default function Page(){return <Suspense fallback={<p>Loading journal export…</p>}><Content/></Suspense>}

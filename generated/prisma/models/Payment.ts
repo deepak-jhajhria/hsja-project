@@ -275,6 +275,7 @@ export type PaymentWhereInput = {
   admission?: Prisma.XOR<Prisma.AdmissionScalarRelationFilter, Prisma.AdmissionWhereInput>
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   refunds?: Prisma.PaymentRefundListRelationFilter
+  bankPaymentClaim?: Prisma.XOR<Prisma.BankPaymentClaimNullableScalarRelationFilter, Prisma.BankPaymentClaimWhereInput> | null
 }
 
 export type PaymentOrderByWithRelationInput = {
@@ -293,6 +294,7 @@ export type PaymentOrderByWithRelationInput = {
   admission?: Prisma.AdmissionOrderByWithRelationInput
   recordedBy?: Prisma.UserOrderByWithRelationInput
   refunds?: Prisma.PaymentRefundOrderByRelationAggregateInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimOrderByWithRelationInput
 }
 
 export type PaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -314,6 +316,7 @@ export type PaymentWhereUniqueInput = Prisma.AtLeast<{
   admission?: Prisma.XOR<Prisma.AdmissionScalarRelationFilter, Prisma.AdmissionWhereInput>
   recordedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   refunds?: Prisma.PaymentRefundListRelationFilter
+  bankPaymentClaim?: Prisma.XOR<Prisma.BankPaymentClaimNullableScalarRelationFilter, Prisma.BankPaymentClaimWhereInput> | null
 }, "id" | "receiptNumber">
 
 export type PaymentOrderByWithAggregationInput = {
@@ -368,6 +371,7 @@ export type PaymentCreateInput = {
   admission: Prisma.AdmissionCreateNestedOneWithoutPaymentsInput
   recordedBy: Prisma.UserCreateNestedOneWithoutReceivedPaymentsInput
   refunds?: Prisma.PaymentRefundCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateInput = {
@@ -384,6 +388,7 @@ export type PaymentUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   refunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUpdateInput = {
@@ -400,6 +405,7 @@ export type PaymentUpdateInput = {
   admission?: Prisma.AdmissionUpdateOneRequiredWithoutPaymentsNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput
   refunds?: Prisma.PaymentRefundUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateInput = {
@@ -416,6 +422,7 @@ export type PaymentUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentCreateManyInput = {
@@ -529,6 +536,11 @@ export type PaymentScalarRelationFilter = {
   isNot?: Prisma.PaymentWhereInput
 }
 
+export type PaymentNullableScalarRelationFilter = {
+  is?: Prisma.PaymentWhereInput | null
+  isNot?: Prisma.PaymentWhereInput | null
+}
+
 export type PaymentCreateNestedManyWithoutRecordedByInput = {
   create?: Prisma.XOR<Prisma.PaymentCreateWithoutRecordedByInput, Prisma.PaymentUncheckedCreateWithoutRecordedByInput> | Prisma.PaymentCreateWithoutRecordedByInput[] | Prisma.PaymentUncheckedCreateWithoutRecordedByInput[]
   connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutRecordedByInput | Prisma.PaymentCreateOrConnectWithoutRecordedByInput[]
@@ -635,6 +647,22 @@ export type PaymentUpdateOneRequiredWithoutRefundsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutRefundsInput, Prisma.PaymentUpdateWithoutRefundsInput>, Prisma.PaymentUncheckedUpdateWithoutRefundsInput>
 }
 
+export type PaymentCreateNestedOneWithoutBankPaymentClaimInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedCreateWithoutBankPaymentClaimInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutBankPaymentClaimInput
+  connect?: Prisma.PaymentWhereUniqueInput
+}
+
+export type PaymentUpdateOneWithoutBankPaymentClaimNestedInput = {
+  create?: Prisma.XOR<Prisma.PaymentCreateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedCreateWithoutBankPaymentClaimInput>
+  connectOrCreate?: Prisma.PaymentCreateOrConnectWithoutBankPaymentClaimInput
+  upsert?: Prisma.PaymentUpsertWithoutBankPaymentClaimInput
+  disconnect?: Prisma.PaymentWhereInput | boolean
+  delete?: Prisma.PaymentWhereInput | boolean
+  connect?: Prisma.PaymentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PaymentUpdateToOneWithWhereWithoutBankPaymentClaimInput, Prisma.PaymentUpdateWithoutBankPaymentClaimInput>, Prisma.PaymentUncheckedUpdateWithoutBankPaymentClaimInput>
+}
+
 export type PaymentCreateWithoutRecordedByInput = {
   id?: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -648,6 +676,7 @@ export type PaymentCreateWithoutRecordedByInput = {
   updatedAt?: Date | string
   admission: Prisma.AdmissionCreateNestedOneWithoutPaymentsInput
   refunds?: Prisma.PaymentRefundCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutRecordedByInput = {
@@ -663,6 +692,7 @@ export type PaymentUncheckedCreateWithoutRecordedByInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   refunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutRecordedByInput = {
@@ -722,6 +752,7 @@ export type PaymentCreateWithoutAdmissionInput = {
   updatedAt?: Date | string
   recordedBy: Prisma.UserCreateNestedOneWithoutReceivedPaymentsInput
   refunds?: Prisma.PaymentRefundCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutAdmissionInput = {
@@ -737,6 +768,7 @@ export type PaymentUncheckedCreateWithoutAdmissionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   refunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutPaymentInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutAdmissionInput = {
@@ -778,6 +810,7 @@ export type PaymentCreateWithoutRefundsInput = {
   updatedAt?: Date | string
   admission: Prisma.AdmissionCreateNestedOneWithoutPaymentsInput
   recordedBy: Prisma.UserCreateNestedOneWithoutReceivedPaymentsInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentUncheckedCreateWithoutRefundsInput = {
@@ -793,6 +826,7 @@ export type PaymentUncheckedCreateWithoutRefundsInput = {
   notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedCreateNestedOneWithoutPaymentInput
 }
 
 export type PaymentCreateOrConnectWithoutRefundsInput = {
@@ -824,6 +858,7 @@ export type PaymentUpdateWithoutRefundsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admission?: Prisma.AdmissionUpdateOneRequiredWithoutPaymentsNestedInput
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutRefundsInput = {
@@ -839,6 +874,87 @@ export type PaymentUncheckedUpdateWithoutRefundsInput = {
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedUpdateOneWithoutPaymentNestedInput
+}
+
+export type PaymentCreateWithoutBankPaymentClaimInput = {
+  id?: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
+  receiptNumber?: string | null
+  transactionReference?: string | null
+  paidAt?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  admission: Prisma.AdmissionCreateNestedOneWithoutPaymentsInput
+  recordedBy: Prisma.UserCreateNestedOneWithoutReceivedPaymentsInput
+  refunds?: Prisma.PaymentRefundCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentUncheckedCreateWithoutBankPaymentClaimInput = {
+  id?: string
+  admissionId: string
+  recordedById: string
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  method: $Enums.PaymentMethod
+  status?: $Enums.PaymentStatus
+  receiptNumber?: string | null
+  transactionReference?: string | null
+  paidAt?: Date | string | null
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  refunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutPaymentInput
+}
+
+export type PaymentCreateOrConnectWithoutBankPaymentClaimInput = {
+  where: Prisma.PaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedCreateWithoutBankPaymentClaimInput>
+}
+
+export type PaymentUpsertWithoutBankPaymentClaimInput = {
+  update: Prisma.XOR<Prisma.PaymentUpdateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedUpdateWithoutBankPaymentClaimInput>
+  create: Prisma.XOR<Prisma.PaymentCreateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedCreateWithoutBankPaymentClaimInput>
+  where?: Prisma.PaymentWhereInput
+}
+
+export type PaymentUpdateToOneWithWhereWithoutBankPaymentClaimInput = {
+  where?: Prisma.PaymentWhereInput
+  data: Prisma.XOR<Prisma.PaymentUpdateWithoutBankPaymentClaimInput, Prisma.PaymentUncheckedUpdateWithoutBankPaymentClaimInput>
+}
+
+export type PaymentUpdateWithoutBankPaymentClaimInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  admission?: Prisma.AdmissionUpdateOneRequiredWithoutPaymentsNestedInput
+  recordedBy?: Prisma.UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+  refunds?: Prisma.PaymentRefundUpdateManyWithoutPaymentNestedInput
+}
+
+export type PaymentUncheckedUpdateWithoutBankPaymentClaimInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionId?: Prisma.StringFieldUpdateOperationsInput | string
+  recordedById?: Prisma.StringFieldUpdateOperationsInput | string
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  status?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  transactionReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  refunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutPaymentNestedInput
 }
 
 export type PaymentCreateManyRecordedByInput = {
@@ -868,6 +984,7 @@ export type PaymentUpdateWithoutRecordedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   admission?: Prisma.AdmissionUpdateOneRequiredWithoutPaymentsNestedInput
   refunds?: Prisma.PaymentRefundUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutRecordedByInput = {
@@ -883,6 +1000,7 @@ export type PaymentUncheckedUpdateWithoutRecordedByInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutRecordedByInput = {
@@ -926,6 +1044,7 @@ export type PaymentUpdateWithoutAdmissionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recordedBy?: Prisma.UserUpdateOneRequiredWithoutReceivedPaymentsNestedInput
   refunds?: Prisma.PaymentRefundUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateWithoutAdmissionInput = {
@@ -941,6 +1060,7 @@ export type PaymentUncheckedUpdateWithoutAdmissionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   refunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutPaymentNestedInput
+  bankPaymentClaim?: Prisma.BankPaymentClaimUncheckedUpdateOneWithoutPaymentNestedInput
 }
 
 export type PaymentUncheckedUpdateManyWithoutAdmissionInput = {
@@ -1004,6 +1124,7 @@ export type PaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   admission?: boolean | Prisma.AdmissionDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   refunds?: boolean | Prisma.Payment$refundsArgs<ExtArgs>
+  bankPaymentClaim?: boolean | Prisma.Payment$bankPaymentClaimArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["payment"]>
 
@@ -1061,6 +1182,7 @@ export type PaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   admission?: boolean | Prisma.AdmissionDefaultArgs<ExtArgs>
   recordedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   refunds?: boolean | Prisma.Payment$refundsArgs<ExtArgs>
+  bankPaymentClaim?: boolean | Prisma.Payment$bankPaymentClaimArgs<ExtArgs>
   _count?: boolean | Prisma.PaymentCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1078,6 +1200,7 @@ export type $PaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     admission: Prisma.$AdmissionPayload<ExtArgs>
     recordedBy: Prisma.$UserPayload<ExtArgs>
     refunds: Prisma.$PaymentRefundPayload<ExtArgs>[]
+    bankPaymentClaim: Prisma.$BankPaymentClaimPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1489,6 +1612,7 @@ export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends runtime.
   admission<T extends Prisma.AdmissionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AdmissionDefaultArgs<ExtArgs>>): Prisma.Prisma__AdmissionClient<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   recordedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   refunds<T extends Prisma.Payment$refundsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$refundsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankPaymentClaim<T extends Prisma.Payment$bankPaymentClaimArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Payment$bankPaymentClaimArgs<ExtArgs>>): Prisma.Prisma__BankPaymentClaimClient<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1952,6 +2076,25 @@ export type Payment$refundsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.PaymentRefundScalarFieldEnum | Prisma.PaymentRefundScalarFieldEnum[]
+}
+
+/**
+ * Payment.bankPaymentClaim
+ */
+export type Payment$bankPaymentClaimArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankPaymentClaim
+   */
+  select?: Prisma.BankPaymentClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankPaymentClaim
+   */
+  omit?: Prisma.BankPaymentClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankPaymentClaimInclude<ExtArgs> | null
+  where?: Prisma.BankPaymentClaimWhereInput
 }
 
 /**

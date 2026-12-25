@@ -125,7 +125,7 @@ async function NewsDetail({ params }: Props) {
 
                 <div className="mt-10 border-t pt-6">
                     <p className="text-sm font-medium text-gray-700">
-                        HSJA HINDWAN SEWA JYOTI ASSOCIATION
+                        HSJA HINDWAN SEVA JYOTI ASSOCIATION
                     </p>
                     <p className="mt-1 text-xs text-gray-500">
                         Official News & Announcements

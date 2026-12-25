@@ -48,14 +48,14 @@ export const metadata: Metadata = {
 
   authors: [
     {
-      name: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+      name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
     },
   ],
 
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+    siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
     title: "HSJA | Hindwan Sewa Jyoti Association",
     description:
       "Community welfare, rural development, social awareness, education and community participation in Haryana, India.",

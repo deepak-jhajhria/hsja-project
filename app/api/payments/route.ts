@@ -3,6 +3,7 @@ import { z } from "zod";
 import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { checkBranchAccess } from "@/lib/auth/branch-access";
+import { normalizeBankReference } from "@/lib/legal-bank-policy";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
 
 const paymentSchema = z.object({
@@ -143,6 +144,8 @@ export async function POST(request: Request) {
           throw new Error(`PAYMENT_EXCEEDS_BALANCE:${Math.max(0, balanceInPaise - pendingReservation)}`);
         }
 
+        const bankRef=(data.method==="UPI"||data.method==="BANK_TRANSFER")&&data.transactionReference?normalizeBankReference(data.transactionReference):null;
+        if(bankRef&&(await tx.bankPaymentClaim.findUnique({where:{confirmedReference:bankRef},select:{id:true}})||await tx.payment.findFirst({where:{admission:{branch:{organizationId:actor.organizationId}},transactionReference:{equals:bankRef,mode:"insensitive"},status:{in:["PENDING","COMPLETED"]}},select:{id:true}})))throw new Error("BANK_REFERENCE_USED");
         const created = await tx.payment.create({
           data: {
             ...(branchAccess && data.requestId ? {id:data.requestId} : {}),
@@ -170,6 +173,7 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     if (error instanceof Error) {
+      if (error.message === "BANK_REFERENCE_USED") return NextResponse.json({error:"This UPI reference is already recorded. Review the existing payment."},{status:409});
       if (error.message === "REQUEST_CONFLICT") return NextResponse.json({error:"Request already used for a different payment. Refresh the page."},{status:409});
       if (error.message === "ADMISSION_NOT_FOUND") {
         return NextResponse.json(

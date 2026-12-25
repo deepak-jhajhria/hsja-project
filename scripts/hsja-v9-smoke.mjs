@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {legalName,legalKinds,isPublicLegalKind,requiresValidity,validLegalDate,legalIsCurrent,normalizeBankReference,feePaise,bankConfig,bankUpiUri,canManageAccount,isPdfHeader} from "../lib/legal-bank-policy.ts";
+import {weeklyDates} from "../lib/timetable-policy.ts";
+import {canViewAdminPath} from "../lib/auth/admin-read-policy.ts";
+let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+for(const k of legalKinds)eq(isPublicLegalKind(k),["INCORPORATION","SECTION_8","DARPAN","E_ANUDAAN","SECTION_332","SECTION_354"].includes(k));
+for(const k of legalKinds)eq(requiresValidity(k),["SECTION_332","SECTION_354"].includes(k));
+for(const [v,ok] of [["2026-12-25",true],["2024-02-29",true],["2026-02-29",false],["2026-04-31",false],["2026-1-01",false],["x",false]])eq(validLegalDate(v),ok);
+eq(legalIsCurrent("2026-12-25","2027-12-25","2026-12-25"),true);eq(legalIsCurrent("2026-12-25","2027-12-25","2027-12-26"),false);eq(legalIsCurrent("2026-12-25",null,"2026-12-24"),false);eq(legalIsCurrent("2026-12-25",null,"2026-12-25"),true);
+for(const [v,expected] of [[" abc123456789 ","ABC123456789"],["123456789012","123456789012"],["123",null],["1234567890 12",null],["abc/123456789",null]])eq(normalizeBankReference(v),expected);
+for(const [v,expected] of [["100",10000],["0.01",1],["1.2",120],["1.23",123],["0",0],["99999999.99",9999999999],["100000000",null],["-1",null],["1.234",null],["1e2",null],["01",null]])eq(feePaise(v),expected);
+const c={enabled:"true",organizationId:"org",vpa:"test@bank",name:legalName};eq(bankConfig(c,"org"),{vpa:"test@bank",name:legalName});eq(bankConfig({...c,enabled:"false"},"org"),null);eq(bankConfig(c,"other"),null);eq(bankConfig({...c,vpa:"bad?amount=1"},"org"),null);eq(bankConfig({...c,name:"Personal"},"org"),null);eq(new URL(bankUpiUri({vpa:"test@bank",name:legalName})).searchParams.get("pa"),"test@bank");
+const u={actorId:"admin",targetId:"user",orgId:"org",orgRoles:0,orgIds:["org"],status:"ACTIVE",next:"SUSPENDED"};eq(canManageAccount(u),true);eq(canManageAccount({...u,status:"SUSPENDED",next:"ACTIVE"}),true);eq(canManageAccount({...u,targetId:"admin"}),false);eq(canManageAccount({...u,orgRoles:1}),false);eq(canManageAccount({...u,orgIds:["org","other"]}),false);eq(canManageAccount({...u,orgIds:[]}),false);eq(canManageAccount({...u,status:"INACTIVE"}),false);eq(canManageAccount({...u,next:"ACTIVE"}),false);
+eq(isPdfHeader(new TextEncoder().encode("%PDF-1.7")),true);eq(isPdfHeader(new TextEncoder().encode("not a PDF")),false);eq(isPdfHeader(new Uint8Array([37,80])),false);
+eq(canViewAdminPath("/admin/legal",false,["ORGANISATION"]),false);eq(canViewAdminPath("/admin/legal",true,[]),true);eq(canViewAdminPath("/admin/bank-payments/journal",false,["FINANCE"]),true);eq(canViewAdminPath("/admin/bank-payments",false,["NGO"]),false);
+eq(weeklyDates(new Date("2026-12-25T00:00:00Z"),3)?.map(d=>d.toISOString().slice(0,10)),["2026-12-25","2027-01-01","2027-01-08"]);eq(weeklyDates(new Date("2026-12-25"),12)?.length,12);eq(weeklyDates(new Date("2026-12-25"),0),null);eq(weeklyDates(new Date("2026-12-25"),13),null);eq(weeklyDates(new Date("bad"),1),null);eq(weeklyDates(new Date("2026-12-25"),1.5),null);
+console.log(`${n} V9 helper assertions passed (no DB, browser or provider integration).`);

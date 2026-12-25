@@ -42,6 +42,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
   "staff-tasks": [
     "STAFF"
   ],
+  "bank-payments": ["FINANCE"],
   "payments": [
     "FINANCE"
   ],
@@ -111,7 +112,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
     "NGO"
   ]
 };
-const superPages = ["roles", "action-permissions", "branch-access", "credentials", "branding", "audit", "accounts", "account"];
+const superPages = ["roles", "action-permissions", "branch-access", "credentials", "branding", "audit", "accounts", "account", "legal"];
 export function canViewAdminPath(path:string,isSuper:boolean,grants:readonly AdminAction[]){
  if(path==="/"||path==="/admin")return true;
  if(isSuper)return true;

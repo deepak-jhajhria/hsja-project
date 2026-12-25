@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'HSJA',
-  fullName: 'HINDWAN SEWA JYOTI ASSOCIATION',
+  fullName: 'HSJA HINDWAN SEVA JYOTI ASSOCIATION',
   tagline: 'Building Awareness. Creating Opportunities. Empowering Communities.',
   location: 'Hisar, Haryana, India',
   navigation: [

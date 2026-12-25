@@ -9,6 +9,7 @@ const navigation = [
     { name: "Dashboard", href: "/student", active: true },
     { name: "My Courses", href: "/student/courses", active: true },
     { name: "My Fees", href: "/student/fees", active: true },
+    { name: "Bank UPI payment", href: "/student/bank-payment", active: true },
     { name: "My Profile", href: "/student/profile", active: true },
     { name: "Notifications", href: "/student/notifications", active: true },
     { name: "Attendance", href: "/student/attendance", active: true },

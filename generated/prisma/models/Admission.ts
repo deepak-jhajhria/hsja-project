@@ -268,6 +268,7 @@ export type AdmissionWhereInput = {
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   batch?: Prisma.XOR<Prisma.BatchScalarRelationFilter, Prisma.BatchWhereInput>
   payments?: Prisma.PaymentListRelationFilter
+  bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   learningSubmissions?: Prisma.LearningSubmissionListRelationFilter
   completionCredential?: Prisma.XOR<Prisma.CompletionCredentialNullableScalarRelationFilter, Prisma.CompletionCredentialWhereInput> | null
@@ -292,6 +293,7 @@ export type AdmissionOrderByWithRelationInput = {
   branch?: Prisma.BranchOrderByWithRelationInput
   batch?: Prisma.BatchOrderByWithRelationInput
   payments?: Prisma.PaymentOrderByRelationAggregateInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimOrderByRelationAggregateInput
   attendanceRecords?: Prisma.AttendanceRecordOrderByRelationAggregateInput
   learningSubmissions?: Prisma.LearningSubmissionOrderByRelationAggregateInput
   completionCredential?: Prisma.CompletionCredentialOrderByWithRelationInput
@@ -319,6 +321,7 @@ export type AdmissionWhereUniqueInput = Prisma.AtLeast<{
   branch?: Prisma.XOR<Prisma.BranchScalarRelationFilter, Prisma.BranchWhereInput>
   batch?: Prisma.XOR<Prisma.BatchScalarRelationFilter, Prisma.BatchWhereInput>
   payments?: Prisma.PaymentListRelationFilter
+  bankPaymentClaims?: Prisma.BankPaymentClaimListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   learningSubmissions?: Prisma.LearningSubmissionListRelationFilter
   completionCredential?: Prisma.XOR<Prisma.CompletionCredentialNullableScalarRelationFilter, Prisma.CompletionCredentialWhereInput> | null
@@ -376,6 +379,7 @@ export type AdmissionCreateInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -397,6 +401,7 @@ export type AdmissionUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -418,6 +423,7 @@ export type AdmissionUpdateInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -439,6 +445,7 @@ export type AdmissionUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -786,6 +793,20 @@ export type AdmissionUpdateOneRequiredWithoutLessonProgressNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AdmissionUpdateToOneWithWhereWithoutLessonProgressInput, Prisma.AdmissionUpdateWithoutLessonProgressInput>, Prisma.AdmissionUncheckedUpdateWithoutLessonProgressInput>
 }
 
+export type AdmissionCreateNestedOneWithoutBankPaymentClaimsInput = {
+  create?: Prisma.XOR<Prisma.AdmissionCreateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedCreateWithoutBankPaymentClaimsInput>
+  connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutBankPaymentClaimsInput
+  connect?: Prisma.AdmissionWhereUniqueInput
+}
+
+export type AdmissionUpdateOneRequiredWithoutBankPaymentClaimsNestedInput = {
+  create?: Prisma.XOR<Prisma.AdmissionCreateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedCreateWithoutBankPaymentClaimsInput>
+  connectOrCreate?: Prisma.AdmissionCreateOrConnectWithoutBankPaymentClaimsInput
+  upsert?: Prisma.AdmissionUpsertWithoutBankPaymentClaimsInput
+  connect?: Prisma.AdmissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AdmissionUpdateToOneWithWhereWithoutBankPaymentClaimsInput, Prisma.AdmissionUpdateWithoutBankPaymentClaimsInput>, Prisma.AdmissionUncheckedUpdateWithoutBankPaymentClaimsInput>
+}
+
 export type AdmissionCreateWithoutBranchInput = {
   id?: string
   admissionNumber: string
@@ -798,6 +819,7 @@ export type AdmissionCreateWithoutBranchInput = {
   student: Prisma.StudentProfileCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -818,6 +840,7 @@ export type AdmissionUncheckedCreateWithoutBranchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -881,6 +904,7 @@ export type AdmissionCreateWithoutBatchInput = {
   student: Prisma.StudentProfileCreateNestedOneWithoutAdmissionsInput
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -901,6 +925,7 @@ export type AdmissionUncheckedCreateWithoutBatchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -947,6 +972,7 @@ export type AdmissionCreateWithoutStudentInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -967,6 +993,7 @@ export type AdmissionUncheckedCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -1013,6 +1040,7 @@ export type AdmissionCreateWithoutPaymentsInput = {
   student: Prisma.StudentProfileCreateNestedOneWithoutAdmissionsInput
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -1033,6 +1061,7 @@ export type AdmissionUncheckedCreateWithoutPaymentsInput = {
   remarks?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -1069,6 +1098,7 @@ export type AdmissionUpdateWithoutPaymentsInput = {
   student?: Prisma.StudentProfileUpdateOneRequiredWithoutAdmissionsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1089,6 +1119,7 @@ export type AdmissionUncheckedUpdateWithoutPaymentsInput = {
   remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1110,6 +1141,7 @@ export type AdmissionCreateWithoutAttendanceRecordsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutAdmissionInput
@@ -1130,6 +1162,7 @@ export type AdmissionUncheckedCreateWithoutAttendanceRecordsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutAdmissionInput
@@ -1166,6 +1199,7 @@ export type AdmissionUpdateWithoutAttendanceRecordsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutAdmissionNestedInput
@@ -1186,6 +1220,7 @@ export type AdmissionUncheckedUpdateWithoutAttendanceRecordsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutAdmissionNestedInput
@@ -1206,6 +1241,7 @@ export type AdmissionCreateWithoutLearningSubmissionsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutAdmissionInput
@@ -1226,6 +1262,7 @@ export type AdmissionUncheckedCreateWithoutLearningSubmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutAdmissionInput
@@ -1262,6 +1299,7 @@ export type AdmissionUpdateWithoutLearningSubmissionsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutAdmissionNestedInput
@@ -1282,6 +1320,7 @@ export type AdmissionUncheckedUpdateWithoutLearningSubmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutAdmissionNestedInput
@@ -1302,6 +1341,7 @@ export type AdmissionCreateWithoutCompletionCredentialInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutAdmissionInput
@@ -1322,6 +1362,7 @@ export type AdmissionUncheckedCreateWithoutCompletionCredentialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutAdmissionInput
@@ -1358,6 +1399,7 @@ export type AdmissionUpdateWithoutCompletionCredentialInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutAdmissionNestedInput
@@ -1378,6 +1420,7 @@ export type AdmissionUncheckedUpdateWithoutCompletionCredentialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutAdmissionNestedInput
@@ -1398,6 +1441,7 @@ export type AdmissionCreateWithoutPublicApplicationInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -1418,6 +1462,7 @@ export type AdmissionUncheckedCreateWithoutPublicApplicationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -1454,6 +1499,7 @@ export type AdmissionUpdateWithoutPublicApplicationInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1474,6 +1520,7 @@ export type AdmissionUncheckedUpdateWithoutPublicApplicationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1494,6 +1541,7 @@ export type AdmissionCreateWithoutQuizAttemptsInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -1514,6 +1562,7 @@ export type AdmissionUncheckedCreateWithoutQuizAttemptsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -1550,6 +1599,7 @@ export type AdmissionUpdateWithoutQuizAttemptsInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1570,6 +1620,7 @@ export type AdmissionUncheckedUpdateWithoutQuizAttemptsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1590,6 +1641,7 @@ export type AdmissionCreateWithoutLessonProgressInput = {
   branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
   batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
   payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
@@ -1610,6 +1662,7 @@ export type AdmissionUncheckedCreateWithoutLessonProgressInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutAdmissionInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
   completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
@@ -1646,6 +1699,7 @@ export type AdmissionUpdateWithoutLessonProgressInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1666,10 +1720,111 @@ export type AdmissionUncheckedUpdateWithoutLessonProgressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
   quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutAdmissionNestedInput
+  publicApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutAdmissionNestedInput
+}
+
+export type AdmissionCreateWithoutBankPaymentClaimsInput = {
+  id?: string
+  admissionNumber: string
+  admissionDate?: Date | string
+  status?: $Enums.AdmissionStatus
+  courseFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  student: Prisma.StudentProfileCreateNestedOneWithoutAdmissionsInput
+  branch: Prisma.BranchCreateNestedOneWithoutAdmissionsInput
+  batch: Prisma.BatchCreateNestedOneWithoutAdmissionsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutAdmissionInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutAdmissionInput
+  learningSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutAdmissionInput
+  completionCredential?: Prisma.CompletionCredentialCreateNestedOneWithoutAdmissionInput
+  quizAttempts?: Prisma.QuizAttemptCreateNestedManyWithoutAdmissionInput
+  lessonProgress?: Prisma.LessonProgressCreateNestedManyWithoutAdmissionInput
+  publicApplication?: Prisma.PublicApplicationCreateNestedOneWithoutAdmissionInput
+}
+
+export type AdmissionUncheckedCreateWithoutBankPaymentClaimsInput = {
+  id?: string
+  studentId: string
+  branchId: string
+  batchId: string
+  admissionNumber: string
+  admissionDate?: Date | string
+  status?: $Enums.AdmissionStatus
+  courseFee: runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutAdmissionInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutAdmissionInput
+  learningSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutAdmissionInput
+  completionCredential?: Prisma.CompletionCredentialUncheckedCreateNestedOneWithoutAdmissionInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedCreateNestedManyWithoutAdmissionInput
+  lessonProgress?: Prisma.LessonProgressUncheckedCreateNestedManyWithoutAdmissionInput
+  publicApplication?: Prisma.PublicApplicationUncheckedCreateNestedOneWithoutAdmissionInput
+}
+
+export type AdmissionCreateOrConnectWithoutBankPaymentClaimsInput = {
+  where: Prisma.AdmissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AdmissionCreateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedCreateWithoutBankPaymentClaimsInput>
+}
+
+export type AdmissionUpsertWithoutBankPaymentClaimsInput = {
+  update: Prisma.XOR<Prisma.AdmissionUpdateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedUpdateWithoutBankPaymentClaimsInput>
+  create: Prisma.XOR<Prisma.AdmissionCreateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedCreateWithoutBankPaymentClaimsInput>
+  where?: Prisma.AdmissionWhereInput
+}
+
+export type AdmissionUpdateToOneWithWhereWithoutBankPaymentClaimsInput = {
+  where?: Prisma.AdmissionWhereInput
+  data: Prisma.XOR<Prisma.AdmissionUpdateWithoutBankPaymentClaimsInput, Prisma.AdmissionUncheckedUpdateWithoutBankPaymentClaimsInput>
+}
+
+export type AdmissionUpdateWithoutBankPaymentClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAdmissionStatusFieldUpdateOperationsInput | $Enums.AdmissionStatus
+  courseFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  student?: Prisma.StudentProfileUpdateOneRequiredWithoutAdmissionsNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
+  batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
+  learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
+  completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
+  quizAttempts?: Prisma.QuizAttemptUpdateManyWithoutAdmissionNestedInput
+  lessonProgress?: Prisma.LessonProgressUpdateManyWithoutAdmissionNestedInput
+  publicApplication?: Prisma.PublicApplicationUpdateOneWithoutAdmissionNestedInput
+}
+
+export type AdmissionUncheckedUpdateWithoutBankPaymentClaimsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  admissionDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.EnumAdmissionStatusFieldUpdateOperationsInput | $Enums.AdmissionStatus
+  courseFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  remarks?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
+  learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
+  completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
+  quizAttempts?: Prisma.QuizAttemptUncheckedUpdateManyWithoutAdmissionNestedInput
+  lessonProgress?: Prisma.LessonProgressUncheckedUpdateManyWithoutAdmissionNestedInput
   publicApplication?: Prisma.PublicApplicationUncheckedUpdateOneWithoutAdmissionNestedInput
 }
 
@@ -1698,6 +1853,7 @@ export type AdmissionUpdateWithoutBranchInput = {
   student?: Prisma.StudentProfileUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1718,6 +1874,7 @@ export type AdmissionUncheckedUpdateWithoutBranchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1764,6 +1921,7 @@ export type AdmissionUpdateWithoutBatchInput = {
   student?: Prisma.StudentProfileUpdateOneRequiredWithoutAdmissionsNestedInput
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1784,6 +1942,7 @@ export type AdmissionUncheckedUpdateWithoutBatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1830,6 +1989,7 @@ export type AdmissionUpdateWithoutStudentInput = {
   branch?: Prisma.BranchUpdateOneRequiredWithoutAdmissionsNestedInput
   batch?: Prisma.BatchUpdateOneRequiredWithoutAdmissionsNestedInput
   payments?: Prisma.PaymentUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUpdateOneWithoutAdmissionNestedInput
@@ -1850,6 +2010,7 @@ export type AdmissionUncheckedUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutAdmissionNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutAdmissionNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutAdmissionNestedInput
   learningSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutAdmissionNestedInput
   completionCredential?: Prisma.CompletionCredentialUncheckedUpdateOneWithoutAdmissionNestedInput
@@ -1878,6 +2039,7 @@ export type AdmissionUncheckedUpdateManyWithoutStudentInput = {
 
 export type AdmissionCountOutputType = {
   payments: number
+  bankPaymentClaims: number
   attendanceRecords: number
   learningSubmissions: number
   quizAttempts: number
@@ -1886,6 +2048,7 @@ export type AdmissionCountOutputType = {
 
 export type AdmissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   payments?: boolean | AdmissionCountOutputTypeCountPaymentsArgs
+  bankPaymentClaims?: boolean | AdmissionCountOutputTypeCountBankPaymentClaimsArgs
   attendanceRecords?: boolean | AdmissionCountOutputTypeCountAttendanceRecordsArgs
   learningSubmissions?: boolean | AdmissionCountOutputTypeCountLearningSubmissionsArgs
   quizAttempts?: boolean | AdmissionCountOutputTypeCountQuizAttemptsArgs
@@ -1907,6 +2070,13 @@ export type AdmissionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ex
  */
 export type AdmissionCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PaymentWhereInput
+}
+
+/**
+ * AdmissionCountOutputType without action
+ */
+export type AdmissionCountOutputTypeCountBankPaymentClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BankPaymentClaimWhereInput
 }
 
 /**
@@ -1954,6 +2124,7 @@ export type AdmissionSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.BatchDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Admission$paymentsArgs<ExtArgs>
+  bankPaymentClaims?: boolean | Prisma.Admission$bankPaymentClaimsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.Admission$attendanceRecordsArgs<ExtArgs>
   learningSubmissions?: boolean | Prisma.Admission$learningSubmissionsArgs<ExtArgs>
   completionCredential?: boolean | Prisma.Admission$completionCredentialArgs<ExtArgs>
@@ -2017,6 +2188,7 @@ export type AdmissionInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   branch?: boolean | Prisma.BranchDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.BatchDefaultArgs<ExtArgs>
   payments?: boolean | Prisma.Admission$paymentsArgs<ExtArgs>
+  bankPaymentClaims?: boolean | Prisma.Admission$bankPaymentClaimsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.Admission$attendanceRecordsArgs<ExtArgs>
   learningSubmissions?: boolean | Prisma.Admission$learningSubmissionsArgs<ExtArgs>
   completionCredential?: boolean | Prisma.Admission$completionCredentialArgs<ExtArgs>
@@ -2043,6 +2215,7 @@ export type $AdmissionPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     branch: Prisma.$BranchPayload<ExtArgs>
     batch: Prisma.$BatchPayload<ExtArgs>
     payments: Prisma.$PaymentPayload<ExtArgs>[]
+    bankPaymentClaims: Prisma.$BankPaymentClaimPayload<ExtArgs>[]
     attendanceRecords: Prisma.$AttendanceRecordPayload<ExtArgs>[]
     learningSubmissions: Prisma.$LearningSubmissionPayload<ExtArgs>[]
     completionCredential: Prisma.$CompletionCredentialPayload<ExtArgs> | null
@@ -2460,6 +2633,7 @@ export interface Prisma__AdmissionClient<T, Null = never, ExtArgs extends runtim
   branch<T extends Prisma.BranchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BranchDefaultArgs<ExtArgs>>): Prisma.Prisma__BranchClient<runtime.Types.Result.GetResult<Prisma.$BranchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   batch<T extends Prisma.BatchDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BatchDefaultArgs<ExtArgs>>): Prisma.Prisma__BatchClient<runtime.Types.Result.GetResult<Prisma.$BatchPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   payments<T extends Prisma.Admission$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bankPaymentClaims<T extends Prisma.Admission$bankPaymentClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$bankPaymentClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankPaymentClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceRecords<T extends Prisma.Admission$attendanceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$attendanceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   learningSubmissions<T extends Prisma.Admission$learningSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$learningSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   completionCredential<T extends Prisma.Admission$completionCredentialArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Admission$completionCredentialArgs<ExtArgs>>): Prisma.Prisma__CompletionCredentialClient<runtime.Types.Result.GetResult<Prisma.$CompletionCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2928,6 +3102,30 @@ export type Admission$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Admission.bankPaymentClaims
+ */
+export type Admission$bankPaymentClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BankPaymentClaim
+   */
+  select?: Prisma.BankPaymentClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BankPaymentClaim
+   */
+  omit?: Prisma.BankPaymentClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BankPaymentClaimInclude<ExtArgs> | null
+  where?: Prisma.BankPaymentClaimWhereInput
+  orderBy?: Prisma.BankPaymentClaimOrderByWithRelationInput | Prisma.BankPaymentClaimOrderByWithRelationInput[]
+  cursor?: Prisma.BankPaymentClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BankPaymentClaimScalarFieldEnum | Prisma.BankPaymentClaimScalarFieldEnum[]
 }
 
 /**

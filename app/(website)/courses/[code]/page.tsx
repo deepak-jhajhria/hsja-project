@@ -96,7 +96,7 @@ export async function generateMetadata({
       type: "website",
       title: ogTitle,
       description: ogDescription,
-      siteName: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+      siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
       ...(ogImage
         ? {
             images: [
@@ -168,7 +168,7 @@ async function CourseDetailsContent({ params }: Props) {
       : {}),
     provider: {
       "@type": "Organization",
-      name: "HSJA HINDWAN SEWA JYOTI ASSOCIATION",
+      name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
     },
     ...(process.env.NEXT_PUBLIC_SITE_URL
       ? {

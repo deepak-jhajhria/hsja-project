@@ -125,7 +125,7 @@ export default function Home() {
       <section className="bg-gradient-to-r from-blue-950 to-blue-700 px-4 py-24 text-white md:px-8">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 font-semibold tracking-widest text-blue-200">
-            HSJA HINDWAN SEWA JYOTI ASSOCIATION
+            HSJA HINDWAN SEVA JYOTI ASSOCIATION
           </p>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight md:text-6xl">

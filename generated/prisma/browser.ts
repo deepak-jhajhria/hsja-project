@@ -267,3 +267,13 @@ export type ClassSession = Prisma.ClassSessionModel
  * 
  */
 export type AccountInviteDelivery = Prisma.AccountInviteDeliveryModel
+/**
+ * Model LegalRecord
+ * 
+ */
+export type LegalRecord = Prisma.LegalRecordModel
+/**
+ * Model BankPaymentClaim
+ * 
+ */
+export type BankPaymentClaim = Prisma.BankPaymentClaimModel

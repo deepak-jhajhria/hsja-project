@@ -149,7 +149,7 @@ export function PaymentReceipt({ payment }: PaymentReceiptProps) {
                     </div>
 
                     <h1 className="text-xl font-bold uppercase">
-                        HSJA HINDWAN SEWA JYOTI ASSOCIATION
+                        HSJA HINDWAN SEVA JYOTI ASSOCIATION
                     </h1>
 
                     <p className="mt-2 text-xs">

@@ -118,6 +118,8 @@ model Organization {
   homepageLayout Json?
   accountInviteTemplate Json?
   accountInviteDeliveries AccountInviteDelivery[]
+  legalRecords LegalRecord[]
+  bankPaymentClaims BankPaymentClaim[]
   staffTasks StaffTask[]
   branchBudgets BranchBudget[]
   ngoGrants NgoGrant[]
@@ -223,6 +225,10 @@ model User {
   attendanceRecords AttendanceRecord[]
   profileUpdateRequests StudentProfileUpdateRequest[]
 
+  createdLegalRecords LegalRecord[] @relation("LegalRecorder")
+  reviewedLegalRecords LegalRecord[] @relation("LegalReviewer")
+  submittedBankClaims BankPaymentClaim[] @relation("BankClaimSubmitter")
+  reviewedBankClaims BankPaymentClaim[] @relation("BankClaimReviewer")
   receivedPayments Payment[]       @relation("PaymentRecordedBy")
   recordedRefunds  PaymentRefund[] @relation("RefundRecordedBy")
 
@@ -459,6 +465,7 @@ model Admission {
   updatedAt DateTime @updatedAt
 
   payments Payment[]
+  bankPaymentClaims BankPaymentClaim[]
   attendanceRecords AttendanceRecord[]
   learningSubmissions LearningSubmission[]
   completionCredential CompletionCredential?
@@ -509,6 +516,7 @@ model Payment {
   recordedBy User      @relation("PaymentRecordedBy", fields: [recordedById], references: [id], onDelete: Restrict)
 
   refunds PaymentRefund[]
+  bankPaymentClaim BankPaymentClaim?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1173,4 +1181,50 @@ model AccountInviteDelivery {
   actor User @relation("InviteSender", fields:[actorId], references:[id], onDelete:Restrict)
   @@index([organizationId,createdAt])
   @@index([userId,createdAt])
+}
+
+model LegalRecord {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  kind String
+  reference String
+  authority String
+  issuedOn DateTime @db.Date
+  validUntil DateTime? @db.Date
+  status String @default("DRAFT")
+  publicApproved Boolean @default(false)
+  fileData Bytes?
+  sizeBytes Int @default(0)
+  recordedById String @db.Uuid
+  recordedBy User @relation("LegalRecorder",fields:[recordedById],references:[id],onDelete:Restrict)
+  reviewedById String? @db.Uuid
+  reviewedBy User? @relation("LegalReviewer",fields:[reviewedById],references:[id],onDelete:Restrict)
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([organizationId,kind,status])
+}
+model BankPaymentClaim {
+  id String @id @default(uuid()) @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  admissionId String @db.Uuid
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  submittedById String @db.Uuid
+  submittedBy User @relation("BankClaimSubmitter",fields:[submittedById],references:[id],onDelete:Restrict)
+  amount Decimal @db.Decimal(10,2)
+  bankReference String
+  claimedDay DateTime @db.Date
+  status String @default("PENDING")
+  confirmedReference String? @unique
+  creditedOn DateTime? @db.Date
+  reviewNote String?
+  reviewedById String? @db.Uuid
+  reviewedBy User? @relation("BankClaimReviewer",fields:[reviewedById],references:[id],onDelete:Restrict)
+  reviewedAt DateTime?
+  paymentId String? @unique @db.Uuid
+  payment Payment? @relation(fields:[paymentId],references:[id],onDelete:Restrict)
+  createdAt DateTime @default(now())
+  @@index([organizationId,status,createdAt])
+  @@index([admissionId,createdAt])
 }
