@@ -442,7 +442,9 @@ export const ModelName = {
   NgoActivity: 'NgoActivity',
   NgoParticipation: 'NgoParticipation',
   NgoGrant: 'NgoGrant',
-  ScheduledNotice: 'ScheduledNotice'
+  ScheduledNotice: 'ScheduledNotice',
+  StaffTask: 'StaffTask',
+  BranchBudget: 'BranchBudget'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -458,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3866,6 +3868,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StaffTask: {
+      payload: Prisma.$StaffTaskPayload<ExtArgs>
+      fields: Prisma.StaffTaskFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffTaskFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffTaskFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffTaskFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffTaskFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        findMany: {
+          args: Prisma.StaffTaskFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>[]
+        }
+        create: {
+          args: Prisma.StaffTaskCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        createMany: {
+          args: Prisma.StaffTaskCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StaffTaskCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>[]
+        }
+        delete: {
+          args: Prisma.StaffTaskDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        update: {
+          args: Prisma.StaffTaskUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffTaskDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffTaskUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StaffTaskUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>[]
+        }
+        upsert: {
+          args: Prisma.StaffTaskUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffTaskPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffTaskAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffTask>
+        }
+        groupBy: {
+          args: Prisma.StaffTaskGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffTaskGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffTaskCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffTaskCountAggregateOutputType> | number
+        }
+      }
+    }
+    BranchBudget: {
+      payload: Prisma.$BranchBudgetPayload<ExtArgs>
+      fields: Prisma.BranchBudgetFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BranchBudgetFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BranchBudgetFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        findFirst: {
+          args: Prisma.BranchBudgetFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BranchBudgetFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        findMany: {
+          args: Prisma.BranchBudgetFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>[]
+        }
+        create: {
+          args: Prisma.BranchBudgetCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        createMany: {
+          args: Prisma.BranchBudgetCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BranchBudgetCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>[]
+        }
+        delete: {
+          args: Prisma.BranchBudgetDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        update: {
+          args: Prisma.BranchBudgetUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        deleteMany: {
+          args: Prisma.BranchBudgetDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BranchBudgetUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BranchBudgetUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>[]
+        }
+        upsert: {
+          args: Prisma.BranchBudgetUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BranchBudgetPayload>
+        }
+        aggregate: {
+          args: Prisma.BranchBudgetAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBranchBudget>
+        }
+        groupBy: {
+          args: Prisma.BranchBudgetGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchBudgetGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BranchBudgetCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BranchBudgetCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3920,6 +4070,7 @@ export const OrganizationScalarFieldEnum = {
   publicContactApproved: 'publicContactApproved',
   websitePresentation: 'websitePresentation',
   websiteLogoId: 'websiteLogoId',
+  homepageLayout: 'homepageLayout',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3937,6 +4088,7 @@ export const BranchScalarFieldEnum = {
   allowAdmissionConfirmation: 'allowAdmissionConfirmation',
   allowPaymentRequest: 'allowPaymentRequest',
   allowBatchEditing: 'allowBatchEditing',
+  allowStudentRegistration: 'allowStudentRegistration',
   address: 'address',
   city: 'city',
   district: 'district',
@@ -3987,6 +4139,7 @@ export const OrganizationRoleScalarFieldEnum = {
   organizationId: 'organizationId',
   userId: 'userId',
   role: 'role',
+  actionGrants: 'actionGrants',
   createdAt: 'createdAt'
 } as const
 
@@ -4658,6 +4811,38 @@ export const ScheduledNoticeScalarFieldEnum = {
 export type ScheduledNoticeScalarFieldEnum = (typeof ScheduledNoticeScalarFieldEnum)[keyof typeof ScheduledNoticeScalarFieldEnum]
 
 
+export const StaffTaskScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  assigneeId: 'assigneeId',
+  creatorId: 'creatorId',
+  title: 'title',
+  body: 'body',
+  status: 'status',
+  dueAt: 'dueAt',
+  progressNote: 'progressNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffTaskScalarFieldEnum = (typeof StaffTaskScalarFieldEnum)[keyof typeof StaffTaskScalarFieldEnum]
+
+
+export const BranchBudgetScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  fiscalYear: 'fiscalYear',
+  amount: 'amount',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchBudgetScalarFieldEnum = (typeof BranchBudgetScalarFieldEnum)[keyof typeof BranchBudgetScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5209,6 +5394,8 @@ export type GlobalOmitConfig = {
   ngoParticipation?: Prisma.NgoParticipationOmit
   ngoGrant?: Prisma.NgoGrantOmit
   scheduledNotice?: Prisma.ScheduledNoticeOmit
+  staffTask?: Prisma.StaffTaskOmit
+  branchBudget?: Prisma.BranchBudgetOmit
 }
 
 /* Types for Logging */

@@ -24,7 +24,7 @@ export async function GET() {
     const permission = await checkApiPermission([
         "SUPER_ADMIN",
         "CENTRAL_ADMIN",
-    ]);
+    ],"WEBSITE");
 
     if (!permission.authorized) {
         return NextResponse.json(
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     const permission = await checkApiPermission([
         "SUPER_ADMIN",
         "CENTRAL_ADMIN",
-    ]);
+    ],"WEBSITE");
 
     if (!permission.authorized) {
         return NextResponse.json(

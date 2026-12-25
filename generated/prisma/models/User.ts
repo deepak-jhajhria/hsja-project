@@ -234,6 +234,9 @@ export type UserWhereInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
   reviewedSubmissions?: Prisma.LearningSubmissionListRelationFilter
   assignedEnquiries?: Prisma.ContactMessageListRelationFilter
+  assignedStaffTasks?: Prisma.StaffTaskListRelationFilter
+  createdStaffTasks?: Prisma.StaffTaskListRelationFilter
+  createdBranchBudgets?: Prisma.BranchBudgetListRelationFilter
   enquiryActivities?: Prisma.EnquiryActivityListRelationFilter
   workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
@@ -273,6 +276,9 @@ export type UserOrderByWithRelationInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeOrderByRelationAggregateInput
   reviewedSubmissions?: Prisma.LearningSubmissionOrderByRelationAggregateInput
   assignedEnquiries?: Prisma.ContactMessageOrderByRelationAggregateInput
+  assignedStaffTasks?: Prisma.StaffTaskOrderByRelationAggregateInput
+  createdStaffTasks?: Prisma.StaffTaskOrderByRelationAggregateInput
+  createdBranchBudgets?: Prisma.BranchBudgetOrderByRelationAggregateInput
   enquiryActivities?: Prisma.EnquiryActivityOrderByRelationAggregateInput
   workspaceRecords?: Prisma.WorkspaceRecordOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
@@ -315,6 +321,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   receivedScheduledNotices?: Prisma.ScheduledNoticeListRelationFilter
   reviewedSubmissions?: Prisma.LearningSubmissionListRelationFilter
   assignedEnquiries?: Prisma.ContactMessageListRelationFilter
+  assignedStaffTasks?: Prisma.StaffTaskListRelationFilter
+  createdStaffTasks?: Prisma.StaffTaskListRelationFilter
+  createdBranchBudgets?: Prisma.BranchBudgetListRelationFilter
   enquiryActivities?: Prisma.EnquiryActivityListRelationFilter
   workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
@@ -386,6 +395,9 @@ export type UserCreateInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -425,6 +437,9 @@ export type UserUncheckedCreateInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -464,6 +479,9 @@ export type UserUpdateInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -503,6 +521,9 @@ export type UserUncheckedUpdateInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -983,6 +1004,48 @@ export type UserUpdateOneRequiredWithoutScheduledNoticesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutScheduledNoticesInput, Prisma.UserUpdateWithoutScheduledNoticesInput>, Prisma.UserUncheckedUpdateWithoutScheduledNoticesInput>
 }
 
+export type UserCreateNestedOneWithoutAssignedStaffTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedCreateWithoutAssignedStaffTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedStaffTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedStaffTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedCreateWithoutCreatedStaffTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedStaffTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAssignedStaffTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedCreateWithoutAssignedStaffTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedStaffTasksInput
+  upsert?: Prisma.UserUpsertWithoutAssignedStaffTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedStaffTasksInput, Prisma.UserUpdateWithoutAssignedStaffTasksInput>, Prisma.UserUncheckedUpdateWithoutAssignedStaffTasksInput>
+}
+
+export type UserUpdateOneRequiredWithoutCreatedStaffTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedCreateWithoutCreatedStaffTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedStaffTasksInput
+  upsert?: Prisma.UserUpsertWithoutCreatedStaffTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedStaffTasksInput, Prisma.UserUpdateWithoutCreatedStaffTasksInput>, Prisma.UserUncheckedUpdateWithoutCreatedStaffTasksInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedBranchBudgetsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedCreateWithoutCreatedBranchBudgetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedBranchBudgetsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedBranchBudgetsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedCreateWithoutCreatedBranchBudgetsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedBranchBudgetsInput
+  upsert?: Prisma.UserUpsertWithoutCreatedBranchBudgetsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedBranchBudgetsInput, Prisma.UserUpdateWithoutCreatedBranchBudgetsInput>, Prisma.UserUncheckedUpdateWithoutCreatedBranchBudgetsInput>
+}
+
 export type UserCreateWithoutActivationInput = {
   id?: string
   name: string
@@ -1006,6 +1069,9 @@ export type UserCreateWithoutActivationInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1044,6 +1110,9 @@ export type UserUncheckedCreateWithoutActivationInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1098,6 +1167,9 @@ export type UserUpdateWithoutActivationInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1136,6 +1208,9 @@ export type UserUncheckedUpdateWithoutActivationInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1173,6 +1248,9 @@ export type UserCreateWithoutOrganizationRolesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1211,6 +1289,9 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1265,6 +1346,9 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1303,6 +1387,9 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1341,6 +1428,9 @@ export type UserCreateWithoutBranchMembershipsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1379,6 +1469,9 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1433,6 +1526,9 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1471,6 +1567,9 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1509,6 +1608,9 @@ export type UserCreateWithoutTeachingBatchesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1547,6 +1649,9 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1601,6 +1706,9 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1639,6 +1747,9 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1678,6 +1789,9 @@ export type UserCreateWithoutStudentProfileInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1716,6 +1830,9 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1770,6 +1887,9 @@ export type UserUpdateWithoutStudentProfileInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1808,6 +1928,9 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1846,6 +1969,9 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -1884,6 +2010,9 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -1938,6 +2067,9 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -1976,6 +2108,9 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2014,6 +2149,9 @@ export type UserCreateWithoutRecordedRefundsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2052,6 +2190,9 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2106,6 +2247,9 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2144,6 +2288,9 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2181,6 +2328,9 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2219,6 +2369,9 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2273,6 +2426,9 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2311,6 +2467,9 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2350,6 +2509,9 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2388,6 +2550,9 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2442,6 +2607,9 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2480,6 +2648,9 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2518,6 +2689,9 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2556,6 +2730,9 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2599,6 +2776,9 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2637,6 +2817,9 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2691,6 +2874,9 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2729,6 +2915,9 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2778,6 +2967,9 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2816,6 +3008,9 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -2854,6 +3049,9 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -2892,6 +3090,9 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -2946,6 +3147,9 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -2984,6 +3188,9 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -3022,6 +3229,9 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -3060,6 +3270,9 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -3114,6 +3327,9 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -3152,6 +3368,9 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -3190,6 +3409,9 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -3228,6 +3450,9 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -3282,6 +3507,9 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -3320,6 +3548,9 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -3358,6 +3589,9 @@ export type UserCreateWithoutAuditLogsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -3396,6 +3630,9 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -3450,6 +3687,9 @@ export type UserUpdateWithoutAuditLogsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -3488,6 +3728,9 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -3526,6 +3769,9 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -3564,6 +3810,9 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -3618,6 +3867,9 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -3656,6 +3908,9 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -3694,6 +3949,9 @@ export type UserCreateWithoutNotificationsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -3732,6 +3990,9 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -3786,6 +4047,9 @@ export type UserUpdateWithoutNotificationsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -3824,6 +4088,9 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -3861,6 +4128,9 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -3899,6 +4169,9 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -3942,6 +4215,9 @@ export type UserCreateWithoutReviewedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -3980,6 +4256,9 @@ export type UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -4034,6 +4313,9 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4072,6 +4354,9 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -4121,6 +4406,9 @@ export type UserUpdateWithoutReviewedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4159,6 +4447,9 @@ export type UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -4197,6 +4488,9 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -4235,6 +4529,9 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -4289,6 +4586,9 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4327,6 +4627,9 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -4365,6 +4668,9 @@ export type UserCreateWithoutIssuedCredentialsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -4403,6 +4709,9 @@ export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -4457,6 +4766,9 @@ export type UserUpdateWithoutIssuedCredentialsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4495,6 +4807,9 @@ export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -4534,6 +4849,9 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
@@ -4572,6 +4890,9 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
@@ -4626,6 +4947,9 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
@@ -4664,6 +4988,9 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
@@ -4701,6 +5028,9 @@ export type UserCreateWithoutUploadedMediaInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -4739,6 +5069,9 @@ export type UserUncheckedCreateWithoutUploadedMediaInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -4793,6 +5126,9 @@ export type UserUpdateWithoutUploadedMediaInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4831,6 +5167,9 @@ export type UserUncheckedUpdateWithoutUploadedMediaInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -4869,6 +5208,9 @@ export type UserCreateWithoutAttendanceSessionsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -4907,6 +5249,9 @@ export type UserUncheckedCreateWithoutAttendanceSessionsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -4961,6 +5306,9 @@ export type UserUpdateWithoutAttendanceSessionsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -4999,6 +5347,9 @@ export type UserUncheckedUpdateWithoutAttendanceSessionsInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -5037,6 +5388,9 @@ export type UserCreateWithoutReceivedScheduledNoticesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -5075,6 +5429,9 @@ export type UserUncheckedCreateWithoutReceivedScheduledNoticesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -5118,6 +5475,9 @@ export type UserCreateWithoutScheduledNoticesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -5156,6 +5516,9 @@ export type UserUncheckedCreateWithoutScheduledNoticesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -5210,6 +5573,9 @@ export type UserUpdateWithoutReceivedScheduledNoticesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -5248,6 +5614,9 @@ export type UserUncheckedUpdateWithoutReceivedScheduledNoticesInput = {
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -5297,6 +5666,9 @@ export type UserUpdateWithoutScheduledNoticesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -5335,6 +5707,549 @@ export type UserUncheckedUpdateWithoutScheduledNoticesInput = {
   receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
   reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
   assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAssignedStaffTasksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAssignedStaffTasksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAssignedStaffTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedCreateWithoutAssignedStaffTasksInput>
+}
+
+export type UserCreateWithoutCreatedStaffTasksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedStaffTasksInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedStaffTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedCreateWithoutCreatedStaffTasksInput>
+}
+
+export type UserUpsertWithoutAssignedStaffTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedStaffTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedCreateWithoutAssignedStaffTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedStaffTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedStaffTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedStaffTasksInput>
+}
+
+export type UserUpdateWithoutAssignedStaffTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedStaffTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutCreatedStaffTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedStaffTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedCreateWithoutCreatedStaffTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedStaffTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedStaffTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedStaffTasksInput>
+}
+
+export type UserUpdateWithoutCreatedStaffTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedStaffTasksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCreatedBranchBudgetsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedBranchBudgetsInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedBranchBudgetsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedCreateWithoutCreatedBranchBudgetsInput>
+}
+
+export type UserUpsertWithoutCreatedBranchBudgetsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedUpdateWithoutCreatedBranchBudgetsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedCreateWithoutCreatedBranchBudgetsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedBranchBudgetsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedBranchBudgetsInput, Prisma.UserUncheckedUpdateWithoutCreatedBranchBudgetsInput>
+}
+
+export type UserUpdateWithoutCreatedBranchBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedBranchBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
   enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -5369,6 +6284,9 @@ export type UserCountOutputType = {
   receivedScheduledNotices: number
   reviewedSubmissions: number
   assignedEnquiries: number
+  assignedStaffTasks: number
+  createdStaffTasks: number
+  createdBranchBudgets: number
   enquiryActivities: number
   workspaceRecords: number
   auditLogs: number
@@ -5396,6 +6314,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   receivedScheduledNotices?: boolean | UserCountOutputTypeCountReceivedScheduledNoticesArgs
   reviewedSubmissions?: boolean | UserCountOutputTypeCountReviewedSubmissionsArgs
   assignedEnquiries?: boolean | UserCountOutputTypeCountAssignedEnquiriesArgs
+  assignedStaffTasks?: boolean | UserCountOutputTypeCountAssignedStaffTasksArgs
+  createdStaffTasks?: boolean | UserCountOutputTypeCountCreatedStaffTasksArgs
+  createdBranchBudgets?: boolean | UserCountOutputTypeCountCreatedBranchBudgetsArgs
   enquiryActivities?: boolean | UserCountOutputTypeCountEnquiryActivitiesArgs
   workspaceRecords?: boolean | UserCountOutputTypeCountWorkspaceRecordsArgs
   auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
@@ -5507,6 +6428,27 @@ export type UserCountOutputTypeCountAssignedEnquiriesArgs<ExtArgs extends runtim
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountAssignedStaffTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedStaffTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffTaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedBranchBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BranchBudgetWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountEnquiryActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.EnquiryActivityWhereInput
 }
@@ -5612,6 +6554,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   receivedScheduledNotices?: boolean | Prisma.User$receivedScheduledNoticesArgs<ExtArgs>
   reviewedSubmissions?: boolean | Prisma.User$reviewedSubmissionsArgs<ExtArgs>
   assignedEnquiries?: boolean | Prisma.User$assignedEnquiriesArgs<ExtArgs>
+  assignedStaffTasks?: boolean | Prisma.User$assignedStaffTasksArgs<ExtArgs>
+  createdStaffTasks?: boolean | Prisma.User$createdStaffTasksArgs<ExtArgs>
+  createdBranchBudgets?: boolean | Prisma.User$createdBranchBudgetsArgs<ExtArgs>
   enquiryActivities?: boolean | Prisma.User$enquiryActivitiesArgs<ExtArgs>
   workspaceRecords?: boolean | Prisma.User$workspaceRecordsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
@@ -5682,6 +6627,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   receivedScheduledNotices?: boolean | Prisma.User$receivedScheduledNoticesArgs<ExtArgs>
   reviewedSubmissions?: boolean | Prisma.User$reviewedSubmissionsArgs<ExtArgs>
   assignedEnquiries?: boolean | Prisma.User$assignedEnquiriesArgs<ExtArgs>
+  assignedStaffTasks?: boolean | Prisma.User$assignedStaffTasksArgs<ExtArgs>
+  createdStaffTasks?: boolean | Prisma.User$createdStaffTasksArgs<ExtArgs>
+  createdBranchBudgets?: boolean | Prisma.User$createdBranchBudgetsArgs<ExtArgs>
   enquiryActivities?: boolean | Prisma.User$enquiryActivitiesArgs<ExtArgs>
   workspaceRecords?: boolean | Prisma.User$workspaceRecordsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
@@ -5716,6 +6664,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     receivedScheduledNotices: Prisma.$ScheduledNoticePayload<ExtArgs>[]
     reviewedSubmissions: Prisma.$LearningSubmissionPayload<ExtArgs>[]
     assignedEnquiries: Prisma.$ContactMessagePayload<ExtArgs>[]
+    assignedStaffTasks: Prisma.$StaffTaskPayload<ExtArgs>[]
+    createdStaffTasks: Prisma.$StaffTaskPayload<ExtArgs>[]
+    createdBranchBudgets: Prisma.$BranchBudgetPayload<ExtArgs>[]
     enquiryActivities: Prisma.$EnquiryActivityPayload<ExtArgs>[]
     workspaceRecords: Prisma.$WorkspaceRecordPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
@@ -6148,6 +7099,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   receivedScheduledNotices<T extends Prisma.User$receivedScheduledNoticesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedScheduledNoticesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScheduledNoticePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedSubmissions<T extends Prisma.User$reviewedSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LearningSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   assignedEnquiries<T extends Prisma.User$assignedEnquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedEnquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContactMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedStaffTasks<T extends Prisma.User$assignedStaffTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedStaffTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdStaffTasks<T extends Prisma.User$createdStaffTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdStaffTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdBranchBudgets<T extends Prisma.User$createdBranchBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdBranchBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchBudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enquiryActivities<T extends Prisma.User$enquiryActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$enquiryActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workspaceRecords<T extends Prisma.User$workspaceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6879,6 +7833,78 @@ export type User$assignedEnquiriesArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.ContactMessageScalarFieldEnum | Prisma.ContactMessageScalarFieldEnum[]
+}
+
+/**
+ * User.assignedStaffTasks
+ */
+export type User$assignedStaffTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffTask
+   */
+  select?: Prisma.StaffTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffTask
+   */
+  omit?: Prisma.StaffTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffTaskInclude<ExtArgs> | null
+  where?: Prisma.StaffTaskWhereInput
+  orderBy?: Prisma.StaffTaskOrderByWithRelationInput | Prisma.StaffTaskOrderByWithRelationInput[]
+  cursor?: Prisma.StaffTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffTaskScalarFieldEnum | Prisma.StaffTaskScalarFieldEnum[]
+}
+
+/**
+ * User.createdStaffTasks
+ */
+export type User$createdStaffTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffTask
+   */
+  select?: Prisma.StaffTaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffTask
+   */
+  omit?: Prisma.StaffTaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffTaskInclude<ExtArgs> | null
+  where?: Prisma.StaffTaskWhereInput
+  orderBy?: Prisma.StaffTaskOrderByWithRelationInput | Prisma.StaffTaskOrderByWithRelationInput[]
+  cursor?: Prisma.StaffTaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffTaskScalarFieldEnum | Prisma.StaffTaskScalarFieldEnum[]
+}
+
+/**
+ * User.createdBranchBudgets
+ */
+export type User$createdBranchBudgetsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BranchBudget
+   */
+  select?: Prisma.BranchBudgetSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BranchBudget
+   */
+  omit?: Prisma.BranchBudgetOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BranchBudgetInclude<ExtArgs> | null
+  where?: Prisma.BranchBudgetWhereInput
+  orderBy?: Prisma.BranchBudgetOrderByWithRelationInput | Prisma.BranchBudgetOrderByWithRelationInput[]
+  cursor?: Prisma.BranchBudgetWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BranchBudgetScalarFieldEnum | Prisma.BranchBudgetScalarFieldEnum[]
 }
 
 /**

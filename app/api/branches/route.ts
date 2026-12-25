@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     const permission = await checkApiPermission([
       "SUPER_ADMIN",
       "CENTRAL_ADMIN",
-    ]);
+    ],"ORGANISATION");
 
     if (!permission.authorized) {
       return NextResponse.json(

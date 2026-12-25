@@ -45,6 +45,7 @@ export type OrganizationRoleCountAggregateOutputType = {
   organizationId: number
   userId: number
   role: number
+  actionGrants: number
   createdAt: number
   _all: number
 }
@@ -71,6 +72,7 @@ export type OrganizationRoleCountAggregateInputType = {
   organizationId?: true
   userId?: true
   role?: true
+  actionGrants?: true
   createdAt?: true
   _all?: true
 }
@@ -152,6 +154,7 @@ export type OrganizationRoleGroupByOutputType = {
   organizationId: string
   userId: string
   role: $Enums.OrganizationRoleType
+  actionGrants: runtime.JsonValue | null
   createdAt: Date
   _count: OrganizationRoleCountAggregateOutputType | null
   _min: OrganizationRoleMinAggregateOutputType | null
@@ -181,6 +184,7 @@ export type OrganizationRoleWhereInput = {
   organizationId?: Prisma.UuidFilter<"OrganizationRole"> | string
   userId?: Prisma.UuidFilter<"OrganizationRole"> | string
   role?: Prisma.EnumOrganizationRoleTypeFilter<"OrganizationRole"> | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.JsonNullableFilter<"OrganizationRole">
   createdAt?: Prisma.DateTimeFilter<"OrganizationRole"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -191,6 +195,7 @@ export type OrganizationRoleOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  actionGrants?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -205,6 +210,7 @@ export type OrganizationRoleWhereUniqueInput = Prisma.AtLeast<{
   organizationId?: Prisma.UuidFilter<"OrganizationRole"> | string
   userId?: Prisma.UuidFilter<"OrganizationRole"> | string
   role?: Prisma.EnumOrganizationRoleTypeFilter<"OrganizationRole"> | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.JsonNullableFilter<"OrganizationRole">
   createdAt?: Prisma.DateTimeFilter<"OrganizationRole"> | Date | string
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -215,6 +221,7 @@ export type OrganizationRoleOrderByWithAggregationInput = {
   organizationId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  actionGrants?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationRoleCountOrderByAggregateInput
   _max?: Prisma.OrganizationRoleMaxOrderByAggregateInput
@@ -229,12 +236,14 @@ export type OrganizationRoleScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.UuidWithAggregatesFilter<"OrganizationRole"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"OrganizationRole"> | string
   role?: Prisma.EnumOrganizationRoleTypeWithAggregatesFilter<"OrganizationRole"> | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.JsonNullableWithAggregatesFilter<"OrganizationRole">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OrganizationRole"> | Date | string
 }
 
 export type OrganizationRoleCreateInput = {
   id?: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrganizationRolesInput
   user: Prisma.UserCreateNestedOneWithoutOrganizationRolesInput
@@ -245,12 +254,14 @@ export type OrganizationRoleUncheckedCreateInput = {
   organizationId: string
   userId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type OrganizationRoleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrganizationRolesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutOrganizationRolesNestedInput
@@ -261,6 +272,7 @@ export type OrganizationRoleUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -269,12 +281,14 @@ export type OrganizationRoleCreateManyInput = {
   organizationId: string
   userId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type OrganizationRoleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -283,6 +297,7 @@ export type OrganizationRoleUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -307,6 +322,7 @@ export type OrganizationRoleCountOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  actionGrants?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -417,6 +433,7 @@ export type EnumOrganizationRoleTypeFieldUpdateOperationsInput = {
 export type OrganizationRoleCreateWithoutOrganizationInput = {
   id?: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrganizationRolesInput
 }
@@ -425,6 +442,7 @@ export type OrganizationRoleUncheckedCreateWithoutOrganizationInput = {
   id?: string
   userId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -462,12 +480,14 @@ export type OrganizationRoleScalarWhereInput = {
   organizationId?: Prisma.UuidFilter<"OrganizationRole"> | string
   userId?: Prisma.UuidFilter<"OrganizationRole"> | string
   role?: Prisma.EnumOrganizationRoleTypeFilter<"OrganizationRole"> | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.JsonNullableFilter<"OrganizationRole">
   createdAt?: Prisma.DateTimeFilter<"OrganizationRole"> | Date | string
 }
 
 export type OrganizationRoleCreateWithoutUserInput = {
   id?: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutOrganizationRolesInput
 }
@@ -476,6 +496,7 @@ export type OrganizationRoleUncheckedCreateWithoutUserInput = {
   id?: string
   organizationId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
@@ -509,12 +530,14 @@ export type OrganizationRoleCreateManyOrganizationInput = {
   id?: string
   userId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type OrganizationRoleUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrganizationRolesNestedInput
 }
@@ -523,6 +546,7 @@ export type OrganizationRoleUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -530,6 +554,7 @@ export type OrganizationRoleUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -537,12 +562,14 @@ export type OrganizationRoleCreateManyUserInput = {
   id?: string
   organizationId: string
   role: $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
 }
 
 export type OrganizationRoleUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutOrganizationRolesNestedInput
 }
@@ -551,6 +578,7 @@ export type OrganizationRoleUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -558,6 +586,7 @@ export type OrganizationRoleUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumOrganizationRoleTypeFieldUpdateOperationsInput | $Enums.OrganizationRoleType
+  actionGrants?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -568,6 +597,7 @@ export type OrganizationRoleSelect<ExtArgs extends runtime.Types.Extensions.Inte
   organizationId?: boolean
   userId?: boolean
   role?: boolean
+  actionGrants?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -578,6 +608,7 @@ export type OrganizationRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   organizationId?: boolean
   userId?: boolean
   role?: boolean
+  actionGrants?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -588,6 +619,7 @@ export type OrganizationRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   organizationId?: boolean
   userId?: boolean
   role?: boolean
+  actionGrants?: boolean
   createdAt?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -598,10 +630,11 @@ export type OrganizationRoleSelectScalar = {
   organizationId?: boolean
   userId?: boolean
   role?: boolean
+  actionGrants?: boolean
   createdAt?: boolean
 }
 
-export type OrganizationRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "userId" | "role" | "createdAt", ExtArgs["result"]["organizationRole"]>
+export type OrganizationRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "userId" | "role" | "actionGrants" | "createdAt", ExtArgs["result"]["organizationRole"]>
 export type OrganizationRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -626,6 +659,7 @@ export type $OrganizationRolePayload<ExtArgs extends runtime.Types.Extensions.In
     organizationId: string
     userId: string
     role: $Enums.OrganizationRoleType
+    actionGrants: runtime.JsonValue | null
     createdAt: Date
   }, ExtArgs["result"]["organizationRole"]>
   composites: {}
@@ -1056,6 +1090,7 @@ export interface OrganizationRoleFieldRefs {
   readonly organizationId: Prisma.FieldRef<"OrganizationRole", 'String'>
   readonly userId: Prisma.FieldRef<"OrganizationRole", 'String'>
   readonly role: Prisma.FieldRef<"OrganizationRole", 'OrganizationRoleType'>
+  readonly actionGrants: Prisma.FieldRef<"OrganizationRole", 'Json'>
   readonly createdAt: Prisma.FieldRef<"OrganizationRole", 'DateTime'>
 }
     

@@ -17,7 +17,7 @@ export async function PATCH(
     const permission = await checkApiPermission([
       "SUPER_ADMIN",
       "CENTRAL_ADMIN",
-    ]);
+    ],"EDUCATION");
 
     const branchAccess = permission.authorized ? null : await checkBranchAccess("BRANCH_ADMIN");
     if (!permission.authorized && !branchAccess) {

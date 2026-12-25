@@ -1,0 +1,8 @@
+import {Suspense} from "react";
+import Link from "next/link";
+import {connection} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {requireBranchAccess} from "@/lib/auth/branch-access";
+import {ActionForm} from "@/components/portal/action-form";
+async function Content(){await connection();const p=await requireBranchAccess("STAFF");const tasks=await prisma.staffTask.findMany({where:{organizationId:p.organizationId,assigneeId:p.user.id,branchId:{in:p.branchIds}},include:{branch:{select:{name:true}}},orderBy:{createdAt:"desc"},take:100});return <main className="hsja-container space-y-5 py-8"><Link href="/staff" className="underline">Back to staff portal</Link><h1 className="hsja-heading">My assigned tasks</h1>{!tasks.length&&<p>No tasks assigned.</p>}{tasks.map(t=><article key={t.id} className="hsja-card space-y-3 p-4"><h2 className="font-bold text-primary">{t.title}</h2><p>{t.branch.name} · {t.status} · Due: {t.dueAt?.toISOString().slice(0,10)||"Not set"}</p><p className="whitespace-pre-wrap break-words">{t.body}</p>{t.progressNote&&<p className="whitespace-pre-wrap break-words">Latest note: {t.progressNote}</p>}{["OPEN","IN_PROGRESS"].includes(t.status)&&<ActionForm key={t.id+t.status} endpoint="/api/staff/tasks" label="Update task"><input type="hidden" name="id" value={t.id}/><label>Status<select name="status">{t.status==="OPEN"&&<option value="IN_PROGRESS">Start work</option>}<option value="SUBMITTED">Submit for review</option></select></label><label>Progress or completion note<textarea name="note" maxLength={2000} required/></label></ActionForm>}</article>)}</main>}
+export default function Page(){return <Suspense fallback={<p>Loading tasks…</p>}><Content/></Suspense>}

@@ -1,5 +1,6 @@
 
 import type { MetadataRoute } from "next";
+import {hindiPages} from "@/lib/hindi-pages";
 import { prisma } from "@/lib/prisma";
 
 const siteUrl =
@@ -88,5 +89,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const extraRoutes = ["hi","mission","initiatives","education","career","join","faq","events","volunteer","collaboration","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
-  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...newsRoutes, ...cmsRoutes, ...courses.map(c=>({url:`${siteUrl}/courses/${encodeURIComponent(c.code)}`,lastModified:c.updatedAt}))].map(item=>[item.url,item])).values());
+  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...Object.keys(hindiPages).map(slug=>({url:`${siteUrl}/hi/${slug}`})), ...newsRoutes, ...cmsRoutes, ...courses.map(c=>({url:`${siteUrl}/courses/${encodeURIComponent(c.code)}`,lastModified:c.updatedAt}))].map(item=>[item.url,item])).values());
 }

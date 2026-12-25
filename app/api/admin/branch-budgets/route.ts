@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {checkApiPermission} from "@/lib/auth/api-permissions";
+import {uuid,money} from "@/lib/operations-validation";
+const input=z.object({branchId:uuid,fiscalYear:z.string().regex(/^\d{4}$/).transform(Number).pipe(z.number().int().min(2000).max(2100)),amount:money});
+export async function POST(req:Request){const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const parsed=input.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({message:"Invalid budget or fiscal year."},{status:400});const d=parsed.data;try{await prisma.$transaction(async tx=>{if(!await tx.branch.findFirst({where:{id:d.branchId,organizationId:p.organizationId},select:{id:true}}))throw new Error("DENIED");const b=await tx.branchBudget.upsert({where:{branchId_fiscalYear:{branchId:d.branchId,fiscalYear:d.fiscalYear}},create:{...d,organizationId:p.organizationId,recordedById:p.user.id},update:{amount:d.amount,recordedById:p.user.id}});if(b.organizationId!==p.organizationId)throw new Error("DENIED");await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,entity:"BranchBudget",entityId:b.id,action:"SET_BRANCH_BUDGET"}});},{isolationLevel:"Serializable"});return NextResponse.json({success:true});}catch{return NextResponse.json({message:"Unable to save branch budget."},{status:409});}}

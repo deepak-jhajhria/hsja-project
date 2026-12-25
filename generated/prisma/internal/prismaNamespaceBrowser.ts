@@ -96,7 +96,9 @@ export const ModelName = {
   NgoActivity: 'NgoActivity',
   NgoParticipation: 'NgoParticipation',
   NgoGrant: 'NgoGrant',
-  ScheduledNotice: 'ScheduledNotice'
+  ScheduledNotice: 'ScheduledNotice',
+  StaffTask: 'StaffTask',
+  BranchBudget: 'BranchBudget'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -130,6 +132,7 @@ export const OrganizationScalarFieldEnum = {
   publicContactApproved: 'publicContactApproved',
   websitePresentation: 'websitePresentation',
   websiteLogoId: 'websiteLogoId',
+  homepageLayout: 'homepageLayout',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -147,6 +150,7 @@ export const BranchScalarFieldEnum = {
   allowAdmissionConfirmation: 'allowAdmissionConfirmation',
   allowPaymentRequest: 'allowPaymentRequest',
   allowBatchEditing: 'allowBatchEditing',
+  allowStudentRegistration: 'allowStudentRegistration',
   address: 'address',
   city: 'city',
   district: 'district',
@@ -197,6 +201,7 @@ export const OrganizationRoleScalarFieldEnum = {
   organizationId: 'organizationId',
   userId: 'userId',
   role: 'role',
+  actionGrants: 'actionGrants',
   createdAt: 'createdAt'
 } as const
 
@@ -866,6 +871,38 @@ export const ScheduledNoticeScalarFieldEnum = {
 } as const
 
 export type ScheduledNoticeScalarFieldEnum = (typeof ScheduledNoticeScalarFieldEnum)[keyof typeof ScheduledNoticeScalarFieldEnum]
+
+
+export const StaffTaskScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  assigneeId: 'assigneeId',
+  creatorId: 'creatorId',
+  title: 'title',
+  body: 'body',
+  status: 'status',
+  dueAt: 'dueAt',
+  progressNote: 'progressNote',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StaffTaskScalarFieldEnum = (typeof StaffTaskScalarFieldEnum)[keyof typeof StaffTaskScalarFieldEnum]
+
+
+export const BranchBudgetScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  branchId: 'branchId',
+  fiscalYear: 'fiscalYear',
+  amount: 'amount',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BranchBudgetScalarFieldEnum = (typeof BranchBudgetScalarFieldEnum)[keyof typeof BranchBudgetScalarFieldEnum]
 
 
 export const SortOrder = {

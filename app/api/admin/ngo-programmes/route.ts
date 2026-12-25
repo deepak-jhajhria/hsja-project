@@ -9,7 +9,7 @@ const schema=z.discriminatedUnion("action",[
  z.object({action:z.literal("participation"),activityId:uuid,participantId:uuid,status:z.enum(["ASSIGNED","PRESENT","ABSENT","CANCELLED"]),minutes:z.coerce.number().int().min(0).max(1440),notes:text(1000)}),
  z.object({action:z.literal("grant"),id:optionalId,projectId:uuid,title:text(160).min(2),funder:text(160).min(2),kind:z.enum(["CSR","GRANT"]),status:z.enum(["PROPOSED","AWARDED","CLOSED","CANCELLED"]),awarded:money,received:money,reportDue:optionalDay,notes:text(3000)})]);
 export async function POST(req:Request){
- const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});
+ const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],"NGO");if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});
  const r=schema.safeParse(await req.json().catch(()=>null));if(!r.success)return NextResponse.json({message:"Invalid programme details."},{status:400});const d=r.data;
  try{await prisma.$transaction(async tx=>{let id:string,entity:string;
  if(d.action==="activity"){const {id:existingId,projectId,title,kind,day,status,outcome}=d;const project=await tx.ngoProject.findFirst({where:{id:projectId,organizationId:p.organizationId}});if(!project||status==="COMPLETED"&&!outcome||project.startDate&&day<project.startDate||project.endDate&&day>project.endDate)throw new Error("INVALID");const data={title,kind,day,status,outcome};if(existingId){if(!(await tx.ngoActivity.updateMany({where:{id:existingId,projectId,project:{organizationId:p.organizationId}},data})).count)throw new Error("INVALID");id=existingId;}else{id=(await tx.ngoActivity.create({data:{projectId,...data}})).id;}entity="NgoActivity";

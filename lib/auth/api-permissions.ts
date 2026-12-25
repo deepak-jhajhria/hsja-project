@@ -1,11 +1,13 @@
 
 import { auth } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
+import {actionAllowed,type AdminAction} from "@/lib/auth/action-grants";
 
 type OrganizationRole = "SUPER_ADMIN" | "CENTRAL_ADMIN";
 
 export async function checkApiPermission(
-  allowedRoles: OrganizationRole[]
+  allowedRoles: OrganizationRole[],
+  action?: AdminAction
 ) {
   const { data: session } = await auth.getSession();
 
@@ -33,6 +35,7 @@ export async function checkApiPermission(
         select: {
           role: true,
           organizationId: true,
+          actionGrants:true,
         },
       },
     },
@@ -68,6 +71,8 @@ export async function checkApiPermission(
       message: "Invalid organization assignment.",
     };
   }
+
+  if(action&&!user.organizationRoles.some(r=>actionAllowed(r.role,r.actionGrants,action)))return {authorized:false as const,status:403,message:"This action has not been delegated."};
 
   return {
     authorized: true as const,

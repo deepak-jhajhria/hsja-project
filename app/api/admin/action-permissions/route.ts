@@ -1,0 +1,7 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {prisma} from "@/lib/prisma";
+import {checkApiPermission} from "@/lib/auth/api-permissions";
+import {parseActionGrants} from "@/lib/auth/action-grants";
+const input=z.object({roleId:z.string().uuid(),grants:z.string().max(1000)});
+export async function POST(req:Request){const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const parsed=input.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({message:"Invalid permission request."},{status:400});const d=parsed.data;const grants=parseActionGrants(d.grants.split(/\r?\n/).map(x=>x.trim()).filter(Boolean));if(!grants)return NextResponse.json({message:"Enter unique supported permission keys, one per line."},{status:400});try{await prisma.$transaction(async tx=>{const role=await tx.organizationRole.findFirst({where:{id:d.roleId,organizationId:p.organizationId,role:"CENTRAL_ADMIN",userId:{not:p.user.id}}});if(!role)throw new Error("DENIED");await tx.organizationRole.update({where:{id:role.id},data:{actionGrants:grants}});await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,entity:"OrganizationRole",entityId:role.id,action:`SET_ACTIONS:${grants.join(",")||"NONE"}`}});},{isolationLevel:"Serializable"});return NextResponse.json({success:true});}catch{return NextResponse.json({message:"Unable to change delegation."},{status:409});}}

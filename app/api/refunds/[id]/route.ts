@@ -21,7 +21,7 @@ export async function PATCH(
     const permission = await checkApiPermission([
       "SUPER_ADMIN",
       "CENTRAL_ADMIN",
-    ]);
+    ],"FINANCE");
 
     if (!permission.authorized) {
       return NextResponse.json(

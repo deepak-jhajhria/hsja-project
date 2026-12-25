@@ -247,3 +247,13 @@ export type NgoGrant = Prisma.NgoGrantModel
  * 
  */
 export type ScheduledNotice = Prisma.ScheduledNoticeModel
+/**
+ * Model StaffTask
+ * 
+ */
+export type StaffTask = Prisma.StaffTaskModel
+/**
+ * Model BranchBudget
+ * 
+ */
+export type BranchBudget = Prisma.BranchBudgetModel

@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     const permission = await checkApiPermission([
       "SUPER_ADMIN",
       "CENTRAL_ADMIN",
-    ]);
+    ],"FINANCE");
 
     const branchAccess = permission.authorized ? null : await checkBranchAccess("BRANCH_ADMIN");
     if (!permission.authorized && !branchAccess) {
