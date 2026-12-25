@@ -1,4 +1,32 @@
 "use client";
 import {useState} from "react";
 import {useRouter} from "next/navigation";
-export function RoleEditor({users}:{users:{id:string;name:string;email:string|null;central:boolean}[]}){const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);const router=useRouter();async function change(userId:string,grant:boolean){if(!confirm(grant?"Grant central administration access to this user?":"Revoke central administration access?"))return;setBusy(true);try{const r=await fetch("/api/admin/roles",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId,grant})});const b=await r.json();if(!r.ok)throw new Error(b.message);setMessage("Role updated.");router.refresh();}catch(e){setMessage(e instanceof Error?e.message:"Failed");}finally{setBusy(false);}}return <div className="space-y-3">{message&&<p role="status">{message}</p>}{users.map(u=><article key={u.id} className="hsja-card flex flex-wrap items-center justify-between gap-3 p-4"><div><strong>{u.name}</strong><p className="text-sm">{u.email||"No email"}</p><p>{u.central?"Central Admin":"Staff / branch member"}</p></div><button disabled={busy} className="hsja-button hsja-button-outline" onClick={()=>void change(u.id,!u.central)}>{u.central?"Revoke central role":"Grant central role"}</button></article>)}{!users.length&&<p>No eligible users.</p>}</div>}
+
+type User={id:string;name:string;email:string|null;central:boolean;superAdmin:boolean};
+export function RoleEditor({users}:{users:User[]}){
+  const [message,setMessage]=useState("");
+  const [busy,setBusy]=useState(false);
+  const router=useRouter();
+  async function change(userId:string,grant:boolean,preset?:"FULL"|"NGO_ONLY"){
+    const prompt=!grant?"Revoke central administration access?":preset==="NGO_ONLY"?"Grant NGO-only central access? Existing branch roles remain unchanged.":"Grant full central administration access to this user?";
+    if(!confirm(prompt))return;
+    setBusy(true);
+    try{
+      const r=await fetch("/api/admin/roles",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId,grant,preset})});
+      const b=await r.json();
+      if(!r.ok)throw new Error(b.message);
+      setMessage("Role updated.");router.refresh();
+    }catch(e){setMessage(e instanceof Error?e.message:"Failed");}finally{setBusy(false);}
+  }
+  return <div className="space-y-3">
+    {message&&<p role="status">{message}</p>}
+    {users.map(u=><article key={u.id} className="hsja-card flex flex-wrap items-center justify-between gap-3 p-4">
+      <div><strong>{u.name}</strong><p className="text-sm">{u.email||"No email"}</p><p>{u.superAdmin?"Super Admin":u.central?"Central Admin":"Staff / branch member"}</p></div>
+      {u.superAdmin?<p className="text-sm">Super Admin access is not changed here.</p>:u.central?<button disabled={busy} className="hsja-button hsja-button-outline" onClick={()=>void change(u.id,false)}>Revoke central role</button>:<div className="flex flex-wrap gap-2">
+        <button disabled={busy} className="hsja-button hsja-button-outline" onClick={()=>void change(u.id,true,"NGO_ONLY")}>Grant NGO-only role</button>
+        <button disabled={busy} className="hsja-button hsja-button-outline" onClick={()=>void change(u.id,true,"FULL")}>Grant full central role</button>
+      </div>}
+    </article>)}
+    {!users.length&&<p>No eligible users.</p>}
+  </div>;
+}
