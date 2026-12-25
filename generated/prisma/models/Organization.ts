@@ -76,6 +76,7 @@ export type OrganizationCountAggregateOutputType = {
   websitePresentation: number
   websiteLogoId: number
   homepageLayout: number
+  accountInviteTemplate: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -134,6 +135,7 @@ export type OrganizationCountAggregateInputType = {
   websitePresentation?: true
   websiteLogoId?: true
   homepageLayout?: true
+  accountInviteTemplate?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -227,6 +229,7 @@ export type OrganizationGroupByOutputType = {
   websitePresentation: runtime.JsonValue | null
   websiteLogoId: string | null
   homepageLayout: runtime.JsonValue | null
+  accountInviteTemplate: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: OrganizationCountAggregateOutputType | null
@@ -268,8 +271,10 @@ export type OrganizationWhereInput = {
   websitePresentation?: Prisma.JsonNullableFilter<"Organization">
   websiteLogoId?: Prisma.UuidNullableFilter<"Organization"> | string | null
   homepageLayout?: Prisma.JsonNullableFilter<"Organization">
+  accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryListRelationFilter
   staffTasks?: Prisma.StaffTaskListRelationFilter
   branchBudgets?: Prisma.BranchBudgetListRelationFilter
   ngoGrants?: Prisma.NgoGrantListRelationFilter
@@ -305,8 +310,10 @@ export type OrganizationOrderByWithRelationInput = {
   websitePresentation?: Prisma.SortOrderInput | Prisma.SortOrder
   websiteLogoId?: Prisma.SortOrderInput | Prisma.SortOrder
   homepageLayout?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryOrderByRelationAggregateInput
   staffTasks?: Prisma.StaffTaskOrderByRelationAggregateInput
   branchBudgets?: Prisma.BranchBudgetOrderByRelationAggregateInput
   ngoGrants?: Prisma.NgoGrantOrderByRelationAggregateInput
@@ -345,8 +352,10 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   websitePresentation?: Prisma.JsonNullableFilter<"Organization">
   websiteLogoId?: Prisma.UuidNullableFilter<"Organization"> | string | null
   homepageLayout?: Prisma.JsonNullableFilter<"Organization">
+  accountInviteTemplate?: Prisma.JsonNullableFilter<"Organization">
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryListRelationFilter
   staffTasks?: Prisma.StaffTaskListRelationFilter
   branchBudgets?: Prisma.BranchBudgetListRelationFilter
   ngoGrants?: Prisma.NgoGrantListRelationFilter
@@ -382,6 +391,7 @@ export type OrganizationOrderByWithAggregationInput = {
   websitePresentation?: Prisma.SortOrderInput | Prisma.SortOrder
   websiteLogoId?: Prisma.SortOrderInput | Prisma.SortOrder
   homepageLayout?: Prisma.SortOrderInput | Prisma.SortOrder
+  accountInviteTemplate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrganizationCountOrderByAggregateInput
@@ -408,6 +418,7 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   websitePresentation?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   websiteLogoId?: Prisma.UuidNullableWithAggregatesFilter<"Organization"> | string | null
   homepageLayout?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
+  accountInviteTemplate?: Prisma.JsonNullableWithAggregatesFilter<"Organization">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
 }
@@ -428,8 +439,10 @@ export type OrganizationCreateInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -465,8 +478,10 @@ export type OrganizationUncheckedCreateInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -502,8 +517,10 @@ export type OrganizationUpdateInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -539,8 +556,10 @@ export type OrganizationUncheckedUpdateInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -576,6 +595,7 @@ export type OrganizationCreateManyInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -596,6 +616,7 @@ export type OrganizationUpdateManyMutationInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -616,6 +637,7 @@ export type OrganizationUncheckedUpdateManyInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -636,6 +658,7 @@ export type OrganizationCountOrderByAggregateInput = {
   websitePresentation?: Prisma.SortOrder
   websiteLogoId?: Prisma.SortOrder
   homepageLayout?: Prisma.SortOrder
+  accountInviteTemplate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -944,6 +967,20 @@ export type OrganizationUpdateOneRequiredWithoutBranchBudgetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutBranchBudgetsInput, Prisma.OrganizationUpdateWithoutBranchBudgetsInput>, Prisma.OrganizationUncheckedUpdateWithoutBranchBudgetsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutAccountInviteDeliveriesInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAccountInviteDeliveriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutAccountInviteDeliveriesNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutAccountInviteDeliveriesInput
+  upsert?: Prisma.OrganizationUpsertWithoutAccountInviteDeliveriesInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUpdateWithoutAccountInviteDeliveriesInput>, Prisma.OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput>
+}
+
 export type OrganizationCreateWithoutBranchesInput = {
   id?: string
   name: string
@@ -960,8 +997,10 @@ export type OrganizationCreateWithoutBranchesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -996,8 +1035,10 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1048,8 +1089,10 @@ export type OrganizationUpdateWithoutBranchesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1084,8 +1127,10 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1120,8 +1165,10 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1156,8 +1203,10 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1208,8 +1257,10 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1244,8 +1295,10 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1280,8 +1333,10 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1316,8 +1371,10 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1368,8 +1425,10 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1404,8 +1463,10 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1440,8 +1501,10 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1476,8 +1539,10 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1528,8 +1593,10 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1564,8 +1631,10 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1600,8 +1669,10 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1636,8 +1707,10 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1688,8 +1761,10 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1724,8 +1799,10 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1760,8 +1837,10 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1796,8 +1875,10 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -1848,8 +1929,10 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -1884,8 +1967,10 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -1920,8 +2005,10 @@ export type OrganizationCreateWithoutNotificationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -1956,8 +2043,10 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2008,8 +2097,10 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2044,8 +2135,10 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2080,8 +2173,10 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2116,8 +2211,10 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2168,8 +2265,10 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2204,8 +2303,10 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2240,8 +2341,10 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2276,8 +2379,10 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2328,8 +2433,10 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2364,8 +2471,10 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2400,8 +2509,10 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2436,8 +2547,10 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2488,8 +2601,10 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2524,8 +2639,10 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2560,8 +2677,10 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2596,8 +2715,10 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2648,8 +2769,10 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2684,8 +2807,10 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2720,8 +2845,10 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2756,8 +2883,10 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2808,8 +2937,10 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -2844,8 +2975,10 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -2880,8 +3013,10 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -2916,8 +3051,10 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -2968,8 +3105,10 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3004,8 +3143,10 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3040,8 +3181,10 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -3076,8 +3219,10 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3128,8 +3273,10 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -3164,8 +3311,10 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3200,8 +3349,10 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
@@ -3236,8 +3387,10 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3288,8 +3441,10 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
@@ -3324,8 +3479,10 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3360,8 +3517,10 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -3396,8 +3555,10 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3448,8 +3609,10 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -3484,8 +3647,10 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
   branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3520,8 +3685,10 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
@@ -3556,8 +3723,10 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
   staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
   ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
@@ -3608,8 +3777,10 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
   staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
@@ -3644,9 +3815,179 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutAccountInviteDeliveriesInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput>
+}
+
+export type OrganizationUpsertWithoutAccountInviteDeliveriesInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutAccountInviteDeliveriesInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutAccountInviteDeliveriesInput, Prisma.OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput>
+}
+
+export type OrganizationUpdateWithoutAccountInviteDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
   scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
@@ -3670,6 +4011,7 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
  */
 
 export type OrganizationCountOutputType = {
+  accountInviteDeliveries: number
   staffTasks: number
   branchBudgets: number
   ngoGrants: number
@@ -3690,6 +4032,7 @@ export type OrganizationCountOutputType = {
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accountInviteDeliveries?: boolean | OrganizationCountOutputTypeCountAccountInviteDeliveriesArgs
   staffTasks?: boolean | OrganizationCountOutputTypeCountStaffTasksArgs
   branchBudgets?: boolean | OrganizationCountOutputTypeCountBranchBudgetsArgs
   ngoGrants?: boolean | OrganizationCountOutputTypeCountNgoGrantsArgs
@@ -3717,6 +4060,13 @@ export type OrganizationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types
    * Select specific fields to fetch from the OrganizationCountOutputType
    */
   select?: Prisma.OrganizationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountAccountInviteDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountInviteDeliveryWhereInput
 }
 
 /**
@@ -3855,8 +4205,10 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   websitePresentation?: boolean
   websiteLogoId?: boolean
   homepageLayout?: boolean
+  accountInviteTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  accountInviteDeliveries?: boolean | Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs>
   staffTasks?: boolean | Prisma.Organization$staffTasksArgs<ExtArgs>
   branchBudgets?: boolean | Prisma.Organization$branchBudgetsArgs<ExtArgs>
   ngoGrants?: boolean | Prisma.Organization$ngoGrantsArgs<ExtArgs>
@@ -3893,6 +4245,7 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   websitePresentation?: boolean
   websiteLogoId?: boolean
   homepageLayout?: boolean
+  accountInviteTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -3913,6 +4266,7 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   websitePresentation?: boolean
   websiteLogoId?: boolean
   homepageLayout?: boolean
+  accountInviteTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["organization"]>
@@ -3933,12 +4287,14 @@ export type OrganizationSelectScalar = {
   websitePresentation?: boolean
   websiteLogoId?: boolean
   homepageLayout?: boolean
+  accountInviteTemplate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "registeredName" | "registrationNo" | "email" | "phone" | "address" | "city" | "state" | "postalCode" | "country" | "publicContactApproved" | "websitePresentation" | "websiteLogoId" | "homepageLayout" | "accountInviteTemplate" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  accountInviteDeliveries?: boolean | Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs>
   staffTasks?: boolean | Prisma.Organization$staffTasksArgs<ExtArgs>
   branchBudgets?: boolean | Prisma.Organization$branchBudgetsArgs<ExtArgs>
   ngoGrants?: boolean | Prisma.Organization$ngoGrantsArgs<ExtArgs>
@@ -3964,6 +4320,7 @@ export type OrganizationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types
 export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Organization"
   objects: {
+    accountInviteDeliveries: Prisma.$AccountInviteDeliveryPayload<ExtArgs>[]
     staffTasks: Prisma.$StaffTaskPayload<ExtArgs>[]
     branchBudgets: Prisma.$BranchBudgetPayload<ExtArgs>[]
     ngoGrants: Prisma.$NgoGrantPayload<ExtArgs>[]
@@ -3998,6 +4355,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     websitePresentation: runtime.JsonValue | null
     websiteLogoId: string | null
     homepageLayout: runtime.JsonValue | null
+    accountInviteTemplate: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["organization"]>
@@ -4394,6 +4752,7 @@ readonly fields: OrganizationFieldRefs;
  */
 export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  accountInviteDeliveries<T extends Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$accountInviteDeliveriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountInviteDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   staffTasks<T extends Prisma.Organization$staffTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$staffTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffTaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branchBudgets<T extends Prisma.Organization$branchBudgetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$branchBudgetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchBudgetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   ngoGrants<T extends Prisma.Organization$ngoGrantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -4455,6 +4814,7 @@ export interface OrganizationFieldRefs {
   readonly websitePresentation: Prisma.FieldRef<"Organization", 'Json'>
   readonly websiteLogoId: Prisma.FieldRef<"Organization", 'String'>
   readonly homepageLayout: Prisma.FieldRef<"Organization", 'Json'>
+  readonly accountInviteTemplate: Prisma.FieldRef<"Organization", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>
 }
@@ -4847,6 +5207,30 @@ export type OrganizationDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Organizations to delete.
    */
   limit?: number
+}
+
+/**
+ * Organization.accountInviteDeliveries
+ */
+export type Organization$accountInviteDeliveriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountInviteDelivery
+   */
+  select?: Prisma.AccountInviteDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountInviteDelivery
+   */
+  omit?: Prisma.AccountInviteDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountInviteDeliveryInclude<ExtArgs> | null
+  where?: Prisma.AccountInviteDeliveryWhereInput
+  orderBy?: Prisma.AccountInviteDeliveryOrderByWithRelationInput | Prisma.AccountInviteDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.AccountInviteDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountInviteDeliveryScalarFieldEnum | Prisma.AccountInviteDeliveryScalarFieldEnum[]
 }
 
 /**

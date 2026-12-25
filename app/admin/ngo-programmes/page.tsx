@@ -5,7 +5,7 @@ import {prisma} from "@/lib/prisma";
 import {requireOrganizationRole} from "@/lib/auth/permissions";
 import {ActionForm} from "@/components/portal/action-form";
 const endpoint="/api/admin/ngo-programmes";
-async function Content(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);const organizationId=p.organizationId;const [projects,people,activities,grants,spending,grantSpending]=await Promise.all([
+async function Content(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"NGO");const organizationId=p.organizationId;const [projects,people,activities,grants,spending,grantSpending]=await Promise.all([
  prisma.ngoProject.findMany({where:{organizationId},orderBy:{title:"asc"},take:200}),
  prisma.ngoParticipant.findMany({where:{organizationId,status:"ACTIVE",consentAt:{not:null},kind:{in:["VOLUNTEER","BENEFICIARY"]}},orderBy:{name:"asc"},take:500}),
  prisma.ngoActivity.findMany({where:{project:{organizationId}},include:{project:{select:{title:true}},participation:{include:{participant:{select:{name:true,kind:true}}}}},orderBy:{day:"desc"},take:100}),

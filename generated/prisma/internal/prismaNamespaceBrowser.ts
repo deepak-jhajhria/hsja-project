@@ -98,7 +98,9 @@ export const ModelName = {
   NgoGrant: 'NgoGrant',
   ScheduledNotice: 'ScheduledNotice',
   StaffTask: 'StaffTask',
-  BranchBudget: 'BranchBudget'
+  BranchBudget: 'BranchBudget',
+  ClassSession: 'ClassSession',
+  AccountInviteDelivery: 'AccountInviteDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -133,6 +135,7 @@ export const OrganizationScalarFieldEnum = {
   websitePresentation: 'websitePresentation',
   websiteLogoId: 'websiteLogoId',
   homepageLayout: 'homepageLayout',
+  accountInviteTemplate: 'accountInviteTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -903,6 +906,37 @@ export const BranchBudgetScalarFieldEnum = {
 } as const
 
 export type BranchBudgetScalarFieldEnum = (typeof BranchBudgetScalarFieldEnum)[keyof typeof BranchBudgetScalarFieldEnum]
+
+
+export const ClassSessionScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  teacherId: 'teacherId',
+  createdById: 'createdById',
+  day: 'day',
+  startMinute: 'startMinute',
+  endMinute: 'endMinute',
+  title: 'title',
+  room: 'room',
+  cancelledAt: 'cancelledAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ClassSessionScalarFieldEnum = (typeof ClassSessionScalarFieldEnum)[keyof typeof ClassSessionScalarFieldEnum]
+
+
+export const AccountInviteDeliveryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  userId: 'userId',
+  actorId: 'actorId',
+  status: 'status',
+  providerId: 'providerId',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type AccountInviteDeliveryScalarFieldEnum = (typeof AccountInviteDeliveryScalarFieldEnum)[keyof typeof AccountInviteDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

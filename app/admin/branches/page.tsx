@@ -6,7 +6,7 @@ import { EditBranchForm } from "@/components/admin/branches/edit-branch-form";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function BranchesPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"ORGANISATION");
     const branches = await prisma.branch.findMany({
         where: { organizationId },
         orderBy: {

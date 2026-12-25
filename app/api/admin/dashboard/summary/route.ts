@@ -1,3 +1,4 @@
+import {adminActions} from "@/lib/auth/action-grants";
 import { connection, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
@@ -6,10 +7,7 @@ export async function GET() {
   await connection();
 
   try {
-    const permission = await checkApiPermission([
-      "SUPER_ADMIN",
-      "CENTRAL_ADMIN",
-    ]);
+    const permission = await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],adminActions);
 
     if (!permission.authorized) {
       return NextResponse.json(

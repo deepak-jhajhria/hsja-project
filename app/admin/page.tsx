@@ -1,3 +1,6 @@
+import {connection} from "next/server";
+import {requireOrganizationRole} from "@/lib/auth/permissions";
+import {adminActions} from "@/lib/auth/action-grants";
 
 import Link from "next/link";
 import { Suspense } from "react";
@@ -62,7 +65,7 @@ function SectionSkeleton() {
     );
 }
 
-export default function AdminPage() {
+function FullDashboard({organizationId}:{organizationId:string}) {
     return (
         <div className="space-y-8">
             <div>
@@ -87,11 +90,11 @@ export default function AdminPage() {
             <DashboardSummary />
 
             <Suspense fallback={<SectionSkeleton />}>
-                <ActivitySummary />
+                <ActivitySummary organizationId={organizationId} />
             </Suspense>
 
             <Suspense fallback={<SectionSkeleton />}>
-                <CentreOverview />
+                <CentreOverview organizationId={organizationId} />
             </Suspense>
 
             <QuickActions />
@@ -99,15 +102,15 @@ export default function AdminPage() {
             <MonthlyCollectionChart />
 
             <Suspense fallback={<SectionSkeleton />}>
-                <RecentAdmissions />
+                <RecentAdmissions organizationId={organizationId} />
             </Suspense>
 
             <Suspense fallback={<SectionSkeleton />}>
-                <RecentPayments />
+                <RecentPayments organizationId={organizationId} />
             </Suspense>
 
             <Suspense fallback={<SectionSkeleton />}>
-                <RecentRefunds />
+                <RecentRefunds organizationId={organizationId} />
             </Suspense>
 
             <div>
@@ -151,3 +154,6 @@ export default function AdminPage() {
         </div>
     );
 }
+
+async function DashboardContent(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(adminActions.every(a=>p.grants.includes(a)))return <FullDashboard organizationId={p.organizationId}/>;return <section className="hsja-card space-y-3 p-5"><h1 className="hsja-heading">Welcome to HSJA</h1><p>Use the navigation to open your delegated modules. Organisation-wide dashboard totals require all operational grants.</p></section>;}
+export default function AdminPage(){return <Suspense fallback={<SectionSkeleton/>}><DashboardContent/></Suspense>}

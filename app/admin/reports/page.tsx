@@ -12,7 +12,7 @@ import { CentreWiseReport } from "@/components/admin/reports/centre-wise-report"
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function ReportsPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"FINANCE");
     const [payments, refunds, admissions] = await Promise.all([
         prisma.payment.findMany({
             where: {

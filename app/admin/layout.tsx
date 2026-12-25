@@ -14,14 +14,14 @@ async function AdminContent({
 }) {
     await connection();
 
-    const { user, roles } = await requireOrganizationRole([
+    const { user, roles, grants } = await requireOrganizationRole([
         "SUPER_ADMIN",
         "CENTRAL_ADMIN",
     ]);
 
     return (
         <div className="min-h-screen bg-background lg:flex">
-            <AdminSidebar isSuper={roles.includes("SUPER_ADMIN")} />
+            <AdminSidebar isSuper={roles.includes("SUPER_ADMIN")} grants={grants} />
 
             <div className="flex min-w-0 flex-1 flex-col">
                 <AdminHeader

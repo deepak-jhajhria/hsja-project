@@ -11,7 +11,7 @@ import {
     ArrowRight,
 } from "lucide-react";
 
-export async function ActivitySummary() {
+export async function ActivitySummary({organizationId}:{organizationId:string}) {
     const [
         pendingAdmissions,
         pendingPayments,
@@ -21,27 +21,27 @@ export async function ActivitySummary() {
         completedAdmissions,
     ] = await Promise.all([
         prisma.admission.count({
-            where: { status: "PENDING" },
+            where: { status: "PENDING", branch:{organizationId} },
         }),
 
         prisma.payment.count({
-            where: { status: "PENDING" },
+            where: { status: "PENDING", admission:{branch:{organizationId}} },
         }),
 
         prisma.paymentRefund.count({
-            where: { status: "PENDING" },
+            where: { status: "PENDING", payment:{admission:{branch:{organizationId}}} },
         }),
 
         prisma.batch.count({
-            where: { status: "RUNNING" },
+            where: { status: "RUNNING", branch:{organizationId} },
         }),
 
         prisma.batch.count({
-            where: { status: "UPCOMING" },
+            where: { status: "UPCOMING", branch:{organizationId} },
         }),
 
         prisma.admission.count({
-            where: { status: "COMPLETED" },
+            where: { status: "COMPLETED", branch:{organizationId} },
         }),
     ]);
 

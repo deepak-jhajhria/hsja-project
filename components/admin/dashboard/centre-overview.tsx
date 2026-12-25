@@ -3,10 +3,11 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { ArrowRight, Building2 } from "lucide-react";
 
-export async function CentreOverview() {
+export async function CentreOverview({organizationId}:{organizationId:string}) {
     const [branches, admissions, studentAdmissions, payments, refunds] =
         await Promise.all([
             prisma.branch.findMany({
+                where:{organizationId},
                 orderBy: { createdAt: "desc" },
                 select: {
                     id: true,
@@ -17,6 +18,7 @@ export async function CentreOverview() {
             }),
 
             prisma.admission.groupBy({
+                where:{branch:{organizationId}},
                 by: ["branchId"],
                 _count: {
                     _all: true,
@@ -24,6 +26,7 @@ export async function CentreOverview() {
             }),
 
             prisma.admission.findMany({
+                where:{branch:{organizationId}},
                 distinct: ["branchId", "studentId"],
                 select: {
                     branchId: true,
@@ -32,7 +35,7 @@ export async function CentreOverview() {
             }),
 
             prisma.payment.findMany({
-                where: { status: "COMPLETED" },
+                where: { status: "COMPLETED", admission:{branch:{organizationId}} },
                 select: {
                     amount: true,
                     admission: {
@@ -44,7 +47,7 @@ export async function CentreOverview() {
             }),
 
             prisma.paymentRefund.findMany({
-                where: { status: "COMPLETED" },
+                where: { status: "COMPLETED", payment:{admission:{branch:{organizationId}}} },
                 select: {
                     amount: true,
                     payment: {

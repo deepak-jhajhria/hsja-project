@@ -1,0 +1,9 @@
+import {prisma} from "@/lib/prisma";
+import {monthRange,paise,rupees} from "@/lib/cash-report-policy";
+export async function cashReport(organizationId:string,month:string){const range=monthRange(month);if(!range)throw new Error("Invalid month");const admission={branch:{organizationId}};const [fees,refunds,donations,expenses,missingFees,missingRefunds]=await prisma.$transaction([
+ prisma.payment.aggregate({where:{admission,status:"COMPLETED",paidAt:range.instant},_sum:{amount:true},_count:{_all:true}}),
+ prisma.paymentRefund.aggregate({where:{payment:{admission},status:"COMPLETED",processedAt:range.instant},_sum:{amount:true},_count:{_all:true}}),
+ prisma.ngoLedgerEntry.aggregate({where:{organizationId,status:"POSTED",kind:"DONATION",day:range.date},_sum:{amount:true},_count:{_all:true}}),
+ prisma.ngoLedgerEntry.aggregate({where:{organizationId,status:"POSTED",kind:"EXPENSE",day:range.date},_sum:{amount:true},_count:{_all:true}}),
+ prisma.payment.count({where:{admission,status:"COMPLETED",paidAt:null}}),prisma.paymentRefund.count({where:{payment:{admission},status:"COMPLETED",processedAt:null}})
+ ],{isolationLevel:"RepeatableRead"});const rows=[{label:"Completed student fees",direction:"Inflow",amount:fees._sum.amount?.toFixed(2)||"0.00",count:fees._count._all},{label:"Completed student refunds",direction:"Outflow",amount:refunds._sum.amount?.toFixed(2)||"0.00",count:refunds._count._all},{label:"Posted NGO donations",direction:"Inflow",amount:donations._sum.amount?.toFixed(2)||"0.00",count:donations._count._all},{label:"Posted NGO expenses",direction:"Outflow",amount:expenses._sum.amount?.toFixed(2)||"0.00",count:expenses._count._all}];const net=rupees(rows.reduce((acc,r)=>acc+(r.direction==="Inflow"?paise(r.amount):-paise(r.amount)),BigInt(0)));return {rows,net,missingFees,missingRefunds};}

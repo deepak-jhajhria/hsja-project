@@ -7,7 +7,7 @@ import { EditAdmissionForm } from "@/components/admin/admissions/edit-admission-
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function AdmissionsPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"EDUCATION");
     const [admissions, students, batches] = await Promise.all([
         prisma.admission.findMany({
             where: { branch: { organizationId } },

@@ -225,6 +225,10 @@ export type UserWhereInput = {
   organizationRoles?: Prisma.OrganizationRoleListRelationFilter
   branchMemberships?: Prisma.BranchMembershipListRelationFilter
   teachingBatches?: Prisma.BatchTeacherListRelationFilter
+  timetableClasses?: Prisma.ClassSessionListRelationFilter
+  createdClasses?: Prisma.ClassSessionListRelationFilter
+  accountInvites?: Prisma.AccountInviteDeliveryListRelationFilter
+  sentAccountInvites?: Prisma.AccountInviteDeliveryListRelationFilter
   issuedCredentials?: Prisma.CompletionCredentialListRelationFilter
   uploadedMedia?: Prisma.MediaAssetListRelationFilter
   attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
@@ -267,6 +271,10 @@ export type UserOrderByWithRelationInput = {
   organizationRoles?: Prisma.OrganizationRoleOrderByRelationAggregateInput
   branchMemberships?: Prisma.BranchMembershipOrderByRelationAggregateInput
   teachingBatches?: Prisma.BatchTeacherOrderByRelationAggregateInput
+  timetableClasses?: Prisma.ClassSessionOrderByRelationAggregateInput
+  createdClasses?: Prisma.ClassSessionOrderByRelationAggregateInput
+  accountInvites?: Prisma.AccountInviteDeliveryOrderByRelationAggregateInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryOrderByRelationAggregateInput
   issuedCredentials?: Prisma.CompletionCredentialOrderByRelationAggregateInput
   uploadedMedia?: Prisma.MediaAssetOrderByRelationAggregateInput
   attendanceSessions?: Prisma.AttendanceSessionOrderByRelationAggregateInput
@@ -312,6 +320,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   organizationRoles?: Prisma.OrganizationRoleListRelationFilter
   branchMemberships?: Prisma.BranchMembershipListRelationFilter
   teachingBatches?: Prisma.BatchTeacherListRelationFilter
+  timetableClasses?: Prisma.ClassSessionListRelationFilter
+  createdClasses?: Prisma.ClassSessionListRelationFilter
+  accountInvites?: Prisma.AccountInviteDeliveryListRelationFilter
+  sentAccountInvites?: Prisma.AccountInviteDeliveryListRelationFilter
   issuedCredentials?: Prisma.CompletionCredentialListRelationFilter
   uploadedMedia?: Prisma.MediaAssetListRelationFilter
   attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
@@ -386,6 +398,10 @@ export type UserCreateInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -428,6 +444,10 @@ export type UserUncheckedCreateInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -470,6 +490,10 @@ export type UserUpdateInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -512,6 +536,10 @@ export type UserUncheckedUpdateInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1046,6 +1074,62 @@ export type UserUpdateOneRequiredWithoutCreatedBranchBudgetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedBranchBudgetsInput, Prisma.UserUpdateWithoutCreatedBranchBudgetsInput>, Prisma.UserUncheckedUpdateWithoutCreatedBranchBudgetsInput>
 }
 
+export type UserCreateNestedOneWithoutTimetableClassesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimetableClassesInput, Prisma.UserUncheckedCreateWithoutTimetableClassesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimetableClassesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedClassesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedClassesInput, Prisma.UserUncheckedCreateWithoutCreatedClassesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedClassesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTimetableClassesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTimetableClassesInput, Prisma.UserUncheckedCreateWithoutTimetableClassesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTimetableClassesInput
+  upsert?: Prisma.UserUpsertWithoutTimetableClassesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTimetableClassesInput, Prisma.UserUpdateWithoutTimetableClassesInput>, Prisma.UserUncheckedUpdateWithoutTimetableClassesInput>
+}
+
+export type UserUpdateOneRequiredWithoutCreatedClassesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedClassesInput, Prisma.UserUncheckedCreateWithoutCreatedClassesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedClassesInput
+  upsert?: Prisma.UserUpsertWithoutCreatedClassesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedClassesInput, Prisma.UserUpdateWithoutCreatedClassesInput>, Prisma.UserUncheckedUpdateWithoutCreatedClassesInput>
+}
+
+export type UserCreateNestedOneWithoutAccountInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountInvitesInput, Prisma.UserUncheckedCreateWithoutAccountInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutSentAccountInvitesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentAccountInvitesInput, Prisma.UserUncheckedCreateWithoutSentAccountInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentAccountInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAccountInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAccountInvitesInput, Prisma.UserUncheckedCreateWithoutAccountInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAccountInvitesInput
+  upsert?: Prisma.UserUpsertWithoutAccountInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountInvitesInput, Prisma.UserUpdateWithoutAccountInvitesInput>, Prisma.UserUncheckedUpdateWithoutAccountInvitesInput>
+}
+
+export type UserUpdateOneRequiredWithoutSentAccountInvitesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSentAccountInvitesInput, Prisma.UserUncheckedCreateWithoutSentAccountInvitesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSentAccountInvitesInput
+  upsert?: Prisma.UserUpsertWithoutSentAccountInvitesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSentAccountInvitesInput, Prisma.UserUpdateWithoutSentAccountInvitesInput>, Prisma.UserUncheckedUpdateWithoutSentAccountInvitesInput>
+}
+
 export type UserCreateWithoutActivationInput = {
   id?: string
   name: string
@@ -1060,6 +1144,10 @@ export type UserCreateWithoutActivationInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -1101,6 +1189,10 @@ export type UserUncheckedCreateWithoutActivationInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1158,6 +1250,10 @@ export type UserUpdateWithoutActivationInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -1199,6 +1295,10 @@ export type UserUncheckedUpdateWithoutActivationInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1239,6 +1339,10 @@ export type UserCreateWithoutOrganizationRolesInput = {
   authUserId?: string | null
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -1280,6 +1384,10 @@ export type UserUncheckedCreateWithoutOrganizationRolesInput = {
   authUserId?: string | null
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1337,6 +1445,10 @@ export type UserUpdateWithoutOrganizationRolesInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -1378,6 +1490,10 @@ export type UserUncheckedUpdateWithoutOrganizationRolesInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1419,6 +1535,10 @@ export type UserCreateWithoutBranchMembershipsInput = {
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -1460,6 +1580,10 @@ export type UserUncheckedCreateWithoutBranchMembershipsInput = {
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1517,6 +1641,10 @@ export type UserUpdateWithoutBranchMembershipsInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -1558,6 +1686,10 @@ export type UserUncheckedUpdateWithoutBranchMembershipsInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1599,6 +1731,10 @@ export type UserCreateWithoutTeachingBatchesInput = {
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -1640,6 +1776,10 @@ export type UserUncheckedCreateWithoutTeachingBatchesInput = {
   authUserId?: string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1697,6 +1837,10 @@ export type UserUpdateWithoutTeachingBatchesInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -1738,6 +1882,10 @@ export type UserUncheckedUpdateWithoutTeachingBatchesInput = {
   authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1780,6 +1928,10 @@ export type UserCreateWithoutStudentProfileInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -1821,6 +1973,10 @@ export type UserUncheckedCreateWithoutStudentProfileInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1878,6 +2034,10 @@ export type UserUpdateWithoutStudentProfileInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -1919,6 +2079,10 @@ export type UserUncheckedUpdateWithoutStudentProfileInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1960,6 +2124,10 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2001,6 +2169,10 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2058,6 +2230,10 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2099,6 +2275,10 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2140,6 +2320,10 @@ export type UserCreateWithoutRecordedRefundsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2181,6 +2365,10 @@ export type UserUncheckedCreateWithoutRecordedRefundsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2238,6 +2426,10 @@ export type UserUpdateWithoutRecordedRefundsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2279,6 +2471,10 @@ export type UserUncheckedUpdateWithoutRecordedRefundsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2320,6 +2516,10 @@ export type UserCreateWithoutAssignedEnquiriesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2361,6 +2561,10 @@ export type UserUncheckedCreateWithoutAssignedEnquiriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2418,6 +2622,10 @@ export type UserUpdateWithoutAssignedEnquiriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2459,6 +2667,10 @@ export type UserUncheckedUpdateWithoutAssignedEnquiriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2500,6 +2712,10 @@ export type UserCreateWithoutProfileUpdateRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2541,6 +2757,10 @@ export type UserUncheckedCreateWithoutProfileUpdateRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2598,6 +2818,10 @@ export type UserUpdateWithoutProfileUpdateRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2639,6 +2863,10 @@ export type UserUncheckedUpdateWithoutProfileUpdateRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2680,6 +2908,10 @@ export type UserCreateWithoutEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2721,6 +2953,10 @@ export type UserUncheckedCreateWithoutEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2767,6 +3003,10 @@ export type UserCreateWithoutReviewedEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -2808,6 +3048,10 @@ export type UserUncheckedCreateWithoutReviewedEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2865,6 +3109,10 @@ export type UserUpdateWithoutEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2906,6 +3154,10 @@ export type UserUncheckedUpdateWithoutEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2958,6 +3210,10 @@ export type UserUpdateWithoutReviewedEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -2999,6 +3255,10 @@ export type UserUncheckedUpdateWithoutReviewedEmailChangeRequestsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3040,6 +3300,10 @@ export type UserCreateWithoutEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3081,6 +3345,10 @@ export type UserUncheckedCreateWithoutEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3138,6 +3406,10 @@ export type UserUpdateWithoutEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -3179,6 +3451,10 @@ export type UserUncheckedUpdateWithoutEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3220,6 +3496,10 @@ export type UserCreateWithoutAdminEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3261,6 +3541,10 @@ export type UserUncheckedCreateWithoutAdminEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3318,6 +3602,10 @@ export type UserUpdateWithoutAdminEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -3359,6 +3647,10 @@ export type UserUncheckedUpdateWithoutAdminEmailChangeOtpsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3400,6 +3692,10 @@ export type UserCreateWithoutWorkspaceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3441,6 +3737,10 @@ export type UserUncheckedCreateWithoutWorkspaceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3498,6 +3798,10 @@ export type UserUpdateWithoutWorkspaceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -3539,6 +3843,10 @@ export type UserUncheckedUpdateWithoutWorkspaceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3580,6 +3888,10 @@ export type UserCreateWithoutAuditLogsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3621,6 +3933,10 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3678,6 +3994,10 @@ export type UserUpdateWithoutAuditLogsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -3719,6 +4039,10 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3760,6 +4084,10 @@ export type UserCreateWithoutAttendanceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3801,6 +4129,10 @@ export type UserUncheckedCreateWithoutAttendanceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3858,6 +4190,10 @@ export type UserUpdateWithoutAttendanceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -3899,6 +4235,10 @@ export type UserUncheckedUpdateWithoutAttendanceRecordsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3940,6 +4280,10 @@ export type UserCreateWithoutNotificationsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -3981,6 +4325,10 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4038,6 +4386,10 @@ export type UserUpdateWithoutNotificationsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -4079,6 +4431,10 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4120,6 +4476,10 @@ export type UserCreateWithoutCreatedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -4161,6 +4521,10 @@ export type UserUncheckedCreateWithoutCreatedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4207,6 +4571,10 @@ export type UserCreateWithoutReviewedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -4248,6 +4616,10 @@ export type UserUncheckedCreateWithoutReviewedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4305,6 +4677,10 @@ export type UserUpdateWithoutCreatedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -4346,6 +4722,10 @@ export type UserUncheckedUpdateWithoutCreatedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4398,6 +4778,10 @@ export type UserUpdateWithoutReviewedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -4439,6 +4823,10 @@ export type UserUncheckedUpdateWithoutReviewedNgoLedgerEntriesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4480,6 +4868,10 @@ export type UserCreateWithoutReviewedSubmissionsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -4521,6 +4913,10 @@ export type UserUncheckedCreateWithoutReviewedSubmissionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4578,6 +4974,10 @@ export type UserUpdateWithoutReviewedSubmissionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -4619,6 +5019,10 @@ export type UserUncheckedUpdateWithoutReviewedSubmissionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4660,6 +5064,10 @@ export type UserCreateWithoutIssuedCredentialsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
@@ -4701,6 +5109,10 @@ export type UserUncheckedCreateWithoutIssuedCredentialsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -4758,6 +5170,10 @@ export type UserUpdateWithoutIssuedCredentialsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
@@ -4799,6 +5215,10 @@ export type UserUncheckedUpdateWithoutIssuedCredentialsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -4840,6 +5260,10 @@ export type UserCreateWithoutEnquiryActivitiesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -4881,6 +5305,10 @@ export type UserUncheckedCreateWithoutEnquiryActivitiesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4938,6 +5366,10 @@ export type UserUpdateWithoutEnquiryActivitiesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -4979,6 +5411,10 @@ export type UserUncheckedUpdateWithoutEnquiryActivitiesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5020,6 +5456,10 @@ export type UserCreateWithoutUploadedMediaInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
@@ -5061,6 +5501,10 @@ export type UserUncheckedCreateWithoutUploadedMediaInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5118,6 +5562,10 @@ export type UserUpdateWithoutUploadedMediaInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
@@ -5159,6 +5607,10 @@ export type UserUncheckedUpdateWithoutUploadedMediaInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5200,6 +5652,10 @@ export type UserCreateWithoutAttendanceSessionsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
@@ -5241,6 +5697,10 @@ export type UserUncheckedCreateWithoutAttendanceSessionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
@@ -5298,6 +5758,10 @@ export type UserUpdateWithoutAttendanceSessionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
@@ -5339,6 +5803,10 @@ export type UserUncheckedUpdateWithoutAttendanceSessionsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -5380,6 +5848,10 @@ export type UserCreateWithoutReceivedScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -5421,6 +5893,10 @@ export type UserUncheckedCreateWithoutReceivedScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5467,6 +5943,10 @@ export type UserCreateWithoutScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -5508,6 +5988,10 @@ export type UserUncheckedCreateWithoutScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5565,6 +6049,10 @@ export type UserUpdateWithoutReceivedScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -5606,6 +6094,10 @@ export type UserUncheckedUpdateWithoutReceivedScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5658,6 +6150,10 @@ export type UserUpdateWithoutScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -5699,6 +6195,10 @@ export type UserUncheckedUpdateWithoutScheduledNoticesInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5740,6 +6240,10 @@ export type UserCreateWithoutAssignedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -5781,6 +6285,10 @@ export type UserUncheckedCreateWithoutAssignedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5827,6 +6335,10 @@ export type UserCreateWithoutCreatedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -5868,6 +6380,10 @@ export type UserUncheckedCreateWithoutCreatedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5925,6 +6441,10 @@ export type UserUpdateWithoutAssignedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -5966,6 +6486,10 @@ export type UserUncheckedUpdateWithoutAssignedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6018,6 +6542,10 @@ export type UserUpdateWithoutCreatedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -6059,6 +6587,10 @@ export type UserUncheckedUpdateWithoutCreatedStaffTasksInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6100,6 +6632,10 @@ export type UserCreateWithoutCreatedBranchBudgetsInput = {
   organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
@@ -6141,6 +6677,10 @@ export type UserUncheckedCreateWithoutCreatedBranchBudgetsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
   branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
   teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
   uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6198,6 +6738,10 @@ export type UserUpdateWithoutCreatedBranchBudgetsInput = {
   organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
@@ -6239,6 +6783,10 @@ export type UserUncheckedUpdateWithoutCreatedBranchBudgetsInput = {
   organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
   branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
   teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
   issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
   uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6266,6 +6814,790 @@ export type UserUncheckedUpdateWithoutCreatedBranchBudgetsInput = {
   activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
 }
 
+export type UserCreateWithoutTimetableClassesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutTimetableClassesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutTimetableClassesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimetableClassesInput, Prisma.UserUncheckedCreateWithoutTimetableClassesInput>
+}
+
+export type UserCreateWithoutCreatedClassesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCreatedClassesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCreatedClassesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedClassesInput, Prisma.UserUncheckedCreateWithoutCreatedClassesInput>
+}
+
+export type UserUpsertWithoutTimetableClassesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTimetableClassesInput, Prisma.UserUncheckedUpdateWithoutTimetableClassesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTimetableClassesInput, Prisma.UserUncheckedCreateWithoutTimetableClassesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTimetableClassesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTimetableClassesInput, Prisma.UserUncheckedUpdateWithoutTimetableClassesInput>
+}
+
+export type UserUpdateWithoutTimetableClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTimetableClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutCreatedClassesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedClassesInput, Prisma.UserUncheckedUpdateWithoutCreatedClassesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedClassesInput, Prisma.UserUncheckedCreateWithoutCreatedClassesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedClassesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedClassesInput, Prisma.UserUncheckedUpdateWithoutCreatedClassesInput>
+}
+
+export type UserUpdateWithoutCreatedClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedClassesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAccountInvitesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAccountInvitesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutActorInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAccountInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountInvitesInput, Prisma.UserUncheckedCreateWithoutAccountInvitesInput>
+}
+
+export type UserCreateWithoutSentAccountInvitesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutUserInput
+  issuedCredentials?: Prisma.CompletionCredentialCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutSentAccountInvitesInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone?: string | null
+  passwordHash?: string | null
+  status?: $Enums.UserStatus
+  allowOptionalReminders?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  authUserId?: string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutUserInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedCreateNestedManyWithoutUserInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutTeacherInput
+  timetableClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutTeacherInput
+  createdClasses?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutUserInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedCreateNestedManyWithoutIssuedByInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutUploadedByInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutCreatedByInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutRecordedByInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutReviewedByInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutAuthorInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutUserInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedCreateNestedManyWithoutReviewedByInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutAssignedToInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutAssigneeInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutCreatorInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutRecordedByInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedCreateNestedManyWithoutActorInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutRecordedByInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedCreateNestedManyWithoutStudentInput
+  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedCreateNestedManyWithoutRecordedByInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedCreateNestedManyWithoutStudentInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedCreateNestedManyWithoutUserInput
+  studentProfile?: Prisma.StudentProfileUncheckedCreateNestedOneWithoutUserInput
+  activation?: Prisma.AccountActivationUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutSentAccountInvitesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentAccountInvitesInput, Prisma.UserUncheckedCreateWithoutSentAccountInvitesInput>
+}
+
+export type UserUpsertWithoutAccountInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAccountInvitesInput, Prisma.UserUncheckedUpdateWithoutAccountInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAccountInvitesInput, Prisma.UserUncheckedCreateWithoutAccountInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAccountInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAccountInvitesInput, Prisma.UserUncheckedUpdateWithoutAccountInvitesInput>
+}
+
+export type UserUpdateWithoutAccountInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAccountInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  sentAccountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutActorNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserUpsertWithoutSentAccountInvitesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSentAccountInvitesInput, Prisma.UserUncheckedUpdateWithoutSentAccountInvitesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSentAccountInvitesInput, Prisma.UserUncheckedCreateWithoutSentAccountInvitesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSentAccountInvitesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSentAccountInvitesInput, Prisma.UserUncheckedUpdateWithoutSentAccountInvitesInput>
+}
+
+export type UserUpdateWithoutSentAccountInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUpdateManyWithoutUserNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSentAccountInvitesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  allowOptionalReminders?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  authUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutUserNestedInput
+  branchMemberships?: Prisma.BranchMembershipUncheckedUpdateManyWithoutUserNestedInput
+  teachingBatches?: Prisma.BatchTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutTeacherNestedInput
+  createdClasses?: Prisma.ClassSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  accountInvites?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutUserNestedInput
+  issuedCredentials?: Prisma.CompletionCredentialUncheckedUpdateManyWithoutIssuedByNestedInput
+  uploadedMedia?: Prisma.MediaAssetUncheckedUpdateManyWithoutUploadedByNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutRecordedByNestedInput
+  reviewedNgoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutReviewedByNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutAuthorNestedInput
+  receivedScheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutUserNestedInput
+  reviewedSubmissions?: Prisma.LearningSubmissionUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignedEnquiries?: Prisma.ContactMessageUncheckedUpdateManyWithoutAssignedToNestedInput
+  assignedStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  createdStaffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutCreatorNestedInput
+  createdBranchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutRecordedByNestedInput
+  enquiryActivities?: Prisma.EnquiryActivityUncheckedUpdateManyWithoutActorNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutRecordedByNestedInput
+  profileUpdateRequests?: Prisma.StudentProfileUpdateRequestUncheckedUpdateManyWithoutStudentNestedInput
+  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+  recordedRefunds?: Prisma.PaymentRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+  emailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+  reviewedEmailChangeRequests?: Prisma.StudentEmailChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  emailChangeOtps?: Prisma.StudentEmailChangeOtpUncheckedUpdateManyWithoutStudentNestedInput
+  adminEmailChangeOtps?: Prisma.AdminEmailChangeOtpUncheckedUpdateManyWithoutUserNestedInput
+  studentProfile?: Prisma.StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+  activation?: Prisma.AccountActivationUncheckedUpdateOneWithoutUserNestedInput
+}
+
 
 /**
  * Count Type UserCountOutputType
@@ -6275,6 +7607,10 @@ export type UserCountOutputType = {
   organizationRoles: number
   branchMemberships: number
   teachingBatches: number
+  timetableClasses: number
+  createdClasses: number
+  accountInvites: number
+  sentAccountInvites: number
   issuedCredentials: number
   uploadedMedia: number
   attendanceSessions: number
@@ -6305,6 +7641,10 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   organizationRoles?: boolean | UserCountOutputTypeCountOrganizationRolesArgs
   branchMemberships?: boolean | UserCountOutputTypeCountBranchMembershipsArgs
   teachingBatches?: boolean | UserCountOutputTypeCountTeachingBatchesArgs
+  timetableClasses?: boolean | UserCountOutputTypeCountTimetableClassesArgs
+  createdClasses?: boolean | UserCountOutputTypeCountCreatedClassesArgs
+  accountInvites?: boolean | UserCountOutputTypeCountAccountInvitesArgs
+  sentAccountInvites?: boolean | UserCountOutputTypeCountSentAccountInvitesArgs
   issuedCredentials?: boolean | UserCountOutputTypeCountIssuedCredentialsArgs
   uploadedMedia?: boolean | UserCountOutputTypeCountUploadedMediaArgs
   attendanceSessions?: boolean | UserCountOutputTypeCountAttendanceSessionsArgs
@@ -6360,6 +7700,34 @@ export type UserCountOutputTypeCountBranchMembershipsArgs<ExtArgs extends runtim
  */
 export type UserCountOutputTypeCountTeachingBatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BatchTeacherWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTimetableClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClassSessionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAccountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountInviteDeliveryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSentAccountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AccountInviteDeliveryWhereInput
 }
 
 /**
@@ -6545,6 +7913,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   organizationRoles?: boolean | Prisma.User$organizationRolesArgs<ExtArgs>
   branchMemberships?: boolean | Prisma.User$branchMembershipsArgs<ExtArgs>
   teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
+  timetableClasses?: boolean | Prisma.User$timetableClassesArgs<ExtArgs>
+  createdClasses?: boolean | Prisma.User$createdClassesArgs<ExtArgs>
+  accountInvites?: boolean | Prisma.User$accountInvitesArgs<ExtArgs>
+  sentAccountInvites?: boolean | Prisma.User$sentAccountInvitesArgs<ExtArgs>
   issuedCredentials?: boolean | Prisma.User$issuedCredentialsArgs<ExtArgs>
   uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
   attendanceSessions?: boolean | Prisma.User$attendanceSessionsArgs<ExtArgs>
@@ -6618,6 +7990,10 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   organizationRoles?: boolean | Prisma.User$organizationRolesArgs<ExtArgs>
   branchMemberships?: boolean | Prisma.User$branchMembershipsArgs<ExtArgs>
   teachingBatches?: boolean | Prisma.User$teachingBatchesArgs<ExtArgs>
+  timetableClasses?: boolean | Prisma.User$timetableClassesArgs<ExtArgs>
+  createdClasses?: boolean | Prisma.User$createdClassesArgs<ExtArgs>
+  accountInvites?: boolean | Prisma.User$accountInvitesArgs<ExtArgs>
+  sentAccountInvites?: boolean | Prisma.User$sentAccountInvitesArgs<ExtArgs>
   issuedCredentials?: boolean | Prisma.User$issuedCredentialsArgs<ExtArgs>
   uploadedMedia?: boolean | Prisma.User$uploadedMediaArgs<ExtArgs>
   attendanceSessions?: boolean | Prisma.User$attendanceSessionsArgs<ExtArgs>
@@ -6655,6 +8031,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     organizationRoles: Prisma.$OrganizationRolePayload<ExtArgs>[]
     branchMemberships: Prisma.$BranchMembershipPayload<ExtArgs>[]
     teachingBatches: Prisma.$BatchTeacherPayload<ExtArgs>[]
+    timetableClasses: Prisma.$ClassSessionPayload<ExtArgs>[]
+    createdClasses: Prisma.$ClassSessionPayload<ExtArgs>[]
+    accountInvites: Prisma.$AccountInviteDeliveryPayload<ExtArgs>[]
+    sentAccountInvites: Prisma.$AccountInviteDeliveryPayload<ExtArgs>[]
     issuedCredentials: Prisma.$CompletionCredentialPayload<ExtArgs>[]
     uploadedMedia: Prisma.$MediaAssetPayload<ExtArgs>[]
     attendanceSessions: Prisma.$AttendanceSessionPayload<ExtArgs>[]
@@ -7090,6 +8470,10 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   organizationRoles<T extends Prisma.User$organizationRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$organizationRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrganizationRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   branchMemberships<T extends Prisma.User$branchMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$branchMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BranchMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   teachingBatches<T extends Prisma.User$teachingBatchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teachingBatchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BatchTeacherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timetableClasses<T extends Prisma.User$timetableClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$timetableClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdClasses<T extends Prisma.User$createdClassesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdClassesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  accountInvites<T extends Prisma.User$accountInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountInviteDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sentAccountInvites<T extends Prisma.User$sentAccountInvitesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentAccountInvitesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountInviteDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   issuedCredentials<T extends Prisma.User$issuedCredentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$issuedCredentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CompletionCredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   uploadedMedia<T extends Prisma.User$uploadedMediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$uploadedMediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceSessions<T extends Prisma.User$attendanceSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7617,6 +9001,102 @@ export type User$teachingBatchesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.BatchTeacherScalarFieldEnum | Prisma.BatchTeacherScalarFieldEnum[]
+}
+
+/**
+ * User.timetableClasses
+ */
+export type User$timetableClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassSession
+   */
+  select?: Prisma.ClassSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassSession
+   */
+  omit?: Prisma.ClassSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassSessionWhereInput
+  orderBy?: Prisma.ClassSessionOrderByWithRelationInput | Prisma.ClassSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassSessionScalarFieldEnum | Prisma.ClassSessionScalarFieldEnum[]
+}
+
+/**
+ * User.createdClasses
+ */
+export type User$createdClassesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClassSession
+   */
+  select?: Prisma.ClassSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClassSession
+   */
+  omit?: Prisma.ClassSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClassSessionInclude<ExtArgs> | null
+  where?: Prisma.ClassSessionWhereInput
+  orderBy?: Prisma.ClassSessionOrderByWithRelationInput | Prisma.ClassSessionOrderByWithRelationInput[]
+  cursor?: Prisma.ClassSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClassSessionScalarFieldEnum | Prisma.ClassSessionScalarFieldEnum[]
+}
+
+/**
+ * User.accountInvites
+ */
+export type User$accountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountInviteDelivery
+   */
+  select?: Prisma.AccountInviteDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountInviteDelivery
+   */
+  omit?: Prisma.AccountInviteDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountInviteDeliveryInclude<ExtArgs> | null
+  where?: Prisma.AccountInviteDeliveryWhereInput
+  orderBy?: Prisma.AccountInviteDeliveryOrderByWithRelationInput | Prisma.AccountInviteDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.AccountInviteDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountInviteDeliveryScalarFieldEnum | Prisma.AccountInviteDeliveryScalarFieldEnum[]
+}
+
+/**
+ * User.sentAccountInvites
+ */
+export type User$sentAccountInvitesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AccountInviteDelivery
+   */
+  select?: Prisma.AccountInviteDeliverySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AccountInviteDelivery
+   */
+  omit?: Prisma.AccountInviteDeliveryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AccountInviteDeliveryInclude<ExtArgs> | null
+  where?: Prisma.AccountInviteDeliveryWhereInput
+  orderBy?: Prisma.AccountInviteDeliveryOrderByWithRelationInput | Prisma.AccountInviteDeliveryOrderByWithRelationInput[]
+  cursor?: Prisma.AccountInviteDeliveryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AccountInviteDeliveryScalarFieldEnum | Prisma.AccountInviteDeliveryScalarFieldEnum[]
 }
 
 /**

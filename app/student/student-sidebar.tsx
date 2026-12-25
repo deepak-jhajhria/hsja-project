@@ -12,6 +12,7 @@ const navigation = [
     { name: "My Profile", href: "/student/profile", active: true },
     { name: "Notifications", href: "/student/notifications", active: true },
     { name: "Attendance", href: "/student/attendance", active: true },
+    { name: "My timetable", href: "/student/timetable", active: true },
     { name: "My curriculum", href: "/student/curriculum", active: true },
     { name: "Learning & notices", href: "/student/resources", active: true },
     { name: "Assignments & progress", href: "/student/assignments", active: true },

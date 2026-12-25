@@ -3,10 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { checkApiPermission } from "@/lib/auth/api-permissions";
 
 export async function GET() {
-  const permission = await checkApiPermission([
-    "SUPER_ADMIN",
-    "CENTRAL_ADMIN",
-  ]);
+  const permission = await checkApiPermission(["SUPER_ADMIN"]);
 
   if (!permission.authorized) {
     return NextResponse.json(

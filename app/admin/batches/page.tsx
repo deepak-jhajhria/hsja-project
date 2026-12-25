@@ -6,7 +6,7 @@ import { EditBatchForm } from "@/components/admin/batches/edit-batch-form";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function BatchesPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"EDUCATION");
     const [courses, branches, batches] = await Promise.all([
         prisma.course.findMany({
             where: {

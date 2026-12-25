@@ -1,0 +1,3 @@
+export function monthRange(month:string){if(!/^20\d{2}-(0[1-9]|1[0-2])$/.test(month))return null;const [y,m]=month.split("-").map(Number);const start=Date.UTC(y,m-1,1),end=Date.UTC(y,m,1);return {date:{gte:new Date(start),lt:new Date(end)},instant:{gte:new Date(start-330*60000),lt:new Date(end-330*60000)}};}
+export function paise(amount:string){if(!/^\d+\.\d{2}$/.test(amount))throw new Error("Invalid nonnegative amount");return BigInt(amount.replace(".",""));}
+export function rupees(amount:bigint){const sign=amount<BigInt(0)?"-":"";const n=amount<BigInt(0)?-amount:amount;return `${sign}${n/BigInt(100)}.${String(n%BigInt(100)).padStart(2,"0")}`;}

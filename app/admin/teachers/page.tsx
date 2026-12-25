@@ -6,7 +6,7 @@ import { EditStaffForm } from "@/components/admin/teachers/edit-staff-form";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function TeachersPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"STAFF");
     const [staff, branches] = await Promise.all([
         prisma.user.findMany({
             where: {

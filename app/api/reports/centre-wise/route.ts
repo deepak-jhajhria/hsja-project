@@ -28,10 +28,7 @@ export async function GET(request: Request) {
   await connection();
 
   try {
-    const permission = await checkApiPermission([
-      "SUPER_ADMIN",
-      "CENTRAL_ADMIN",
-    ]);
+    const permission = await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],"FINANCE");
 
     if (!permission.authorized) {
       return NextResponse.json(

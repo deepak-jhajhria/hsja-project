@@ -5,7 +5,7 @@ import { EditStudentForm } from "@/components/admin/students/edit-student-form";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function StudentsPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"STUDENTS");
     const students = await prisma.studentProfile.findMany({
         where: { organizationId },
         include: {

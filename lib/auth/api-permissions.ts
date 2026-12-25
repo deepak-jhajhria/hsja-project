@@ -7,7 +7,7 @@ type OrganizationRole = "SUPER_ADMIN" | "CENTRAL_ADMIN";
 
 export async function checkApiPermission(
   allowedRoles: OrganizationRole[],
-  action?: AdminAction
+  action?: AdminAction | readonly AdminAction[]
 ) {
   const { data: session } = await auth.getSession();
 
@@ -72,7 +72,7 @@ export async function checkApiPermission(
     };
   }
 
-  if(action&&!user.organizationRoles.some(r=>actionAllowed(r.role,r.actionGrants,action)))return {authorized:false as const,status:403,message:"This action has not been delegated."};
+  if(action&&!(typeof action==="string"?[action]:action).every(a=>user.organizationRoles.some(r=>actionAllowed(r.role,r.actionGrants,a))))return {authorized:false as const,status:403,message:"This action has not been delegated."};
 
   return {
     authorized: true as const,

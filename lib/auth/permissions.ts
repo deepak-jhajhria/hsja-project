@@ -2,11 +2,13 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth/server";
 import { prisma } from "@/lib/prisma";
+import { adminActions, actionAllowed, type AdminAction } from "@/lib/auth/action-grants";
 
 type OrganizationRole = "SUPER_ADMIN" | "CENTRAL_ADMIN";
 
 export async function requireOrganizationRole(
-  allowedRoles: OrganizationRole[]
+  allowedRoles: OrganizationRole[],
+  required?: AdminAction | readonly AdminAction[]
 ) {
   const { data: session } = await auth.getSession();
 
@@ -26,6 +28,7 @@ export async function requireOrganizationRole(
         select: {
           role: true,
           organizationId: true,
+          actionGrants: true,
         },
       },
     },
@@ -58,11 +61,15 @@ export async function requireOrganizationRole(
     redirect("/unauthorized");
   }
 
+  const grants = adminActions.filter(action => allowedOrganizationRoles.some(r => actionAllowed(r.role,r.actionGrants,action)));
+  const needed = typeof required === "string" ? [required] : required ?? [];
+  if (!needed.every(action => grants.includes(action))) redirect("/unauthorized");
   return {
+    grants,
     session,
     user,
     organizationId: organizationIds[0],
-    roles: user.organizationRoles.map(
+    roles: allowedOrganizationRoles.map(
       (item) => item.role
     ),
   };

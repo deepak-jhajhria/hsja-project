@@ -11,8 +11,9 @@ const statusStyles: Record<string, string> = {
     DROPPED: "bg-gray-100 text-gray-700",
 };
 
-export async function RecentAdmissions() {
+export async function RecentAdmissions({organizationId}:{organizationId:string}) {
     const admissions = await prisma.admission.findMany({
+        where: {branch:{organizationId}},
         take: 5,
         orderBy: {
             createdAt: "desc",

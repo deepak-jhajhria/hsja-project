@@ -14,7 +14,7 @@ import { RefundActions } from "@/components/admin/payments/refund-actions";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function PaymentsPage() {
-    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    const { organizationId } = await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"FINANCE");
     const admissions = await prisma.admission.findMany({
         where: { branch: { organizationId } },
         include: {

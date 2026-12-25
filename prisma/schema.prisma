@@ -116,6 +116,8 @@ model Organization {
   websitePresentation Json?
   websiteLogoId String? @db.Uuid
   homepageLayout Json?
+  accountInviteTemplate Json?
+  accountInviteDeliveries AccountInviteDelivery[]
   staffTasks StaffTask[]
   branchBudgets BranchBudget[]
   ngoGrants NgoGrant[]
@@ -197,6 +199,10 @@ model User {
   organizationRoles     OrganizationRole[]
   branchMemberships     BranchMembership[]
   teachingBatches       BatchTeacher[]
+  timetableClasses ClassSession[] @relation("ClassTeacher")
+  createdClasses ClassSession[] @relation("ClassCreator")
+  accountInvites AccountInviteDelivery[] @relation("InviteRecipient")
+  sentAccountInvites AccountInviteDelivery[] @relation("InviteSender")
   issuedCredentials CompletionCredential[]
   uploadedMedia MediaAsset[]
   attendanceSessions AttendanceSession[]
@@ -365,6 +371,7 @@ model Batch {
   attendanceRecords AttendanceRecord[]
   quizzes AcademicQuiz[]
   attendanceSessions AttendanceSession[]
+  classSessions ClassSession[]
   applications PublicApplication[]
 
   createdAt DateTime @default(now())
@@ -1131,4 +1138,39 @@ model BranchBudget {
  recordedBy User @relation(fields:[recordedById],references:[id],onDelete:Restrict)
  @@unique([branchId,fiscalYear])
  @@index([organizationId,fiscalYear])
+}
+
+model ClassSession {
+  id String @id @default(uuid()) @db.Uuid
+  batchId String @db.Uuid
+  teacherId String @db.Uuid
+  createdById String @db.Uuid
+  day DateTime @db.Date
+  startMinute Int
+  endMinute Int
+  title String
+  room String?
+  cancelledAt DateTime?
+  createdAt DateTime @default(now())
+  batch Batch @relation(fields:[batchId], references:[id], onDelete:Restrict)
+  teacher User @relation("ClassTeacher", fields:[teacherId], references:[id], onDelete:Restrict)
+  createdBy User @relation("ClassCreator", fields:[createdById], references:[id], onDelete:Restrict)
+  @@index([batchId,day,startMinute])
+  @@index([teacherId,day,startMinute])
+}
+
+model AccountInviteDelivery {
+  id String @id @db.Uuid
+  organizationId String @db.Uuid
+  userId String @db.Uuid
+  actorId String @db.Uuid
+  status String @default("PENDING")
+  providerId String?
+  createdAt DateTime @default(now())
+  processedAt DateTime?
+  organization Organization @relation(fields:[organizationId], references:[id], onDelete:Restrict)
+  user User @relation("InviteRecipient", fields:[userId], references:[id], onDelete:Restrict)
+  actor User @relation("InviteSender", fields:[actorId], references:[id], onDelete:Restrict)
+  @@index([organizationId,createdAt])
+  @@index([userId,createdAt])
 }

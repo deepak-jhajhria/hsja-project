@@ -1,0 +1,6 @@
+import {NextResponse} from "next/server";
+import {checkApiPermission} from "@/lib/auth/api-permissions";
+import {cashReport} from "@/lib/cash-report";
+import {monthRange} from "@/lib/cash-report-policy";
+import {csv} from "@/lib/csv";
+export async function GET(req:Request){const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],["FINANCE","NGO"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const month=new URL(req.url).searchParams.get("month")||"";if(!monthRange(month))return NextResponse.json({message:"Invalid month."},{status:400});const report=await cashReport(p.organizationId,month);return new Response(csv([["Month (IST)","Category","Direction","INR","Records"],...report.rows.map(r=>[month,r.label,r.direction,r.amount,r.count]),[month,"Net recorded activity","Net",report.net,""],["All time","Completed fees without date (excluded)","","",report.missingFees],["All time","Completed refunds without date (excluded)","","",report.missingRefunds],["Note","Operational records only; not bank reconciliation. Grant funding not added separately."]]),{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":`attachment; filename=hsja-recorded-cash-${month}.csv`,"Cache-Control":"no-store"}});}

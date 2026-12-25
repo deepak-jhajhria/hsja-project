@@ -257,3 +257,13 @@ export type StaffTask = Prisma.StaffTaskModel
  * 
  */
 export type BranchBudget = Prisma.BranchBudgetModel
+/**
+ * Model ClassSession
+ * 
+ */
+export type ClassSession = Prisma.ClassSessionModel
+/**
+ * Model AccountInviteDelivery
+ * 
+ */
+export type AccountInviteDelivery = Prisma.AccountInviteDeliveryModel

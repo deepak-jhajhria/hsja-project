@@ -9,8 +9,9 @@ const statusStyles: Record<string, string> = {
     REJECTED: "bg-red-100 text-red-700",
 };
 
-export async function RecentRefunds() {
+export async function RecentRefunds({organizationId}:{organizationId:string}) {
     const refunds = await prisma.paymentRefund.findMany({
+        where: {payment:{admission:{branch:{organizationId}}}},
         take: 5,
         orderBy: {
             createdAt: "desc",
