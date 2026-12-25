@@ -1,6 +1,7 @@
 
 "use client";
 
+import {PasswordField} from "@/components/ui/password-field";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
@@ -102,12 +103,7 @@ export default function StudentSettingsPage() {
 
         <form onSubmit={handleChangePassword} className="mt-6 space-y-5">
           <div>
-            <label className="mb-2 block text-sm font-medium">
-              Current Password
-            </label>
-
-            <input
-              type="password"
+            <PasswordField label="Current Password"
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
               autoComplete="current-password"
@@ -118,12 +114,7 @@ export default function StudentSettingsPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium">
-              New Password
-            </label>
-
-            <input
-              type="password"
+            <PasswordField label="New Password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               autoComplete="new-password"
@@ -140,12 +131,7 @@ export default function StudentSettingsPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium">
-              Confirm New Password
-            </label>
-
-            <input
-              type="password"
+            <PasswordField label="Confirm New Password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               autoComplete="new-password"

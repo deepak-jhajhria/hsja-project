@@ -57,7 +57,7 @@ export async function RecentPayments({organizationId}:{organizationId:string}) {
 
                 <Link
                     href="/admin/payments"
-                    className="flex items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-700"
+                    className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
                 >
                     View All
                     <ArrowRight size={16} />

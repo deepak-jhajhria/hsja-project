@@ -1,5 +1,6 @@
 
 import type { Metadata } from "next";
+import { indexingEnabled } from "@/lib/deployment-policy";
 import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
@@ -70,8 +71,8 @@ export const metadata: Metadata = {
   },
 
   robots: {
-    index: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
-    follow: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
+    index: indexingEnabled(process.env),
+    follow: indexingEnabled(process.env),
   },
 };
 

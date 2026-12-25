@@ -1,13 +1,25 @@
-import {canViewAdminPath} from "@/lib/auth/admin-read-policy";
-import type {AdminAction} from "@/lib/auth/action-grants";
+"use client";
+import {useState} from "react";
 import Link from "next/link";
-const groups = [
- ["Overview", [["Dashboard","/admin"],["Super Admin mobile workspace","/admin/mobile"],["NGO mobile workspace","/admin/ngo-mobile"],["Organisation settings","/admin/organisation"],["Central admin roles","/admin/roles"],["Admin action delegation","/admin/action-permissions"],["Branch delegation","/admin/branch-access"],["Staff tasks","/admin/staff-tasks"],["Audit logs","/admin/audit"],["User accounts","/admin/accounts"],["Legal & compliance","/admin/legal"]]],
- ["Education", [["Courses","/admin/courses"],["Course curriculum","/admin/curriculum"],["Batches","/admin/batches"],["Class timetable","/admin/timetable"],["Teacher assignments","/admin/assignments"],["Admissions","/admin/admissions"],["Students","/admin/students"],["Verify student ID","/identity-check"],["Student documents","/admin/documents"],["Completion certificates","/admin/credentials"],["Attendance report","/admin/attendance"],["Branches","/admin/branches"],["Staff & teachers","/admin/teachers"]]],
- ["Finance", [["Fees & payments","/admin/payments"],["Bank payment verification","/admin/bank-payments"],["Finance journal & reconciliation","/admin/finance"],["Zoho sandbox laboratory","/admin/zoho-sandbox"],["Pending payments","/admin/payment-settlement"],["Reports","/admin/reports"],["Cash activity report","/admin/cash-report"],["Organisation analytics","/admin/analytics"],["NGO operations","/admin/ngo"],["Programme delivery & grants","/admin/ngo-programmes"],["Branch budgets","/admin/branch-budgets"],["Programme participation report","/admin/impact-report"]]],
- ["Communication", [["Enquiries","/admin/contact-messages"],["Applications","/admin/applications"],["Student notifications","/admin/notifications"],["Scheduled reminders","/admin/reminders"],["Communication centre","/admin/communications"],["Automation centre","/admin/automation"],["Profile requests","/admin/profile-update-requests"],["Email requests","/admin/email-change-requests"]]],
- ["Website", [["Editorial centre","/admin/editorial"],["News","/admin/news"],["Website pages","/admin/pages"],["Hindi text editor","/admin/translations"],["Navigation & footer","/admin/website-settings"],["Homepage layout","/admin/homepage-layout"],["Media library","/admin/media"],["Website branding","/admin/branding"],["Content & operations","/admin/workspace"]]],
- ["Account", [["Change admin email","/admin/account/email"],["Public website","/"]]]
-] as const;
-function Navigation({isSuper,grants}:{isSuper:boolean;grants:readonly AdminAction[]}){return <nav aria-label="Admin navigation" className="space-y-4 p-3">{groups.map(([title,links])=><section key={title}><h2 className="px-3 text-xs font-bold uppercase tracking-wider text-emerald-100">{title}</h2>{links.filter(([,href])=>canViewAdminPath(href,isSuper,grants)).map(([label,href])=><Link key={href} href={href} className="block rounded-lg px-3 py-2 text-sm text-white hover:bg-white/15 focus:bg-white/15">{label}</Link>)}</section>)}</nav>}
-export function AdminSidebar({isSuper=false,grants=[]}:{isSuper?:boolean;grants?:readonly AdminAction[]}){return <aside className="shrink-0 bg-primary text-primary-foreground lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:overflow-y-auto"><div className="hidden border-b border-white/20 p-5 lg:block"><strong className="text-xl">HSJA</strong><p className="text-xs">Admin management</p></div><div className="hidden lg:block"><Navigation isSuper={isSuper} grants={grants}/></div><details className="lg:hidden"><summary className="cursor-pointer p-4 font-semibold">HSJA · Admin menu</summary><Navigation isSuper={isSuper} grants={grants}/></details></aside>}
+import {ChevronDown,ChevronRight} from "lucide-react";
+import {activeAdminLink,type AdminGroup} from "@/lib/admin-navigation";
+import {NavIcon} from "./nav-icon";
+
+export function AdminSidebar({groups,pathname,onNavigate,instance="desktop"}:{groups:AdminGroup[];pathname:string;onNavigate?:()=>void;instance?:string}){
+ const active=activeAdminLink(pathname,groups);
+ const [open,setOpen]=useState<string|null>(active?.group.id??null);
+ return <nav aria-label="Admin modules" className="hsja-admin-nav">
+ {groups.map(group=>{
+  const selected=active?.group.id===group.id;
+  const expanded=open===group.id;
+  const id=`admin-nav-${instance}-${group.id}`;
+  if(group.direct){const item=group.links[0];return <Link key={group.id} href={item.href} onClick={onNavigate} aria-current={selected?"page":undefined} className={`hsja-admin-group ${selected?"is-active":""}`}><NavIcon name={group.icon}/><span>Dashboard</span></Link>;}
+  return <section key={group.id}>
+   <button type="button" className={`hsja-admin-group ${selected?"is-active":""}`} aria-expanded={expanded} aria-controls={id} onClick={()=>setOpen(expanded?null:group.id)}><NavIcon name={group.icon}/><span>{group.label}</span>{expanded?<ChevronDown size={16} aria-hidden="true"/>:<ChevronRight size={16} aria-hidden="true"/>}</button>
+   <div id={id} hidden={!expanded} className="hsja-admin-submenu">
+    {group.links.map(item=>{const current=active?.item.href===item.href;return <Link key={item.href} href={item.href} onClick={onNavigate} aria-current={current?"page":undefined} className={`hsja-admin-link ${current?"is-active":""}`}><NavIcon name={item.icon} size={17}/><span>{item.label}</span></Link>;})}
+   </div>
+  </section>;
+ })}
+ </nav>;
+}

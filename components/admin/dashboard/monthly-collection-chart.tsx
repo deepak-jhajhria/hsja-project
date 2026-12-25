@@ -69,7 +69,7 @@ export function MonthlyCollectionChart() {
         `₹${value.toLocaleString("en-IN")}`;
 
     return (
-        <div className="rounded-xl border bg-white p-5">
+        <div className="hsja-card min-w-0 p-3 sm:p-5">
             <div className="mb-6">
                 <h3 className="text-lg font-semibold text-gray-900">
                     Monthly Collection
@@ -122,14 +122,14 @@ export function MonthlyCollectionChart() {
                         </div>
                     </div>
 
-                    <div className="h-72 w-full">
+                    <div className="h-56 min-w-0 w-full sm:h-72">
                         <ResponsiveContainer width="100%" height="100%">
                             <BarChart
                                 data={report.months}
                                 margin={{
                                     top: 10,
                                     right: 10,
-                                    left: 10,
+                                    left: 0,
                                     bottom: 5,
                                 }}
                             >
@@ -140,14 +140,14 @@ export function MonthlyCollectionChart() {
 
                                 <XAxis
                                     dataKey="month"
-                                    tick={{ fontSize: 12 }}
+                                    tick={{ fontSize: 10 }}
                                 />
 
                                 <YAxis
                                     tickFormatter={(value) =>
                                         `₹${value}`
                                     }
-                                    tick={{ fontSize: 12 }}
+                                    tick={{ fontSize: 10 }}
                                 />
 
                                 <Tooltip
@@ -161,21 +161,21 @@ export function MonthlyCollectionChart() {
                                 <Bar
                                     dataKey="received"
                                     name="Received"
-                                    fill="#16a34a"
+                                    fill="#315DE8"
                                     radius={[4, 4, 0, 0]}
                                 />
 
                                 <Bar
                                     dataKey="refunded"
                                     name="Refunded"
-                                    fill="#dc2626"
+                                    fill="#F16D91"
                                     radius={[4, 4, 0, 0]}
                                 />
 
                                 <Bar
                                     dataKey="netCollection"
                                     name="Net Collection"
-                                    fill="#2563eb"
+                                    fill="#14B8C8"
                                     radius={[4, 4, 0, 0]}
                                 />
                             </BarChart>

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { indexingEnabled, privateRouteRoots } from "./lib/deployment-policy";
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
@@ -25,12 +26,16 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders,
+        headers: [...securityHeaders, ...(!indexingEnabled(process.env) ? [{key:"X-Robots-Tag",value:"noindex, nofollow"}] : [])],
       },
+      ...privateRouteRoots.map(root => ({
+        source: `/${root}/:path*`,
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0" },
+        ],
+      })),
     ];
-  },
-  experimental: {
-    agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

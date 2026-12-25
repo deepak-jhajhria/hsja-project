@@ -1,21 +1,11 @@
-
 import type { MetadataRoute } from "next";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { httpsOrigin, indexingEnabled, privateRouteRoots } from "@/lib/deployment-policy";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!indexingEnabled(process.env)) return { rules: { userAgent: "*", disallow: "/" } };
+  const siteUrl = httpsOrigin(process.env.NEXT_PUBLIC_SITE_URL)!;
   return {
-    rules: {
-      userAgent: "*",
-      allow: process.env.NEXT_PUBLIC_SITE_URL ? "/" : undefined,
-      disallow: !process.env.NEXT_PUBLIC_SITE_URL ? ["/"] : [
-        "/admin", "/student", "/teacher", "/staff", "/branch",
-        "/api/",
-        "/auth/",
-        "/identity-check", "/career/resume", "/unauthorized", "/verify/", "/application-status",
-      ],
-    },
+    rules: { userAgent: "*", allow: "/", disallow: privateRouteRoots.map(root => `/${root}`) },
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };

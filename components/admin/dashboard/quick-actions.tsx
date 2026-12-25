@@ -69,10 +69,10 @@ export function QuickActions() {
                         <Link
                             key={action.href}
                             href={action.href}
-                            className="group flex items-center justify-between rounded-xl border bg-white p-4 transition hover:border-emerald-300 hover:shadow-sm"
+                            className="group flex items-center justify-between rounded-xl border bg-white p-4 transition hover:border-blue-300 hover:shadow-sm"
                         >
                             <div className="flex items-center gap-3">
-                                <div className="rounded-lg bg-emerald-50 p-3 text-emerald-700">
+                                <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
                                     <Icon size={21} />
                                 </div>
 
@@ -88,7 +88,7 @@ export function QuickActions() {
 
                             <ArrowRight
                                 size={18}
-                                className="shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-emerald-600"
+                                className="shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
                             />
                         </Link>
                     );

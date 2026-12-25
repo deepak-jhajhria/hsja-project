@@ -3,11 +3,12 @@ import type { MetadataRoute } from "next";
 import {hindiPages} from "@/lib/hindi-pages";
 import { prisma } from "@/lib/prisma";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+import { httpsOrigin, indexingEnabled } from "@/lib/deployment-policy";
+import { reservedSlugs } from "@/lib/reserved-slugs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  if (!process.env.NEXT_PUBLIC_SITE_URL) return [];
+  if (!indexingEnabled(process.env)) return [];
+  const siteUrl = httpsOrigin(process.env.NEXT_PUBLIC_SITE_URL)!;
   const [news, pages, courses] = await Promise.all([
     prisma.news.findMany({
       where: {
@@ -74,14 +75,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const newsRoutes: MetadataRoute.Sitemap = news.map((item) => ({
+  const newsRoutes: MetadataRoute.Sitemap = news.filter(item => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.slug)).map((item) => ({
     url: `${siteUrl}/news/${item.slug}`,
     lastModified: item.updatedAt,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
-  const cmsRoutes: MetadataRoute.Sitemap = pages.map((page) => ({
+  const cmsRoutes: MetadataRoute.Sitemap = pages.filter(page => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(page.slug) && !reservedSlugs.has(page.slug.toLowerCase())).map((page) => ({
     url: `${siteUrl}/${page.slug}`,
     lastModified: page.updatedAt,
     changeFrequency: "monthly",

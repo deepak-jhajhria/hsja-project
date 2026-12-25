@@ -67,7 +67,7 @@ function SectionSkeleton() {
 
 function FullDashboard({organizationId}:{organizationId:string}) {
     return (
-        <div className="space-y-8">
+        <div className="hsja-dashboard space-y-6">
             <div>
                 <h2 className="text-2xl font-bold text-gray-900">
                     Dashboard Overview
@@ -77,9 +77,9 @@ function FullDashboard({organizationId}:{organizationId:string}) {
                 </p>
             </div>
 
-            <div className="rounded-xl border bg-white p-6">
+            <div className="hsja-dashboard-welcome">
                 <h3 className="text-lg font-semibold">
-                    Welcome to HSJA Admin Panel
+                    Your organisation at a glance
                 </h3>
                 <p className="mt-2 text-sm text-gray-500">
                     Manage your organisation, students, courses,
@@ -89,17 +89,18 @@ function FullDashboard({organizationId}:{organizationId:string}) {
 
             <DashboardSummary />
 
-            <Suspense fallback={<SectionSkeleton />}>
-                <ActivitySummary organizationId={organizationId} />
-            </Suspense>
+            <div className="hsja-dashboard-analytics grid min-w-0 items-start gap-4">
+                <MonthlyCollectionChart />
+                <Suspense fallback={<SectionSkeleton />}>
+                    <ActivitySummary organizationId={organizationId} />
+                </Suspense>
+            </div>
 
             <Suspense fallback={<SectionSkeleton />}>
                 <CentreOverview organizationId={organizationId} />
             </Suspense>
 
             <QuickActions />
-
-            <MonthlyCollectionChart />
 
             <Suspense fallback={<SectionSkeleton />}>
                 <RecentAdmissions organizationId={organizationId} />
@@ -126,16 +127,16 @@ function FullDashboard({organizationId}:{organizationId:string}) {
                             <Link
                                 key={module.href}
                                 href={module.href}
-                                className="group rounded-xl border bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm"
+                                className="group rounded-xl border bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
                             >
                                 <div className="flex items-center justify-between">
-                                    <div className="rounded-lg bg-emerald-50 p-3 text-emerald-700">
+                                    <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
                                         <Icon size={22} />
                                     </div>
 
                                     <ArrowRight
                                         size={18}
-                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-emerald-600"
+                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
                                     />
                                 </div>
 
@@ -155,5 +156,5 @@ function FullDashboard({organizationId}:{organizationId:string}) {
     );
 }
 
-async function DashboardContent(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(adminActions.every(a=>p.grants.includes(a)))return <FullDashboard organizationId={p.organizationId}/>;return <section className="hsja-card space-y-3 p-5"><h1 className="hsja-heading">Welcome to HSJA</h1><p>Use the navigation to open your delegated modules. Organisation-wide dashboard totals require all operational grants.</p></section>;}
+async function DashboardContent(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(adminActions.every(a=>p.grants.includes(a)))return <FullDashboard organizationId={p.organizationId}/>;return <section className="hsja-card space-y-3 p-5"><h1 className="hsja-heading">Welcome to HSJA</h1><p>Use the navigation to open your delegated modules. Organisation-wide dashboard totals require all operational grants.</p>{p.grants.includes("NGO")&&<Link href="/admin/ngo-mobile" className="hsja-button hsja-button-primary">Open NGO workspace</Link>}</section>;}
 export default function AdminPage(){return <Suspense fallback={<SectionSkeleton/>}><DashboardContent/></Suspense>}

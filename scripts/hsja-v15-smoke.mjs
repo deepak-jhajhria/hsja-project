@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {httpsOrigin,indexingEnabled,deploymentFindings,sideEffectFlags,privateRouteRoots} from '../lib/deployment-policy.ts';
+import {readFileSync} from 'node:fs';
+let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+const valid={DATABASE_URL:'postgresql://test:dummy@db-pooler.example.org/db?sslmode=verify-full',DIRECT_URL:'postgresql://test:dummy@db.example.org/db?sslmode=verify-full',NEON_AUTH_BASE_URL:'https://auth.example.org/auth',NEON_AUTH_COOKIE_SECRET:'a'.repeat(32),NEXT_PUBLIC_SITE_URL:'https://example.org',HSJA_PUBLIC_ORGANIZATION_ID:'12345678-1234-1234-1234-123456789abc'};
+const errors=(env,target='public')=>deploymentFindings(env,target).filter(x=>x.level==='error').map(x=>x.code);
+for(const v of ['https://example.org','https://example.org/'])eq(httpsOrigin(v),'https://example.org');
+for(const v of [undefined,'',' https://example.org','http://example.org','https://localhost','https://127.0.0.1','https://test.localhost','https://example.org:444','https://x:y@example.org','https://example.org/foo','https://example.org/?x=1','https://example.org/#x','invalid'])eq(httpsOrigin(v),null);
+for(const flag of [undefined,'false','TRUE','1','true'])for(const site of [undefined,'http://example.org','https://example.org'])eq(indexingEnabled({HSJA_PUBLIC_INDEXING_ENABLED:flag,NEXT_PUBLIC_SITE_URL:site}),flag==='true'&&site==='https://example.org');
+eq(errors(valid),[]);eq(errors(valid,'staging'),[]);eq(errors({...valid,HSJA_PUBLIC_INDEXING_ENABLED:'true'},'staging'),['STAGING_INDEXING']);
+for(const k of Object.keys(valid))eq(errors({...valid,[k]:undefined}).includes(k),true);
+for(const k of sideEffectFlags){eq(errors({...valid,[k]:'true'}).includes(k+'_REVIEW'),true);eq(errors({...valid,[k]:'1'}).includes(k+'_FORMAT'),true);}
+eq(errors({...valid,DATABASE_URL:valid.DATABASE_URL.replace('verify-full','require')}).includes('DATABASE_URL_FORMAT'),true);
+eq(errors({...valid,DIRECT_URL:valid.DATABASE_URL}).includes('DIRECT_URL_POOLER'),true);
+eq(errors({...valid,DATABASE_URL:valid.DATABASE_URL+'&sslmode=require'}).includes('DATABASE_URL_FORMAT'),true);
+eq(errors({...valid,NEON_AUTH_BASE_URL:'http://example.org'}).includes('AUTH_URL'),true);
+eq(errors({...valid,NEON_AUTH_COOKIE_SECRET:'short'}).includes('COOKIE_SECRET'),true);
+eq(errors({...valid,HSJA_PUBLIC_ORGANIZATION_ID:'invalid'}).includes('ORG_ID'),true);
+eq(errors({...valid,NEXT_PUBLIC_API_KEY:'secret-value'}).includes('PUBLIC_SECRET_NAME'),true);
+eq(JSON.stringify(deploymentFindings({...valid,DATABASE_URL:'secret-value',NEXT_PUBLIC_API_KEY:'secret-value'},'public')).includes('secret-value'),false);
+for(const k of ['admin','student','teacher','staff','branch','api','auth','verify','career/resume','application-status','identity-check'])eq(privateRouteRoots.includes(k),true);
+const config=readFileSync('next.config.ts','utf8');eq(config.includes('X-Robots-Tag'),true);eq(config.includes('private, no-store, max-age=0'),true);eq(config.includes('agentFeedback'),false);
+for(const file of ['app/layout.tsx','app/robots.ts','app/sitemap.ts','app/(website)/courses/[code]/page.tsx'])eq(readFileSync(file,'utf8').includes('indexingEnabled(process.env)'),true);
+console.log(`${n} V15 deployment policy assertions passed (offline; no DB, browser, provider or hosting integration).`);

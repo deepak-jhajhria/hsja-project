@@ -1,3 +1,4 @@
+import { indexingEnabled } from "@/lib/deployment-policy";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import Link from "next/link";
@@ -121,8 +122,8 @@ export async function generateMetadata({
     },
 
     robots: {
-      index: true,
-      follow: true,
+      index: indexingEnabled(process.env),
+      follow: indexingEnabled(process.env),
     },
   };
 }

@@ -4,6 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
 :root {
   --background: #F7F8F5;
   --foreground: #263238;
@@ -32,7 +33,7 @@
   --hsja-muted: #65736D;
   --hsja-container: 1200px;
   --hsja-section-space: 80px;
-  --hsja-card-shadow: 0 4px 20px rgba(0,0,0,.06);
+  --hsja-card-shadow: 0 4px 20px rgba(0, 0, 0, .06);
 }
 
 @theme inline {
@@ -54,38 +55,854 @@
   --radius-lg: var(--radius);
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-body { min-height: 100%; background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }
-button, input, textarea, select { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: #D8A63B55; color: #123D32; }
-:focus-visible { outline: 3px solid #D8A63B; outline-offset: 3px; }
-.hsja-container { width: min(calc(100% - 2rem), var(--hsja-container)); margin-inline: auto; }
-.hsja-section { padding-block: var(--hsja-section-space); }
-.hsja-eyebrow { color: var(--hsja-forest); font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
-.hsja-heading { color: var(--hsja-forest); font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.15; }
-.hsja-card { border: 1px solid var(--border); border-radius: 12px; background: white; box-shadow: var(--hsja-card-shadow); }
-.hsja-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .55rem; border-radius: 8px; padding: .7rem 1.15rem; font-size: .9rem; font-weight: 700; transition: background .2s, transform .2s; }
-.hsja-button:hover { transform: translateY(-1px); }
-.hsja-button-primary { background: var(--hsja-forest); color: white; }
-.hsja-button-primary:hover { background: #205646; }
-.hsja-button-gold { background: var(--hsja-gold); color: var(--hsja-forest); }
-.hsja-button-outline { border: 1px solid #8FA79A; color: var(--hsja-forest); }
-.hsja-button-outline:hover { background: var(--hsja-mint); }
-@media (max-width: 767px) { :root { --hsja-section-space: 48px; } .hsja-container { width: min(calc(100% - 2rem), var(--hsja-container)); } }
-@media (min-width: 768px) and (max-width: 1023px) { :root { --hsja-section-space: 60px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+* {
+  box-sizing: border-box;
+}
 
-:lang(hi), [lang="hi"] { font-family: var(--font-hindi), sans-serif; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
 
-.hsja-form label { display:block; font-size:.875rem; font-weight:600; }
-.hsja-form input:not([type=checkbox]), .hsja-form select, .hsja-form textarea {display:block;width:100%;min-width:0;border:1px solid var(--input);border-radius:8px;padding:.7rem;margin-top:.35rem;background:white;color:var(--foreground);font-weight:400;}
-.hsja-form textarea {resize:vertical;}
-.hsja-form button:disabled {opacity:.55;cursor:not-allowed;}
-.hsja-portal {min-width:0;overflow-wrap:anywhere;}
-.hsja-portal table {max-width:100%;}
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
 
-.hsja-card, .hsja-portal, .hsja-form { overflow-wrap: anywhere; }
-.hsja-button { max-width:100%; text-align:center; }
-@media print { body { background:white!important; color:black!important; } .print\:hidden {display:none!important;} }
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #D8A63B55;
+  color: #123D32;
+}
+
+:focus-visible {
+  outline: 3px solid #D8A63B;
+  outline-offset: 3px;
+}
+
+.hsja-container {
+  width: min(calc(100% - 2rem), var(--hsja-container));
+  margin-inline: auto;
+}
+
+.hsja-section {
+  padding-block: var(--hsja-section-space);
+}
+
+.hsja-eyebrow {
+  color: var(--hsja-forest);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.hsja-heading {
+  color: var(--hsja-forest);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+
+.hsja-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--hsja-card-shadow);
+}
+
+.hsja-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border-radius: 8px;
+  padding: .7rem 1.15rem;
+  font-size: .9rem;
+  font-weight: 700;
+  transition: background .2s, transform .2s;
+}
+
+.hsja-button:hover {
+  transform: translateY(-1px);
+}
+
+.hsja-button-primary {
+  background: var(--hsja-forest);
+  color: white;
+}
+
+.hsja-button-primary:hover {
+  background: #205646;
+}
+
+.hsja-button-gold {
+  background: var(--hsja-gold);
+  color: var(--hsja-forest);
+}
+
+.hsja-button-outline {
+  border: 1px solid #8FA79A;
+  color: var(--hsja-forest);
+}
+
+.hsja-button-outline:hover {
+  background: var(--hsja-mint);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --hsja-section-space: 48px;
+  }
+
+  .hsja-container {
+    width: min(calc(100% - 2rem), var(--hsja-container));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --hsja-section-space: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+:lang(hi),
+[lang="hi"] {
+  font-family: var(--font-hindi), sans-serif;
+}
+
+.hsja-form label {
+  display: block;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.hsja-form input:not([type=checkbox], [type=radio], [type=hidden], [type=range], [type=submit], [type=button], [type=reset], [type=color]),
+.hsja-form select,
+.hsja-form textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  padding: .7rem;
+  margin-top: .35rem;
+  background: white;
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+.hsja-form textarea {
+  resize: vertical;
+}
+
+.hsja-form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.hsja-portal {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hsja-portal table {
+  max-width: 100%;
+}
+
+.hsja-card,
+.hsja-portal,
+.hsja-form {
+  overflow-wrap: anywhere;
+}
+
+.hsja-button {
+  max-width: 100%;
+  text-align: center;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+}
+
+/* V15.1: reference-inspired admin workspace; public brand tokens stay unchanged. */
+.hsja-admin-shell {
+  --background: #F4F6FA;
+  --foreground: #243457;
+  --card: #fff;
+  --card-foreground: #243457;
+  --primary: #315DE8;
+  --primary-foreground: #fff;
+  --secondary: #EAF0FF;
+  --secondary-foreground: #243457;
+  --muted: #F0F3F8;
+  --muted-foreground: #64748B;
+  --accent: #EAF0FF;
+  --accent-foreground: #243457;
+  --border: #E2E8F1;
+  --input: #CBD5E1;
+  --ring: #315DE8;
+  --hsja-forest: #315DE8;
+  --hsja-gold: #DDE6FF;
+  --hsja-soft: #F4F6FA;
+  --hsja-mint: #EAF0FF;
+  --hsja-ink: #243457;
+  --hsja-muted: #64748B;
+  --hsja-card-shadow: 0 3px 18px rgba(36, 52, 87, .04);
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: .9rem;
+}
+
+.hsja-admin-shell :focus-visible {
+  outline-color: #315DE8;
+  outline-offset: 3px;
+}
+
+.hsja-admin-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.hsja-admin-sidebar {
+  display: none;
+}
+
+.hsja-admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 19px 18px;
+  border-bottom: 1px solid #EEF1F6;
+}
+
+.hsja-admin-brand>span {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  background: #315DE8;
+  color: white;
+}
+
+.hsja-admin-brand strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #243457;
+}
+
+.hsja-admin-brand small {
+  display: block;
+  font-size: .72rem;
+  color: #64748B;
+  margin-top: 3px;
+}
+
+.hsja-admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 12px 24px;
+}
+
+.hsja-admin-group,
+.hsja-admin-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  border-radius: 10px;
+  padding: 10px 11px;
+  color: #64748B;
+  font-weight: 550;
+  font-size: .86rem;
+  transition: background .15s, color .15s;
+}
+
+.hsja-admin-group span,
+.hsja-admin-link span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hsja-admin-group:hover,
+.hsja-admin-link:hover {
+  background: #F0F4FE;
+  color: #2449CA;
+}
+
+.hsja-admin-group.is-active {
+  background: #EAF0FF;
+  color: #2449CA;
+  box-shadow: inset 3px 0 #315DE8;
+  font-weight: 700;
+}
+
+.hsja-admin-submenu {
+  margin: 5px 0 4px 18px;
+  border-left: 1px solid #E2E8F1;
+  padding-left: 8px;
+}
+
+.hsja-admin-submenu[hidden],
+.hsja-admin-mobile-menu[hidden],
+.hsja-admin-search-field button[hidden] {
+  display: none;
+}
+
+.hsja-admin-link {
+  font-size: .8rem;
+  min-height: 42px;
+  margin: 3px 0;
+  padding: 8px 9px;
+}
+
+.hsja-admin-link.is-active {
+  background: #315DE8;
+  color: #fff;
+  font-weight: 650;
+}
+
+.hsja-admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid #E2E8F1;
+  box-shadow: 0 2px 12px rgba(36, 52, 87, .035);
+}
+
+.hsja-admin-topbar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+}
+
+.hsja-admin-title {
+  text-align: center;
+  min-width: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.hsja-admin-title p {
+  font-weight: 750;
+  font-size: 1.02rem;
+  color: #243457;
+}
+
+.hsja-admin-title span {
+  display: block;
+  color: #64748B;
+  font-size: .72rem;
+  margin-top: 4px;
+}
+
+.hsja-admin-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  color: #64748B;
+  background: #F4F6FA;
+}
+
+.hsja-admin-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.hsja-admin-tools .hsja-admin-icon-button.hidden {
+  display: none;
+}
+
+.hsja-admin-search {
+  position: relative;
+  grid-row: 2;
+  grid-column: 1/-1;
+  min-width: 0;
+}
+
+.hsja-admin-search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: #F4F6FA;
+  color: #64748B;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  min-height: 42px;
+}
+
+.hsja-admin-search-field:focus-within {
+  border-color: #315DE8;
+  box-shadow: 0 0 0 3px #315DE815;
+}
+
+.hsja-admin-search-field input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: .83rem;
+  padding: 8px 0;
+}
+
+.hsja-admin-search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.hsja-admin-search-field button {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  min-height: 32px;
+}
+
+.hsja-admin-search-results,
+.hsja-admin-profile-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  border: 1px solid #E2E8F1;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #24345720;
+}
+
+.hsja-admin-search-results {
+  left: 0;
+  max-height: min(50dvh, 380px);
+  overflow: auto;
+  padding: 5px;
+}
+
+.hsja-admin-search-results a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  color: #243457;
+  font-size: .84rem;
+}
+
+.hsja-admin-search-results a:hover,
+.hsja-admin-search-results a:focus-visible {
+  background: #EAF0FF;
+  color: #2449CA;
+}
+
+.hsja-admin-search-results small {
+  display: block;
+  color: #64748B;
+  font-size: .7rem;
+}
+
+.hsja-admin-profile {
+  position: relative;
+}
+
+.hsja-admin-avatar {
+  display: grid;
+  place-items: center;
+  list-style: none;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #EAF0FF;
+  color: #315DE8;
+}
+
+.hsja-admin-avatar::-webkit-details-marker {
+  display: none;
+}
+
+.hsja-admin-profile-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  width: min(250px, calc(100vw - 28px));
+  overflow-wrap: anywhere;
+}
+
+.hsja-admin-mobile-menu {
+  max-height: calc(100dvh - 125px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid #E2E8F1;
+}
+
+.hsja-admin-content {
+  min-width: 0;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.hsja-admin-content .hsja-heading {
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  color: #243457;
+  letter-spacing: -.025em;
+}
+
+.hsja-admin-content .hsja-card {
+  border-radius: 16px;
+}
+
+.hsja-admin-content .hsja-button {
+  font-weight: 600;
+}
+
+.hsja-admin-content .hsja-button-primary {
+  background: #315DE8;
+}
+
+.hsja-admin-content .hsja-button-primary:hover {
+  background: #2449CA;
+}
+
+.hsja-admin-content .hsja-button-outline {
+  color: #315DE8;
+  border-color: #C5D2FA;
+}
+
+.hsja-admin-content .hsja-button-outline:hover {
+  background: #EAF0FF;
+}
+
+.hsja-admin-content .hsja-form label {
+  color: #334155;
+}
+
+.hsja-admin-content :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.hsja-admin-content :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea):focus {
+  border-color: #315DE8;
+}
+
+.hsja-admin-content .hsja-form :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea) {
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+.hsja-admin-content .hsja-form :where(input[type=checkbox], input[type=radio]) {
+  accent-color: #315DE8;
+}
+
+.hsja-admin-content .hsja-form input[type=radio] {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+}
+
+.hsja-dashboard-welcome {
+  border: 1px solid #E0E8FF;
+  background: linear-gradient(110deg, #FFFFFF, #EAF0FF);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.hsja-stat-card {
+  min-width: 0;
+  border: 1px solid #E2E8F1;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 3px 18px #24345707;
+}
+
+.hsja-stat-featured {
+  background: linear-gradient(135deg, #315DE8, #2342BD);
+  color: #fff;
+  border-color: transparent;
+}
+
+.hsja-stat-label {
+  font-size: .8rem;
+  color: #64748B;
+  font-weight: 550;
+}
+
+.hsja-stat-value {
+  font-size: clamp(1.15rem, 2vw, 1.7rem);
+  font-weight: 750;
+  color: #243457;
+  margin-top: 12px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.hsja-stat-featured .hsja-stat-label,
+.hsja-stat-featured .hsja-stat-value {
+  color: white;
+}
+
+@media(min-width:640px) {
+  .hsja-admin-content {
+    padding: 24px;
+  }
+
+  .hsja-stat-card {
+    padding: 20px;
+  }
+}
+
+@media(min-width:1024px) {
+  .hsja-admin-shell {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .hsja-admin-sidebar {
+    display: block;
+    width: 258px;
+    flex: none;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #E2E8F1;
+    scrollbar-width: thin;
+  }
+
+  .hsja-admin-topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 280px) auto;
+    gap: 18px;
+    padding: 15px 24px;
+  }
+
+  .hsja-admin-topbar>.hsja-admin-icon-button {
+    display: none;
+  }
+
+  .hsja-admin-title {
+    text-align: left;
+  }
+
+  .hsja-admin-title p {
+    font-size: 1.23rem;
+  }
+
+  .hsja-admin-title span {
+    font-size: .8rem;
+  }
+
+  .hsja-admin-search {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .hsja-admin-tools .hsja-admin-icon-button.hidden {
+    display: inline-flex;
+  }
+
+  .hsja-admin-mobile-menu {
+    display: none;
+  }
+
+  .hsja-admin-content {
+    padding: 24px 28px;
+  }
+}
+
+@media(max-width:639px) {
+  .hsja-admin-shell {
+    font-size: .85rem;
+  }
+
+  .hsja-admin-content {
+    padding: 12px;
+  }
+
+  .hsja-admin-content h1,
+  .hsja-admin-content h2 {
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+
+  .hsja-admin-content h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .hsja-admin-content .hsja-button {
+    font-size: .8rem;
+    padding: .55rem .75rem;
+  }
+
+  .hsja-admin-content .hsja-form label {
+    font-size: .8rem;
+  }
+
+  .hsja-admin-content .hsja-form :where(input:not([type=checkbox], [type=radio], [type=hidden]), select, textarea) {
+    font-size: 1rem;
+  }
+
+  .hsja-dashboard .text-2xl {
+    font-size: 1.35rem;
+  }
+
+  .hsja-stat-card {
+    padding: 12px;
+  }
+
+  .hsja-stat-label {
+    font-size: .75rem;
+  }
+}
+
+@media print {
+  .hsja-admin-shell {
+    display: block;
+    background: white;
+  }
+
+  .hsja-admin-content {
+    padding: 0;
+  }
+}
+
+/* Shared form polish retains each portal/public site's own brand colours and native semantics. */
+.hsja-form :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea) {
+  transition: border-color .15s, box-shadow .15s;
+  max-width: 100%;
+}
+
+.hsja-form :where(input:not([type=hidden], [type=checkbox], [type=radio]), select, textarea):focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 13%, transparent);
+}
+
+.hsja-form :where(input, select, textarea):disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.hsja-form :where(input[type=checkbox], input[type=radio]) {
+  accent-color: var(--primary);
+}
+
+.hsja-password-control {
+  position: relative;
+  margin-top: .35rem;
+}
+
+.hsja-password-control input {
+  width: 100%;
+  min-width: 0;
+  padding-right: 3rem !important;
+}
+
+.hsja-password-control button {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--muted-foreground);
+}
+
+.hsja-password-control button:hover {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.hsja-password-control button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.hsja-admin-search-results[hidden] {
+  display: none;
+}
+
+@media(min-width:1536px) {
+  .hsja-dashboard-analytics {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .hsja-dashboard-analytics .hsja-activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Hide admin sidebar scrollbar */
+.hsja-admin-sidebar,
+.hsja-admin-mobile-menu {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hsja-admin-sidebar::-webkit-scrollbar,
+.hsja-admin-mobile-menu::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

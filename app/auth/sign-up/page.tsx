@@ -1,5 +1,6 @@
 "use client";
 
+import {PasswordField} from "@/components/ui/password-field";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
@@ -122,7 +123,7 @@ export default function SignUpPage() {
               {step === "signup" && <label>Full name<input autoComplete="name" value={name} onChange={e => setName(e.target.value)} minLength={2} maxLength={150} disabled={loading} required /></label>}
               <label>Registered email address<input type="email" autoComplete="email" value={email} onChange={e => { setEmail(e.target.value); setOtp(""); setNotice(""); setError(""); }} maxLength={254} disabled={loading} required /></label>
               {step === "signup" ? (
-                <label>Password<input type="password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} minLength={8} maxLength={128} disabled={loading} required /></label>
+                <PasswordField label="Password" autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} minLength={8} maxLength={128} disabled={loading} required />
               ) : (
                 <label>Verification code<input type="text" inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g, ""))} pattern="[0-9]{6}" maxLength={6} minLength={6} placeholder="6-digit code" disabled={loading} required /></label>
               )}

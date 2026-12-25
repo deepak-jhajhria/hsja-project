@@ -1,6 +1,7 @@
 
 "use client";
 
+import {PasswordField} from "@/components/ui/password-field";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -114,10 +115,9 @@ function ResetPasswordForm() {
                     </p>
                 </div>
 
-                <input
+                <PasswordField
                     className="w-full rounded-md border p-3"
-                    type="password"
-                    aria-label="New password"
+                    label="New password"
                     disabled={loading}
                     placeholder="New Password"
                     value={password}
@@ -128,10 +128,9 @@ function ResetPasswordForm() {
                     required
                 />
 
-                <input
+                <PasswordField
                     className="w-full rounded-md border p-3"
-                    type="password"
-                    aria-label="Confirm new password"
+                    label="Confirm new password"
                     disabled={loading}
                     placeholder="Confirm New Password"
                     value={confirmPassword}

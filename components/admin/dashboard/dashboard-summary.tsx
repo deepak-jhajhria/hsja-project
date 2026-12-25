@@ -106,12 +106,12 @@ export function DashboardSummary() {
     }
 
     const colorClasses = {
-        blue: "bg-emerald-50 text-emerald-700",
+        blue: "bg-blue-100 text-blue-700",
         green: "bg-green-50 text-green-700",
         purple: "bg-purple-50 text-purple-700",
         orange: "bg-orange-50 text-orange-700",
         indigo: "bg-indigo-50 text-indigo-700",
-        emerald: "bg-emerald-50 text-emerald-700",
+        emerald: "bg-cyan-50 text-cyan-800",
     };
 
     if (error) {
@@ -123,28 +123,28 @@ export function DashboardSummary() {
     }
 
     return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
             {cards.map((card) => {
                 const Icon = card.icon;
 
                 return (
                     <div
                         key={card.key}
-                        className="rounded-xl border bg-white p-5"
+                        className={`hsja-stat-card ${card.key==="totalStudents"?"hsja-stat-featured":""}`}
                     >
-                        <div className="flex items-center justify-between">
-                            <p className="text-sm text-gray-500">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="hsja-stat-label">
                                 {card.title}
                             </p>
 
                             <div
-                                className={`rounded-lg p-3 ${colorClasses[card.color]}`}
+                                className={`rounded-lg p-2 sm:p-3 ${colorClasses[card.color]}`}
                             >
                                 <Icon size={21} />
                             </div>
                         </div>
 
-                        <p className="mt-4 text-2xl font-bold text-gray-900">
+                        <p className="hsja-stat-value">
                             {loading
                                 ? "..."
                                 : formatValue(

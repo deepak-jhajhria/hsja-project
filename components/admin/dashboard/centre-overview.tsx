@@ -134,7 +134,7 @@ export async function CentreOverview({organizationId}:{organizationId:string}) {
 
     return (
         <section className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h3 className="text-lg font-semibold text-gray-900">
                         Centre-wise Overview
@@ -146,14 +146,22 @@ export async function CentreOverview({organizationId}:{organizationId:string}) {
 
                 <Link
                     href="/admin/branches"
-                    className="flex items-center gap-1 text-sm font-medium text-emerald-600 hover:text-emerald-700"
+                    className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
                 >
                     View Centres
                     <ArrowRight size={16} />
                 </Link>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border bg-white">
+            <div className="grid gap-3 xl:hidden">
+                {centreData.map(centre=><article key={centre.id} className="hsja-card min-w-0 p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2"><div className="min-w-0"><h4 className="font-semibold">{centre.name}</h4><p className="text-xs text-slate-500">{centre.code}</p></div><span className={`rounded-full px-2 py-1 text-xs ${centre.status==="ACTIVE"?"bg-green-100 text-green-800":"bg-slate-100 text-slate-700"}`}>{centre.status}</span></div>
+                    <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-3 text-sm">{[["Students",centre.totalStudents],["Admissions",centre.totalAdmissions],["Fees received",formatCurrency(centre.totalReceived)],["Refunds",formatCurrency(centre.totalRefunded)],["Net collection",formatCurrency(centre.netCollection)]].map(([label,value])=><div key={label} className="min-w-0"><dt className="text-xs text-slate-500">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl>
+                </article>)}
+                {centreData.length===0&&<p className="hsja-card p-4 text-sm text-slate-500">No training centres found.</p>}
+                {centreData.length>0&&<article className="hsja-card border-blue-200 p-4"><h4 className="font-semibold text-primary">All centres · totals</h4><dl className="mt-3 grid grid-cols-2 gap-3 text-sm">{[["Students (centre counts)",totals.students],["Admissions",totals.admissions],["Fees received",formatCurrency(totals.received)],["Refunds",formatCurrency(totals.refunded)],["Net collection",formatCurrency(totals.net)]].map(([label,value])=><div key={label}><dt className="text-xs text-slate-500">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl></article>}
+            </div>
+            <div className="hidden overflow-x-auto rounded-xl border bg-white xl:block">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>

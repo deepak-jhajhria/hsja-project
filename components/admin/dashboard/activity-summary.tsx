@@ -101,7 +101,7 @@ export async function ActivitySummary({organizationId}:{organizationId:string}) 
                 </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="hsja-activity-grid grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {activities.map((activity) => {
                     const Icon = activity.icon;
 
@@ -109,10 +109,10 @@ export async function ActivitySummary({organizationId}:{organizationId:string}) 
                         <Link
                             key={activity.title}
                             href={activity.href}
-                            className="flex items-center justify-between rounded-xl border bg-white p-5 transition hover:border-emerald-300 hover:shadow-sm"
+                            className="flex min-w-0 items-center justify-between gap-2 rounded-xl border bg-white p-3 sm:p-4 transition hover:border-blue-300 hover:shadow-sm"
                         >
-                            <div className="flex items-center gap-3">
-                                <div className={`rounded-lg p-3 ${activity.color}`}>
+                            <div className="flex min-w-0 items-center gap-2">
+                                <div className={`shrink-0 rounded-lg p-2 ${activity.color}`}>
                                     <Icon size={22} />
                                 </div>
 
@@ -128,7 +128,7 @@ export async function ActivitySummary({organizationId}:{organizationId:string}) 
 
                             <ArrowRight
                                 size={18}
-                                className="text-gray-400"
+                                className="shrink-0 text-gray-400"
                             />
                         </Link>
                     );

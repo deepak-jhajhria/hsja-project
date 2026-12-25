@@ -1,0 +1,23 @@
+Modified:
+app/(website)/courses/[code]/page.tsx
+app/layout.tsx
+app/robots.ts
+app/sitemap.ts
+next.config.ts
+
+Added:
+docs/HSJA-V15-DEPLOYMENT.md
+docs/HSJA-V15-PHASE-AUDIT.md
+docs/HSJA-V15-RELEASE.md
+lib/deployment-policy.ts
+scripts/hsja-v15-preflight.mjs
+scripts/hsja-v15-regression.mjs
+scripts/hsja-v15-route-smoke.mjs
+scripts/hsja-v15-smoke.mjs
+docs/HSJA-V15-CHANGED-FILES.txt
+
+Excluded local artifacts:
+.neon
+package-lock.json.bak
+package.json.bak
+tsconfig.tsbuildinfo
