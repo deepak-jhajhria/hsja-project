@@ -1,3 +1,6 @@
+import {SeoBreadcrumb} from "@/components/website/seo-breadcrumb";
+import {publicPageMetadata} from "@/lib/brand-metadata";
+import {publicSegment} from "@/lib/brand-seo";
 
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -29,7 +32,7 @@ export async function generateMetadata({
     },
   });
 
-  if (!page) {
+  if (!page || !publicSegment(slug)) {
     return {
       title: "Page Not Found | HSJA",
       robots: {
@@ -39,16 +42,14 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: page.metaTitle || `${page.title} | HSJA`,
-    description: page.metaDescription || page.title,
-  };
+  return publicPageMetadata(`/${publicSegment(slug)}`,page.metaTitle || page.title,page.metaDescription || page.title);
 }
 
 async function PublishedPage({ params }: PageProps) {
   await connection();
 
   const { slug } = await params;
+  if(!publicSegment(slug))notFound();
 
   const page = await prisma.websitePage.findFirst({
     where: {
@@ -67,6 +68,7 @@ async function PublishedPage({ params }: PageProps) {
   return (
     <main className="min-h-screen bg-background">
       <section className="hsja-container hsja-section">
+        <SeoBreadcrumb current={{label:page.title,path:`/${publicSegment(slug)}`}}/>
         <h1 className="hsja-heading mb-8">
           {page.title}
         </h1>

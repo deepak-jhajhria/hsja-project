@@ -1,3 +1,5 @@
+import {SeoBreadcrumb} from "@/components/website/seo-breadcrumb";
+import {publicSegment,brandIcon,brandName,brandOrigin,safeJsonLd} from "@/lib/brand-seo";
 import { indexingEnabled } from "@/lib/deployment-policy";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -57,7 +59,7 @@ export async function generateMetadata({
   const { code } = await params;
   const course = await getCourse(code);
 
-  if (!course) {
+  if (!course || !publicSegment(code)) {
     return {
       title: "Course Not Found | HSJA",
       robots: {
@@ -92,12 +94,14 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates:{canonical:`/courses/${publicSegment(course.code)}`},
 
     openGraph: {
       type: "website",
       title: ogTitle,
       description: ogDescription,
-      siteName: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
+      siteName: brandName,
+      url:`/courses/${publicSegment(course.code)}`,
       ...(ogImage
         ? {
             images: [
@@ -107,7 +111,7 @@ export async function generateMetadata({
               },
             ],
           }
-        : {}),
+        : {images:[brandIcon]}),
     },
 
     twitter: {
@@ -118,7 +122,7 @@ export async function generateMetadata({
         ? {
             images: [ogImage],
           }
-        : {}),
+        : {images:[brandIcon]}),
     },
 
     robots: {
@@ -134,7 +138,7 @@ async function CourseDetailsContent({ params }: Props) {
   const { code } = await params;
   const course = await getCourse(code);
 
-  if (!course) {
+  if (!course || !publicSegment(code)) {
     notFound();
   }
 
@@ -171,9 +175,9 @@ async function CourseDetailsContent({ params }: Props) {
       "@type": "Organization",
       name: "HSJA HINDWAN SEVA JYOTI ASSOCIATION",
     },
-    ...(process.env.NEXT_PUBLIC_SITE_URL
+    ...(indexingEnabled(process.env)
       ? {
-          url: `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/courses/${encodeURIComponent(course.code)}`,
+          url: `${brandOrigin}/courses/${publicSegment(course.code)}`,
         }
       : {}),
   };
@@ -183,11 +187,12 @@ async function CourseDetailsContent({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(courseSchema).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026"),
+          __html: safeJsonLd(courseSchema),
         }}
       />
 
       <main className="min-h-screen bg-background">
+        <div className="hsja-container pt-4"><SeoBreadcrumb parent={{label:"Courses",path:"/courses"}} current={{label:course.name,path:`/courses/${publicSegment(course.code)}`}}/></div>
         {/* Course Header */}
         <section className="bg-primary px-4 py-16 text-white">
           <div className="hsja-container">

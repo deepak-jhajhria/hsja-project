@@ -1,3 +1,5 @@
+import {SeoBreadcrumb} from "@/components/website/seo-breadcrumb";
+import {publicSegment,brandIcon,brandName} from "@/lib/brand-seo";
 
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -35,19 +37,22 @@ export async function generateMetadata({
 
     const news = await getNews(slug);
 
-    if (!news) {
+    if (!news || !publicSegment(slug)) {
         return {
             title: "News Not Found | HSJA",
+            robots:{index:false,follow:false},
         };
     }
 
     return {
         title: news.metaTitle || news.title,
+        alternates:{canonical:`/news/${publicSegment(slug)}`},
         description:
             news.metaDescription ||
             news.excerpt ||
             "Latest news and announcements from HSJA.",
         openGraph: {
+            type:"article",siteName:brandName,url:`/news/${publicSegment(slug)}`,
             title: news.metaTitle || news.title,
             description:
                 news.metaDescription ||
@@ -55,7 +60,7 @@ export async function generateMetadata({
                 "Latest news and announcements from HSJA.",
             images: news.featuredImageUrl
                 ? [news.featuredImageUrl]
-                : [],
+                : [brandIcon],
         },
     };
 }
@@ -68,13 +73,14 @@ async function NewsDetail({ params }: Props) {
 
     const news = await getNews(slug);
 
-    if (!news) {
+    if (!news || !publicSegment(slug)) {
         notFound();
     }
 
     return (
         <main className="min-h-screen bg-gray-50 px-4 py-12 md:px-8">
             <article className="mx-auto max-w-4xl rounded-xl border bg-white p-6 shadow-sm md:p-10">
+                <SeoBreadcrumb parent={{label:"News",path:"/news"}} current={{label:news.title,path:`/news/${publicSegment(slug)}`}}/>
                 <Link
                     href="/news"
                     className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary"

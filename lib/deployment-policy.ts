@@ -11,7 +11,7 @@ export function httpsOrigin(value: string | undefined): string | null {
   } catch { return null; }
 }
 export function indexingEnabled(env: DeploymentEnv): boolean {
-  return env.HSJA_PUBLIC_INDEXING_ENABLED === 'true' && httpsOrigin(env.NEXT_PUBLIC_SITE_URL) !== null;
+  return env.HSJA_PUBLIC_INDEXING_ENABLED === 'true' && httpsOrigin(env.NEXT_PUBLIC_SITE_URL) === "https://hsjahisar.org.in";
 }
 export const privateRouteRoots = ['admin','student','teacher','staff','branch','api','auth','identity-check','career/resume','unauthorized','verify','application-status'] as const;
 export const sideEffectFlags = ['HSJA_DIRECT_UPI_ENABLED','HSJA_ACCOUNT_INVITES_ENABLED','HSJA_MANUAL_EMAIL_ENABLED','HSJA_AUTOMATION_ENABLED','HSJA_AUTOMATION_EMAIL_ENABLED','HSJA_SCHEDULER_ENABLED','HSJA_ZOHO_SANDBOX_ENABLED','HSJA_ZOHO_SANDBOX_WEB_ENABLED','HSJA_ZOHO_SANDBOX_REFUNDS_ENABLED','HSJA_ZOHO_SANDBOX_WEBHOOK_ENABLED','HSJA_ONLINE_APPLICATIONS_ENABLED','HSJA_JOB_APPLICATIONS_ENABLED','HSJA_RESUME_UPLOADS_ENABLED','HSJA_VOLUNTEER_APPLICATIONS_ENABLED','HSJA_CERTIFICATES_ENABLED'] as const;
@@ -41,6 +41,7 @@ export function deploymentFindings(env: DeploymentEnv, target: 'staging' | 'publ
   }
   if (target === 'staging' && env.HSJA_PUBLIC_INDEXING_ENABLED === 'true') add('STAGING_INDEXING','Keep public indexing disabled in staging.');
   if (target === 'public') {
+    if (httpsOrigin(env.NEXT_PUBLIC_SITE_URL) && httpsOrigin(env.NEXT_PUBLIC_SITE_URL) !== 'https://hsjahisar.org.in') add('BRAND_ORIGIN','Public launch must use https://hsjahisar.org.in.');
     for (const key of sideEffectFlags) if (env[key] === 'true') add(`${key}_REVIEW`,`${key} must be disabled for the initial restricted public launch; enable only after separate approval and testing.`);
     if (!indexingEnabled(env)) add('INDEXING_OFF','Search indexing is disabled; this is valid for a restricted initial launch.','warning');
   } else {

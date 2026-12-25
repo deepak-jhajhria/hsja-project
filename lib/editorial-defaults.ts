@@ -7,9 +7,9 @@ export const englishEditorialDefaults = {
   },
   "mission": {
     "title": "Mission & Vision",
-    "body": "The principles and long-term aspirations that guide Hindwan Sewa Jyoti Association.",
+    "body": "The principles and long-term aspirations that guide Hindwan Seva Jyoti Association.",
     "seoTitle": "Mission & Vision",
-    "seoDescription": "The principles and long-term aspirations that guide Hindwan Sewa Jyoti Association."
+    "seoDescription": "The principles and long-term aspirations that guide Hindwan Seva Jyoti Association."
   },
   "initiatives": {
     "title": "Ideas We Are Exploring",
@@ -37,9 +37,9 @@ export const englishEditorialDefaults = {
   },
   "about": {
     "title": "About HSJA",
-    "body": "Hindwan Sewa Jyoti Association — an organisation committed to contributing to society through education, skill development and community-oriented initiatives.",
+    "body": "Hindwan Seva Jyoti Association — an organisation committed to contributing to society through education, skill development and community-oriented initiatives.",
     "seoTitle": "About HSJA",
-    "seoDescription": "Hindwan Sewa Jyoti Association — an organisation committed to contributing to society through education, skill development and community-oriented initiatives."
+    "seoDescription": "Hindwan Seva Jyoti Association — an organisation committed to contributing to society through education, skill development and community-oriented initiatives."
   },
   "our-work": {
     "title": "Our Work",
@@ -63,7 +63,7 @@ export const englishEditorialDefaults = {
     "title": "Contact HSJA",
     "body": "For community initiatives, collaboration, volunteering or education enquiries, use the form below.",
     "seoTitle": "Contact HSJA",
-    "seoDescription": "Contact Hindwan Sewa Jyoti Association for community initiatives, volunteering, collaboration and training enquiries."
+    "seoDescription": "Contact Hindwan Seva Jyoti Association for community initiatives, volunteering, collaboration and training enquiries."
   },
   "volunteer": {
     "title": "Volunteer with HSJA",
@@ -91,8 +91,8 @@ export const englishEditorialDefaults = {
   },
   "home": {
     "title": "Building stronger communities, together.",
-    "body": "Hindwan Sewa Jyoti Association is a social and educational organisation based in Hisar, Haryana. We aim to encourage awareness, community participation and opportunities for people to build a better future.",
-    "seoTitle": "Community welfare, education & opportunity",
-    "seoDescription": "Discover HSJA — Hindwan Sewa Jyoti Association. Our purpose, community development, social welfare, learning initiatives, transparency and ways to participate."
+    "body": "Hindwan Seva Jyoti Association is a social and educational organisation based in Hisar, Haryana. We aim to encourage awareness, community participation and opportunities for people to build a better future.",
+    "seoTitle": "HSJA – Hindwan Seva Jyoti Association | Official Website",
+    "seoDescription": "Official website of HSJA Hindwan Seva Jyoti Association, Hisar, Haryana. Explore our focus on social welfare, education, skill development and community participation."
   }
 } as const;

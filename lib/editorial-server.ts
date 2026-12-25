@@ -1,3 +1,4 @@
+import {brandHomeTitle,brandIcon,brandName} from "@/lib/brand-seo";
 import type {Metadata} from "next";
 import {connection} from "next/server";
 import {prisma} from "@/lib/prisma";
@@ -24,5 +25,6 @@ export async function editorialMetadata(key:string):Promise<Metadata>{
  const copy=await loadEditorial(key),path=editorialPath(key);
  if(!copy||!path)return {title:"Page not found",robots:{index:false,follow:false}};
  const alternates=languageAlternates(key);
- return {title:copy.seoTitle,description:copy.seoDescription,alternates:{canonical:path,...(alternates?{languages:alternates}:{})},openGraph:{type:"website",siteName:"HSJA HINDWAN SEVA JYOTI ASSOCIATION",title:copy.seoTitle,description:copy.seoDescription,url:path,locale:key.startsWith("hi-")?"hi_IN":"en_IN"},twitter:{card:"summary",title:copy.seoTitle,description:copy.seoDescription}};
+ const title=key==="home"?brandHomeTitle(copy.seoTitle):copy.seoTitle;
+ return {title:key==="home"?{absolute:title}:title,description:copy.seoDescription,alternates:{canonical:path,...(alternates?{languages:alternates}:{})},openGraph:{type:"website",siteName:brandName,title,description:copy.seoDescription,url:path,locale:key.startsWith("hi-")?"hi_IN":"en_IN",images:[{url:brandIcon,alt:brandName}]},twitter:{card:"summary",title,description:copy.seoDescription,images:[brandIcon]}};
 }

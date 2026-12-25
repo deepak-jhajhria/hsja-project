@@ -1,3 +1,4 @@
+import {staticPageMetadata} from "@/lib/brand-metadata";
 import { ManagedSections } from "@/components/website/managed-sections";
 
 import { Suspense } from "react";
@@ -132,3 +133,5 @@ function NewsPageOriginal() {
 }
 
 export default function NewsPage(){return <><NewsPageOriginal/><Suspense fallback={null}><ManagedSections page="news"/></Suspense></>}
+
+export const metadata=staticPageMetadata("/news");

@@ -1,3 +1,4 @@
+import {staticPageMetadata} from "@/lib/brand-metadata";
 import { ManagedSections } from "@/components/website/managed-sections";
 import { Suspense } from "react";
 
@@ -123,3 +124,5 @@ function AdmissionPageOriginal() {
 }
 
 export default function AdmissionPage(){return <><AdmissionPageOriginal/><Suspense fallback={null}><ManagedSections page="admission"/></Suspense></>}
+
+export const metadata=staticPageMetadata("/admission");

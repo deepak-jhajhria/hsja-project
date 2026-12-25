@@ -1,3 +1,4 @@
+import {publicSegment} from "@/lib/brand-seo";
 
 import type { MetadataRoute } from "next";
 import {hindiPages} from "@/lib/hindi-pages";
@@ -90,5 +91,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const extraRoutes = ["hi","mission","initiatives","education","career","join","faq","events","volunteer","collaboration","donate","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
-  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...Object.keys(hindiPages).map(slug=>({url:`${siteUrl}/hi/${slug}`})), ...newsRoutes, ...cmsRoutes, ...courses.map(c=>({url:`${siteUrl}/courses/${encodeURIComponent(c.code)}`,lastModified:c.updatedAt}))].map(item=>[item.url,item])).values());
+  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...Object.keys(hindiPages).map(slug=>({url:`${siteUrl}/hi/${slug}`})), ...newsRoutes, ...cmsRoutes, ...courses.flatMap(c=>{const segment=publicSegment(c.code);return segment?[{url:`${siteUrl}/courses/${segment}`,lastModified:c.updatedAt}]:[]})].map(item=>[item.url,item])).values());
 }

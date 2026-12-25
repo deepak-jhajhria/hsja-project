@@ -1,3 +1,4 @@
+import {staticPageMetadata} from "@/lib/brand-metadata";
 import { ManagedSections } from "@/components/website/managed-sections";
 import { Suspense } from "react";
 import { connection } from "next/server";
@@ -141,3 +142,5 @@ function CoursesPageOriginal() {
   );
 }
 export default function CoursesPage(){return <><CoursesPageOriginal/><Suspense fallback={null}><ManagedSections page="courses"/></Suspense></>}
+
+export const metadata=staticPageMetadata("/courses");

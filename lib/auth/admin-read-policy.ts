@@ -46,6 +46,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
   "finance": ["FINANCE","NGO"],
   "translations": ["WEBSITE"],
   "editorial": ["WEBSITE"],
+  "seo": ["WEBSITE"],
   "payments": [
     "FINANCE"
   ],

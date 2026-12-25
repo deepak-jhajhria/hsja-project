@@ -1,3 +1,4 @@
+import {staticPageMetadata} from "@/lib/brand-metadata";
 import { ManagedSections } from "@/components/website/managed-sections";
 import { PublishedWorkspace } from "@/components/website/workspace-public";
 import Image from "next/image";
@@ -11,3 +12,5 @@ async function PublishedGallery(){await connection();const items=await prisma.ne
 function GalleryPageOriginal(){return <main><section className="bg-primary px-5 py-16 text-white sm:px-8"><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[.22em] text-[#F0CD7B]">Moments & updates</p><h1 className="mt-3 text-4xl font-extrabold sm:text-5xl">Gallery</h1><p className="mt-5 max-w-2xl leading-8 text-white/80">Explore photographs shared as part of HSJA news and activity updates.</p></div></section><section className="mx-auto max-w-7xl px-5 py-14 sm:px-8"><Suspense fallback={<div className="rounded-xl bg-background p-12 text-center text-muted-foreground">Loading gallery…</div>}><PublishedGallery/></Suspense><h2 className="my-6 text-xl font-bold text-primary">Published gallery items</h2><Suspense fallback={<p>Loading gallery items…</p>}><PublishedWorkspace kind="GALLERY"/></Suspense><p className="mt-8 text-center text-xs text-muted-foreground">Only images published by HSJA are displayed in this gallery.</p></section></main>}
 
 export default function GalleryPage(){return <><GalleryPageOriginal/><Suspense fallback={null}><ManagedSections page="gallery"/></Suspense></>}
+
+export const metadata=staticPageMetadata("/gallery");
