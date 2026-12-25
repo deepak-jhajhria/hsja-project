@@ -448,7 +448,12 @@ export const ModelName = {
   ClassSession: 'ClassSession',
   AccountInviteDelivery: 'AccountInviteDelivery',
   LegalRecord: 'LegalRecord',
-  BankPaymentClaim: 'BankPaymentClaim'
+  BankPaymentClaim: 'BankPaymentClaim',
+  SandboxCheckout: 'SandboxCheckout',
+  SandboxWebhookEvent: 'SandboxWebhookEvent',
+  WrittenExam: 'WrittenExam',
+  WrittenAttempt: 'WrittenAttempt',
+  CommunicationDelivery: 'CommunicationDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -464,7 +469,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4316,6 +4321,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SandboxCheckout: {
+      payload: Prisma.$SandboxCheckoutPayload<ExtArgs>
+      fields: Prisma.SandboxCheckoutFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SandboxCheckoutFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SandboxCheckoutFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        findFirst: {
+          args: Prisma.SandboxCheckoutFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SandboxCheckoutFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        findMany: {
+          args: Prisma.SandboxCheckoutFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>[]
+        }
+        create: {
+          args: Prisma.SandboxCheckoutCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        createMany: {
+          args: Prisma.SandboxCheckoutCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SandboxCheckoutCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>[]
+        }
+        delete: {
+          args: Prisma.SandboxCheckoutDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        update: {
+          args: Prisma.SandboxCheckoutUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        deleteMany: {
+          args: Prisma.SandboxCheckoutDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SandboxCheckoutUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SandboxCheckoutUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>[]
+        }
+        upsert: {
+          args: Prisma.SandboxCheckoutUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxCheckoutPayload>
+        }
+        aggregate: {
+          args: Prisma.SandboxCheckoutAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSandboxCheckout>
+        }
+        groupBy: {
+          args: Prisma.SandboxCheckoutGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxCheckoutGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SandboxCheckoutCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxCheckoutCountAggregateOutputType> | number
+        }
+      }
+    }
+    SandboxWebhookEvent: {
+      payload: Prisma.$SandboxWebhookEventPayload<ExtArgs>
+      fields: Prisma.SandboxWebhookEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SandboxWebhookEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SandboxWebhookEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SandboxWebhookEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SandboxWebhookEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        findMany: {
+          args: Prisma.SandboxWebhookEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>[]
+        }
+        create: {
+          args: Prisma.SandboxWebhookEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        createMany: {
+          args: Prisma.SandboxWebhookEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SandboxWebhookEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SandboxWebhookEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        update: {
+          args: Prisma.SandboxWebhookEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SandboxWebhookEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SandboxWebhookEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SandboxWebhookEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SandboxWebhookEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SandboxWebhookEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SandboxWebhookEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSandboxWebhookEvent>
+        }
+        groupBy: {
+          args: Prisma.SandboxWebhookEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxWebhookEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SandboxWebhookEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SandboxWebhookEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    WrittenExam: {
+      payload: Prisma.$WrittenExamPayload<ExtArgs>
+      fields: Prisma.WrittenExamFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WrittenExamFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WrittenExamFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        findFirst: {
+          args: Prisma.WrittenExamFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WrittenExamFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        findMany: {
+          args: Prisma.WrittenExamFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>[]
+        }
+        create: {
+          args: Prisma.WrittenExamCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        createMany: {
+          args: Prisma.WrittenExamCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WrittenExamCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>[]
+        }
+        delete: {
+          args: Prisma.WrittenExamDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        update: {
+          args: Prisma.WrittenExamUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        deleteMany: {
+          args: Prisma.WrittenExamDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WrittenExamUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WrittenExamUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>[]
+        }
+        upsert: {
+          args: Prisma.WrittenExamUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenExamPayload>
+        }
+        aggregate: {
+          args: Prisma.WrittenExamAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWrittenExam>
+        }
+        groupBy: {
+          args: Prisma.WrittenExamGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WrittenExamGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WrittenExamCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WrittenExamCountAggregateOutputType> | number
+        }
+      }
+    }
+    WrittenAttempt: {
+      payload: Prisma.$WrittenAttemptPayload<ExtArgs>
+      fields: Prisma.WrittenAttemptFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.WrittenAttemptFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.WrittenAttemptFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        findFirst: {
+          args: Prisma.WrittenAttemptFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.WrittenAttemptFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        findMany: {
+          args: Prisma.WrittenAttemptFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>[]
+        }
+        create: {
+          args: Prisma.WrittenAttemptCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        createMany: {
+          args: Prisma.WrittenAttemptCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.WrittenAttemptCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>[]
+        }
+        delete: {
+          args: Prisma.WrittenAttemptDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        update: {
+          args: Prisma.WrittenAttemptUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        deleteMany: {
+          args: Prisma.WrittenAttemptDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.WrittenAttemptUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.WrittenAttemptUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>[]
+        }
+        upsert: {
+          args: Prisma.WrittenAttemptUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$WrittenAttemptPayload>
+        }
+        aggregate: {
+          args: Prisma.WrittenAttemptAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateWrittenAttempt>
+        }
+        groupBy: {
+          args: Prisma.WrittenAttemptGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WrittenAttemptGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.WrittenAttemptCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.WrittenAttemptCountAggregateOutputType> | number
+        }
+      }
+    }
+    CommunicationDelivery: {
+      payload: Prisma.$CommunicationDeliveryPayload<ExtArgs>
+      fields: Prisma.CommunicationDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CommunicationDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CommunicationDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.CommunicationDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CommunicationDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.CommunicationDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.CommunicationDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.CommunicationDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CommunicationDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.CommunicationDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        update: {
+          args: Prisma.CommunicationDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.CommunicationDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CommunicationDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CommunicationDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.CommunicationDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CommunicationDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.CommunicationDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCommunicationDelivery>
+        }
+        groupBy: {
+          args: Prisma.CommunicationDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunicationDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CommunicationDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CommunicationDeliveryCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4372,6 +4747,8 @@ export const OrganizationScalarFieldEnum = {
   websiteLogoId: 'websiteLogoId',
   homepageLayout: 'homepageLayout',
   accountInviteTemplate: 'accountInviteTemplate',
+  hindiContent: 'hindiContent',
+  communicationTemplate: 'communicationTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -5217,6 +5594,79 @@ export const BankPaymentClaimScalarFieldEnum = {
 export type BankPaymentClaimScalarFieldEnum = (typeof BankPaymentClaimScalarFieldEnum)[keyof typeof BankPaymentClaimScalarFieldEnum]
 
 
+export const SandboxCheckoutScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  accountId: 'accountId',
+  purpose: 'purpose',
+  reference: 'reference',
+  sessionId: 'sessionId',
+  paymentId: 'paymentId',
+  status: 'status',
+  providerStatus: 'providerStatus',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SandboxCheckoutScalarFieldEnum = (typeof SandboxCheckoutScalarFieldEnum)[keyof typeof SandboxCheckoutScalarFieldEnum]
+
+
+export const SandboxWebhookEventScalarFieldEnum = {
+  eventId: 'eventId',
+  checkoutId: 'checkoutId',
+  eventType: 'eventType',
+  paymentId: 'paymentId',
+  receivedAt: 'receivedAt'
+} as const
+
+export type SandboxWebhookEventScalarFieldEnum = (typeof SandboxWebhookEventScalarFieldEnum)[keyof typeof SandboxWebhookEventScalarFieldEnum]
+
+
+export const WrittenExamScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  authorId: 'authorId',
+  title: 'title',
+  prompt: 'prompt',
+  maxMarks: 'maxMarks',
+  closesAt: 'closesAt',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type WrittenExamScalarFieldEnum = (typeof WrittenExamScalarFieldEnum)[keyof typeof WrittenExamScalarFieldEnum]
+
+
+export const WrittenAttemptScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  admissionId: 'admissionId',
+  answer: 'answer',
+  marks: 'marks',
+  feedback: 'feedback',
+  gradedById: 'gradedById',
+  gradedAt: 'gradedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WrittenAttemptScalarFieldEnum = (typeof WrittenAttemptScalarFieldEnum)[keyof typeof WrittenAttemptScalarFieldEnum]
+
+
+export const CommunicationDeliveryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  kind: 'kind',
+  status: 'status',
+  providerId: 'providerId',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type CommunicationDeliveryScalarFieldEnum = (typeof CommunicationDeliveryScalarFieldEnum)[keyof typeof CommunicationDeliveryScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5774,6 +6224,11 @@ export type GlobalOmitConfig = {
   accountInviteDelivery?: Prisma.AccountInviteDeliveryOmit
   legalRecord?: Prisma.LegalRecordOmit
   bankPaymentClaim?: Prisma.BankPaymentClaimOmit
+  sandboxCheckout?: Prisma.SandboxCheckoutOmit
+  sandboxWebhookEvent?: Prisma.SandboxWebhookEventOmit
+  writtenExam?: Prisma.WrittenExamOmit
+  writtenAttempt?: Prisma.WrittenAttemptOmit
+  communicationDelivery?: Prisma.CommunicationDeliveryOmit
 }
 
 /* Types for Logging */

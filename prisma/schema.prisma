@@ -120,6 +120,10 @@ model Organization {
   accountInviteDeliveries AccountInviteDelivery[]
   legalRecords LegalRecord[]
   bankPaymentClaims BankPaymentClaim[]
+  sandboxCheckouts SandboxCheckout[]
+  hindiContent Json?
+  communicationTemplate Json?
+  communicationDeliveries CommunicationDelivery[]
   staffTasks StaffTask[]
   branchBudgets BranchBudget[]
   ngoGrants NgoGrant[]
@@ -227,6 +231,10 @@ model User {
 
   createdLegalRecords LegalRecord[] @relation("LegalRecorder")
   reviewedLegalRecords LegalRecord[] @relation("LegalReviewer")
+  sandboxCheckouts SandboxCheckout[]
+  communicationDeliveries CommunicationDelivery[]
+  authoredWrittenExams WrittenExam[] @relation("WrittenAuthor")
+  gradedWrittenAttempts WrittenAttempt[] @relation("WrittenGrader")
   submittedBankClaims BankPaymentClaim[] @relation("BankClaimSubmitter")
   reviewedBankClaims BankPaymentClaim[] @relation("BankClaimReviewer")
   receivedPayments Payment[]       @relation("PaymentRecordedBy")
@@ -376,6 +384,7 @@ model Batch {
   workspaceRecords WorkspaceRecord[]
   attendanceRecords AttendanceRecord[]
   quizzes AcademicQuiz[]
+  writtenExams WrittenExam[]
   attendanceSessions AttendanceSession[]
   classSessions ClassSession[]
   applications PublicApplication[]
@@ -470,6 +479,7 @@ model Admission {
   learningSubmissions LearningSubmission[]
   completionCredential CompletionCredential?
   quizAttempts QuizAttempt[]
+  writtenAttempts WrittenAttempt[]
   lessonProgress LessonProgress[]
   publicApplication PublicApplication?
 
@@ -1227,4 +1237,79 @@ model BankPaymentClaim {
   createdAt DateTime @default(now())
   @@index([organizationId,status,createdAt])
   @@index([admissionId,createdAt])
+}
+
+// Simulations only. No relations to real payments, donations, or admissions.
+model SandboxCheckout {
+  id String @id @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  actorId String @db.Uuid
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  accountId String
+  purpose String
+  reference String @unique
+  sessionId String? @unique
+  paymentId String? @unique
+  status String @default("RESERVED")
+  providerStatus String?
+  checkedAt DateTime?
+  createdAt DateTime @default(now())
+  events SandboxWebhookEvent[]
+  @@index([organizationId,createdAt])
+}
+model SandboxWebhookEvent {
+  eventId String @id
+  checkoutId String @db.Uuid
+  checkout SandboxCheckout @relation(fields:[checkoutId],references:[id],onDelete:Restrict)
+  eventType String
+  paymentId String
+  receivedAt DateTime @default(now())
+  @@index([checkoutId,receivedAt])
+}
+
+model WrittenExam {
+  id String @id @default(uuid()) @db.Uuid
+  batchId String @db.Uuid
+  batch Batch @relation(fields:[batchId],references:[id],onDelete:Restrict)
+  authorId String @db.Uuid
+  author User @relation("WrittenAuthor",fields:[authorId],references:[id],onDelete:Restrict)
+  title String
+  prompt String @db.Text
+  maxMarks Int
+  closesAt DateTime
+  status String @default("PUBLISHED")
+  createdAt DateTime @default(now())
+  attempts WrittenAttempt[]
+  @@index([batchId,status])
+}
+model WrittenAttempt {
+  id String @id @default(uuid()) @db.Uuid
+  examId String @db.Uuid
+  exam WrittenExam @relation(fields:[examId],references:[id],onDelete:Restrict)
+  admissionId String @db.Uuid
+  admission Admission @relation(fields:[admissionId],references:[id],onDelete:Restrict)
+  answer String @db.Text
+  marks Int?
+  feedback String? @db.Text
+  gradedById String? @db.Uuid
+  gradedBy User? @relation("WrittenGrader",fields:[gradedById],references:[id],onDelete:Restrict)
+  gradedAt DateTime?
+  createdAt DateTime @default(now())
+  @@unique([examId,admissionId])
+  @@index([admissionId])
+}
+
+model CommunicationDelivery {
+  id String @id @db.Uuid
+  organizationId String @db.Uuid
+  organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
+  actorId String @db.Uuid
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  kind String
+  status String @default("RESERVED")
+  providerId String?
+  createdAt DateTime @default(now())
+  processedAt DateTime?
+  @@index([organizationId,createdAt])
 }

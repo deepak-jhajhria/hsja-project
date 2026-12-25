@@ -102,7 +102,12 @@ export const ModelName = {
   ClassSession: 'ClassSession',
   AccountInviteDelivery: 'AccountInviteDelivery',
   LegalRecord: 'LegalRecord',
-  BankPaymentClaim: 'BankPaymentClaim'
+  BankPaymentClaim: 'BankPaymentClaim',
+  SandboxCheckout: 'SandboxCheckout',
+  SandboxWebhookEvent: 'SandboxWebhookEvent',
+  WrittenExam: 'WrittenExam',
+  WrittenAttempt: 'WrittenAttempt',
+  CommunicationDelivery: 'CommunicationDelivery'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -138,6 +143,8 @@ export const OrganizationScalarFieldEnum = {
   websiteLogoId: 'websiteLogoId',
   homepageLayout: 'homepageLayout',
   accountInviteTemplate: 'accountInviteTemplate',
+  hindiContent: 'hindiContent',
+  communicationTemplate: 'communicationTemplate',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -981,6 +988,79 @@ export const BankPaymentClaimScalarFieldEnum = {
 } as const
 
 export type BankPaymentClaimScalarFieldEnum = (typeof BankPaymentClaimScalarFieldEnum)[keyof typeof BankPaymentClaimScalarFieldEnum]
+
+
+export const SandboxCheckoutScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  accountId: 'accountId',
+  purpose: 'purpose',
+  reference: 'reference',
+  sessionId: 'sessionId',
+  paymentId: 'paymentId',
+  status: 'status',
+  providerStatus: 'providerStatus',
+  checkedAt: 'checkedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type SandboxCheckoutScalarFieldEnum = (typeof SandboxCheckoutScalarFieldEnum)[keyof typeof SandboxCheckoutScalarFieldEnum]
+
+
+export const SandboxWebhookEventScalarFieldEnum = {
+  eventId: 'eventId',
+  checkoutId: 'checkoutId',
+  eventType: 'eventType',
+  paymentId: 'paymentId',
+  receivedAt: 'receivedAt'
+} as const
+
+export type SandboxWebhookEventScalarFieldEnum = (typeof SandboxWebhookEventScalarFieldEnum)[keyof typeof SandboxWebhookEventScalarFieldEnum]
+
+
+export const WrittenExamScalarFieldEnum = {
+  id: 'id',
+  batchId: 'batchId',
+  authorId: 'authorId',
+  title: 'title',
+  prompt: 'prompt',
+  maxMarks: 'maxMarks',
+  closesAt: 'closesAt',
+  status: 'status',
+  createdAt: 'createdAt'
+} as const
+
+export type WrittenExamScalarFieldEnum = (typeof WrittenExamScalarFieldEnum)[keyof typeof WrittenExamScalarFieldEnum]
+
+
+export const WrittenAttemptScalarFieldEnum = {
+  id: 'id',
+  examId: 'examId',
+  admissionId: 'admissionId',
+  answer: 'answer',
+  marks: 'marks',
+  feedback: 'feedback',
+  gradedById: 'gradedById',
+  gradedAt: 'gradedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type WrittenAttemptScalarFieldEnum = (typeof WrittenAttemptScalarFieldEnum)[keyof typeof WrittenAttemptScalarFieldEnum]
+
+
+export const CommunicationDeliveryScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  actorId: 'actorId',
+  kind: 'kind',
+  status: 'status',
+  providerId: 'providerId',
+  createdAt: 'createdAt',
+  processedAt: 'processedAt'
+} as const
+
+export type CommunicationDeliveryScalarFieldEnum = (typeof CommunicationDeliveryScalarFieldEnum)[keyof typeof CommunicationDeliveryScalarFieldEnum]
 
 
 export const SortOrder = {

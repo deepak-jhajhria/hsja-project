@@ -270,6 +270,7 @@ export type BatchWhereInput = {
   workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   quizzes?: Prisma.AcademicQuizListRelationFilter
+  writtenExams?: Prisma.WrittenExamListRelationFilter
   attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
   classSessions?: Prisma.ClassSessionListRelationFilter
   applications?: Prisma.PublicApplicationListRelationFilter
@@ -294,6 +295,7 @@ export type BatchOrderByWithRelationInput = {
   workspaceRecords?: Prisma.WorkspaceRecordOrderByRelationAggregateInput
   attendanceRecords?: Prisma.AttendanceRecordOrderByRelationAggregateInput
   quizzes?: Prisma.AcademicQuizOrderByRelationAggregateInput
+  writtenExams?: Prisma.WrittenExamOrderByRelationAggregateInput
   attendanceSessions?: Prisma.AttendanceSessionOrderByRelationAggregateInput
   classSessions?: Prisma.ClassSessionOrderByRelationAggregateInput
   applications?: Prisma.PublicApplicationOrderByRelationAggregateInput
@@ -321,6 +323,7 @@ export type BatchWhereUniqueInput = Prisma.AtLeast<{
   workspaceRecords?: Prisma.WorkspaceRecordListRelationFilter
   attendanceRecords?: Prisma.AttendanceRecordListRelationFilter
   quizzes?: Prisma.AcademicQuizListRelationFilter
+  writtenExams?: Prisma.WrittenExamListRelationFilter
   attendanceSessions?: Prisma.AttendanceSessionListRelationFilter
   classSessions?: Prisma.ClassSessionListRelationFilter
   applications?: Prisma.PublicApplicationListRelationFilter
@@ -379,6 +382,7 @@ export type BatchCreateInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -401,6 +405,7 @@ export type BatchUncheckedCreateInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -423,6 +428,7 @@ export type BatchUpdateInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -445,6 +451,7 @@ export type BatchUncheckedUpdateInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -777,6 +784,20 @@ export type BatchUpdateOneRequiredWithoutClassSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BatchUpdateToOneWithWhereWithoutClassSessionsInput, Prisma.BatchUpdateWithoutClassSessionsInput>, Prisma.BatchUncheckedUpdateWithoutClassSessionsInput>
 }
 
+export type BatchCreateNestedOneWithoutWrittenExamsInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutWrittenExamsInput, Prisma.BatchUncheckedCreateWithoutWrittenExamsInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutWrittenExamsInput
+  connect?: Prisma.BatchWhereUniqueInput
+}
+
+export type BatchUpdateOneRequiredWithoutWrittenExamsNestedInput = {
+  create?: Prisma.XOR<Prisma.BatchCreateWithoutWrittenExamsInput, Prisma.BatchUncheckedCreateWithoutWrittenExamsInput>
+  connectOrCreate?: Prisma.BatchCreateOrConnectWithoutWrittenExamsInput
+  upsert?: Prisma.BatchUpsertWithoutWrittenExamsInput
+  connect?: Prisma.BatchWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BatchUpdateToOneWithWhereWithoutWrittenExamsInput, Prisma.BatchUpdateWithoutWrittenExamsInput>, Prisma.BatchUncheckedUpdateWithoutWrittenExamsInput>
+}
+
 export type BatchCreateWithoutBranchInput = {
   id?: string
   name: string
@@ -792,6 +813,7 @@ export type BatchCreateWithoutBranchInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -813,6 +835,7 @@ export type BatchUncheckedCreateWithoutBranchInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -877,6 +900,7 @@ export type BatchCreateWithoutCourseInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -898,6 +922,7 @@ export type BatchUncheckedCreateWithoutCourseInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -945,6 +970,7 @@ export type BatchCreateWithoutTeachersInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -966,6 +992,7 @@ export type BatchUncheckedCreateWithoutTeachersInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -1003,6 +1030,7 @@ export type BatchUpdateWithoutTeachersInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1024,6 +1052,7 @@ export type BatchUncheckedUpdateWithoutTeachersInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1046,6 +1075,7 @@ export type BatchCreateWithoutAdmissionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -1067,6 +1097,7 @@ export type BatchUncheckedCreateWithoutAdmissionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -1104,6 +1135,7 @@ export type BatchUpdateWithoutAdmissionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1125,6 +1157,7 @@ export type BatchUncheckedUpdateWithoutAdmissionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1145,6 +1178,7 @@ export type BatchCreateWithoutWorkspaceRecordsInput = {
   teachers?: Prisma.BatchTeacherCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -1166,6 +1200,7 @@ export type BatchUncheckedCreateWithoutWorkspaceRecordsInput = {
   teachers?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -1203,6 +1238,7 @@ export type BatchUpdateWithoutWorkspaceRecordsInput = {
   teachers?: Prisma.BatchTeacherUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1224,6 +1260,7 @@ export type BatchUncheckedUpdateWithoutWorkspaceRecordsInput = {
   teachers?: Prisma.BatchTeacherUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1245,6 +1282,7 @@ export type BatchCreateWithoutAttendanceRecordsInput = {
   teachers?: Prisma.BatchTeacherCreateNestedManyWithoutBatchInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -1266,6 +1304,7 @@ export type BatchUncheckedCreateWithoutAttendanceRecordsInput = {
   teachers?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutBatchInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -1303,6 +1342,7 @@ export type BatchUpdateWithoutAttendanceRecordsInput = {
   teachers?: Prisma.BatchTeacherUpdateManyWithoutBatchNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1324,6 +1364,7 @@ export type BatchUncheckedUpdateWithoutAttendanceRecordsInput = {
   teachers?: Prisma.BatchTeacherUncheckedUpdateManyWithoutBatchNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1346,6 +1387,7 @@ export type BatchCreateWithoutApplicationsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBatchInput
@@ -1367,6 +1409,7 @@ export type BatchUncheckedCreateWithoutApplicationsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBatchInput
@@ -1404,6 +1447,7 @@ export type BatchUpdateWithoutApplicationsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBatchNestedInput
@@ -1425,6 +1469,7 @@ export type BatchUncheckedUpdateWithoutApplicationsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBatchNestedInput
@@ -1445,6 +1490,7 @@ export type BatchCreateWithoutQuizzesInput = {
   teachers?: Prisma.BatchTeacherCreateNestedManyWithoutBatchInput
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
@@ -1466,6 +1512,7 @@ export type BatchUncheckedCreateWithoutQuizzesInput = {
   teachers?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutBatchInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
@@ -1503,6 +1550,7 @@ export type BatchUpdateWithoutQuizzesInput = {
   teachers?: Prisma.BatchTeacherUpdateManyWithoutBatchNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1524,6 +1572,7 @@ export type BatchUncheckedUpdateWithoutQuizzesInput = {
   teachers?: Prisma.BatchTeacherUncheckedUpdateManyWithoutBatchNestedInput
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1546,6 +1595,7 @@ export type BatchCreateWithoutAttendanceSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBatchInput
@@ -1567,6 +1617,7 @@ export type BatchUncheckedCreateWithoutAttendanceSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBatchInput
@@ -1604,6 +1655,7 @@ export type BatchUpdateWithoutAttendanceSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBatchNestedInput
@@ -1625,6 +1677,7 @@ export type BatchUncheckedUpdateWithoutAttendanceSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBatchNestedInput
@@ -1646,6 +1699,7 @@ export type BatchCreateWithoutClassSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionCreateNestedManyWithoutBatchInput
@@ -1667,6 +1721,7 @@ export type BatchUncheckedCreateWithoutClassSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
   quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  writtenExams?: Prisma.WrittenExamUncheckedCreateNestedManyWithoutBatchInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
   applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
   admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBatchInput
@@ -1704,6 +1759,7 @@ export type BatchUpdateWithoutClassSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUpdateManyWithoutBatchNestedInput
@@ -1725,7 +1781,112 @@ export type BatchUncheckedUpdateWithoutClassSessionsInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
+  applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
+  admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBatchNestedInput
+}
+
+export type BatchCreateWithoutWrittenExamsInput = {
+  id?: string
+  name: string
+  code: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  capacity?: number | null
+  status?: $Enums.BatchStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  course: Prisma.CourseCreateNestedOneWithoutBatchesInput
+  branch: Prisma.BranchCreateNestedOneWithoutBatchesInput
+  teachers?: Prisma.BatchTeacherCreateNestedManyWithoutBatchInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutBatchInput
+  attendanceRecords?: Prisma.AttendanceRecordCreateNestedManyWithoutBatchInput
+  quizzes?: Prisma.AcademicQuizCreateNestedManyWithoutBatchInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutBatchInput
+  classSessions?: Prisma.ClassSessionCreateNestedManyWithoutBatchInput
+  applications?: Prisma.PublicApplicationCreateNestedManyWithoutBatchInput
+  admissions?: Prisma.AdmissionCreateNestedManyWithoutBatchInput
+}
+
+export type BatchUncheckedCreateWithoutWrittenExamsInput = {
+  id?: string
+  courseId: string
+  branchId: string
+  name: string
+  code: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  capacity?: number | null
+  status?: $Enums.BatchStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  teachers?: Prisma.BatchTeacherUncheckedCreateNestedManyWithoutBatchInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutBatchInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedCreateNestedManyWithoutBatchInput
+  quizzes?: Prisma.AcademicQuizUncheckedCreateNestedManyWithoutBatchInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutBatchInput
+  classSessions?: Prisma.ClassSessionUncheckedCreateNestedManyWithoutBatchInput
+  applications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutBatchInput
+  admissions?: Prisma.AdmissionUncheckedCreateNestedManyWithoutBatchInput
+}
+
+export type BatchCreateOrConnectWithoutWrittenExamsInput = {
+  where: Prisma.BatchWhereUniqueInput
+  create: Prisma.XOR<Prisma.BatchCreateWithoutWrittenExamsInput, Prisma.BatchUncheckedCreateWithoutWrittenExamsInput>
+}
+
+export type BatchUpsertWithoutWrittenExamsInput = {
+  update: Prisma.XOR<Prisma.BatchUpdateWithoutWrittenExamsInput, Prisma.BatchUncheckedUpdateWithoutWrittenExamsInput>
+  create: Prisma.XOR<Prisma.BatchCreateWithoutWrittenExamsInput, Prisma.BatchUncheckedCreateWithoutWrittenExamsInput>
+  where?: Prisma.BatchWhereInput
+}
+
+export type BatchUpdateToOneWithWhereWithoutWrittenExamsInput = {
+  where?: Prisma.BatchWhereInput
+  data: Prisma.XOR<Prisma.BatchUpdateWithoutWrittenExamsInput, Prisma.BatchUncheckedUpdateWithoutWrittenExamsInput>
+}
+
+export type BatchUpdateWithoutWrittenExamsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumBatchStatusFieldUpdateOperationsInput | $Enums.BatchStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  course?: Prisma.CourseUpdateOneRequiredWithoutBatchesNestedInput
+  branch?: Prisma.BranchUpdateOneRequiredWithoutBatchesNestedInput
+  teachers?: Prisma.BatchTeacherUpdateManyWithoutBatchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
+  quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
+  classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
+  applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
+  admissions?: Prisma.AdmissionUpdateManyWithoutBatchNestedInput
+}
+
+export type BatchUncheckedUpdateWithoutWrittenExamsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  courseId?: Prisma.StringFieldUpdateOperationsInput | string
+  branchId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  capacity?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumBatchStatusFieldUpdateOperationsInput | $Enums.BatchStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  teachers?: Prisma.BatchTeacherUncheckedUpdateManyWithoutBatchNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
+  attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
+  quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
+  classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
   admissions?: Prisma.AdmissionUncheckedUpdateManyWithoutBatchNestedInput
 }
@@ -1758,6 +1919,7 @@ export type BatchUpdateWithoutBranchInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1779,6 +1941,7 @@ export type BatchUncheckedUpdateWithoutBranchInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1826,6 +1989,7 @@ export type BatchUpdateWithoutCourseInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUpdateManyWithoutBatchNestedInput
@@ -1847,6 +2011,7 @@ export type BatchUncheckedUpdateWithoutCourseInput = {
   workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutBatchNestedInput
   attendanceRecords?: Prisma.AttendanceRecordUncheckedUpdateManyWithoutBatchNestedInput
   quizzes?: Prisma.AcademicQuizUncheckedUpdateManyWithoutBatchNestedInput
+  writtenExams?: Prisma.WrittenExamUncheckedUpdateManyWithoutBatchNestedInput
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutBatchNestedInput
   classSessions?: Prisma.ClassSessionUncheckedUpdateManyWithoutBatchNestedInput
   applications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutBatchNestedInput
@@ -1876,6 +2041,7 @@ export type BatchCountOutputType = {
   workspaceRecords: number
   attendanceRecords: number
   quizzes: number
+  writtenExams: number
   attendanceSessions: number
   classSessions: number
   applications: number
@@ -1887,6 +2053,7 @@ export type BatchCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   workspaceRecords?: boolean | BatchCountOutputTypeCountWorkspaceRecordsArgs
   attendanceRecords?: boolean | BatchCountOutputTypeCountAttendanceRecordsArgs
   quizzes?: boolean | BatchCountOutputTypeCountQuizzesArgs
+  writtenExams?: boolean | BatchCountOutputTypeCountWrittenExamsArgs
   attendanceSessions?: boolean | BatchCountOutputTypeCountAttendanceSessionsArgs
   classSessions?: boolean | BatchCountOutputTypeCountClassSessionsArgs
   applications?: boolean | BatchCountOutputTypeCountApplicationsArgs
@@ -1929,6 +2096,13 @@ export type BatchCountOutputTypeCountAttendanceRecordsArgs<ExtArgs extends runti
  */
 export type BatchCountOutputTypeCountQuizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AcademicQuizWhereInput
+}
+
+/**
+ * BatchCountOutputType without action
+ */
+export type BatchCountOutputTypeCountWrittenExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WrittenExamWhereInput
 }
 
 /**
@@ -1978,6 +2152,7 @@ export type BatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   workspaceRecords?: boolean | Prisma.Batch$workspaceRecordsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.Batch$attendanceRecordsArgs<ExtArgs>
   quizzes?: boolean | Prisma.Batch$quizzesArgs<ExtArgs>
+  writtenExams?: boolean | Prisma.Batch$writtenExamsArgs<ExtArgs>
   attendanceSessions?: boolean | Prisma.Batch$attendanceSessionsArgs<ExtArgs>
   classSessions?: boolean | Prisma.Batch$classSessionsArgs<ExtArgs>
   applications?: boolean | Prisma.Batch$applicationsArgs<ExtArgs>
@@ -2039,6 +2214,7 @@ export type BatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   workspaceRecords?: boolean | Prisma.Batch$workspaceRecordsArgs<ExtArgs>
   attendanceRecords?: boolean | Prisma.Batch$attendanceRecordsArgs<ExtArgs>
   quizzes?: boolean | Prisma.Batch$quizzesArgs<ExtArgs>
+  writtenExams?: boolean | Prisma.Batch$writtenExamsArgs<ExtArgs>
   attendanceSessions?: boolean | Prisma.Batch$attendanceSessionsArgs<ExtArgs>
   classSessions?: boolean | Prisma.Batch$classSessionsArgs<ExtArgs>
   applications?: boolean | Prisma.Batch$applicationsArgs<ExtArgs>
@@ -2063,6 +2239,7 @@ export type $BatchPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     workspaceRecords: Prisma.$WorkspaceRecordPayload<ExtArgs>[]
     attendanceRecords: Prisma.$AttendanceRecordPayload<ExtArgs>[]
     quizzes: Prisma.$AcademicQuizPayload<ExtArgs>[]
+    writtenExams: Prisma.$WrittenExamPayload<ExtArgs>[]
     attendanceSessions: Prisma.$AttendanceSessionPayload<ExtArgs>[]
     classSessions: Prisma.$ClassSessionPayload<ExtArgs>[]
     applications: Prisma.$PublicApplicationPayload<ExtArgs>[]
@@ -2480,6 +2657,7 @@ export interface Prisma__BatchClient<T, Null = never, ExtArgs extends runtime.Ty
   workspaceRecords<T extends Prisma.Batch$workspaceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$workspaceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceRecords<T extends Prisma.Batch$attendanceRecordsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$attendanceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quizzes<T extends Prisma.Batch$quizzesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$quizzesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AcademicQuizPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  writtenExams<T extends Prisma.Batch$writtenExamsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$writtenExamsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WrittenExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceSessions<T extends Prisma.Batch$attendanceSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$attendanceSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendanceSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   classSessions<T extends Prisma.Batch$classSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$classSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClassSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   applications<T extends Prisma.Batch$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Batch$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PublicApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3018,6 +3196,30 @@ export type Batch$quizzesArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.AcademicQuizScalarFieldEnum | Prisma.AcademicQuizScalarFieldEnum[]
+}
+
+/**
+ * Batch.writtenExams
+ */
+export type Batch$writtenExamsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WrittenExam
+   */
+  select?: Prisma.WrittenExamSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WrittenExam
+   */
+  omit?: Prisma.WrittenExamOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WrittenExamInclude<ExtArgs> | null
+  where?: Prisma.WrittenExamWhereInput
+  orderBy?: Prisma.WrittenExamOrderByWithRelationInput | Prisma.WrittenExamOrderByWithRelationInput[]
+  cursor?: Prisma.WrittenExamWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WrittenExamScalarFieldEnum | Prisma.WrittenExamScalarFieldEnum[]
 }
 
 /**

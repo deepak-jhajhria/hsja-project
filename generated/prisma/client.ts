@@ -301,3 +301,28 @@ export type LegalRecord = Prisma.LegalRecordModel
  * 
  */
 export type BankPaymentClaim = Prisma.BankPaymentClaimModel
+/**
+ * Model SandboxCheckout
+ * 
+ */
+export type SandboxCheckout = Prisma.SandboxCheckoutModel
+/**
+ * Model SandboxWebhookEvent
+ * 
+ */
+export type SandboxWebhookEvent = Prisma.SandboxWebhookEventModel
+/**
+ * Model WrittenExam
+ * 
+ */
+export type WrittenExam = Prisma.WrittenExamModel
+/**
+ * Model WrittenAttempt
+ * 
+ */
+export type WrittenAttempt = Prisma.WrittenAttemptModel
+/**
+ * Model CommunicationDelivery
+ * 
+ */
+export type CommunicationDelivery = Prisma.CommunicationDeliveryModel

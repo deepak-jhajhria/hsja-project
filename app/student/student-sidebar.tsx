@@ -18,6 +18,7 @@ const navigation = [
     { name: "Learning & notices", href: "/student/resources", active: true },
     { name: "Assignments & progress", href: "/student/assignments", active: true },
     { name: "Quizzes & results", href: "/student/quizzes", active: true },
+    { name: "Written assessments", href: "/student/written-exams", active: true },
     { name: "Student ID & certificates", href: "/student/credentials", active: true },
     { name: "Settings", href: "/student/settings", active: true },
 ];
