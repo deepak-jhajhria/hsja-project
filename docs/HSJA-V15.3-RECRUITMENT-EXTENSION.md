@@ -1,3 +1,5 @@
+> **V15.5 supersedes the notification and schedule sections below.** Use `docs/HSJA-V15.5-RELEASE.md` for current dates, age eligibility, Admin settings and the no-cost Resend/portal notification setup. Legacy Twilio SMS/WhatsApp instructions below are historical and are not enabled in the no-cost release.
+
 # HSJA V15.3 Recruitment Extension
 
 > **Superseded by V15.4:** For current applicant upload rules, Aadhaar handling, public career content and SEO/publishing steps, follow `docs/HSJA-V15.4-RECRUITMENT-SEO-PUBLISHING.md`. The V15.3 requirements below describe the previous implementation and are not the current upload policy.

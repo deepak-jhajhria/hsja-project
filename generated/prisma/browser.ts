@@ -183,6 +183,11 @@ export type CompletionCredential = Prisma.CompletionCredentialModel
  */
 export type EnquiryActivity = Prisma.EnquiryActivityModel
 /**
+ * Model RecruitmentSettings
+ * 
+ */
+export type RecruitmentSettings = Prisma.RecruitmentSettingsModel
+/**
  * Model PublicApplication
  * 
  */

@@ -91,6 +91,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
   "interviews": [
     "APPLICATIONS"
   ],
+  "recruitment": ["APPLICATIONS"],
   "news": [
     "WEBSITE"
   ],

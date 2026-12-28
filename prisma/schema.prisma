@@ -148,6 +148,7 @@ model Organization {
   ngoParticipants NgoParticipant[]
   ngoLedgerEntries NgoLedgerEntry[]
   publicApplications PublicApplication[]
+  recruitmentSettings RecruitmentSettings?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -930,6 +931,24 @@ model EnquiryActivity {
   @@index([enquiryId,createdAt])
 }
 
+model RecruitmentSettings {
+  id                   String       @id @default(uuid()) @db.Uuid
+  organizationId       String       @unique @db.Uuid
+  applicationStartDate DateTime     @db.Date
+  applicationEndDate   DateTime     @db.Date
+  interviewStartDate   DateTime     @db.Date
+  interviewEndDate     DateTime     @db.Date
+  ageCutoffDate        DateTime     @db.Date
+  minimumAge           Int          @default(18)
+  maximumAge           Int          @default(50)
+  salaryNote           String       @db.Text
+  enabled              Boolean      @default(true)
+  organization         Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+  @@index([enabled, applicationStartDate, applicationEndDate])
+}
+
 model PublicApplication {
   id String @id @default(uuid()) @db.Uuid
   organizationId String @db.Uuid
@@ -1102,6 +1121,7 @@ model RecruitmentNotification {
   error String? @db.Text
   createdAt DateTime @default(now())
   sentAt DateTime?
+  attemptedAt DateTime?
   application PublicApplication @relation(fields:[applicationId],references:[id],onDelete:Restrict)
   @@index([applicationId,createdAt])
   @@index([channel,status,createdAt])

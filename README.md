@@ -53,3 +53,7 @@ Offline checks: `npm run test:recruitment` and `npm run test:v15-regression`. Th
 ## V15.4 — Recruitment publishing and local SEO
 
 See [the V15.4 recruitment and SEO publishing runbook](docs/HSJA-V15.4-RECRUITMENT-SEO-PUBLISHING.md) for the public Hisar recruitment page, five approved vacancy records, Aadhaar privacy/deduplication, 100 KB upload limits, manual admin publishing steps, Google Search Console setup and launch checks. V15.4 supersedes the earlier V15.3 upload rules; keep live recruitment disabled until management and legal/privacy approval are complete.
+
+## V15.5 — Recruitment schedule and no-cost notifications
+
+V15.5 is the current recruitment update. It adds Admin-controlled application and interview windows, 18–50 age validation on the application closing date, a salary/remuneration note, and a free-tier Resend email queue with database-enforced daily/monthly caps. Candidate tracking pages are updated immediately. Automated SMS and WhatsApp are disabled in the no-cost setup; existing manual contact links remain. See [the V15.5 release and setup guide](docs/HSJA-V15.5-RELEASE.md). Merge the new values from `env.recruitment.example` into the existing private `.env`; the private `.env` itself is not included in the source ZIP. V15.5 requires the new additive Prisma migration and regenerated client. Do not publish or enable production recruitment until local/staging tests and management approvals are complete.

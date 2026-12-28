@@ -8,6 +8,7 @@ import { brandOrigin, legalBrandName, safeJsonLd } from "@/lib/brand-seo";
 import { indexingEnabled } from "@/lib/deployment-policy";
 import { recruitmentOpen } from "@/lib/application-workflow";
 import { getPublicOrganizationId } from "@/lib/public-organization";
+import { getRecruitmentSettings } from "@/lib/recruitment-settings-server";
 
 const vacancies = [
   { title: "Volunteer", hindi: "वॉलंटियर", posts: 400 },
@@ -30,7 +31,7 @@ function RecruitmentStructuredData() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "HSJA Recruitment in Hisar — 500 Posts",
-    description: "HSJA Hindwan Seva Jyoti Association recruitment information for Hisar, Haryana.",
+    description: "HSJA Hindwan Seva Jyoti Association salary-based recruitment in Hisar, Haryana: 500 advertised posts, 18–50 age eligibility and one application with five preferences.",
     url: `${brandOrigin}/career`,
     publisher: { "@type": "Organization", name: legalBrandName, url: brandOrigin },
     mainEntity: {
@@ -86,12 +87,94 @@ export async function generateMetadata() {
   };
 }
 
+async function RecruitmentStatus() {
+  await connection();
+
+  const organizationId = await getPublicOrganizationId();
+  const recruitmentSettings = organizationId
+    ? await getRecruitmentSettings(organizationId)
+    : null;
+
+  const applicationsOpen = Boolean(
+    recruitmentSettings &&
+    recruitmentOpen(recruitmentSettings)
+  );
+
+  return (
+    <>
+      <div className="rounded-xl border bg-muted/30 p-5 leading-7">
+        <h3 className="font-bold text-primary">
+          Eligibility and selection
+        </h3>
+
+        <p className="mt-2">
+          The supplied advertisement states educational eligibility
+          from Class 8 pass to graduate level. The exact qualification
+          for each post must be checked in the approved vacancy notice
+          before applying.
+        </p>
+
+        <p className="mt-2">
+          Selection is through interview only. No written examination
+          is part of this recruitment process.
+        </p>
+
+        {recruitmentSettings && (
+          <p className="mt-2">
+            Age eligibility: {recruitmentSettings.minimumAge}–
+            {recruitmentSettings.maximumAge} years as on{" "}
+            {recruitmentSettings.ageCutoffDate}.
+            Application window:{" "}
+            {recruitmentSettings.applicationStartDate} to{" "}
+            {recruitmentSettings.applicationEndDate}.
+          </p>
+        )}
+
+        {recruitmentSettings && (
+          <p className="mt-2">
+            {recruitmentSettings.salaryNote}
+          </p>
+        )}
+
+        <p className="mt-2">
+          The supplied advertisement also states 70% women
+          reservation. Candidates should refer to the final
+          approved HSJA notice for applicable category-wise terms.
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        {applicationsOpen ? (
+          <Link
+            href="/career/apply"
+            className="hsja-button hsja-button-primary"
+          >
+            Start online application
+          </Link>
+        ) : (
+          <span className="rounded-lg border px-4 py-3 text-sm">
+            Online applications are currently closed.
+            Check the application dates below.
+          </span>
+        )}
+
+        <Link
+          href="/application-status"
+          className="hsja-button hsja-button-outline"
+        >
+          Track application / download PDF
+        </Link>
+      </div>
+    </>
+  );
+}
+
 export default function CareerPage() {
   return (
     <main>
       <RecruitmentStructuredData />
       <section className="bg-primary px-5 py-14 text-white sm:px-8 lg:py-18">
-        <div className="mx-auto max-w-[1200px]">
+        <div className="mx-auto max-w-300">
           <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#F0CD7B]">HSJA · Official recruitment · Hisar, Haryana</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-tight tracking-[-.04em] sm:text-5xl">HSJA Recruitment in Hisar — 500 Posts</h1>
           <p className="mt-5 max-w-3xl leading-8 text-white/85">
@@ -127,12 +210,20 @@ export default function CareerPage() {
               </article>
             ))}
           </div>
-          <div className="rounded-xl border bg-muted/30 p-5 leading-7">
-            <h3 className="font-bold text-primary">Eligibility and selection</h3>
-            <p className="mt-2">The supplied advertisement states educational eligibility from Class 8 pass to graduate level. The exact qualification for each post must be checked in the approved vacancy notice before applying.</p>
-            <p className="mt-2">Selection is through interview only. No written examination is part of this recruitment process.</p>
-            <p className="mt-2">The supplied advertisement also states 70% women reservation. Candidates should refer to the final approved HSJA notice for the applicable category-wise terms.</p>
-          </div>
+          <Suspense
+            fallback={
+              <div className="rounded-xl border bg-muted/30 p-5">
+                <h3 className="font-bold text-primary">
+                  Eligibility and selection
+                </h3>
+                <p className="mt-2 text-muted-foreground">
+                  Loading current recruitment settings...
+                </p>
+              </div>
+            }
+          >
+            <RecruitmentStatus />
+          </Suspense>
         </section>
 
         <section className="grid gap-5 rounded-2xl bg-background p-6 sm:p-8 md:grid-cols-2">
@@ -151,11 +242,6 @@ export default function CareerPage() {
             </ul>
           </div>
         </section>
-
-        <div className="flex flex-wrap gap-3">
-          {recruitmentOpen() ? <Link href="/career/apply" className="hsja-button hsja-button-primary">Start online application</Link> : <span className="rounded-lg border px-4 py-3 text-sm">Online applications are currently closed.</span>}
-          <Link href="/application-status" className="hsja-button hsja-button-outline">Track application / download PDF</Link>
-        </div>
 
         <section className="rounded-xl border bg-muted/20 p-5" aria-labelledby="aadhaar-privacy">
           <h2 id="aadhaar-privacy" className="text-xl font-bold text-primary">Applicant data and Aadhaar privacy</h2>

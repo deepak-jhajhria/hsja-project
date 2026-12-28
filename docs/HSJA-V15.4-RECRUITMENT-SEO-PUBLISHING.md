@@ -1,3 +1,5 @@
+> **Current implementation:** V15.5 adds Admin-controlled application/interview dates, 18–50 age enforcement and the no-cost Resend email queue. See `docs/HSJA-V15.5-RELEASE.md`. Its no-cost setup supersedes the Twilio/WhatsApp provider instructions in step 11 below.
+
 # HSJA V15.4 — Recruitment, Aadhaar privacy, SEO and publishing runbook
 
 ## What this update changes

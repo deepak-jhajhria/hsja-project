@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const require=createRequire(import.meta.url),dir=mkdtempSync(join(tmpdir(),'hsja-v13-'));
+const typeRoots=join(dir,'empty-types');mkdirSync(typeRoots);
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
 try{
  let tsc;try{tsc=require.resolve('typescript/bin/tsc')}catch{tsc=process.env.HSJA_TEST_TSC_PATH;if(!tsc)throw new Error('Install TypeScript first.');}
- execFileSync(process.execPath,[tsc,'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--outDir',dir,'lib/automation-policy.ts','lib/communication-policy.ts','lib/auth/admin-read-policy.ts'],{stdio:'inherit'});
+ execFileSync(process.execPath,[tsc,'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--typeRoots',typeRoots,'--outDir',dir,'lib/automation-policy.ts','lib/communication-policy.ts','lib/auth/admin-read-policy.ts'],{stdio:'inherit'});
  const {readAutomation,automationDefaults,indiaPeriod,remainingFee,automationEnabled,deliveryStatus,feeNotice}=require(join(dir,'automation-policy.js'));
  const {complianceSummary}=require(join(dir,'communication-policy.js'));
  const {canViewAdminPath}=require(join(dir,'auth/admin-read-policy.js'));

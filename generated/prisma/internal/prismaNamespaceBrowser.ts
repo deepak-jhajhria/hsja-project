@@ -84,6 +84,7 @@ export const ModelName = {
   LearningSubmission: 'LearningSubmission',
   CompletionCredential: 'CompletionCredential',
   EnquiryActivity: 'EnquiryActivity',
+  RecruitmentSettings: 'RecruitmentSettings',
   PublicApplication: 'PublicApplication',
   AcademicQuiz: 'AcademicQuiz',
   QuizAttempt: 'QuizAttempt',
@@ -695,6 +696,25 @@ export const EnquiryActivityScalarFieldEnum = {
 export type EnquiryActivityScalarFieldEnum = (typeof EnquiryActivityScalarFieldEnum)[keyof typeof EnquiryActivityScalarFieldEnum]
 
 
+export const RecruitmentSettingsScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  applicationStartDate: 'applicationStartDate',
+  applicationEndDate: 'applicationEndDate',
+  interviewStartDate: 'interviewStartDate',
+  interviewEndDate: 'interviewEndDate',
+  ageCutoffDate: 'ageCutoffDate',
+  minimumAge: 'minimumAge',
+  maximumAge: 'maximumAge',
+  salaryNote: 'salaryNote',
+  enabled: 'enabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RecruitmentSettingsScalarFieldEnum = (typeof RecruitmentSettingsScalarFieldEnum)[keyof typeof RecruitmentSettingsScalarFieldEnum]
+
+
 export const PublicApplicationScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -859,7 +879,8 @@ export const RecruitmentNotificationScalarFieldEnum = {
   providerId: 'providerId',
   error: 'error',
   createdAt: 'createdAt',
-  sentAt: 'sentAt'
+  sentAt: 'sentAt',
+  attemptedAt: 'attemptedAt'
 } as const
 
 export type RecruitmentNotificationScalarFieldEnum = (typeof RecruitmentNotificationScalarFieldEnum)[keyof typeof RecruitmentNotificationScalarFieldEnum]

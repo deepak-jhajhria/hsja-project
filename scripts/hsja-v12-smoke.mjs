@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const require=createRequire(import.meta.url);
 const dir=mkdtempSync(join(tmpdir(),'hsja-v12-'));
+const typeRoots=join(dir,'empty-types');mkdirSync(typeRoots);
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
 try{
- execFileSync(process.execPath,[require.resolve('typescript/bin/tsc'),'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--outDir',dir,'lib/editorial-policy.ts','lib/auth/admin-read-policy.ts'],{stdio:'inherit'});
+ execFileSync(process.execPath,[require.resolve('typescript/bin/tsc'),'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--typeRoots',typeRoots,'--outDir',dir,'lib/editorial-policy.ts','lib/auth/admin-read-policy.ts'],{stdio:'inherit'});
  const {editorialKeys,editorialPath,languageAlternates,validateEditorialCopy,readEditorial,changeEditorial}=require(join(dir,'editorial-policy.js'));
  const {englishEditorialDefaults}=require(join(dir,'editorial-defaults.js'));
  const {canViewAdminPath}=require(join(dir,'auth/admin-read-policy.js'));

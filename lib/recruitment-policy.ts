@@ -1,4 +1,5 @@
 import {createHmac} from "node:crypto";
+import {isAgeEligible} from "./recruitment-age.js";
 
 export const jobStages = ["PENDING","UNDER_REVIEW","SHORTLISTED","INTERVIEW_SCHEDULED","INTERVIEW_COMPLETED","SELECTED","APPROVED","REJECTED","CANCELLED"] as const;
 export type JobStage = typeof jobStages[number];
@@ -31,12 +32,13 @@ export function englishText(value:unknown,min:number,max:number,multi=false): va
  return typeof value==="string"&&value.trim().length>=min&&value.length<=max&&(multi?/^[\x20-\x7e\r\n]+$/:/^[\x20-\x7e]*$/).test(value);
 }
 const uuid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(v);
-export function validateJobDetails(input:unknown,title:string,today:string):JobDetails|null{
+export function validateJobDetails(input:unknown,title:string,today:string,ageRules?:{minimumAge:number;maximumAge:number;ageCutoffDate:string}):JobDetails|null{
  if(!input||typeof input!=="object"||Array.isArray(input))return null;
  const d=input as Record<string,unknown>;
  const version=d.version===2?2:1;
  if(d.declaration!=="yes"||!englishText(d.address,5,400,true)||!englishText(d.city,2,80)||!englishText(d.state,2,80)||typeof d.pin!=="string"||!/^[0-9]{6}$/.test(d.pin)||!englishText(d.experience,2,1200,true)||!englishText(d.skills,2,700,true)||!englishText(d.availability,2,120)||!englishText(d.preferredLocation,0,120))return null;
  if(typeof d.dob!=="string"||(version===2&&!validDate(d.dob))||(d.dob!==""&&(!validDate(d.dob)||d.dob>today||d.dob<"1900-01-01")))return null;
+ if(version===2&&ageRules&&!isAgeEligible(d.dob,ageRules.ageCutoffDate,ageRules.minimumAge,ageRules.maximumAge))return null;
  let preferenceIds:string[]|undefined,preferenceTitles:string[]|undefined;
  if(version===2){
   if(!Array.isArray(d.preferenceIds)||d.preferenceIds.length!==5||!d.preferenceIds.every(uuid)||new Set(d.preferenceIds).size!==5)return null;

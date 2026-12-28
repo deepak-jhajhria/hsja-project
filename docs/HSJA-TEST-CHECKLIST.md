@@ -18,3 +18,14 @@
 - [ ] At 320,375,430,768,1024,1366,1440,1920 px check public pages, admin menu, tables, forms, student and staff/teacher/branch portals, keyboard focus, contrast and overflow.
 - [ ] Verify SEO, site URL, robots, sitemap, images, approved information, error and empty states.
 - [ ] Review security risks, data retention and audit coverage. Review SSL, backups, production Neon/Auth/Vercel environment; only deploy after approval.
+
+
+## V15.5 recruitment acceptance
+
+- [ ] Admin → Recruitment settings displays 30 Dec 2026–7 Jan 2027 application dates, 8–14 Jan tentative interview dates, 18–50 age eligibility and a salary note without an invented amount.
+- [ ] Change dates in staging and verify the public form and server API enforce the same IST application window; candidates cannot submit before start or after close.
+- [ ] Verify DOB boundary cases: 18 and 50 on the configured closing date pass; under 18 and over 50 fail on both client and server.
+- [ ] Verify individual and bulk interview scheduling reject dates outside the Admin-configured interview window.
+- [ ] Configure a verified Resend sender on the free tier; send only to controlled test inboxes. Confirm 100/day and 3,000/30-day recruitment caps, queued leftovers, retry policy and provider ACCEPTED logs.
+- [ ] Verify every scheduled candidate sees the interview date/venue on the private tracking page. SMS and WhatsApp must remain manual-only in the no-cost setup; never mark them as sent.
+- [ ] Confirm `.env` is not in the ZIP or Git; merge `env.recruitment.example` keys into the existing private `.env` without replacing database/auth secrets.

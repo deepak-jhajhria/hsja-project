@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
+import {eligibleDobRange,isAgeEligible} from "@/lib/recruitment-age.js";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -92,11 +93,23 @@ export function JobApplicationForm({
   initialTarget,
   resumeEnabled,
   today,
+  applicationStartDate,
+  applicationEndDate,
+  ageCutoffDate,
+  minimumAge,
+  maximumAge,
+  salaryNote,
 }: {
   targets: Target[];
   initialTarget: string;
   resumeEnabled: boolean;
   today: string;
+  applicationStartDate: string;
+  applicationEndDate: string;
+  ageCutoffDate: string;
+  minimumAge: number;
+  maximumAge: number;
+  salaryNote: string;
 }) {
   const [rows, setRows] = useState([0]);
   const nextRow = useRef(1);
@@ -213,6 +226,10 @@ export function JobApplicationForm({
     if (locked.current) return;
     const form = event.currentTarget;
     const data = read(form);
+    if (!isAgeEligible(data.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
+      setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
+      return;
+    }
     if (preferences.some((value) => !value) || new Set(preferences).size !== 5) {
       setMessage("Select all five different post preferences.");
       return;
@@ -406,9 +423,12 @@ export function JobApplicationForm({
         }
       }}
     >
-      <p className="rounded-xl border bg-muted/30 p-3 text-sm">
-        Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.
-      </p>
+      <div className="rounded-xl border bg-muted/30 p-3 text-sm space-y-1">
+        <p><strong>Application window:</strong> {applicationStartDate} to {applicationEndDate} (India dates).</p>
+        <p><strong>Age eligibility:</strong> {minimumAge}–{maximumAge} years as on {ageCutoffDate}.</p>
+        <p><strong>Remuneration:</strong> {salaryNote}</p>
+        <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
+      </div>
 
       <fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
@@ -445,7 +465,7 @@ export function JobApplicationForm({
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label>Full name as on Aadhaar card *<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
-              <label>Date of birth *<input name="dob" type="date" min="1900-01-01" max={today} required /></label>
+              <label>Date of birth *<input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
               <label>Mobile number *<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
               <label>Email address *<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
             </div>
@@ -544,7 +564,7 @@ export function JobApplicationForm({
           <h2 className="font-bold">Review before final submission</h2>
           <p>Preferences: {summary.jobDetails.preferenceTitles.join(" → ")}</p>
           <p>Name: {summary.name} | Mobile: {summary.phone}</p>
-          <p>Email: {summary.email} | DOB: {summary.jobDetails.dob}</p>
+          <p>Email: {summary.email} | DOB: {summary.jobDetails.dob} | Age on cutoff date: {isAgeEligible(summary.jobDetails.dob,ageCutoffDate,minimumAge,maximumAge)?"Eligible":"Not eligible"}</p>
           <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.address}, {summary.jobDetails.city}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
           <p>Aadhaar number: {summary.aadhaarNumber}</p><p>Masked Aadhaar copy: selected (the first eight digits must be hidden).</p>
           <h3 className="font-bold">Educational qualifications</h3>

@@ -1,3 +1,5 @@
+> **Current implementation:** V15.5 supersedes the earlier provider instructions and schedule notes. See `docs/HSJA-V15.5-RELEASE.md`; automatic SMS/WhatsApp are disabled in the no-cost setup.
+
 > **Current release note:** V15.4 changes the public career content and upload policy. Use `docs/HSJA-V15.4-RECRUITMENT-SEO-PUBLISHING.md` for current rules; this file is the original V15.3 setup note.
 
 # HSJA V15.3 — Recruitment applications

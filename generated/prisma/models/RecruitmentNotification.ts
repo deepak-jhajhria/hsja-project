@@ -34,6 +34,7 @@ export type RecruitmentNotificationMinAggregateOutputType = {
   error: string | null
   createdAt: Date | null
   sentAt: Date | null
+  attemptedAt: Date | null
 }
 
 export type RecruitmentNotificationMaxAggregateOutputType = {
@@ -46,6 +47,7 @@ export type RecruitmentNotificationMaxAggregateOutputType = {
   error: string | null
   createdAt: Date | null
   sentAt: Date | null
+  attemptedAt: Date | null
 }
 
 export type RecruitmentNotificationCountAggregateOutputType = {
@@ -58,6 +60,7 @@ export type RecruitmentNotificationCountAggregateOutputType = {
   error: number
   createdAt: number
   sentAt: number
+  attemptedAt: number
   _all: number
 }
 
@@ -72,6 +75,7 @@ export type RecruitmentNotificationMinAggregateInputType = {
   error?: true
   createdAt?: true
   sentAt?: true
+  attemptedAt?: true
 }
 
 export type RecruitmentNotificationMaxAggregateInputType = {
@@ -84,6 +88,7 @@ export type RecruitmentNotificationMaxAggregateInputType = {
   error?: true
   createdAt?: true
   sentAt?: true
+  attemptedAt?: true
 }
 
 export type RecruitmentNotificationCountAggregateInputType = {
@@ -96,6 +101,7 @@ export type RecruitmentNotificationCountAggregateInputType = {
   error?: true
   createdAt?: true
   sentAt?: true
+  attemptedAt?: true
   _all?: true
 }
 
@@ -181,6 +187,7 @@ export type RecruitmentNotificationGroupByOutputType = {
   error: string | null
   createdAt: Date
   sentAt: Date | null
+  attemptedAt: Date | null
   _count: RecruitmentNotificationCountAggregateOutputType | null
   _min: RecruitmentNotificationMinAggregateOutputType | null
   _max: RecruitmentNotificationMaxAggregateOutputType | null
@@ -214,6 +221,7 @@ export type RecruitmentNotificationWhereInput = {
   error?: Prisma.StringNullableFilter<"RecruitmentNotification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RecruitmentNotification"> | Date | string
   sentAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
+  attemptedAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
   application?: Prisma.XOR<Prisma.PublicApplicationScalarRelationFilter, Prisma.PublicApplicationWhereInput>
 }
 
@@ -227,6 +235,7 @@ export type RecruitmentNotificationOrderByWithRelationInput = {
   error?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  attemptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   application?: Prisma.PublicApplicationOrderByWithRelationInput
 }
 
@@ -243,6 +252,7 @@ export type RecruitmentNotificationWhereUniqueInput = Prisma.AtLeast<{
   error?: Prisma.StringNullableFilter<"RecruitmentNotification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RecruitmentNotification"> | Date | string
   sentAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
+  attemptedAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
   application?: Prisma.XOR<Prisma.PublicApplicationScalarRelationFilter, Prisma.PublicApplicationWhereInput>
 }, "id">
 
@@ -256,6 +266,7 @@ export type RecruitmentNotificationOrderByWithAggregationInput = {
   error?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  attemptedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.RecruitmentNotificationCountOrderByAggregateInput
   _max?: Prisma.RecruitmentNotificationMaxOrderByAggregateInput
   _min?: Prisma.RecruitmentNotificationMinOrderByAggregateInput
@@ -274,6 +285,7 @@ export type RecruitmentNotificationScalarWhereWithAggregatesInput = {
   error?: Prisma.StringNullableWithAggregatesFilter<"RecruitmentNotification"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RecruitmentNotification"> | Date | string
   sentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RecruitmentNotification"> | Date | string | null
+  attemptedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RecruitmentNotification"> | Date | string | null
 }
 
 export type RecruitmentNotificationCreateInput = {
@@ -285,6 +297,7 @@ export type RecruitmentNotificationCreateInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
   application: Prisma.PublicApplicationCreateNestedOneWithoutRecruitmentNotificationsInput
 }
 
@@ -298,6 +311,7 @@ export type RecruitmentNotificationUncheckedCreateInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
 }
 
 export type RecruitmentNotificationUpdateInput = {
@@ -309,6 +323,7 @@ export type RecruitmentNotificationUpdateInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   application?: Prisma.PublicApplicationUpdateOneRequiredWithoutRecruitmentNotificationsNestedInput
 }
 
@@ -322,6 +337,7 @@ export type RecruitmentNotificationUncheckedUpdateInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type RecruitmentNotificationCreateManyInput = {
@@ -334,6 +350,7 @@ export type RecruitmentNotificationCreateManyInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
 }
 
 export type RecruitmentNotificationUpdateManyMutationInput = {
@@ -345,6 +362,7 @@ export type RecruitmentNotificationUpdateManyMutationInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type RecruitmentNotificationUncheckedUpdateManyInput = {
@@ -357,6 +375,7 @@ export type RecruitmentNotificationUncheckedUpdateManyInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type RecruitmentNotificationListRelationFilter = {
@@ -379,6 +398,7 @@ export type RecruitmentNotificationCountOrderByAggregateInput = {
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  attemptedAt?: Prisma.SortOrder
 }
 
 export type RecruitmentNotificationMaxOrderByAggregateInput = {
@@ -391,6 +411,7 @@ export type RecruitmentNotificationMaxOrderByAggregateInput = {
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  attemptedAt?: Prisma.SortOrder
 }
 
 export type RecruitmentNotificationMinOrderByAggregateInput = {
@@ -403,6 +424,7 @@ export type RecruitmentNotificationMinOrderByAggregateInput = {
   error?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
+  attemptedAt?: Prisma.SortOrder
 }
 
 export type RecruitmentNotificationCreateNestedManyWithoutApplicationInput = {
@@ -456,6 +478,7 @@ export type RecruitmentNotificationCreateWithoutApplicationInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
 }
 
 export type RecruitmentNotificationUncheckedCreateWithoutApplicationInput = {
@@ -467,6 +490,7 @@ export type RecruitmentNotificationUncheckedCreateWithoutApplicationInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
 }
 
 export type RecruitmentNotificationCreateOrConnectWithoutApplicationInput = {
@@ -508,6 +532,7 @@ export type RecruitmentNotificationScalarWhereInput = {
   error?: Prisma.StringNullableFilter<"RecruitmentNotification"> | string | null
   createdAt?: Prisma.DateTimeFilter<"RecruitmentNotification"> | Date | string
   sentAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
+  attemptedAt?: Prisma.DateTimeNullableFilter<"RecruitmentNotification"> | Date | string | null
 }
 
 export type RecruitmentNotificationCreateManyApplicationInput = {
@@ -519,6 +544,7 @@ export type RecruitmentNotificationCreateManyApplicationInput = {
   error?: string | null
   createdAt?: Date | string
   sentAt?: Date | string | null
+  attemptedAt?: Date | string | null
 }
 
 export type RecruitmentNotificationUpdateWithoutApplicationInput = {
@@ -530,6 +556,7 @@ export type RecruitmentNotificationUpdateWithoutApplicationInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type RecruitmentNotificationUncheckedUpdateWithoutApplicationInput = {
@@ -541,6 +568,7 @@ export type RecruitmentNotificationUncheckedUpdateWithoutApplicationInput = {
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type RecruitmentNotificationUncheckedUpdateManyWithoutApplicationInput = {
@@ -552,6 +580,7 @@ export type RecruitmentNotificationUncheckedUpdateManyWithoutApplicationInput = 
   error?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  attemptedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -566,6 +595,7 @@ export type RecruitmentNotificationSelect<ExtArgs extends runtime.Types.Extensio
   error?: boolean
   createdAt?: boolean
   sentAt?: boolean
+  attemptedAt?: boolean
   application?: boolean | Prisma.PublicApplicationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruitmentNotification"]>
 
@@ -579,6 +609,7 @@ export type RecruitmentNotificationSelectCreateManyAndReturn<ExtArgs extends run
   error?: boolean
   createdAt?: boolean
   sentAt?: boolean
+  attemptedAt?: boolean
   application?: boolean | Prisma.PublicApplicationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruitmentNotification"]>
 
@@ -592,6 +623,7 @@ export type RecruitmentNotificationSelectUpdateManyAndReturn<ExtArgs extends run
   error?: boolean
   createdAt?: boolean
   sentAt?: boolean
+  attemptedAt?: boolean
   application?: boolean | Prisma.PublicApplicationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruitmentNotification"]>
 
@@ -605,9 +637,10 @@ export type RecruitmentNotificationSelectScalar = {
   error?: boolean
   createdAt?: boolean
   sentAt?: boolean
+  attemptedAt?: boolean
 }
 
-export type RecruitmentNotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "channel" | "recipient" | "status" | "providerId" | "error" | "createdAt" | "sentAt", ExtArgs["result"]["recruitmentNotification"]>
+export type RecruitmentNotificationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "applicationId" | "channel" | "recipient" | "status" | "providerId" | "error" | "createdAt" | "sentAt" | "attemptedAt", ExtArgs["result"]["recruitmentNotification"]>
 export type RecruitmentNotificationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   application?: boolean | Prisma.PublicApplicationDefaultArgs<ExtArgs>
 }
@@ -633,6 +666,7 @@ export type $RecruitmentNotificationPayload<ExtArgs extends runtime.Types.Extens
     error: string | null
     createdAt: Date
     sentAt: Date | null
+    attemptedAt: Date | null
   }, ExtArgs["result"]["recruitmentNotification"]>
   composites: {}
 }
@@ -1066,6 +1100,7 @@ export interface RecruitmentNotificationFieldRefs {
   readonly error: Prisma.FieldRef<"RecruitmentNotification", 'String'>
   readonly createdAt: Prisma.FieldRef<"RecruitmentNotification", 'DateTime'>
   readonly sentAt: Prisma.FieldRef<"RecruitmentNotification", 'DateTime'>
+  readonly attemptedAt: Prisma.FieldRef<"RecruitmentNotification", 'DateTime'>
 }
     
 

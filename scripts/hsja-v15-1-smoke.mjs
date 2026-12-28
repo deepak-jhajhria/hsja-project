@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const require=createRequire(import.meta.url),dir=mkdtempSync(join(tmpdir(),'hsja-v151-'));
+const typeRoots=join(dir,'empty-types');mkdirSync(typeRoots);
 let n=0;const eq=(a,b)=>{assert.deepEqual(a,b);n++};
 try{
  let tsc;try{tsc=require.resolve('typescript/bin/tsc')}catch{tsc=process.env.HSJA_TEST_TSC_PATH;if(!tsc)throw new Error('Install TypeScript first.');}
- execFileSync(process.execPath,[tsc,'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--outDir',dir,'lib/admin-navigation.ts','lib/auth/admin-role-label.ts'],{stdio:'inherit'});
+ execFileSync(process.execPath,[tsc,'--target','ES2020','--module','commonjs','--strict','--skipLibCheck','--typeRoots',typeRoots,'--outDir',dir,'lib/admin-navigation.ts','lib/auth/admin-role-label.ts'],{stdio:'inherit'});
  const {adminGroups,visibleAdminGroups,activeAdminLink,searchAdminLinks}=require(join(dir,'admin-navigation.js'));
  const {centralAccessKind}=require(join(dir,'auth/admin-role-label.js'));
  const {adminActions,actionAllowed}=require(join(dir,'auth/action-grants.js'));
