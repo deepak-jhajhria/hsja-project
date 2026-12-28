@@ -93,6 +93,8 @@ export const ModelName = {
   LessonProgress: 'LessonProgress',
   AttendanceSession: 'AttendanceSession',
   ApplicationResume: 'ApplicationResume',
+  ApplicationDocument: 'ApplicationDocument',
+  RecruitmentNotification: 'RecruitmentNotification',
   NgoActivity: 'NgoActivity',
   NgoParticipation: 'NgoParticipation',
   NgoGrant: 'NgoGrant',
@@ -712,7 +714,10 @@ export const PublicApplicationScalarFieldEnum = {
   reviewNote: 'reviewNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  volunteerId: 'volunteerId'
+  volunteerId: 'volunteerId',
+  jobDetails: 'jobDetails',
+  jobSubmissionKey: 'jobSubmissionKey',
+  jobInterview: 'jobInterview'
 } as const
 
 export type PublicApplicationScalarFieldEnum = (typeof PublicApplicationScalarFieldEnum)[keyof typeof PublicApplicationScalarFieldEnum]
@@ -826,6 +831,38 @@ export const ApplicationResumeScalarFieldEnum = {
 } as const
 
 export type ApplicationResumeScalarFieldEnum = (typeof ApplicationResumeScalarFieldEnum)[keyof typeof ApplicationResumeScalarFieldEnum]
+
+
+export const ApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  documentKey: 'documentKey',
+  category: 'category',
+  label: 'label',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileData: 'fileData',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApplicationDocumentScalarFieldEnum = (typeof ApplicationDocumentScalarFieldEnum)[keyof typeof ApplicationDocumentScalarFieldEnum]
+
+
+export const RecruitmentNotificationScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  channel: 'channel',
+  recipient: 'recipient',
+  status: 'status',
+  providerId: 'providerId',
+  error: 'error',
+  createdAt: 'createdAt',
+  sentAt: 'sentAt'
+} as const
+
+export type RecruitmentNotificationScalarFieldEnum = (typeof RecruitmentNotificationScalarFieldEnum)[keyof typeof RecruitmentNotificationScalarFieldEnum]
 
 
 export const NgoActivityScalarFieldEnum = {

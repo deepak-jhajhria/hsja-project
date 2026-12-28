@@ -439,6 +439,8 @@ export const ModelName = {
   LessonProgress: 'LessonProgress',
   AttendanceSession: 'AttendanceSession',
   ApplicationResume: 'ApplicationResume',
+  ApplicationDocument: 'ApplicationDocument',
+  RecruitmentNotification: 'RecruitmentNotification',
   NgoActivity: 'NgoActivity',
   NgoParticipation: 'NgoParticipation',
   NgoGrant: 'NgoGrant',
@@ -474,7 +476,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery" | "financeJournal" | "bankStatementLine" | "sandboxRefund" | "automationRun" | "automationDelivery"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "applicationDocument" | "recruitmentNotification" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery" | "financeJournal" | "bankStatementLine" | "sandboxRefund" | "automationRun" | "automationDelivery"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3586,6 +3588,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ApplicationDocument: {
+      payload: Prisma.$ApplicationDocumentPayload<ExtArgs>
+      fields: Prisma.ApplicationDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ApplicationDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ApplicationDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.ApplicationDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ApplicationDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.ApplicationDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.ApplicationDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.ApplicationDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ApplicationDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.ApplicationDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        update: {
+          args: Prisma.ApplicationDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.ApplicationDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ApplicationDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ApplicationDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.ApplicationDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApplicationDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.ApplicationDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateApplicationDocument>
+        }
+        groupBy: {
+          args: Prisma.ApplicationDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApplicationDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ApplicationDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ApplicationDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    RecruitmentNotification: {
+      payload: Prisma.$RecruitmentNotificationPayload<ExtArgs>
+      fields: Prisma.RecruitmentNotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecruitmentNotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecruitmentNotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.RecruitmentNotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecruitmentNotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        findMany: {
+          args: Prisma.RecruitmentNotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>[]
+        }
+        create: {
+          args: Prisma.RecruitmentNotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        createMany: {
+          args: Prisma.RecruitmentNotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecruitmentNotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.RecruitmentNotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        update: {
+          args: Prisma.RecruitmentNotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecruitmentNotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecruitmentNotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecruitmentNotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecruitmentNotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentNotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.RecruitmentNotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecruitmentNotification>
+        }
+        groupBy: {
+          args: Prisma.RecruitmentNotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecruitmentNotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecruitmentNotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecruitmentNotificationCountAggregateOutputType> | number
+        }
+      }
+    }
     NgoActivity: {
       payload: Prisma.$NgoActivityPayload<ExtArgs>
       fields: Prisma.NgoActivityFieldRefs
@@ -5686,7 +5836,10 @@ export const PublicApplicationScalarFieldEnum = {
   reviewNote: 'reviewNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  volunteerId: 'volunteerId'
+  volunteerId: 'volunteerId',
+  jobDetails: 'jobDetails',
+  jobSubmissionKey: 'jobSubmissionKey',
+  jobInterview: 'jobInterview'
 } as const
 
 export type PublicApplicationScalarFieldEnum = (typeof PublicApplicationScalarFieldEnum)[keyof typeof PublicApplicationScalarFieldEnum]
@@ -5800,6 +5953,38 @@ export const ApplicationResumeScalarFieldEnum = {
 } as const
 
 export type ApplicationResumeScalarFieldEnum = (typeof ApplicationResumeScalarFieldEnum)[keyof typeof ApplicationResumeScalarFieldEnum]
+
+
+export const ApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  documentKey: 'documentKey',
+  category: 'category',
+  label: 'label',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  sizeBytes: 'sizeBytes',
+  fileData: 'fileData',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApplicationDocumentScalarFieldEnum = (typeof ApplicationDocumentScalarFieldEnum)[keyof typeof ApplicationDocumentScalarFieldEnum]
+
+
+export const RecruitmentNotificationScalarFieldEnum = {
+  id: 'id',
+  applicationId: 'applicationId',
+  channel: 'channel',
+  recipient: 'recipient',
+  status: 'status',
+  providerId: 'providerId',
+  error: 'error',
+  createdAt: 'createdAt',
+  sentAt: 'sentAt'
+} as const
+
+export type RecruitmentNotificationScalarFieldEnum = (typeof RecruitmentNotificationScalarFieldEnum)[keyof typeof RecruitmentNotificationScalarFieldEnum]
 
 
 export const NgoActivityScalarFieldEnum = {
@@ -6675,6 +6860,8 @@ export type GlobalOmitConfig = {
   lessonProgress?: Prisma.LessonProgressOmit
   attendanceSession?: Prisma.AttendanceSessionOmit
   applicationResume?: Prisma.ApplicationResumeOmit
+  applicationDocument?: Prisma.ApplicationDocumentOmit
+  recruitmentNotification?: Prisma.RecruitmentNotificationOmit
   ngoActivity?: Prisma.NgoActivityOmit
   ngoParticipation?: Prisma.NgoParticipationOmit
   ngoGrant?: Prisma.NgoGrantOmit

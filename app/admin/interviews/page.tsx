@@ -1,0 +1,18 @@
+import {connection} from "next/server";
+import Link from "next/link";
+import {prisma} from "@/lib/prisma";
+import {requireOrganizationRole} from "@/lib/auth/permissions";
+import {canBulkScheduleJob,jobDetailsForDisplay,interviewForDisplay} from "@/lib/recruitment-policy";
+import {RecruitmentInterviewBatchForm} from "@/components/admin/recruitment-interview-batch-form";
+export const metadata={title:"Recruitment interview management",robots:{index:false,follow:false}};
+export default async function RecruitmentInterviewsPage(){
+ await connection();const {organizationId}=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"],"APPLICATIONS");
+ const rows=await prisma.publicApplication.findMany({where:{organizationId,kind:"JOB",status:{in:["PENDING","UNDER_REVIEW","SHORTLISTED","INTERVIEW_SCHEDULED"]}},select:{id:true,reference:true,name:true,phone:true,email:true,status:true,createdAt:true,jobDetails:true,jobInterview:true,documents:{where:{documentKey:"aadhaar-card"},select:{id:true}}},orderBy:{createdAt:"desc"},take:300});
+ const candidates=rows.filter(a=>canBulkScheduleJob(a.status)&&a.documents.length>0).map(a=>({reference:a.reference,name:a.name,phone:a.phone,email:a.email,status:a.status,createdAt:a.createdAt.toISOString(),preferences:jobDetailsForDisplay(a.jobDetails)?.preferenceTitles||[]}));
+ const scheduled=rows.filter(a=>a.status==="INTERVIEW_SCHEDULED");const aadhaarPending=rows.filter(a=>canBulkScheduleJob(a.status)&&a.documents.length===0);
+ return <section className="space-y-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="hsja-heading">Recruitment interview management</h1><p className="text-sm text-muted-foreground">Select applicants by registration number, approve an interview date and send the same interview call to multiple candidates.</p></div><Link href="/admin/applications?kind=JOB" className="hsja-button hsja-button-outline">Open all applications</Link></div>
+  <div className="grid gap-3 sm:grid-cols-3"><div className="hsja-card p-4"><p className="text-sm text-muted-foreground">Ready to schedule</p><strong className="text-2xl">{candidates.length}</strong></div><div className="hsja-card p-4"><p className="text-sm text-muted-foreground">Interview scheduled</p><strong className="text-2xl">{scheduled.length}</strong></div><div className="hsja-card p-4"><p className="text-sm text-muted-foreground">Aadhaar upload pending</p><strong className="text-2xl">{aadhaarPending.length}</strong><p className="text-xs text-muted-foreground">These applicants cannot be scheduled yet</p></div></div>
+  <RecruitmentInterviewBatchForm candidates={candidates}/>{aadhaarPending.length>0&&<p className="rounded-xl border bg-muted/30 p-4 text-sm">{aadhaarPending.length} applicant(s) are hidden from bulk scheduling until they upload the mandatory masked Aadhaar copy. Ask them to complete it through the application status page.</p>}
+  <div className="hsja-card space-y-3 p-4"><h2 className="text-lg font-bold">Scheduled interviews</h2>{scheduled.length?scheduled.map(a=>{const interview=interviewForDisplay(a.jobInterview);return <article key={a.id} className="flex flex-wrap items-start justify-between gap-3 border-b pb-3 last:border-0"><div><strong>{a.name}</strong><p className="text-xs">{a.reference}</p></div><div className="text-sm">{interview?new Date(interview.at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST":"Date not available"}<p className="text-xs text-muted-foreground">{interview?.venue||"Venue not available"}</p></div><Link href="/admin/applications?kind=JOB" className="text-sm underline">Open application</Link></article>;}):<p className="text-sm text-muted-foreground">No interviews scheduled yet.</p>}</div>
+ </section>;
+}

@@ -252,6 +252,16 @@ export type AttendanceSession = Prisma.AttendanceSessionModel
  */
 export type ApplicationResume = Prisma.ApplicationResumeModel
 /**
+ * Model ApplicationDocument
+ * 
+ */
+export type ApplicationDocument = Prisma.ApplicationDocumentModel
+/**
+ * Model RecruitmentNotification
+ * 
+ */
+export type RecruitmentNotification = Prisma.RecruitmentNotificationModel
+/**
  * Model NgoActivity
  * 
  */

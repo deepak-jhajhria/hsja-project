@@ -7,7 +7,7 @@ export const siteConfig = {
     { label: 'Home', href: '/' },
     { label: 'About HSJA', href: '/about' },
     { label: 'Our Work', href: '/our-work' },
-    { label: 'Initiatives', href: '/initiatives' },
+    { label: 'Jobs & Recruitment', href: '/career' },
     { label: 'Education', href: '/education' },
     { label: 'Get involved', href: '/join' },
     { label: 'News', href: '/news' },

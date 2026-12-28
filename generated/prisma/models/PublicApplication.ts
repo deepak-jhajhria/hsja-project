@@ -44,6 +44,7 @@ export type PublicApplicationMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   volunteerId: string | null
+  jobSubmissionKey: string | null
 }
 
 export type PublicApplicationMaxAggregateOutputType = {
@@ -66,6 +67,7 @@ export type PublicApplicationMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   volunteerId: string | null
+  jobSubmissionKey: string | null
 }
 
 export type PublicApplicationCountAggregateOutputType = {
@@ -88,6 +90,9 @@ export type PublicApplicationCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   volunteerId: number
+  jobDetails: number
+  jobSubmissionKey: number
+  jobInterview: number
   _all: number
 }
 
@@ -112,6 +117,7 @@ export type PublicApplicationMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   volunteerId?: true
+  jobSubmissionKey?: true
 }
 
 export type PublicApplicationMaxAggregateInputType = {
@@ -134,6 +140,7 @@ export type PublicApplicationMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   volunteerId?: true
+  jobSubmissionKey?: true
 }
 
 export type PublicApplicationCountAggregateInputType = {
@@ -156,6 +163,9 @@ export type PublicApplicationCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   volunteerId?: true
+  jobDetails?: true
+  jobSubmissionKey?: true
+  jobInterview?: true
   _all?: true
 }
 
@@ -251,6 +261,9 @@ export type PublicApplicationGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   volunteerId: string | null
+  jobDetails: runtime.JsonValue | null
+  jobSubmissionKey: string | null
+  jobInterview: runtime.JsonValue | null
   _count: PublicApplicationCountAggregateOutputType | null
   _min: PublicApplicationMinAggregateOutputType | null
   _max: PublicApplicationMaxAggregateOutputType | null
@@ -294,12 +307,17 @@ export type PublicApplicationWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
   volunteerId?: Prisma.UuidNullableFilter<"PublicApplication"> | string | null
+  jobDetails?: Prisma.JsonNullableFilter<"PublicApplication">
+  jobSubmissionKey?: Prisma.StringNullableFilter<"PublicApplication"> | string | null
+  jobInterview?: Prisma.JsonNullableFilter<"PublicApplication">
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
   job?: Prisma.XOR<Prisma.WorkspaceRecordNullableScalarRelationFilter, Prisma.WorkspaceRecordWhereInput> | null
   admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
   resume?: Prisma.XOR<Prisma.ApplicationResumeNullableScalarRelationFilter, Prisma.ApplicationResumeWhereInput> | null
   volunteer?: Prisma.XOR<Prisma.NgoParticipantNullableScalarRelationFilter, Prisma.NgoParticipantWhereInput> | null
+  documents?: Prisma.ApplicationDocumentListRelationFilter
+  recruitmentNotifications?: Prisma.RecruitmentNotificationListRelationFilter
 }
 
 export type PublicApplicationOrderByWithRelationInput = {
@@ -322,12 +340,17 @@ export type PublicApplicationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   volunteerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobSubmissionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobInterview?: Prisma.SortOrderInput | Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
   batch?: Prisma.BatchOrderByWithRelationInput
   job?: Prisma.WorkspaceRecordOrderByWithRelationInput
   admission?: Prisma.AdmissionOrderByWithRelationInput
   resume?: Prisma.ApplicationResumeOrderByWithRelationInput
   volunteer?: Prisma.NgoParticipantOrderByWithRelationInput
+  documents?: Prisma.ApplicationDocumentOrderByRelationAggregateInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationOrderByRelationAggregateInput
 }
 
 export type PublicApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -335,6 +358,7 @@ export type PublicApplicationWhereUniqueInput = Prisma.AtLeast<{
   admissionId?: string
   reference?: string
   volunteerId?: string
+  jobSubmissionKey?: string
   AND?: Prisma.PublicApplicationWhereInput | Prisma.PublicApplicationWhereInput[]
   OR?: Prisma.PublicApplicationWhereInput[]
   NOT?: Prisma.PublicApplicationWhereInput | Prisma.PublicApplicationWhereInput[]
@@ -353,13 +377,17 @@ export type PublicApplicationWhereUniqueInput = Prisma.AtLeast<{
   reviewNote?: Prisma.StringNullableFilter<"PublicApplication"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
+  jobDetails?: Prisma.JsonNullableFilter<"PublicApplication">
+  jobInterview?: Prisma.JsonNullableFilter<"PublicApplication">
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   batch?: Prisma.XOR<Prisma.BatchNullableScalarRelationFilter, Prisma.BatchWhereInput> | null
   job?: Prisma.XOR<Prisma.WorkspaceRecordNullableScalarRelationFilter, Prisma.WorkspaceRecordWhereInput> | null
   admission?: Prisma.XOR<Prisma.AdmissionNullableScalarRelationFilter, Prisma.AdmissionWhereInput> | null
   resume?: Prisma.XOR<Prisma.ApplicationResumeNullableScalarRelationFilter, Prisma.ApplicationResumeWhereInput> | null
   volunteer?: Prisma.XOR<Prisma.NgoParticipantNullableScalarRelationFilter, Prisma.NgoParticipantWhereInput> | null
-}, "id" | "admissionId" | "reference" | "volunteerId">
+  documents?: Prisma.ApplicationDocumentListRelationFilter
+  recruitmentNotifications?: Prisma.RecruitmentNotificationListRelationFilter
+}, "id" | "admissionId" | "reference" | "volunteerId" | "jobSubmissionKey">
 
 export type PublicApplicationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -381,6 +409,9 @@ export type PublicApplicationOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   volunteerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobDetails?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobSubmissionKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  jobInterview?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PublicApplicationCountOrderByAggregateInput
   _max?: Prisma.PublicApplicationMaxOrderByAggregateInput
   _min?: Prisma.PublicApplicationMinOrderByAggregateInput
@@ -409,6 +440,9 @@ export type PublicApplicationScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PublicApplication"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PublicApplication"> | Date | string
   volunteerId?: Prisma.UuidNullableWithAggregatesFilter<"PublicApplication"> | string | null
+  jobDetails?: Prisma.JsonNullableWithAggregatesFilter<"PublicApplication">
+  jobSubmissionKey?: Prisma.StringNullableWithAggregatesFilter<"PublicApplication"> | string | null
+  jobInterview?: Prisma.JsonNullableWithAggregatesFilter<"PublicApplication">
 }
 
 export type PublicApplicationCreateInput = {
@@ -426,12 +460,17 @@ export type PublicApplicationCreateInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateInput = {
@@ -454,7 +493,12 @@ export type PublicApplicationUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUpdateInput = {
@@ -472,12 +516,17 @@ export type PublicApplicationUpdateInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateInput = {
@@ -500,7 +549,12 @@ export type PublicApplicationUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationCreateManyInput = {
@@ -523,6 +577,9 @@ export type PublicApplicationCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationUpdateManyMutationInput = {
@@ -540,6 +597,9 @@ export type PublicApplicationUpdateManyMutationInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationUncheckedUpdateManyInput = {
@@ -562,6 +622,9 @@ export type PublicApplicationUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationListRelationFilter = {
@@ -599,6 +662,9 @@ export type PublicApplicationCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   volunteerId?: Prisma.SortOrder
+  jobDetails?: Prisma.SortOrder
+  jobSubmissionKey?: Prisma.SortOrder
+  jobInterview?: Prisma.SortOrder
 }
 
 export type PublicApplicationMaxOrderByAggregateInput = {
@@ -621,6 +687,7 @@ export type PublicApplicationMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   volunteerId?: Prisma.SortOrder
+  jobSubmissionKey?: Prisma.SortOrder
 }
 
 export type PublicApplicationMinOrderByAggregateInput = {
@@ -643,6 +710,7 @@ export type PublicApplicationMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   volunteerId?: Prisma.SortOrder
+  jobSubmissionKey?: Prisma.SortOrder
 }
 
 export type PublicApplicationScalarRelationFilter = {
@@ -854,6 +922,34 @@ export type PublicApplicationUpdateOneRequiredWithoutResumeNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PublicApplicationUpdateToOneWithWhereWithoutResumeInput, Prisma.PublicApplicationUpdateWithoutResumeInput>, Prisma.PublicApplicationUncheckedUpdateWithoutResumeInput>
 }
 
+export type PublicApplicationCreateNestedOneWithoutDocumentsInput = {
+  create?: Prisma.XOR<Prisma.PublicApplicationCreateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.PublicApplicationCreateOrConnectWithoutDocumentsInput
+  connect?: Prisma.PublicApplicationWhereUniqueInput
+}
+
+export type PublicApplicationUpdateOneRequiredWithoutDocumentsNestedInput = {
+  create?: Prisma.XOR<Prisma.PublicApplicationCreateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedCreateWithoutDocumentsInput>
+  connectOrCreate?: Prisma.PublicApplicationCreateOrConnectWithoutDocumentsInput
+  upsert?: Prisma.PublicApplicationUpsertWithoutDocumentsInput
+  connect?: Prisma.PublicApplicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PublicApplicationUpdateToOneWithWhereWithoutDocumentsInput, Prisma.PublicApplicationUpdateWithoutDocumentsInput>, Prisma.PublicApplicationUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type PublicApplicationCreateNestedOneWithoutRecruitmentNotificationsInput = {
+  create?: Prisma.XOR<Prisma.PublicApplicationCreateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedCreateWithoutRecruitmentNotificationsInput>
+  connectOrCreate?: Prisma.PublicApplicationCreateOrConnectWithoutRecruitmentNotificationsInput
+  connect?: Prisma.PublicApplicationWhereUniqueInput
+}
+
+export type PublicApplicationUpdateOneRequiredWithoutRecruitmentNotificationsNestedInput = {
+  create?: Prisma.XOR<Prisma.PublicApplicationCreateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedCreateWithoutRecruitmentNotificationsInput>
+  connectOrCreate?: Prisma.PublicApplicationCreateOrConnectWithoutRecruitmentNotificationsInput
+  upsert?: Prisma.PublicApplicationUpsertWithoutRecruitmentNotificationsInput
+  connect?: Prisma.PublicApplicationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PublicApplicationUpdateToOneWithWhereWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUpdateWithoutRecruitmentNotificationsInput>, Prisma.PublicApplicationUncheckedUpdateWithoutRecruitmentNotificationsInput>
+}
+
 export type PublicApplicationCreateWithoutOrganizationInput = {
   id?: string
   kind: string
@@ -869,11 +965,16 @@ export type PublicApplicationCreateWithoutOrganizationInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutOrganizationInput = {
@@ -895,7 +996,12 @@ export type PublicApplicationUncheckedCreateWithoutOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutOrganizationInput = {
@@ -947,6 +1053,9 @@ export type PublicApplicationScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PublicApplication"> | Date | string
   volunteerId?: Prisma.UuidNullableFilter<"PublicApplication"> | string | null
+  jobDetails?: Prisma.JsonNullableFilter<"PublicApplication">
+  jobSubmissionKey?: Prisma.StringNullableFilter<"PublicApplication"> | string | null
+  jobInterview?: Prisma.JsonNullableFilter<"PublicApplication">
 }
 
 export type PublicApplicationCreateWithoutBatchInput = {
@@ -964,11 +1073,16 @@ export type PublicApplicationCreateWithoutBatchInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutBatchInput = {
@@ -990,7 +1104,12 @@ export type PublicApplicationUncheckedCreateWithoutBatchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutBatchInput = {
@@ -1034,11 +1153,16 @@ export type PublicApplicationCreateWithoutAdmissionInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutAdmissionInput = {
@@ -1060,7 +1184,12 @@ export type PublicApplicationUncheckedCreateWithoutAdmissionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutAdmissionInput = {
@@ -1094,11 +1223,16 @@ export type PublicApplicationUpdateWithoutAdmissionInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutAdmissionInput = {
@@ -1120,7 +1254,12 @@ export type PublicApplicationUncheckedUpdateWithoutAdmissionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationCreateWithoutJobInput = {
@@ -1138,11 +1277,16 @@ export type PublicApplicationCreateWithoutJobInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutJobInput = {
@@ -1164,7 +1308,12 @@ export type PublicApplicationUncheckedCreateWithoutJobInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutJobInput = {
@@ -1208,11 +1357,16 @@ export type PublicApplicationCreateWithoutVolunteerInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutVolunteerInput = {
@@ -1234,7 +1388,12 @@ export type PublicApplicationUncheckedCreateWithoutVolunteerInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutVolunteerInput = {
@@ -1268,11 +1427,16 @@ export type PublicApplicationUpdateWithoutVolunteerInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutVolunteerInput = {
@@ -1294,7 +1458,12 @@ export type PublicApplicationUncheckedUpdateWithoutVolunteerInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationCreateWithoutResumeInput = {
@@ -1312,11 +1481,16 @@ export type PublicApplicationCreateWithoutResumeInput = {
   reviewNote?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
   batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
   job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
   admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
   volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationUncheckedCreateWithoutResumeInput = {
@@ -1339,6 +1513,11 @@ export type PublicApplicationUncheckedCreateWithoutResumeInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
 }
 
 export type PublicApplicationCreateOrConnectWithoutResumeInput = {
@@ -1372,11 +1551,16 @@ export type PublicApplicationUpdateWithoutResumeInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutResumeInput = {
@@ -1399,6 +1583,259 @@ export type PublicApplicationUncheckedUpdateWithoutResumeInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
+}
+
+export type PublicApplicationCreateWithoutDocumentsInput = {
+  id?: string
+  kind: string
+  reference: string
+  trackingHash: string
+  name: string
+  email?: string | null
+  phone: string
+  qualification?: string | null
+  statement: string
+  consentAt: Date | string
+  status?: string
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
+  batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
+  job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
+  resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
+  volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationCreateNestedManyWithoutApplicationInput
+}
+
+export type PublicApplicationUncheckedCreateWithoutDocumentsInput = {
+  id?: string
+  organizationId: string
+  batchId?: string | null
+  jobId?: string | null
+  admissionId?: string | null
+  kind: string
+  reference: string
+  trackingHash: string
+  name: string
+  email?: string | null
+  phone: string
+  qualification?: string | null
+  statement: string
+  consentAt: Date | string
+  status?: string
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedCreateNestedManyWithoutApplicationInput
+}
+
+export type PublicApplicationCreateOrConnectWithoutDocumentsInput = {
+  where: Prisma.PublicApplicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.PublicApplicationCreateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedCreateWithoutDocumentsInput>
+}
+
+export type PublicApplicationUpsertWithoutDocumentsInput = {
+  update: Prisma.XOR<Prisma.PublicApplicationUpdateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedUpdateWithoutDocumentsInput>
+  create: Prisma.XOR<Prisma.PublicApplicationCreateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedCreateWithoutDocumentsInput>
+  where?: Prisma.PublicApplicationWhereInput
+}
+
+export type PublicApplicationUpdateToOneWithWhereWithoutDocumentsInput = {
+  where?: Prisma.PublicApplicationWhereInput
+  data: Prisma.XOR<Prisma.PublicApplicationUpdateWithoutDocumentsInput, Prisma.PublicApplicationUncheckedUpdateWithoutDocumentsInput>
+}
+
+export type PublicApplicationUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
+  batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
+  job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
+  resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
+  volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
+}
+
+export type PublicApplicationUncheckedUpdateWithoutDocumentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
+}
+
+export type PublicApplicationCreateWithoutRecruitmentNotificationsInput = {
+  id?: string
+  kind: string
+  reference: string
+  trackingHash: string
+  name: string
+  email?: string | null
+  phone: string
+  qualification?: string | null
+  statement: string
+  consentAt: Date | string
+  status?: string
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization: Prisma.OrganizationCreateNestedOneWithoutPublicApplicationsInput
+  batch?: Prisma.BatchCreateNestedOneWithoutApplicationsInput
+  job?: Prisma.WorkspaceRecordCreateNestedOneWithoutJobApplicationsInput
+  admission?: Prisma.AdmissionCreateNestedOneWithoutPublicApplicationInput
+  resume?: Prisma.ApplicationResumeCreateNestedOneWithoutApplicationInput
+  volunteer?: Prisma.NgoParticipantCreateNestedOneWithoutVolunteerApplicationInput
+  documents?: Prisma.ApplicationDocumentCreateNestedManyWithoutApplicationInput
+}
+
+export type PublicApplicationUncheckedCreateWithoutRecruitmentNotificationsInput = {
+  id?: string
+  organizationId: string
+  batchId?: string | null
+  jobId?: string | null
+  admissionId?: string | null
+  kind: string
+  reference: string
+  trackingHash: string
+  name: string
+  email?: string | null
+  phone: string
+  qualification?: string | null
+  statement: string
+  consentAt: Date | string
+  status?: string
+  reviewNote?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resume?: Prisma.ApplicationResumeUncheckedCreateNestedOneWithoutApplicationInput
+  documents?: Prisma.ApplicationDocumentUncheckedCreateNestedManyWithoutApplicationInput
+}
+
+export type PublicApplicationCreateOrConnectWithoutRecruitmentNotificationsInput = {
+  where: Prisma.PublicApplicationWhereUniqueInput
+  create: Prisma.XOR<Prisma.PublicApplicationCreateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedCreateWithoutRecruitmentNotificationsInput>
+}
+
+export type PublicApplicationUpsertWithoutRecruitmentNotificationsInput = {
+  update: Prisma.XOR<Prisma.PublicApplicationUpdateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedUpdateWithoutRecruitmentNotificationsInput>
+  create: Prisma.XOR<Prisma.PublicApplicationCreateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedCreateWithoutRecruitmentNotificationsInput>
+  where?: Prisma.PublicApplicationWhereInput
+}
+
+export type PublicApplicationUpdateToOneWithWhereWithoutRecruitmentNotificationsInput = {
+  where?: Prisma.PublicApplicationWhereInput
+  data: Prisma.XOR<Prisma.PublicApplicationUpdateWithoutRecruitmentNotificationsInput, Prisma.PublicApplicationUncheckedUpdateWithoutRecruitmentNotificationsInput>
+}
+
+export type PublicApplicationUpdateWithoutRecruitmentNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
+  batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
+  job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
+  admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
+  resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
+  volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+}
+
+export type PublicApplicationUncheckedUpdateWithoutRecruitmentNotificationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  batchId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  admissionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  trackingHash?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  qualification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  statement?: Prisma.StringFieldUpdateOperationsInput | string
+  consentAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationCreateManyOrganizationInput = {
@@ -1420,6 +1857,9 @@ export type PublicApplicationCreateManyOrganizationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationUpdateWithoutOrganizationInput = {
@@ -1437,11 +1877,16 @@ export type PublicApplicationUpdateWithoutOrganizationInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutOrganizationInput = {
@@ -1463,7 +1908,12 @@ export type PublicApplicationUncheckedUpdateWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateManyWithoutOrganizationInput = {
@@ -1485,6 +1935,9 @@ export type PublicApplicationUncheckedUpdateManyWithoutOrganizationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationCreateManyBatchInput = {
@@ -1506,6 +1959,9 @@ export type PublicApplicationCreateManyBatchInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationUpdateWithoutBatchInput = {
@@ -1523,11 +1979,16 @@ export type PublicApplicationUpdateWithoutBatchInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   job?: Prisma.WorkspaceRecordUpdateOneWithoutJobApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutBatchInput = {
@@ -1549,7 +2010,12 @@ export type PublicApplicationUncheckedUpdateWithoutBatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateManyWithoutBatchInput = {
@@ -1571,6 +2037,9 @@ export type PublicApplicationUncheckedUpdateManyWithoutBatchInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationCreateManyJobInput = {
@@ -1592,6 +2061,9 @@ export type PublicApplicationCreateManyJobInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerId?: string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type PublicApplicationUpdateWithoutJobInput = {
@@ -1609,11 +2081,16 @@ export type PublicApplicationUpdateWithoutJobInput = {
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutPublicApplicationsNestedInput
   batch?: Prisma.BatchUpdateOneWithoutApplicationsNestedInput
   admission?: Prisma.AdmissionUpdateOneWithoutPublicApplicationNestedInput
   resume?: Prisma.ApplicationResumeUpdateOneWithoutApplicationNestedInput
   volunteer?: Prisma.NgoParticipantUpdateOneWithoutVolunteerApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateWithoutJobInput = {
@@ -1635,7 +2112,12 @@ export type PublicApplicationUncheckedUpdateWithoutJobInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   resume?: Prisma.ApplicationResumeUncheckedUpdateOneWithoutApplicationNestedInput
+  documents?: Prisma.ApplicationDocumentUncheckedUpdateManyWithoutApplicationNestedInput
+  recruitmentNotifications?: Prisma.RecruitmentNotificationUncheckedUpdateManyWithoutApplicationNestedInput
 }
 
 export type PublicApplicationUncheckedUpdateManyWithoutJobInput = {
@@ -1657,8 +2139,49 @@ export type PublicApplicationUncheckedUpdateManyWithoutJobInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobDetails?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  jobSubmissionKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  jobInterview?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
+
+/**
+ * Count Type PublicApplicationCountOutputType
+ */
+
+export type PublicApplicationCountOutputType = {
+  documents: number
+  recruitmentNotifications: number
+}
+
+export type PublicApplicationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  documents?: boolean | PublicApplicationCountOutputTypeCountDocumentsArgs
+  recruitmentNotifications?: boolean | PublicApplicationCountOutputTypeCountRecruitmentNotificationsArgs
+}
+
+/**
+ * PublicApplicationCountOutputType without action
+ */
+export type PublicApplicationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PublicApplicationCountOutputType
+   */
+  select?: Prisma.PublicApplicationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PublicApplicationCountOutputType without action
+ */
+export type PublicApplicationCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ApplicationDocumentWhereInput
+}
+
+/**
+ * PublicApplicationCountOutputType without action
+ */
+export type PublicApplicationCountOutputTypeCountRecruitmentNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RecruitmentNotificationWhereInput
+}
 
 
 export type PublicApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1681,12 +2204,18 @@ export type PublicApplicationSelect<ExtArgs extends runtime.Types.Extensions.Int
   createdAt?: boolean
   updatedAt?: boolean
   volunteerId?: boolean
+  jobDetails?: boolean
+  jobSubmissionKey?: boolean
+  jobInterview?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.PublicApplication$batchArgs<ExtArgs>
   job?: boolean | Prisma.PublicApplication$jobArgs<ExtArgs>
   admission?: boolean | Prisma.PublicApplication$admissionArgs<ExtArgs>
   resume?: boolean | Prisma.PublicApplication$resumeArgs<ExtArgs>
   volunteer?: boolean | Prisma.PublicApplication$volunteerArgs<ExtArgs>
+  documents?: boolean | Prisma.PublicApplication$documentsArgs<ExtArgs>
+  recruitmentNotifications?: boolean | Prisma.PublicApplication$recruitmentNotificationsArgs<ExtArgs>
+  _count?: boolean | Prisma.PublicApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["publicApplication"]>
 
 export type PublicApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1709,6 +2238,9 @@ export type PublicApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.T
   createdAt?: boolean
   updatedAt?: boolean
   volunteerId?: boolean
+  jobDetails?: boolean
+  jobSubmissionKey?: boolean
+  jobInterview?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.PublicApplication$batchArgs<ExtArgs>
   job?: boolean | Prisma.PublicApplication$jobArgs<ExtArgs>
@@ -1736,6 +2268,9 @@ export type PublicApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   createdAt?: boolean
   updatedAt?: boolean
   volunteerId?: boolean
+  jobDetails?: boolean
+  jobSubmissionKey?: boolean
+  jobInterview?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.PublicApplication$batchArgs<ExtArgs>
   job?: boolean | Prisma.PublicApplication$jobArgs<ExtArgs>
@@ -1763,9 +2298,12 @@ export type PublicApplicationSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   volunteerId?: boolean
+  jobDetails?: boolean
+  jobSubmissionKey?: boolean
+  jobInterview?: boolean
 }
 
-export type PublicApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "batchId" | "jobId" | "admissionId" | "kind" | "reference" | "trackingHash" | "name" | "email" | "phone" | "qualification" | "statement" | "consentAt" | "status" | "reviewNote" | "createdAt" | "updatedAt" | "volunteerId", ExtArgs["result"]["publicApplication"]>
+export type PublicApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "batchId" | "jobId" | "admissionId" | "kind" | "reference" | "trackingHash" | "name" | "email" | "phone" | "qualification" | "statement" | "consentAt" | "status" | "reviewNote" | "createdAt" | "updatedAt" | "volunteerId" | "jobDetails" | "jobSubmissionKey" | "jobInterview", ExtArgs["result"]["publicApplication"]>
 export type PublicApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   batch?: boolean | Prisma.PublicApplication$batchArgs<ExtArgs>
@@ -1773,6 +2311,9 @@ export type PublicApplicationInclude<ExtArgs extends runtime.Types.Extensions.In
   admission?: boolean | Prisma.PublicApplication$admissionArgs<ExtArgs>
   resume?: boolean | Prisma.PublicApplication$resumeArgs<ExtArgs>
   volunteer?: boolean | Prisma.PublicApplication$volunteerArgs<ExtArgs>
+  documents?: boolean | Prisma.PublicApplication$documentsArgs<ExtArgs>
+  recruitmentNotifications?: boolean | Prisma.PublicApplication$recruitmentNotificationsArgs<ExtArgs>
+  _count?: boolean | Prisma.PublicApplicationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PublicApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
@@ -1798,6 +2339,8 @@ export type $PublicApplicationPayload<ExtArgs extends runtime.Types.Extensions.I
     admission: Prisma.$AdmissionPayload<ExtArgs> | null
     resume: Prisma.$ApplicationResumePayload<ExtArgs> | null
     volunteer: Prisma.$NgoParticipantPayload<ExtArgs> | null
+    documents: Prisma.$ApplicationDocumentPayload<ExtArgs>[]
+    recruitmentNotifications: Prisma.$RecruitmentNotificationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1819,6 +2362,9 @@ export type $PublicApplicationPayload<ExtArgs extends runtime.Types.Extensions.I
     createdAt: Date
     updatedAt: Date
     volunteerId: string | null
+    jobDetails: runtime.JsonValue | null
+    jobSubmissionKey: string | null
+    jobInterview: runtime.JsonValue | null
   }, ExtArgs["result"]["publicApplication"]>
   composites: {}
 }
@@ -2219,6 +2765,8 @@ export interface Prisma__PublicApplicationClient<T, Null = never, ExtArgs extend
   admission<T extends Prisma.PublicApplication$admissionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PublicApplication$admissionArgs<ExtArgs>>): Prisma.Prisma__AdmissionClient<runtime.Types.Result.GetResult<Prisma.$AdmissionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   resume<T extends Prisma.PublicApplication$resumeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PublicApplication$resumeArgs<ExtArgs>>): Prisma.Prisma__ApplicationResumeClient<runtime.Types.Result.GetResult<Prisma.$ApplicationResumePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   volunteer<T extends Prisma.PublicApplication$volunteerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PublicApplication$volunteerArgs<ExtArgs>>): Prisma.Prisma__NgoParticipantClient<runtime.Types.Result.GetResult<Prisma.$NgoParticipantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  documents<T extends Prisma.PublicApplication$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PublicApplication$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  recruitmentNotifications<T extends Prisma.PublicApplication$recruitmentNotificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PublicApplication$recruitmentNotificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecruitmentNotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2267,6 +2815,9 @@ export interface PublicApplicationFieldRefs {
   readonly createdAt: Prisma.FieldRef<"PublicApplication", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PublicApplication", 'DateTime'>
   readonly volunteerId: Prisma.FieldRef<"PublicApplication", 'String'>
+  readonly jobDetails: Prisma.FieldRef<"PublicApplication", 'Json'>
+  readonly jobSubmissionKey: Prisma.FieldRef<"PublicApplication", 'String'>
+  readonly jobInterview: Prisma.FieldRef<"PublicApplication", 'Json'>
 }
     
 
@@ -2760,6 +3311,54 @@ export type PublicApplication$volunteerArgs<ExtArgs extends runtime.Types.Extens
    */
   include?: Prisma.NgoParticipantInclude<ExtArgs> | null
   where?: Prisma.NgoParticipantWhereInput
+}
+
+/**
+ * PublicApplication.documents
+ */
+export type PublicApplication$documentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ApplicationDocument
+   */
+  select?: Prisma.ApplicationDocumentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ApplicationDocument
+   */
+  omit?: Prisma.ApplicationDocumentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationDocumentInclude<ExtArgs> | null
+  where?: Prisma.ApplicationDocumentWhereInput
+  orderBy?: Prisma.ApplicationDocumentOrderByWithRelationInput | Prisma.ApplicationDocumentOrderByWithRelationInput[]
+  cursor?: Prisma.ApplicationDocumentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ApplicationDocumentScalarFieldEnum | Prisma.ApplicationDocumentScalarFieldEnum[]
+}
+
+/**
+ * PublicApplication.recruitmentNotifications
+ */
+export type PublicApplication$recruitmentNotificationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecruitmentNotification
+   */
+  select?: Prisma.RecruitmentNotificationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RecruitmentNotification
+   */
+  omit?: Prisma.RecruitmentNotificationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RecruitmentNotificationInclude<ExtArgs> | null
+  where?: Prisma.RecruitmentNotificationWhereInput
+  orderBy?: Prisma.RecruitmentNotificationOrderByWithRelationInput | Prisma.RecruitmentNotificationOrderByWithRelationInput[]
+  cursor?: Prisma.RecruitmentNotificationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RecruitmentNotificationScalarFieldEnum | Prisma.RecruitmentNotificationScalarFieldEnum[]
 }
 
 /**

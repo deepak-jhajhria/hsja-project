@@ -36,13 +36,19 @@ export function deploymentFindings(env: DeploymentEnv, target: 'staging' | 'publ
   if (env.NEON_AUTH_COOKIE_SECRET && env.NEON_AUTH_COOKIE_SECRET.length < 32) add('COOKIE_SECRET','NEON_AUTH_COOKIE_SECRET must be at least 32 characters.');
   if (env.NEXT_PUBLIC_SITE_URL && !httpsOrigin(env.NEXT_PUBLIC_SITE_URL)) add('SITE_ORIGIN','NEXT_PUBLIC_SITE_URL must be a canonical HTTPS origin, without a path, port, credentials or query.');
   if (env.HSJA_PUBLIC_ORGANIZATION_ID && !uuid.test(env.HSJA_PUBLIC_ORGANIZATION_ID)) add('ORG_ID','HSJA_PUBLIC_ORGANIZATION_ID must be a UUID.');
-  for (const key of [...sideEffectFlags,'HSJA_PUBLIC_INDEXING_ENABLED']) {
+  for (const key of [...sideEffectFlags,'HSJA_PUBLIC_INDEXING_ENABLED','HSJA_RECRUITMENT_PUBLIC_APPROVED']) {
     if (env[key] !== undefined && !['true','false',''].includes(env[key]!)) add(`${key}_FORMAT`,`${key} must be true or false.`);
+  }
+  if (env.HSJA_JOB_APPLICATIONS_ENABLED === 'true') {
+    required('HSJA_RECRUITMENT_DEDUP_SECRET');
+    if (env.HSJA_RECRUITMENT_DEDUP_SECRET && env.HSJA_RECRUITMENT_DEDUP_SECRET.length < 32) add('RECRUITMENT_DEDUP_SECRET','HSJA_RECRUITMENT_DEDUP_SECRET must be at least 32 characters.');
   }
   if (target === 'staging' && env.HSJA_PUBLIC_INDEXING_ENABLED === 'true') add('STAGING_INDEXING','Keep public indexing disabled in staging.');
   if (target === 'public') {
     if (httpsOrigin(env.NEXT_PUBLIC_SITE_URL) && httpsOrigin(env.NEXT_PUBLIC_SITE_URL) !== 'https://hsjahisar.org.in') add('BRAND_ORIGIN','Public launch must use https://hsjahisar.org.in.');
-    for (const key of sideEffectFlags) if (env[key] === 'true') add(`${key}_REVIEW`,`${key} must be disabled for the initial restricted public launch; enable only after separate approval and testing.`);
+    const recruitmentApproved = env.HSJA_JOB_APPLICATIONS_ENABLED === 'true' && env.HSJA_RECRUITMENT_PUBLIC_APPROVED === 'true';
+    if (env.HSJA_JOB_APPLICATIONS_ENABLED === 'true' && !recruitmentApproved) add('RECRUITMENT_PUBLIC_APPROVAL','Set HSJA_RECRUITMENT_PUBLIC_APPROVED=true only after management approves the public recruitment notice, Aadhaar handling, privacy notice and operational readiness.');
+    for (const key of sideEffectFlags) if (env[key] === 'true' && !(key === 'HSJA_JOB_APPLICATIONS_ENABLED' && recruitmentApproved)) add(`${key}_REVIEW`,`${key} must be disabled for the initial restricted public launch; enable only after separate approval and testing.`);
     if (!indexingEnabled(env)) add('INDEXING_OFF','Search indexing is disabled; this is valid for a restricted initial launch.','warning');
   } else {
     for (const key of sideEffectFlags) if (env[key] === 'true') add(`${key}_REVIEW`,`${key} is enabled; confirm isolated test data and provider configuration.`,`warning`);

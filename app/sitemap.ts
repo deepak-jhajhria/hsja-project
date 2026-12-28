@@ -3,6 +3,7 @@ import {publicSegment} from "@/lib/brand-seo";
 import type { MetadataRoute } from "next";
 import {hindiPages} from "@/lib/hindi-pages";
 import { prisma } from "@/lib/prisma";
+import { getPublicOrganizationId } from "@/lib/public-organization";
 
 import { httpsOrigin, indexingEnabled } from "@/lib/deployment-policy";
 import { reservedSlugs } from "@/lib/reserved-slugs";
@@ -10,7 +11,8 @@ import { reservedSlugs } from "@/lib/reserved-slugs";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!indexingEnabled(process.env)) return [];
   const siteUrl = httpsOrigin(process.env.NEXT_PUBLIC_SITE_URL)!;
-  const [news, pages, courses] = await Promise.all([
+  const organizationId = await getPublicOrganizationId();
+  const [news, pages, courses, jobs] = await Promise.all([
     prisma.news.findMany({
       where: {
         isPublished: true,
@@ -33,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       },
     }),
     prisma.course.findMany({where:{status:"ACTIVE"},select:{code:true,updatedAt:true}}),
+    organizationId?prisma.workspaceRecord.findMany({where:{organizationId,kind:"JOB",status:"PUBLISHED",branchId:null,batchId:null},select:{id:true,updatedAt:true}}):Promise.resolve([]),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -74,6 +77,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    { url: `${siteUrl}/career`, changeFrequency: "daily", priority: 1 },
+    { url: `${siteUrl}/career/apply`, changeFrequency: "weekly", priority: 0.9 },
   ];
 
   const newsRoutes: MetadataRoute.Sitemap = news.filter(item => /^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(item.slug)).map((item) => ({
@@ -90,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const extraRoutes = ["hi","mission","initiatives","education","career","join","faq","events","volunteer","collaboration","donate","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
-  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...Object.keys(hindiPages).map(slug=>({url:`${siteUrl}/hi/${slug}`})), ...newsRoutes, ...cmsRoutes, ...courses.flatMap(c=>{const segment=publicSegment(c.code);return segment?[{url:`${siteUrl}/courses/${segment}`,lastModified:c.updatedAt}]:[]})].map(item=>[item.url,item])).values());
+  const jobRoutes: MetadataRoute.Sitemap = jobs.map(job=>({url:`${siteUrl}/career/opportunities/${job.id}`,lastModified:job.updatedAt,changeFrequency:"weekly",priority:0.9}));
+  const extraRoutes = ["hi","mission","initiatives","education","join","faq","events","volunteer","collaboration","donate","objectives"].map(slug=>({url:`${siteUrl}/${slug}`}));
+  return Array.from(new Map([...staticRoutes, ...extraRoutes, ...jobRoutes, ...Object.keys(hindiPages).map(slug=>({url:`${siteUrl}/hi/${slug}`})), ...newsRoutes, ...cmsRoutes, ...courses.flatMap(c=>{const segment=publicSegment(c.code);return segment?[{url:`${siteUrl}/courses/${segment}`,lastModified:c.updatedAt}]:[]})].map(item=>[item.url,item])).values());
 }

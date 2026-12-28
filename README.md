@@ -41,3 +41,15 @@ Read [the expansion report](docs/HSJA-UPDATE-REPORT.md) before installing or app
 
 ## Revision 3 — role logins and operational expansion
 See `docs/HSJA-V3-RELEASE.md` for setup, changed workflows, safety rules, testing, and the remaining 43-phase scope. `docs/HSJA-V3-CHANGED-FILES.txt` lists source changes relative to revision 2. Apply the new additive migration only to the confirmed Development branch first.
+
+
+## V15.3 Recruitment Extension
+
+The recruitment extension adds a single application form with five post preferences, detailed education certificate fields, private applicant photo/certificate uploads, bulk interview scheduling and configured email/SMS/WhatsApp notification attempts. See `docs/HSJA-V15.3-RECRUITMENT-EXTENSION.md` and `env.recruitment.example` before enabling recruitment. Apply the additive Prisma migration only after backing up and testing against a development database.
+
+Offline checks: `npm run test:recruitment` and `npm run test:v15-regression`. These do not replace `npm ci`, Prisma validation/migration, Next.js build, browser, database or provider integration tests.
+
+
+## V15.4 — Recruitment publishing and local SEO
+
+See [the V15.4 recruitment and SEO publishing runbook](docs/HSJA-V15.4-RECRUITMENT-SEO-PUBLISHING.md) for the public Hisar recruitment page, five approved vacancy records, Aadhaar privacy/deduplication, 100 KB upload limits, manual admin publishing steps, Google Search Console setup and launch checks. V15.4 supersedes the earlier V15.3 upload rules; keep live recruitment disabled until management and legal/privacy approval are complete.

@@ -12,7 +12,7 @@ try{
  const {editorialKeys,editorialPath,languageAlternates,validateEditorialCopy,readEditorial,changeEditorial}=require(join(dir,'editorial-policy.js'));
  const {englishEditorialDefaults}=require(join(dir,'editorial-defaults.js'));
  const {canViewAdminPath}=require(join(dir,'auth/admin-read-policy.js'));
- eq(editorialKeys.length,26);eq(new Set(editorialKeys).size,26);
+ eq(editorialKeys.length,27);eq(new Set(editorialKeys).size,27);eq(editorialKeys.includes("career"),true);
  for(const key of editorialKeys){eq(typeof editorialPath(key),'string');eq(editorialPath(key).startsWith('/'),true)}
  for(const copy of Object.values(englishEditorialDefaults))eq(validateEditorialCopy(copy),copy);
  for(const key of ['__proto__','constructor','admin','api','hi-admin','/about','../../about','']){eq(editorialPath(key),null);eq(changeEditorial({},key,0,'save',{}),null)}

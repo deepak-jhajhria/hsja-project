@@ -1,9 +1,9 @@
 export const englishEditorialDefaults = {
   "career": {
-    "title": "Understand Your Options. Explore Your Future.",
-    "body": "Beginner-friendly information about education, skills and work pathways. Examples are for awareness only and are not HSJA vacancies.",
-    "seoTitle": "Understand Your Options. Explore Your Future.",
-    "seoDescription": "Beginner-friendly information about education, skills and work pathways. Examples are for awareness only and are not HSJA vacancies."
+    "title": "HSJA Recruitment in Hisar — 500 Posts",
+    "body": "HSJA Hindwan Seva Jyoti Association has published recruitment information for 500 advertised positions across Volunteer, Supervisor, Block Coordinator, District Coordinator and Project Manager categories in Hisar, Haryana. Selection is interview-based; there is no written examination.",
+    "seoTitle": "HSJA Recruitment in Hisar | 500 Vacancies | Apply Online",
+    "seoDescription": "HSJA recruitment in Hisar, Haryana: 500 advertised posts across five categories. Interview-based selection, one online application and five post preferences."
   },
   "mission": {
     "title": "Mission & Vision",
