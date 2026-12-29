@@ -22,7 +22,7 @@ Shared behavior:
 - The Hindi homepage automatically lists every page from the shared Hindi content inventory.
 - The shared `/hi/[slug]` page renders the new translated content and optional translated action links.
 - Each Hindi page links to its matching English page; English form/action destinations carry `hrefLang="en"`.
-- The public header language switch recognises the expanded set and selects the corresponding English/Hindi path.
+- The public header localises primary desktop/mobile navigation and accessible menu labels on Hindi pages; the language switch recognises the expanded set and selects the corresponding English/Hindi path.
 - The editorial CMS key inventory and Hindi default-copy fallback are derived from the same Hindi page registry.
 - The existing editorial metadata resolver supplies canonical paths and `en-IN` / `hi-IN` language alternates for the expanded page set.
 
