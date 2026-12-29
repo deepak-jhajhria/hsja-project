@@ -19,5 +19,12 @@ Build reusable, responsive and testable data primitives without changing existin
 - Existing dashboard endpoints remain the source of truth.
 - Virtualization is opt-in and intended for large datasets; existing tables are not mass-replaced in this phase.
 
+## Phase 3 hardening and verification additions
+- Verify API query success/error handling and that TanStack Query cancellation reaches the underlying fetch AbortSignal.
+- Verify large datasets render a viewport-sized row window rather than mounting every row.
+- Exercise all three AnalyticsChart variants (bar, line and area).
+- Keep chart axes, grid, legend and tooltip surfaces tied to semantic HSJA theme tokens so light/dark and workspace palettes remain consistent.
+- Keep virtualization opt-in; the regular DataTable remains the default for short lists.
+
 ## Acceptance
-Run npm run verify:phase3. Phase 3 is complete only after the smoke tests, unit/accessibility tests, TypeScript, ESLint, production build and Playwright browser tests pass, followed by responsive visual QA of representative admin, student, staff and public screens.
+Run `npm run verify:phase3`. Phase 3 is complete only after the smoke tests, unit/accessibility tests, TypeScript, ESLint, production build and Playwright browser tests pass, followed by responsive visual QA of representative admin, student, staff and public screens.
