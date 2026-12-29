@@ -20,3 +20,7 @@ export type { ValidationIssue } from "./validation-summary";
 export { Stepper } from "./stepper";
 export type { Step } from "./stepper";
 export { SearchInput } from "./search-input";
+export { VirtualizedDataTable } from "./virtualized-data-table";
+export type { VirtualizedDataTableProps } from "./virtualized-data-table";
+export { AnalyticsChart } from "./analytics-chart";
+export type { AnalyticsChartProps, AnalyticsChartSeries } from "./analytics-chart";
