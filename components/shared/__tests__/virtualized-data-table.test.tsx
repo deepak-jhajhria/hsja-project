@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { DataTable } from "../data-table";
 import { VirtualizedDataTable } from "../virtualized-data-table";
 import type { ColumnDef } from "@tanstack/react-table";
 
