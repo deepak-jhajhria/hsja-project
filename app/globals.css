@@ -945,3 +945,616 @@ a {
 .hsja-calendar .fc { font-size: .875rem; }
 .hsja-calendar .fc .fc-toolbar-title { font-size: 1rem; font-weight: 650; }
 .hsja-calendar .fc .fc-button { border-radius: .375rem; box-shadow: none; font-size: .75rem; text-transform: capitalize; }
+
+/* HSJA Design System v2 — shared visual layer for public pages and every portal. */
+:root {
+  --radius: 1rem;
+  --hsja-card-shadow: 0 10px 30px rgba(22, 43, 35, .055);
+  --hsja-section-space: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+body {
+  background: var(--background);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hsja-card {
+  border-color: color-mix(in srgb, var(--border) 88%, transparent);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--hsja-card-shadow);
+}
+
+.hsja-heading {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.hsja-button {
+  min-height: 44px;
+  border-radius: .75rem;
+  font-weight: 650;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.hsja-button-primary {
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.hsja-form :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea) {
+  min-height: 44px;
+  border-radius: .75rem;
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.hsja-portal :where(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .875rem;
+}
+
+.hsja-portal :where(thead th) {
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.hsja-portal :where(tbody tr) {
+  transition: background-color .15s ease;
+}
+
+.hsja-portal :where(tbody tr:hover) {
+  background: color-mix(in srgb, var(--primary) 3%, var(--card));
+}
+
+/* Admin workspace: consistent spacing, stronger hierarchy and cleaner surfaces. */
+.hsja-admin-shell {
+  background: #f5f7fb;
+  color: #1e293b;
+  font-size: .9rem;
+}
+
+.hsja-admin-sidebar {
+  width: 270px;
+  background: #fff;
+  border-right-color: #e8edf5;
+}
+
+.hsja-admin-brand {
+  min-height: 88px;
+  padding: 20px 20px 18px;
+}
+
+.hsja-admin-brand > span {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #315de8, #2445bd);
+  box-shadow: 0 7px 18px rgba(49, 93, 232, .2);
+}
+
+.hsja-admin-nav {
+  gap: 5px;
+  padding: 16px 12px 28px;
+}
+
+.hsja-admin-group,
+.hsja-admin-link {
+  border-radius: 11px;
+}
+
+.hsja-admin-group.is-active {
+  background: #edf2ff;
+  box-shadow: inset 3px 0 #315de8;
+}
+
+.hsja-admin-link.is-active {
+  background: linear-gradient(100deg, #315de8, #426df0);
+  box-shadow: 0 5px 12px rgba(49, 93, 232, .16);
+}
+
+.hsja-admin-header {
+  background: rgba(255, 255, 255, .94);
+  border-bottom-color: #e8edf5;
+  box-shadow: 0 5px 20px rgba(24, 39, 75, .035);
+  backdrop-filter: blur(14px);
+}
+
+.hsja-admin-topbar {
+  min-height: 76px;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.hsja-admin-content {
+  width: 100%;
+  max-width: 1800px;
+  margin-inline: auto;
+  padding: clamp(18px, 2.5vw, 36px);
+}
+
+.hsja-admin-content .hsja-card,
+.hsja-admin-content .hsja-stat-card,
+.hsja-admin-content .hsja-dashboard-welcome {
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(24, 39, 75, .045);
+}
+
+.hsja-admin-content .hsja-form :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range], [type=submit], [type=button], [type=reset], [type=color]), select, textarea) {
+  min-height: 44px;
+  border: 1px solid #dce3ef;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.hsja-admin-content .hsja-form :where(input, select, textarea):focus {
+  border-color: #315de8;
+  box-shadow: 0 0 0 3px rgba(49, 93, 232, .1);
+}
+
+.hsja-admin-content :where(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.hsja-admin-content :where(thead th) {
+  background: #f4f6fb;
+  color: #475569;
+  font-size: .72rem;
+  font-weight: 750;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+
+.hsja-admin-content :where(tbody tr:hover) {
+  background: #f8faff;
+}
+
+/* One reusable workspace shell for branch, teacher and staff portals. */
+.hsja-workspace-shell {
+  --workspace-ink: #1d2b46;
+  --workspace-muted: #718096;
+  --workspace-line: #e7ecf4;
+  --workspace-blue: #315de8;
+  display: flex;
+  min-height: 100dvh;
+  background: #f5f7fb;
+  color: var(--workspace-ink);
+}
+
+.hsja-workspace-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  width: 264px;
+  height: 100dvh;
+  flex: 0 0 264px;
+  flex-direction: column;
+  border-right: 1px solid var(--workspace-line);
+  background: #fff;
+  padding: 18px 14px 14px;
+}
+
+.hsja-workspace-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 22px;
+  color: var(--workspace-ink);
+  text-decoration: none;
+}
+
+.hsja-workspace-brand-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #315de8, #2445bd);
+  color: white;
+  box-shadow: 0 7px 18px rgba(49, 93, 232, .2);
+}
+
+.hsja-workspace-brand strong,
+.hsja-workspace-brand small {
+  display: block;
+}
+
+.hsja-workspace-brand strong {
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: -.04em;
+}
+
+.hsja-workspace-brand small {
+  margin-top: 2px;
+  color: var(--workspace-muted);
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.hsja-workspace-nav-label {
+  padding: 12px 10px 8px;
+  color: #9aa6b8;
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.hsja-workspace-nav {
+  display: grid;
+  gap: 5px;
+}
+
+.hsja-workspace-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 11px;
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: #62718a;
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+
+.hsja-workspace-link:hover {
+  background: #f3f6fd;
+  color: #315de8;
+}
+
+.hsja-workspace-link.is-active {
+  background: #edf2ff;
+  color: #2449ca;
+  font-weight: 750;
+  box-shadow: inset 3px 0 #315de8;
+}
+
+.hsja-workspace-sidebar-footer {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  border-top: 1px solid var(--workspace-line);
+  padding: 14px 4px 2px;
+}
+
+.hsja-workspace-public-link {
+  padding: 9px 10px;
+  color: #64748b;
+  font-size: .78rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.hsja-workspace-sidebar-footer button {
+  min-height: 42px;
+  border: 1px solid #e4eaf3;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #475569;
+  font-size: .82rem;
+  font-weight: 650;
+  text-align: left;
+}
+
+.hsja-workspace-sidebar-footer button:hover {
+  border-color: #f2caca;
+  background: #fff7f7;
+  color: #b42318;
+}
+
+.hsja-workspace-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.hsja-workspace-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--workspace-line);
+  background: rgba(255, 255, 255, .94);
+  padding: 12px clamp(16px, 2.5vw, 34px);
+  backdrop-filter: blur(14px);
+}
+
+.hsja-workspace-menu-button {
+  display: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--workspace-line);
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+}
+
+.hsja-workspace-topbar-title span,
+.hsja-workspace-topbar-title small {
+  display: block;
+}
+
+.hsja-workspace-topbar-title span {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+}
+
+.hsja-workspace-topbar-title small {
+  margin-top: 3px;
+  color: var(--workspace-muted);
+  font-size: .72rem;
+}
+
+.hsja-workspace-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.hsja-workspace-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748b;
+  font-size: .73rem;
+  font-weight: 650;
+}
+
+.hsja-workspace-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a36a;
+  box-shadow: 0 0 0 3px #16a36a18;
+}
+
+.hsja-workspace-content {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: clamp(18px, 2.5vw, 36px);
+}
+
+.hsja-workspace-content .hsja-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(24, 39, 75, .045);
+}
+
+.hsja-workspace-backdrop {
+  display: none;
+}
+
+/* Student portal gets the same spacing and navigation language. */
+.hsja-student-sidebar {
+  background: linear-gradient(180deg, #183f38 0%, #102f2a 100%);
+  border-right: 0;
+  box-shadow: 8px 0 28px rgba(17, 50, 43, .08);
+}
+
+.hsja-student-brand {
+  border-color: rgba(255, 255, 255, .14);
+}
+
+.hsja-student-brand h2 {
+  letter-spacing: -.04em;
+}
+
+.hsja-student-nav {
+  align-content: start;
+}
+
+.hsja-student-link {
+  border: 1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.hsja-student-link:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.hsja-student-link[aria-current="page"] {
+  border-color: rgba(255, 255, 255, .3);
+  background: #fff;
+  color: #173d35;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+}
+
+.hsja-student-logout {
+  border-color: rgba(255, 255, 255, .14);
+}
+
+.hsja-student-content {
+  min-height: 100dvh;
+  background: #f5f7f6;
+  padding: clamp(16px, 3vw, 36px);
+}
+
+.hsja-student-content > main {
+  max-width: 1400px;
+}
+
+.hsja-student-content .hsja-card {
+  border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(22, 43, 35, .045);
+}
+
+@media (max-width: 1023px) {
+  .hsja-workspace-shell {
+    display: block;
+  }
+
+  .hsja-workspace-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(290px, calc(100vw - 52px));
+    height: 100dvh;
+    transform: translateX(-105%);
+    transition: transform .2s ease;
+    box-shadow: 16px 0 40px rgba(15, 23, 42, .12);
+  }
+
+  .hsja-workspace-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .hsja-workspace-menu-button {
+    display: grid;
+    flex: none;
+  }
+
+  .hsja-workspace-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: block;
+    background: rgba(15, 23, 42, .38);
+    backdrop-filter: blur(2px);
+  }
+
+  .hsja-student-sidebar {
+    position: relative;
+    top: auto;
+    height: auto;
+    width: 100%;
+    max-height: none;
+  }
+
+  .hsja-student-content {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .hsja-admin-topbar {
+    min-height: 64px;
+  }
+
+  .hsja-admin-content,
+  .hsja-workspace-content,
+  .hsja-student-content {
+    padding: 14px;
+  }
+
+  .hsja-workspace-status {
+    display: none;
+  }
+
+  .hsja-student-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hsja-workspace-sidebar,
+  .hsja-workspace-link,
+  .hsja-student-link {
+    transition: none;
+  }
+}
+
+/* Public website and reusable page primitives. */
+.hsja-site-header {
+  border-bottom-color: #e7ece8;
+  box-shadow: 0 5px 22px rgba(18, 61, 50, .055);
+}
+
+.hsja-site-header nav a[aria-current="page"] {
+  color: var(--hsja-forest);
+}
+
+.hsja-site-shell .hsja-section {
+  scroll-margin-top: 6rem;
+}
+
+.hsja-site-shell .hsja-card {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.hsja-site-shell a.hsja-card:hover,
+.hsja-site-shell article.hsja-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+  box-shadow: 0 14px 34px rgba(18, 61, 50, .09);
+}
+
+.hsja-shared-page-header {
+  margin-bottom: .25rem;
+}
+
+.hsja-shared-page-header h1 {
+  color: var(--foreground);
+  font-size: clamp(1.5rem, 2.7vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.hsja-shared-page-header p {
+  line-height: 1.65;
+}
+
+.hsja-shared-stat-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--hsja-card-shadow);
+}
+
+.hsja-shared-stat-card [data-slot="card-title"] {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.hsja-shared-stat-card [data-slot="card-content"] > div {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Consistent page typography across modules that still use page-local markup. */
+.hsja-admin-content :where(h1),
+.hsja-workspace-content :where(h1),
+.hsja-student-content :where(h1) {
+  color: #1e2b45;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.hsja-admin-content :where(h2),
+.hsja-workspace-content :where(h2),
+.hsja-student-content :where(h2) {
+  color: #263653;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.hsja-admin-content :where(h3),
+.hsja-workspace-content :where(h3),
+.hsja-student-content :where(h3) {
+  color: #334155;
+  font-weight: 700;
+}
+
+.hsja-workspace-content :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range]), select, textarea),
+.hsja-student-content :where(input:not([type=hidden], [type=checkbox], [type=radio], [type=range]), select, textarea) {
+  max-width: 100%;
+  border-radius: .7rem;
+}

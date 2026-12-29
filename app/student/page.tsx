@@ -4,6 +4,9 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { checkStudentPermission } from "@/lib/auth/student-permissions";
 import StudentDashboardSummary from "./student-dashboard-summary";
+import { PageHeader } from "@/components/shared/page-header";
+import { StatCard } from "@/components/shared/stat-card";
+import { CreditCard } from "lucide-react";
 
 export default function StudentDashboardPage() {
   return (
@@ -45,24 +48,20 @@ async function StudentDashboardContent() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-6 py-12">
-      <h1 className="text-3xl font-bold">
-        Student Dashboard
-      </h1>
+    <main className="mx-auto max-w-6xl space-y-6">
+      <PageHeader
+        eyebrow="Student portal"
+        title="Student Dashboard"
+        description={`Welcome back, ${result.user.name}. Here is your learning overview.`}
+      />
 
-      <p className="mt-3 text-gray-600">
-        Welcome, {result.user.name}!
-      </p>
-
-      <div className="mt-8 rounded-xl border p-6">
-        <h2 className="text-lg font-semibold">
-          Student Information
-        </h2>
-
-        <p className="mt-3">
-          Admission Number:{" "}
-          {result.user.studentProfile.admissionNo}
-        </p>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label="Admission number"
+          value={result.user.studentProfile.admissionNo}
+          description="Your official HSJA student reference"
+          icon={<CreditCard size={19} />}
+        />
       </div>
 
       <StudentDashboardSummary />

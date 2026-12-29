@@ -15,7 +15,7 @@ export default function WebsiteLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="hsja-site-shell flex min-h-screen flex-col">
       <Suspense
         fallback={
           <header

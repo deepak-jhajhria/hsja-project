@@ -16,6 +16,7 @@ import {
 import { MonthlyCollectionChart } from "@/components/admin/dashboard/monthly-collection-chart";
 import { DashboardSummary } from "@/components/admin/dashboard/dashboard-summary";
 import { QuickActions } from "@/components/admin/dashboard/quick-actions";
+import { PageHeader } from "@/components/shared/page-header";
 import { RecentAdmissions } from "@/components/admin/dashboard/recent-admissions";
 import { RecentPayments } from "@/components/admin/dashboard/recent-payments";
 import { RecentRefunds } from "@/components/admin/dashboard/recent-refunds";
@@ -68,14 +69,11 @@ function SectionSkeleton() {
 function FullDashboard({organizationId}:{organizationId:string}) {
     return (
         <div className="hsja-dashboard space-y-6">
-            <div>
-                <h2 className="text-2xl font-bold text-gray-900">
-                    Dashboard Overview
-                </h2>
-                <p className="mt-2 text-sm text-gray-500">
-                    Welcome to HSJA Management System.
-                </p>
-            </div>
+            <PageHeader
+                eyebrow="Management overview"
+                title="Dashboard Overview"
+                description="Welcome to HSJA Management System."
+            />
 
             <div className="hsja-dashboard-welcome">
                 <h3 className="text-lg font-semibold">

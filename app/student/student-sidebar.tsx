@@ -44,21 +44,21 @@ export default function StudentSidebar() {
     }
 
     return (
-        <aside className="flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto print:hidden">
-            <div className="border-b p-6">
+        <aside className="hsja-student-sidebar flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:sticky md:top-0 md:h-screen md:w-64 md:overflow-y-auto print:hidden">
+            <div className="hsja-student-brand border-b p-6">
                 <h2 className="text-xl font-bold">HSJA</h2>
                 <p className="mt-1 text-sm text-white/75">
                     Student Portal
                 </p>
             </div>
 
-            <nav className="grid grid-cols-1 gap-1 min-[375px]:grid-cols-2 p-3 md:flex-1 md:grid-cols-1">
+            <nav aria-label="Student portal navigation" className="hsja-student-nav grid grid-cols-1 gap-1 min-[375px]:grid-cols-2 p-3 md:flex-1 md:grid-cols-1">
                 {navigation.map((item) => (
                     <div key={item.name}>
                         {item.active ? (
                             <Link
                                 href={item.href}
-                                className={`block rounded-lg px-4 py-3 text-sm font-medium ${pathname === item.href
+                                className={`hsja-student-link block rounded-lg px-4 py-3 text-sm font-medium ${pathname === item.href
                                     ? "bg-secondary text-primary"
                                     : "text-white hover:bg-white/15"
                                     }`}
@@ -75,7 +75,7 @@ export default function StudentSidebar() {
                 ))}
             </nav>
 
-            <div className="border-t p-4">
+            <div className="hsja-student-logout border-t p-4">
                 <button
                     onClick={handleLogout}
                     className="w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-white hover:bg-white/15"

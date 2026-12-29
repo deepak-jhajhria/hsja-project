@@ -17,7 +17,7 @@ export function WebsiteHeader({navigation=siteConfig.navigation,logoUrl=null}:{n
   const languageLabel=inHindi?"English":pathname==="/"||isHindiPage(slug)?"हिंदी":"हिंदी परिचय";
   const [open, setOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
-  return <header className="sticky top-0 z-50 border-b border-border bg-white/95 text-primary shadow-[0_2px_12px_rgba(18,61,50,.04)] backdrop-blur-xl">
+  return <header className="hsja-site-header sticky top-0 z-50 border-b border-border bg-white/95 text-primary shadow-[0_2px_12px_rgba(18,61,50,.04)] backdrop-blur-xl">
     <div className="hsja-container flex min-h-[78px] items-center justify-between gap-2 sm:gap-3">
       <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="HSJA home">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary text-accent">{logoUrl?<Image unoptimized src={logoUrl} width={44} height={44} alt="" className="rounded-lg object-contain bg-white"/>:<HeartHandshake size={24}/>}</span>

@@ -13,7 +13,7 @@ export function StatCard({
   icon?: ReactNode;
 }) {
   return (
-    <Card className="gap-3">
+    <Card className="hsja-shared-stat-card gap-3">
       <CardHeader className="flex flex-row items-center justify-between gap-3">
         <CardTitle className="text-muted-foreground">{label}</CardTitle>
         {icon ? <span className="text-muted-foreground">{icon}</span> : null}
