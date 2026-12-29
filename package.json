@@ -97,7 +97,17 @@
     "eslint-config-next": "16.5.3",
     "prisma": "^7.10.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@playwright/test": "^1.52.0",
+    "vitest": "^3.2.4",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/user-event": "^14.6.1",
+    "jsdom": "^26.1.0",
+    "msw": "^2.15.0",
+    "axe-core": "^4.14.1",
+    "@axe-core/playwright": "^4.10.2",
+    "eslint-plugin-jsx-a11y": "^6.10.2"
   },
   "overrides": {
     "effect": "3.22.1",
