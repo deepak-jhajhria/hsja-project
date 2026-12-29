@@ -16,6 +16,7 @@ This release applies one reusable visual system across the existing HSJA applica
 - Phase 10 standardises public website and CMS page, news, media, editorial, workspace and navigation workflows on shared responsive controls.
 - Phase 11 adds offline release/security smoke checks and documents the cross-portal browser QA release gate.
 - Phase 12 adds skip navigation, Escape-key/focus restoration for mobile menus, Hindi language semantics and automated accessibility regression checks.
+- Phase 13 expands Hindi public information coverage from 10 to 20 pages and keeps editorial CMS keys, language switching and SEO alternates aligned with the shared page registry.
 - Shared PageHeader, StatCard, DataTable, status, calendar, uploader, editor, cropper, command-menu, and sortable-list primitives remain reusable.
 - Responsive layout rules cover desktop, tablet, and mobile, with reduced-motion support and visible keyboard focus.
 
