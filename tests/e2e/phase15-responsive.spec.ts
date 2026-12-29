@@ -1,4 +1,28 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+function collectClientDiagnostics(page: Page) {
+  const issues: string[] = [];
+  page.on("pageerror", error => issues.push(`pageerror: ${error.message}`));
+  page.on("console", message => {
+    if (message.type() === "error") issues.push(`console: ${message.text()}`);
+  });
+  page.on("requestfailed", request => {
+    if (request.url().includes("/_next/")) {
+      issues.push(`requestfailed: ${request.url()} (${request.failure()?.errorText ?? "unknown"})`);
+    }
+  });
+  return issues;
+}
+
+async function expectHeaderHydrated(page: Page, issues: string[]) {
+  const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
+  try {
+    await expect(trigger).toHaveAttribute("data-hydrated", "true", { timeout: 10_000 });
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
+    throw new Error(`${detail}\\nClient runtime diagnostics:\\n${issues.length ? issues.join("\\n") : "No page errors or failed Next.js requests were captured."}`);
+  }
+}
 
 const viewportMatrix = [
   { name: "compact phone", width: 320, height: 568 },
@@ -47,13 +71,14 @@ test("portal sign-in form remains within compact phone and tablet widths", async
 });
 
 test("English mobile navigation closes on Escape and restores focus", async ({ page }) => {
+  const clientIssues = collectClientDiagnostics(page);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
 
   const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveAttribute("data-hydrated", "true");
+  await expectHeaderHydrated(page, clientIssues);
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(navigation).toBeVisible();
@@ -65,13 +90,14 @@ test("English mobile navigation closes on Escape and restores focus", async ({ p
 });
 
 test("Hindi primary navigation stays on translated Hindi routes", async ({ page }) => {
+  const clientIssues = collectClientDiagnostics(page);
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/hi");
 
   const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "मोबाइल नेविगेशन" });
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveAttribute("data-hydrated", "true");
+  await expectHeaderHydrated(page, clientIssues);
   await trigger.click();
   await expect(navigation).toBeVisible();
 

@@ -43,7 +43,7 @@ for (const portal of portals) {
     await expect(password).toHaveAttribute("type", "password");
     await expect(password).toHaveAttribute("required", "");
 
-    const selectedPortalLink = page.getByRole("link", { name: `${portal.label} login` });
+    const selectedPortalLink = page.getByRole("link", { name: `${portal.label} login`, exact: true });
     await expect(selectedPortalLink).toHaveAttribute("href", portal.login);
     await expect(selectedPortalLink).toHaveAttribute("aria-current", "page");
     await expect(page.getByRole("link", { name: "Forgot password?" })).toHaveAttribute("href", "/auth/forgot-password");
