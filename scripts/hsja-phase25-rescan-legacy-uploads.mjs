@@ -64,13 +64,13 @@ try {
         }
       }
     }
-    process.stdout.write(`Scanned ${target.name}.\\n`);
+    process.stdout.write(`Scanned ${target.name}.\n`);
   }
   process.stdout.write(
-    `${APPLY ? "APPLIED" : "DRY RUN"} — clean: ${totals.clean}, infected: ${totals.infected}.\\n`,
+    `${APPLY ? "APPLIED" : "DRY RUN"} — clean: ${totals.clean}, infected: ${totals.infected}.\n`,
   );
 } catch (error) {
-  process.stderr.write("Legacy rescan stopped safely. No unscanned file was marked clean.\n");
+  process.stderr.write("Legacy rescan stopped safely. In --apply mode, previously completed records may already have updated status.\n");
   process.stderr.write(error instanceof MalwareDetectedError ? "Malware was detected.\n" : "Scanner or database unavailable.\n");
   process.exitCode = 1;
 } finally {
