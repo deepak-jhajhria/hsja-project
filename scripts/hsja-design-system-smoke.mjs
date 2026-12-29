@@ -137,7 +137,7 @@ for (const file of [
   const source = read(file);
   assert.ok(source.includes("@/components/ui"), "CMS forms must use shared controls: " + file);
   for (const tag of ["button", "select", "textarea", "input"]) {
-    assert.ok(!new RegExp("<" + tag + "(?:\\\\s|>)").test(source), "CMS form must use shared " + tag + " control: " + file);
+    assert.ok(!new RegExp("<" + tag + "(?:\\s|>)").test(source), "CMS form must use shared " + tag + " control: " + file);
   }
 }
 for (const file of [
@@ -149,8 +149,8 @@ for (const file of [
 ]) {
   assert.ok(read(file).includes("@/components/ui"), "CMS management screens must use shared UI primitives: " + file);
 }
-assert.match(read("components/admin/workspace-editor.tsx"), /name="branchId" value=\\{branch\\}/, "Workspace editor must preserve optional branch scope in the API payload.");
-assert.match(read("components/admin/workspace-editor.tsx"), /name="batchId" value=\\{batch\\}/, "Workspace editor must preserve optional batch scope in the API payload.");
+assert.ok(read("components/admin/workspace-editor.tsx").includes('name="branchId" value={branch}'), "Workspace editor must preserve optional branch scope in the API payload.");
+assert.ok(read("components/admin/workspace-editor.tsx").includes('name="batchId" value={batch}'), "Workspace editor must preserve optional batch scope in the API payload.");
 
 
 assert.ok(existsSync(join(root, "components/ui/index.ts")), "Shared UI barrel export must exist.");
