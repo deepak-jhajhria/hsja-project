@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 import { ActionForm } from "@/components/portal/action-form";
-import { SelectField } from "@/components/ui";
+import { FormField } from "@/components/ui";
 
 async function Content() {
   await connection();
@@ -29,16 +29,12 @@ async function Content() {
       </header>
       <Link href="/admin/media" className="hsja-button hsja-button-outline">Open media library</Link>
       <ActionForm endpoint="/api/admin/branding" label="Save logo" className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-        <SelectField
-          id="website-logo"
-          name="logoId"
-          label="Public logo"
-          defaultValue={images.some((image) => image.id === organisation.websiteLogoId) ? organisation.websiteLogoId || "" : ""}
-          options={[
-            { value: "", label: "Default HSJA symbol" },
-            ...images.map((image) => ({ value: image.id, label: `${image.fileName} · ${image.altText}` })),
-          ]}
-        />
+        <FormField id="website-logo" label="Public logo">
+          <select id="website-logo" name="logoId" defaultValue={images.some((image) => image.id === organisation.websiteLogoId) ? organisation.websiteLogoId || "" : ""} className="h-10 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm">
+            <option value="">Default HSJA symbol</option>
+            {images.map((image) => <option key={image.id} value={image.id}>{image.fileName} · {image.altText}</option>)}
+          </select>
+        </FormField>
       </ActionForm>
     </section>
   );
