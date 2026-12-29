@@ -66,7 +66,7 @@ assert.match(adminSidebar, /Role-based access enabled/);
 assert.match(adminHeader, /View website/);
 assert.match(adminSectionHeading, /text-base font-extrabold/);
 const sharedSelect = read("components/ui/select.tsx");
-assert.match(sharedSelect, /z-\\[9999\\]/, "Shared select menus must render above surrounding form fields.");
+assert.ok(sharedSelect.includes("z-[9999]"), "Shared select menus must render above surrounding form fields.");
 assert.match(sharedSelect, /alignItemWithTrigger = false/, "Select menus should open from the trigger without shifting the selected item over adjacent fields.");
 for (const file of [
   "components/admin/dashboard/recent-admissions.tsx",
