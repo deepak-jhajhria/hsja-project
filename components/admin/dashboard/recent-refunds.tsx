@@ -1,7 +1,8 @@
 
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { ArrowRight, RefreshCcw } from "lucide-react";
+import { RefreshCcw } from "lucide-react";
+import { AdminSectionHeading } from "./section-heading";
 
 const statusStyles: Record<string, string> = {
     PENDING: "bg-yellow-100 text-yellow-700",
@@ -40,26 +41,15 @@ export async function RecentRefunds({organizationId}:{organizationId:string}) {
 
     return (
         <section className="space-y-4">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
-                        Recent Refunds
-                    </h3>
-                    <p className="text-sm text-gray-500">
-                        Latest 5 refund records.
-                    </p>
-                </div>
+            <AdminSectionHeading
+                title="Recent refunds"
+                description="Latest 5 refund records."
+                icon={RefreshCcw}
+                href="/admin/payments"
+                linkLabel="View all"
+            />
 
-                <Link
-                    href="/admin/payments"
-                    className="flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
-                >
-                    View All
-                    <ArrowRight size={16} />
-                </Link>
-            </div>
-
-            <div className="overflow-x-auto rounded-xl border bg-white">
+            <div className="hsja-admin-table-frame overflow-x-auto rounded-xl border bg-white">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
