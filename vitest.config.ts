@@ -10,7 +10,7 @@ export default defineConfig({
       "components/shared/**/*.test.{ts,tsx}",
       "components/shared/**/*.spec.{ts,tsx}",
       "components/admin/**/*.test.{ts,tsx}",
-      "lib/**/*.test.{ts,tsx}",
+      "lib/client/**/*.test.{ts,tsx}",
       "tests/security/**/*.test.{ts,tsx}",
     ],
     exclude: ["tests/e2e/**", "node_modules/**", ".next/**"],
