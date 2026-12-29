@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/shared/data-table";
 import { Badge } from "@/components/ui/badge";
@@ -84,16 +84,38 @@ function StudentMobileCard({ student }: { student: StudentTableRow }): ReactNode
 }
 
 export function StudentsDataTable({ students }: { students: StudentTableRow[] }) {
+  const [statusFilter, setStatusFilter] = useState<"ALL" | StudentTableRow["status"]>("ALL");
+  const filteredStudents = statusFilter === "ALL"
+    ? students
+    : students.filter((student) => student.status === statusFilter);
+
   return (
     <DataTable
       columns={columns}
-      data={students}
+      data={filteredStudents}
       getRowId={(student) => student.id}
       label="Registered students"
       searchPlaceholder="Search students by name, admission number, phone or email..."
       emptyMessage="No students match your search."
       pageSize={10}
       pageSizeOptions={[10, 25, 50]}
+      filters={
+        <label className="flex items-center gap-2 text-sm">
+          <span className="shrink-0 text-muted-foreground">Status</span>
+          <select
+            aria-label="Filter students by status"
+            className="h-9 min-w-32 rounded-md border border-input bg-background px-2 text-foreground"
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value as typeof statusFilter)}
+          >
+            <option value="ALL">All statuses</option>
+            <option value="ACTIVE">Active</option>
+            <option value="INACTIVE">Inactive</option>
+            <option value="SUSPENDED">Suspended</option>
+          </select>
+        </label>
+      }
+      onResetFilters={() => setStatusFilter("ALL")}
       mobileCard={(student) => <StudentMobileCard student={student} />}
     />
   );
