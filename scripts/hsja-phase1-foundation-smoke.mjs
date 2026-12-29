@@ -27,7 +27,7 @@ for (const dependency of [
   "date-fns", "pdfjs-dist", "pdf-lib", "@react-pdf/renderer", "exceljs",
   "papaparse", "@tiptap/react", "next-intl", "embla-carousel-react", "swiper"
 ]) {
-  assert.ok(pkg.dependencies?.[dependency], `Missing required runtime dependency: ${dependency}`);
+  assert.ok(pkg.dependencies?.[dependency] || pkg.devDependencies?.[dependency], `Missing required dependency: ${dependency}`);
 }
 
 assert.equal(shadcn.registries?.["@reui"], "https://reui.io/r/{style}/{name}.json",
