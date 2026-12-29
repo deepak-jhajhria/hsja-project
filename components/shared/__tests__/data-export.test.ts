@@ -45,7 +45,9 @@ describe("shared data export helpers", () => {
       "Monthly/Report",
     );
     const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(Buffer.from(await blob.arrayBuffer()));
+    const workbookBytes = Buffer.from(await blob.arrayBuffer());
+    // ExcelJS typings target the non-generic Buffer while Node 22 exposes Buffer<ArrayBuffer>.
+    await workbook.xlsx.load(workbookBytes as unknown as Buffer);
     const worksheet = workbook.worksheets[0];
     expect(worksheet.name).toBe("Monthly Report");
     expect(worksheet.getCell("A2").value).toBe("'=2+2");
