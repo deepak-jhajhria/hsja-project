@@ -124,6 +124,33 @@ for (const file of [
 }
 assert.match(read("components/shared/file-uploader.tsx"), /rounded-xl/);
 assert.match(read("components/shared/rich-text-editor.tsx"), /rounded-xl/);
+const publicHeader = read("components/website/header.tsx");
+assert.match(publicHeader, /xl:flex/, "Public navigation should be available on standard desktop widths.");
+assert.match(publicHeader, /xl:hidden/, "Public mobile navigation should remain available below desktop widths.");
+for (const file of [
+  "components/admin/news/news-form.tsx",
+  "components/admin/news/edit-news-form.tsx",
+  "components/admin/pages/website-page-form.tsx",
+  "components/admin/pages/edit-website-page-form.tsx",
+  "components/admin/media-upload.tsx",
+]) {
+  const source = read(file);
+  assert.ok(source.includes("@/components/ui"), "CMS forms must use shared controls: " + file);
+  for (const tag of ["button", "select", "textarea", "input"]) {
+    assert.ok(!new RegExp("<" + tag + "(?:\\\\s|>)").test(source), "CMS form must use shared " + tag + " control: " + file);
+  }
+}
+for (const file of [
+  "components/admin/workspace-editor.tsx",
+  "components/admin/homepage-order-editor.tsx",
+  "app/admin/media/page.tsx",
+  "app/admin/editorial/page.tsx",
+  "app/admin/website-settings/page.tsx",
+]) {
+  assert.ok(read(file).includes("@/components/ui"), "CMS management screens must use shared UI primitives: " + file);
+}
+assert.match(read("components/admin/workspace-editor.tsx"), /name="branchId" value=\\{branch\\}/, "Workspace editor must preserve optional branch scope in the API payload.");
+assert.match(read("components/admin/workspace-editor.tsx"), /name="batchId" value=\\{batch\\}/, "Workspace editor must preserve optional batch scope in the API payload.");
 
 
 assert.ok(existsSync(join(root, "components/ui/index.ts")), "Shared UI barrel export must exist.");
