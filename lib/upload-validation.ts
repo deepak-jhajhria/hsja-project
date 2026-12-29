@@ -5,7 +5,7 @@ const MIME_EXTENSIONS: Record<string, readonly string[]> = {
 export function isUploadRequestWithinLimit(request: Request, maxFileBytes: number): boolean {
   const header=request.headers.get("content-length");
   if(header===null)return true;
-  if(!/^(?:0|[1-9]\d*)$/.test(header))return false;
+  if(!/^\d+$/.test(header))return false;
   const length=Number(header);
   return Number.isSafeInteger(length)&&length>0&&length<=maxFileBytes+MAX_UPLOAD_REQUEST_OVERHEAD_BYTES;
 }
