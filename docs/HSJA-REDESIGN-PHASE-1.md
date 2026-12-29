@@ -73,3 +73,19 @@ npm run build
 - Avoid duplicate libraries and duplicate components.
 - Phase 1 is complete only after library setup, component inventory, design tokens, responsive primitives, typecheck, lint, build, and documented browser QA pass.
 - This documentation and source smoke test do not claim the entire Phase 1 is complete.
+
+
+## Additional shared primitives added during implementation
+- `FormField`: consistent labels, required indicators, hints and validation messages.
+- `SectionCard`: responsive section container with optional actions.
+- `LoadingState` and `ErrorState`: reusable async states.
+- `TableToolbar`: responsive search/filter/action row.
+- `ResponsiveTableFrame`: keyboard-scrollable overflow frame for wide tables.
+- `VisuallyHidden`: accessible visually hidden text.
+- `components/shared/index.ts`: central exports for shared components.
+
+## ReUI source installation
+The official ReUI docs confirm that ReUI is a shadcn registry, not an npm dependency. The `@reui` registry uses `https://reui.io/r/{style}/{name}.json`; this project uses the Base UI-compatible `base-lyra` style. The initial free registry component is installed with `npx shadcn@latest add @reui/c-alert-1`. ReUI components are copied into the repo and must be reviewed and tested before being adopted as shared standards.
+
+## Additional carousel support
+The shared UI library setup script includes both `embla-carousel-react` and `swiper`; use Embla for lightweight carousels and Swiper only for advanced slide/touch interactions. Do not use both for the same carousel.
