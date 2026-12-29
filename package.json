@@ -13,7 +13,10 @@
     "test:v15-regression": "node --experimental-strip-types scripts/hsja-v15-regression.mjs",
     "setup:ui": "bash scripts/install-ui-libraries.sh",
     "test:design-system": "node scripts/hsja-design-system-smoke.mjs",
-    "test:phase1": "node scripts/hsja-phase1-foundation-smoke.mjs"
+    "test:phase1": "node scripts/hsja-phase1-foundation-smoke.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
