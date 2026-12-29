@@ -30,3 +30,7 @@ npm install --no-audit --no-fund \
   swiper
 
 bash scripts/fix-ui-dependencies.sh
+
+# Install the matching test, browser and accessibility toolchain as part of
+# the same setup command. Phase 1 smoke checks intentionally require these.
+bash scripts/install-phase1-quality-libraries.sh
