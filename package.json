@@ -11,6 +11,7 @@
     "postinstall": "prisma generate",
     "test:recruitment": "node --experimental-strip-types scripts/hsja-v15-3-recruitment-smoke.mjs && node --experimental-strip-types scripts/hsja-v15-5-recruitment-smoke.mjs",
     "test:v15-regression": "node --experimental-strip-types scripts/hsja-v15-regression.mjs",
+    "test:design-system": "node scripts/hsja-design-system-smoke.mjs",
     "setup:ui": "bash scripts/install-ui-libraries.sh"
   },
   "dependencies": {
