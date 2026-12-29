@@ -94,6 +94,7 @@ function refundTransaction() {
       createMany: mocks.auditCreateMany,
     },
     branch: { findFirst: mocks.branchFindFirst },
+    batch: { findFirst: mocks.batchFindFirst },
     user: { create: mocks.userCreate },
     studentProfile: { create: mocks.studentProfileCreate },
     admission: { create: mocks.admissionCreate },
