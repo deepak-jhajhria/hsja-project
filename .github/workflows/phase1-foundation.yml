@@ -30,6 +30,8 @@ jobs:
     name: Install, static checks and regression
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
     steps:
       - name: Checkout
         uses: actions/checkout@v4
