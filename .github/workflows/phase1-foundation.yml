@@ -1,4 +1,4 @@
-name: HSJA Redesign Phase 1
+name: HSJA Redesign Foundation Checks
 
 on:
   pull_request:
@@ -9,7 +9,7 @@ on:
       - "hooks/**"
       - "lib/**"
       - "scripts/**"
-      - "docs/HSJA-REDESIGN-PHASE-1.md"
+      - "docs/HSJA-REDESIGN-PHASE-1.md"\n      - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
