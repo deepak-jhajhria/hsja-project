@@ -14,6 +14,7 @@ on:
       - "docs/HSJA-UI-UPDATE-PHASE-26.md"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
       - "docs/HSJA-REDESIGN-PHASE-2.md"
+      - "docs/HSJA-REDESIGN-PHASE-3.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
