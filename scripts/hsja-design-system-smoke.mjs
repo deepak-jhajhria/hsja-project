@@ -121,6 +121,12 @@ for (const file of [
   "components/portal/check-in-form.tsx",
   "components/website/resume-upload.tsx",
   "components/website/job-application-form.tsx",
+  "components/admin/payments/payment-form.tsx",
+  "components/admin/payments/refund-form.tsx",
+  "components/admin/finance-form.tsx",
+  "components/admin/assignment-form.tsx",
+  "components/admin/role-editor.tsx",
+  "app/admin/finance/page.tsx",
 ]) {
   const source = read(file);
   assert.ok(source.includes("@/components/ui"), "Form must use shared UI primitives: " + file);
