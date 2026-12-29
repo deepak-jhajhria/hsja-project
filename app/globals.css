@@ -2052,7 +2052,7 @@ body {
   border-radius: 10px;
 }
 
-.hsja-shared-page-header [data-slot="page-header"] {
+.hsja-shared-page-header[data-slot="page-header"] {
   margin-bottom: .35rem;
 }
 
@@ -2163,3 +2163,63 @@ body {
 }
 
 .hsja-student-mobile-trigger[hidden] { display: none !important; }
+
+
+/* Shared component finish: consistent controls, popovers and content rhythm. */
+.hsja-admin-content [data-slot="input"],
+.hsja-workspace-content [data-slot="input"],
+.hsja-student-content [data-slot="input"],
+.hsja-site-shell [data-slot="input"] {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+.hsja-admin-content [data-slot="select-trigger"],
+.hsja-workspace-content [data-slot="select-trigger"],
+.hsja-student-content [data-slot="select-trigger"],
+.hsja-site-shell [data-slot="select-trigger"] {
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+.hsja-admin-content [data-slot="dialog-content"],
+.hsja-workspace-content [data-slot="dialog-content"],
+.hsja-student-content [data-slot="dialog-content"],
+.hsja-site-shell [data-slot="dialog-content"] {
+  max-height: min(88dvh, 900px);
+  overflow-y: auto;
+}
+.hsja-admin-content [data-slot="dropdown-menu-content"],
+.hsja-workspace-content [data-slot="dropdown-menu-content"],
+.hsja-student-content [data-slot="dropdown-menu-content"],
+.hsja-site-shell [data-slot="dropdown-menu-content"] {
+  border: 1px solid var(--hsja-ui-line);
+  border-radius: 12px;
+}
+.hsja-workspace-content .hsja-card,
+.hsja-student-content .hsja-card {
+  background: #fff;
+}
+.hsja-site-shell .hsja-shared-page-header h1 {
+  color: var(--hsja-forest);
+}
+.hsja-date-picker {
+  max-width: 100%;
+}
+.hsja-date-picker button {
+  border-radius: 8px;
+}
+.hsja-date-picker [aria-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+@media (max-width: 639px) {
+  .hsja-admin-content [data-slot="dialog-content"],
+  .hsja-workspace-content [data-slot="dialog-content"],
+  .hsja-student-content [data-slot="dialog-content"],
+  .hsja-site-shell [data-slot="dialog-content"] {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    padding: 18px;
+  }
+}
