@@ -62,13 +62,13 @@ describe("Phase 2 reusable form system", () => {
       <>
         <Checkbox aria-label="Accept terms" />
         <Switch aria-label="Enable notifications" />
-        <RadioGroup name="status" options={[{ value: "active", label: "Active" }, { value: "inactive", label: "Inactive" }]} />
+        <RadioGroup name="status" label="Status" options={[{ value: "active", label: "Active" }, { value: "inactive", label: "Inactive" }]} />
         <Textarea aria-label="Notes" />
       </>,
     );
     expect(screen.getByRole("checkbox", { name: "Accept terms" })).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Enable notifications" })).toBeInTheDocument();
-    expect(screen.getByRole("radiogroup", { name: "status" })).toBeInTheDocument();
+    expect(screen.getByRole("radiogroup", { name: "Status" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Notes" })).toBeInTheDocument();
   });
 });
