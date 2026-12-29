@@ -53,16 +53,17 @@ export function MediaUpload() {
       return;
     }
 
+    const form = event.currentTarget;
     setBusy(true);
     setProgress(0);
     setMessage("");
     setSucceeded(false);
 
     try {
-      const formData = new FormData(event.currentTarget);
+      const formData = new FormData(form);
       formData.append("file", file);
       await upload(formData);
-      event.currentTarget.reset();
+      form.reset();
       setFile(null);
       setProgress(100);
       setMessage("Image saved as a private draft. Review and publish it from the media library.");
@@ -87,7 +88,8 @@ export function MediaUpload() {
         <p className="mt-1 text-sm text-muted-foreground">JPG or PNG, maximum 1 MB. New uploads are private drafts until reviewed.</p>
       </div>
 
-      <FormField id="media-file" label="Image file">
+      <div className="min-w-0 space-y-2">
+        <p className="text-sm font-medium">Image file</p>
         <FileUploader
           onFiles={(files) => {
             setFile(files[0] ?? null);
@@ -110,7 +112,7 @@ export function MediaUpload() {
             </Button>
           </div>
         ) : null}
-      </FormField>
+      </div>
 
       <FormField id="media-alt-text" label="Descriptive alt text" description="Describe the meaningful content of the image for visitors using assistive technology.">
         <Input id="media-alt-text" name="altText" required minLength={3} maxLength={200} disabled={busy} />
