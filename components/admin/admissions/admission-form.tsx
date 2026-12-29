@@ -65,7 +65,7 @@ export function AdmissionForm({ students, batches }: AdmissionFormProps) {
         label="Select student *"
         placeholder="Choose student"
         value={studentId}
-        onValueChange={setStudentId}
+        onValueChange={(value) => setStudentId(value || "")}
         required
         options={students.map((student) => ({
           value: student.id,
@@ -78,7 +78,7 @@ export function AdmissionForm({ students, batches }: AdmissionFormProps) {
         label="Select course batch *"
         placeholder="Choose batch"
         value={batchId}
-        onValueChange={setBatchId}
+        onValueChange={(value) => setBatchId(value || "")}
         required
         options={batches.map((batch) => ({
           value: batch.id,
