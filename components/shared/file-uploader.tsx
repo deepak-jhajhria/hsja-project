@@ -1,7 +1,7 @@
 "use client";
 
 import { useDropzone, type Accept } from "react-dropzone";
-import { CloudArrowUp } from "@phosphor-icons/react";
+import { CloudUpload } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function FileUploader({
@@ -32,7 +32,7 @@ export function FileUploader({
   return (
     <div className="space-y-2">
       <div
-        {...getRootProps()}
+        {...getRootProps({ "aria-label": label })}
         className={cn(
           "flex min-h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
           isDragActive ? "border-primary bg-primary/5" : "hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/5 hover:shadow-sm",
@@ -41,7 +41,7 @@ export function FileUploader({
         )}
       >
         <input {...getInputProps()} />
-        <CloudArrowUp className="size-7 text-muted-foreground" />
+        <CloudUpload aria-hidden="true" className="size-7 text-muted-foreground" />
         <span className="text-sm font-medium">{isDragActive ? "Drop files to upload" : label}</span>
         <span className="text-xs text-muted-foreground">Maximum file size: {Math.round(maxSize / 1024 / 1024)} MB</span>
       </div>
