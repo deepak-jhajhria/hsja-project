@@ -20,7 +20,7 @@ const actions = [
     { title: "View Reports", description: "Review centre and finance data.", href: "/admin/reports", icon: FileBarChart, tone: "slate" },
 ];
 
-const iconStyles = {
+const iconStyles: Record<string, string> = {
     blue: "bg-blue-50 text-blue-700",
     violet: "bg-violet-50 text-violet-700",
     teal: "bg-teal-50 text-teal-700",
