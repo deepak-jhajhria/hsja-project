@@ -1,8 +1,8 @@
-name: HSJA Redesign Phase 1
+name: HSJA Redesign Foundation Checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, redesign-phase-1-foundation]
     paths:
       - "app/**"
       - "components/**"
@@ -10,12 +10,13 @@ on:
       - "lib/**"
       - "scripts/**"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
+      - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/phase1-foundation.yml"
   push:
-    branches: [redesign-phase-1-foundation]
+    branches: [redesign-phase-1-foundation, redesign-phase-2-forms]
 
 permissions:
   contents: read
@@ -47,6 +48,8 @@ jobs:
         run: bash scripts/install-reui-foundation.sh
       - name: Check Phase 1 source inventory
         run: npm run test:phase1
+      - name: Check Phase 2 forms inventory
+        run: npm run test:phase2
       - name: TypeScript
         run: npx tsc --noEmit --incremental false
       - name: ESLint
