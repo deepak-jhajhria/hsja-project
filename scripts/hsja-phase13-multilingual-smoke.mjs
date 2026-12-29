@@ -83,7 +83,7 @@ try {
   check(home.includes("Object.entries(hindiPages)"), "Hindi homepage navigation must automatically list every Hindi page.");
   const header = read("components/website/header.tsx");
   check(header.includes("hindiNavigationLabels") && header.includes('"/about": "संस्था का परिचय"'), "Primary public navigation must use Hindi labels on Hindi pages.");
-  check((header.match(/displayNavigation\\.map/g) ?? []).length === 2, "Desktop and mobile navigation must share the localized labels.");
+  check((header.match(/displayNavigation\.map/g) ?? []).length === 2, "Desktop and mobile navigation must share the localized labels.");
   check(header.includes('inHindi ? "पोर्टल लॉगिन" : "Portal Login"'), "Mobile portal action must be localized on Hindi pages.");
   check(header.includes("isHindiPage(slug)"), "Header language switch must recognise the expanded Hindi page inventory.");
   check(header.includes('lang={inHindi?"en":"hi"}') && header.includes('hrefLang={inHindi?"en":"hi"}'), "Header language switch must declare the destination language.");
