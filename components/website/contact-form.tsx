@@ -56,7 +56,7 @@ export function ContactForm({ initialSubject = "" }: { initialSubject?: string }
       </div>
       <FormField id="contact-message" label="Message"><Textarea id="contact-message" name="message" rows={5} required minLength={10} maxLength={3000} /></FormField>
       <label className="flex items-start gap-2.5 text-sm leading-relaxed"><Checkbox name="consent" value="on" required className="mt-0.5" /><span>I consent to being contacted about this enquiry. <Link className="font-semibold underline underline-offset-2" href="/privacy-policy">Privacy information</Link>.</span></label>
-      <div hidden aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off" /></div>
+      <div hidden aria-hidden="true"><Input type="hidden" name="website" tabIndex={-1} autoComplete="off" /></div>
       <Button type="submit" size="lg" className="w-full" disabled={busy}>{busy ? "Submitting…" : "Submit enquiry"}</Button>
       {result ? <Alert role="status">{result}</Alert> : null}
       <p className="text-xs leading-relaxed text-muted-foreground">Do not include passwords, payment details or sensitive documents.</p>
