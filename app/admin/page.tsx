@@ -1,18 +1,17 @@
-import {connection} from "next/server";
-import {requireOrganizationRole} from "@/lib/auth/permissions";
-import {adminActions} from "@/lib/auth/action-grants";
-
-import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
+import Link from "next/link";
 import {
+    ArrowUpRight,
     BookOpen,
-    Users,
+    Building2,
     ClipboardList,
     CreditCard,
-    Building2,
-    ArrowRight,
+    GraduationCap,
+    Users,
 } from "lucide-react";
-
+import { requireOrganizationRole } from "@/lib/auth/permissions";
+import { adminActions } from "@/lib/auth/action-grants";
 import { MonthlyCollectionChart } from "@/components/admin/dashboard/monthly-collection-chart";
 import { DashboardSummary } from "@/components/admin/dashboard/dashboard-summary";
 import { QuickActions } from "@/components/admin/dashboard/quick-actions";
@@ -24,70 +23,55 @@ import { ActivitySummary } from "@/components/admin/dashboard/activity-summary";
 import { CentreOverview } from "@/components/admin/dashboard/centre-overview";
 
 const modules = [
-    {
-        title: "Courses",
-        description: "Manage courses, fees and duration.",
-        href: "/admin/courses",
-        icon: BookOpen,
-    },
-    {
-        title: "Admissions",
-        description: "Manage student admission records.",
-        href: "/admin/admissions",
-        icon: ClipboardList,
-    },
-    {
-        title: "Students",
-        description: "View and manage student profiles.",
-        href: "/admin/students",
-        icon: Users,
-    },
-    {
-        title: "Training Centres",
-        description: "Manage HSJA training branches.",
-        href: "/admin/branches",
-        icon: Building2,
-    },
-    {
-        title: "Fees & Payments",
-        description: "Manage fees and payment records.",
-        href: "/admin/payments",
-        icon: CreditCard,
-    },
+    { title: "Admissions", description: "Review and manage student applications.", href: "/admin/admissions", icon: ClipboardList, tone: "blue" },
+    { title: "Students", description: "Open learner records and profiles.", href: "/admin/students", icon: Users, tone: "violet" },
+    { title: "Courses", description: "Manage programmes and curriculum.", href: "/admin/courses", icon: BookOpen, tone: "teal" },
+    { title: "Training centres", description: "Review branches and centre activity.", href: "/admin/branches", icon: Building2, tone: "amber" },
+    { title: "Fees & payments", description: "Review collections and transactions.", href: "/admin/payments", icon: CreditCard, tone: "green" },
+    { title: "Staff & teachers", description: "Manage people and teaching teams.", href: "/admin/teachers", icon: GraduationCap, tone: "slate" },
 ];
 
 function SectionSkeleton() {
     return (
-        <div className="animate-pulse space-y-4">
-            <div className="h-6 w-48 rounded bg-gray-200" />
-            <div className="h-4 w-64 rounded bg-gray-100" />
-            <div className="h-32 rounded-xl border bg-gray-50" />
+        <div className="hsja-admin-section-skeleton" aria-label="Loading dashboard section">
+            <div className="h-5 w-44 rounded bg-slate-200" />
+            <div className="h-3 w-64 max-w-full rounded bg-slate-100" />
+            <div className="h-28 rounded-2xl border border-slate-100 bg-white" />
         </div>
     );
 }
 
-function FullDashboard({organizationId}:{organizationId:string}) {
+function FullDashboard({ organizationId }: { organizationId: string }) {
     return (
-        <div className="hsja-dashboard space-y-6">
+        <div className="hsja-admin-dashboard space-y-7">
             <PageHeader
-                eyebrow="Management overview"
-                title="Dashboard Overview"
-                description="Welcome to HSJA Management System."
+                eyebrow="Organisation overview"
+                title="Dashboard"
+                description="A clear view of people, programmes, centres and finance across HSJA."
+                actions={
+                    <>
+                        <Link href="/admin/reports" className="hsja-button hsja-button-secondary">View reports</Link>
+                        <Link href="/admin/organisation" className="hsja-button hsja-button-primary">Organisation settings</Link>
+                    </>
+                }
             />
 
-            <div className="hsja-dashboard-welcome">
-                <h3 className="text-lg font-semibold">
-                    Your organisation at a glance
-                </h3>
-                <p className="mt-2 text-sm text-gray-500">
-                    Manage your organisation, students, courses,
-                    admissions and other activities from one place.
-                </p>
-            </div>
+            <section className="hsja-admin-dashboard-welcome">
+                <div className="hsja-admin-dashboard-welcome-copy">
+                    <span className="hsja-admin-dashboard-eyebrow">YOUR ORGANISATION AT A GLANCE</span>
+                    <h2>Welcome to your management workspace</h2>
+                    <p>Monitor the work that matters and move quickly to the tools your team uses every day.</p>
+                </div>
+                <div className="hsja-admin-dashboard-welcome-mark" aria-hidden="true">
+                    <span><Building2 size={27} /></span>
+                    <span><Users size={22} /></span>
+                    <span><CreditCard size={20} /></span>
+                </div>
+            </section>
 
             <DashboardSummary />
 
-            <div className="hsja-dashboard-analytics grid min-w-0 items-start gap-4">
+            <div className="hsja-dashboard-analytics hsja-admin-dashboard-analytics grid min-w-0 items-start gap-5">
                 <MonthlyCollectionChart />
                 <Suspense fallback={<SectionSkeleton />}>
                     <ActivitySummary organizationId={organizationId} />
@@ -100,59 +84,56 @@ function FullDashboard({organizationId}:{organizationId:string}) {
 
             <QuickActions />
 
-            <Suspense fallback={<SectionSkeleton />}>
-                <RecentAdmissions organizationId={organizationId} />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton />}>
-                <RecentPayments organizationId={organizationId} />
-            </Suspense>
-
-            <Suspense fallback={<SectionSkeleton />}>
-                <RecentRefunds organizationId={organizationId} />
-            </Suspense>
-
-            <div>
-                <h3 className="mb-4 text-lg font-semibold text-gray-900">
-                    Management Modules
-                </h3>
-
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                    {modules.map((module) => {
-                        const Icon = module.icon;
-
-                        return (
-                            <Link
-                                key={module.href}
-                                href={module.href}
-                                className="group rounded-xl border bg-white p-5 transition hover:border-blue-300 hover:shadow-sm"
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
-                                        <Icon size={22} />
-                                    </div>
-
-                                    <ArrowRight
-                                        size={18}
-                                        className="text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-                                    />
-                                </div>
-
-                                <h4 className="mt-4 font-semibold text-gray-900">
-                                    {module.title}
-                                </h4>
-
-                                <p className="mt-1 text-sm text-gray-500">
-                                    {module.description}
-                                </p>
-                            </Link>
-                        );
-                    })}
-                </div>
+            <div className="hsja-admin-dashboard-tables">
+                <Suspense fallback={<SectionSkeleton />}>
+                    <RecentAdmissions organizationId={organizationId} />
+                </Suspense>
+                <Suspense fallback={<SectionSkeleton />}>
+                    <RecentPayments organizationId={organizationId} />
+                </Suspense>
+                <Suspense fallback={<SectionSkeleton />}>
+                    <RecentRefunds organizationId={organizationId} />
+                </Suspense>
             </div>
+
+            <section className="hsja-admin-dashboard-section">
+                <div className="hsja-admin-section-heading">
+                    <div className="hsja-admin-section-heading-copy">
+                        <span className="hsja-admin-section-icon"><BookOpen size={18} /></span>
+                        <div><h2>Management modules</h2><p>Jump directly into a core area of the organisation.</p></div>
+                    </div>
+                </div>
+                <div className="hsja-admin-module-grid">
+                    {modules.map(({ title, description, href, icon: Icon, tone }) => (
+                        <Link key={href} href={href} className="hsja-admin-module-card">
+                            <span className={`hsja-admin-module-icon is-${tone}`}><Icon size={20} /></span>
+                            <span className="hsja-admin-module-copy"><strong>{title}</strong><small>{description}</small></span>
+                            <ArrowUpRight size={17} className="hsja-admin-module-arrow" aria-hidden="true" />
+                        </Link>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 }
 
-async function DashboardContent(){await connection();const p=await requireOrganizationRole(["SUPER_ADMIN","CENTRAL_ADMIN"]);if(adminActions.every(a=>p.grants.includes(a)))return <FullDashboard organizationId={p.organizationId}/>;return <section className="hsja-card space-y-3 p-5"><h1 className="hsja-heading">Welcome to HSJA</h1><p>Use the navigation to open your delegated modules. Organisation-wide dashboard totals require all operational grants.</p>{p.grants.includes("NGO")&&<Link href="/admin/ngo-mobile" className="hsja-button hsja-button-primary">Open NGO workspace</Link>}</section>;}
-export default function AdminPage(){return <Suspense fallback={<SectionSkeleton/>}><DashboardContent/></Suspense>}
+async function DashboardContent() {
+    await connection();
+    const permissions = await requireOrganizationRole(["SUPER_ADMIN", "CENTRAL_ADMIN"]);
+    if (adminActions.every((action) => permissions.grants.includes(action))) {
+        return <FullDashboard organizationId={permissions.organizationId} />;
+    }
+    return (
+        <section className="hsja-card space-y-3 p-5">
+            <h1 className="hsja-heading">Welcome to HSJA</h1>
+            <p>Use the navigation to open your delegated modules. Organisation-wide dashboard totals require all operational grants.</p>
+            {permissions.grants.includes("NGO") ? (
+                <Link href="/admin/ngo-mobile" className="hsja-button hsja-button-primary">Open NGO workspace</Link>
+            ) : null}
+        </section>
+    );
+}
+
+export default function AdminPage() {
+    return <Suspense fallback={<SectionSkeleton />}><DashboardContent /></Suspense>;
+}
