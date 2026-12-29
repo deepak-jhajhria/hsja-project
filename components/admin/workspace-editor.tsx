@@ -130,25 +130,27 @@ export function WorkspaceEditor({ records, branches, batches }: {
             <FormField id="workspace-date" label="Date">
               <Input id="workspace-date" type="date" name="eventDate" defaultValue={record?.eventDate?.slice(0, 10) || ""} />
             </FormField>
+            <input type="hidden" name="branchId" value={branch} />
+            <input type="hidden" name="batchId" value={batch} />
             <SelectField
               id="workspace-branch"
-              name="branchId"
+              name="branchChoice"
               label="Branch"
-              value={branch}
-              onValueChange={(value) => { setBranch(value || ""); setBatch(""); }}
+              value={branch || "__organisation__"}
+              onValueChange={(value) => { setBranch(!value || value === "__organisation__" ? "" : value); setBatch(""); }}
               options={[
-                { value: "", label: "Organisation-wide" },
+                { value: "__organisation__", label: "Organisation-wide" },
                 ...branches.map((item) => ({ value: item.id, label: item.name })),
               ]}
             />
             <SelectField
               id="workspace-batch"
-              name="batchId"
+              name="batchChoice"
               label="Batch"
-              value={batch}
-              onValueChange={(value) => setBatch(value || "")}
+              value={batch || "__all__"}
+              onValueChange={(value) => setBatch(!value || value === "__all__" ? "" : value)}
               options={[
-                { value: "", label: "All in scope" },
+                { value: "__all__", label: "All in scope" },
                 ...batches.filter((item) => item.branchId === branch).map((item) => ({ value: item.id, label: item.name })),
               ]}
             />
