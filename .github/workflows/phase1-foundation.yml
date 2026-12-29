@@ -72,5 +72,5 @@ jobs:
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Phase 15 cross-device browser QA
-        run: npm run test:phase15
+      - name: Phase 16 role-based portal browser QA
+        run: npm run test:phase16

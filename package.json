@@ -39,7 +39,8 @@
     "test:phase10": "node scripts/hsja-phase10-responsive-tables-smoke.mjs",
     "test:phase12:ui": "node scripts/hsja-phase12-dashboard-tables-smoke.mjs",
     "test:phase13:ui": "node scripts/hsja-phase13-financial-tables-smoke.mjs",
-    "test:phase15": "playwright test tests/e2e/phase1.spec.ts tests/e2e/phase15-responsive.spec.ts"
+    "test:phase15": "playwright test tests/e2e/phase1.spec.ts tests/e2e/phase15-responsive.spec.ts",
+    "test:phase16": "node scripts/hsja-phase16-portal-qa-smoke.mjs && playwright test tests/e2e/phase1.spec.ts tests/e2e/phase15-responsive.spec.ts tests/e2e/phase16-portals.spec.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
