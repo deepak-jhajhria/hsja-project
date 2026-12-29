@@ -58,3 +58,6 @@ jobs:
 
       - name: Phase 12 accessibility smoke tests
         run: npm run test:phase12
+
+      - name: Phase 13 multilingual smoke tests
+        run: npm run test:phase13
