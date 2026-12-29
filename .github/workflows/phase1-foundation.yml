@@ -57,5 +57,11 @@ jobs:
         run: npm run test:recruitment
       - name: V15 regression
         run: npm run test:v15-regression
+      - name: Unit and accessibility component tests
+        run: npm test
       - name: Production build
         run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: npm run test:e2e
