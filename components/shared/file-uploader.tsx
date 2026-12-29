@@ -34,8 +34,8 @@ export function FileUploader({
       <div
         {...getRootProps()}
         className={cn(
-          "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-5 text-center transition-colors",
-          isDragActive ? "border-primary bg-primary/5" : "hover:border-primary/60 hover:bg-muted/40",
+          "flex min-h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          isDragActive ? "border-primary bg-primary/5" : "hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/5 hover:shadow-sm",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}
