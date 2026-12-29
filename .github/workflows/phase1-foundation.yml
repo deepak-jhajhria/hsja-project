@@ -9,6 +9,10 @@ on:
       - "hooks/**"
       - "lib/**"
       - "scripts/**"
+      - "security-scanner/**"
+      - "prisma/**"
+      - "tests/security/**"
+      - "docs/HSJA-UI-UPDATE-PHASE-25.md"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
       - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
@@ -74,3 +78,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Phase 16 role-based portal browser QA
         run: npm run test:phase16
+      - name: Phase 25 private malware scanning tests
+        run: npm run test:phase25

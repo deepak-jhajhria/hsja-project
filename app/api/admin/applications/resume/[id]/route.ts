@@ -10,7 +10,7 @@ export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){
  if(!z.string().uuid().safeParse(id).success)return new NextResponse(null,{status:404});
  const rate=await consumeRateLimit({key:`application-resume-download:${p.user.id}`,limit:100,windowMs:3600000});
  if(!rate.allowed)return NextResponse.json({message:"Download limit reached."},{status:429,headers:{"Retry-After":String(Math.max(1,Math.ceil((rate.resetAt.getTime()-Date.now())/1000)))}});
- const r=await prisma.applicationResume.findFirst({where:{applicationId:id,application:{organizationId:p.organizationId,kind:"JOB"}},select:{fileData:true}});
+ const r=await prisma.applicationResume.findFirst({where:{applicationId:id,scanStatus:"CLEAN",application:{organizationId:p.organizationId,kind:"JOB"}},select:{fileData:true}});
  if(!r?.fileData)return new NextResponse(null,{status:404});
  await prisma.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"DOWNLOAD_RECRUITMENT_RESUME",entity:"PublicApplication",entityId:id}});
  return new NextResponse(Buffer.from(r.fileData),{headers:{"Content-Type":"application/pdf","Content-Length":String(r.fileData.byteLength),"Content-Disposition":'attachment; filename="resume.pdf"',"X-Content-Type-Options":"nosniff","Cache-Control":"private, no-store, max-age=0","Content-Security-Policy":"default-src 'none'; sandbox","X-Robots-Tag":"noindex, nofollow"}});

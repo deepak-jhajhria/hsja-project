@@ -57,3 +57,7 @@ See [the V15.4 recruitment and SEO publishing runbook](docs/HSJA-V15.4-RECRUITME
 ## V15.5 — Recruitment schedule and no-cost notifications
 
 V15.5 is the current recruitment update. It adds Admin-controlled application and interview windows, 18–50 age validation on the application closing date, a salary/remuneration note, and a free-tier Resend email queue with database-enforced daily/monthly caps. Candidate tracking pages are updated immediately. Automated SMS and WhatsApp are disabled in the no-cost setup; existing manual contact links remain. See [the V15.5 release and setup guide](docs/HSJA-V15.5-RELEASE.md). Merge the new values from `env.recruitment.example` into the existing private `.env`; the private `.env` itself is not included in the source ZIP. V15.5 requires the new additive Prisma migration and regenerated client. Do not publish or enable production recruitment until local/staging tests and management approvals are complete.
+
+## Phase 25 — Private malware scanning
+
+See `docs/HSJA-UI-UPDATE-PHASE-25.md` and `env.malware-scanner.example` for the self-hosted ClamAV scanner deployment, server-only application settings, fail-closed upload behavior, and Development-only legacy file rescan procedure. Do not enable production uploads until the scanner endpoint is reachable and the clean-file workflow has been validated.

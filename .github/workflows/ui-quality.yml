@@ -88,4 +88,5 @@ jobs:
 
       - name: Phase 14 responsive readiness smoke tests
         run: npm run test:phase14
-
+      - name: Phase 25 private malware scanning tests
+        run: npm run test:phase25

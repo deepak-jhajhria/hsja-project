@@ -13,7 +13,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
   if (!idSchema.safeParse(id).success) return NextResponse.json({ success: false, message: "Document not found." }, { status: 404 });
   const rate = await consumeRateLimit({ key: `student-document-download:${permission.user.id}`, limit: 60, windowMs: 60 * 60 * 1000 });
   if (!rate.allowed) return NextResponse.json({ success: false, message: "Download limit reached." }, { status: 429 });
-  const document = await prisma.studentDocument.findFirst({ where: { id, studentId: permission.user.studentProfile.id }, select: { fileData: true, fileName: true, mimeType: true } });
+  const document = await prisma.studentDocument.findFirst({ where: { id, studentId: permission.user.studentProfile.id, scanStatus: "CLEAN" }, select: { fileData: true, fileName: true, mimeType: true } });
   if (!document?.fileData) return NextResponse.json({ success: false, message: "Document not found." }, { status: 404 });
   const safeName = document.fileName.replace(/["\\\r\n]/g, "_");
   return new NextResponse(Buffer.from(document.fileData), { headers: {

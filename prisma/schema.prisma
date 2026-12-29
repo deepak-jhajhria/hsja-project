@@ -74,6 +74,12 @@ enum RefundStatus {
   REJECTED
 }
 
+enum MalwareScanStatus {
+  UNSCANNED
+  CLEAN
+  INFECTED
+}
+
 enum ProfileUpdateRequestStatus {
   PENDING
   APPROVED
@@ -514,12 +520,14 @@ model StudentDocument {
   mimeType     String   @default("application/octet-stream")
   sizeBytes    Int      @default(0)
   fileData     Bytes?
+  scanStatus MalwareScanStatus @default(UNSCANNED)
 
   student StudentProfile @relation(fields: [studentId], references: [id], onDelete: Restrict)
 
   createdAt DateTime @default(now())
 
   @@index([studentId])
+  @@index([scanStatus,createdAt])
 }
 
 model Payment {
@@ -1025,11 +1033,13 @@ model MediaAsset {
   fileData Bytes
   altText String
   status String @default("DRAFT")
+  scanStatus MalwareScanStatus @default(UNSCANNED)
   organization Organization @relation(fields:[organizationId],references:[id],onDelete:Restrict)
   uploadedBy User @relation(fields:[uploadedById],references:[id],onDelete:Restrict)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@index([organizationId,status,createdAt])
+  @@index([scanStatus,createdAt])
 }
 
 model CourseSubject {
@@ -1089,9 +1099,11 @@ model ApplicationResume {
   fileName String
   sizeBytes Int
   fileData Bytes
+  scanStatus MalwareScanStatus @default(UNSCANNED)
   application PublicApplication @relation(fields:[applicationId],references:[id],onDelete:Restrict)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  @@index([scanStatus,createdAt])
 }
 
 model ApplicationDocument {
@@ -1104,11 +1116,13 @@ model ApplicationDocument {
   mimeType String
   sizeBytes Int
   fileData Bytes
+  scanStatus MalwareScanStatus @default(UNSCANNED)
   application PublicApplication @relation(fields:[applicationId],references:[id],onDelete:Restrict)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   @@unique([applicationId,documentKey])
   @@index([applicationId,category])
+  @@index([scanStatus,createdAt])
 }
 
 model RecruitmentNotification {
@@ -1275,6 +1289,7 @@ model LegalRecord {
   status String @default("DRAFT")
   publicApproved Boolean @default(false)
   fileData Bytes?
+  scanStatus MalwareScanStatus @default(UNSCANNED)
   sizeBytes Int @default(0)
   recordedById String @db.Uuid
   recordedBy User @relation("LegalRecorder",fields:[recordedById],references:[id],onDelete:Restrict)
@@ -1283,6 +1298,7 @@ model LegalRecord {
   reviewedAt DateTime?
   createdAt DateTime @default(now())
   @@index([organizationId,kind,status])
+  @@index([scanStatus,createdAt])
 }
 model BankPaymentClaim {
   id String @id @default(uuid()) @db.Uuid

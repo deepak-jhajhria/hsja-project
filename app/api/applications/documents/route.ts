@@ -6,6 +6,7 @@ import {getPublicOrganizationId} from "@/lib/public-organization";
 import {consumeRateLimit} from "@/lib/security/rate-limit";
 import {jobDetailsForDisplay} from "@/lib/recruitment-policy";
 import {getSingleUploadFile,hasJpegSignature,hasPdfSignature,hasPngSignature,isUploadRequestWithinLimit,matchesUploadFileExtension,safeUploadFileName} from "@/lib/upload-validation";
+import { assertFileIsClean, MalwareScannerUnavailableError } from "@/lib/security/malware-scanner";
 const credentials=z.object({reference:z.string().regex(/^HSJA-JOB-[A-F0-9]{16}$/),secret:z.string().regex(/^[a-f0-9]{64}$/)});
 export async function POST(req:Request){
  try{
@@ -26,6 +27,11 @@ export async function POST(req:Request){
   else if(file.type==="image/jpeg")valid=hasJpegSignature(bytes);
   else if(file.type==="image/png")valid=hasPngSignature(bytes);
   if(!valid)return NextResponse.json({message:"The file content does not match the allowed PDF/JPG/PNG type. Applicant photo must be JPG."},{status:415});
+  try { await assertFileIsClean(bytes,file.type); }
+  catch(error) {
+   if(error instanceof MalwareScannerUnavailableError)return NextResponse.json({message:"Secure file scanning is temporarily unavailable. Please try again later."},{status:503});
+   return NextResponse.json({message:"The uploaded file was rejected by malware scanning."},{status:422});
+  }
   const org=await getPublicOrganizationId();if(!org)return NextResponse.json({message:"Recruitment unavailable."},{status:503});
   const {reference,secret}=parsed.data,trackingHash=createHash("sha256").update(secret).digest("hex");
   await prisma.$transaction(async tx=>{
@@ -41,7 +47,7 @@ export async function POST(req:Request){
    if((total._sum.sizeBytes||0)+file.size-(existing?.sizeBytes||0)>250*1024*1024||(applicationTotal._sum.sizeBytes||0)+file.size-(existing?.sizeBytes||0)>25*1024*1024)throw new Error("QUOTA");
    const extension=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":"jpg";
    const fileName=isIdentity?`masked-aadhaar-copy.${extension}`:isPhoto?"applicant-photo.jpg":safeUploadFileName(file.name,"document",150);
-   await tx.applicationDocument.upsert({where:{applicationId_documentKey:{applicationId:app.id,documentKey}},create:{applicationId:app.id,documentKey,category,label,fileName,mimeType:file.type,sizeBytes:file.size,fileData:bytes},update:{category,label,fileName,mimeType:file.type,sizeBytes:file.size,fileData:bytes}});
+   await tx.applicationDocument.upsert({where:{applicationId_documentKey:{applicationId:app.id,documentKey}},create:{applicationId:app.id,documentKey,category,label,fileName,mimeType:file.type,sizeBytes:file.size,fileData:bytes,scanStatus:"CLEAN"},update:{category,label,fileName,mimeType:file.type,sizeBytes:file.size,fileData:bytes,scanStatus:"CLEAN"});
   },{isolationLevel:"Serializable"});
   return NextResponse.json({success:true,message:`${label} uploaded successfully.`},{headers:{"Cache-Control":"private, no-store"}});
  }catch(e){const m=e instanceof Error?e.message:"";return NextResponse.json({message:m==="QUOTA"?"Secure document storage is full. Contact HSJA.":m==="MISMATCH"?"This document does not match the qualification details in your application.":"Unable to save document. Check your registration number and private tracking code."},{status:409});}
