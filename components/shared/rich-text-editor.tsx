@@ -50,7 +50,7 @@ export function RichTextEditor({
   return (
     <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       {editable ? (
-        <div aria-label="Text formatting" className="flex flex-wrap items-center gap-1.5 border-b border-border bg-muted/30 p-2">
+        <div role="group" aria-label="Text formatting" className="flex flex-wrap items-center gap-1.5 border-b border-border bg-muted/30 p-2">
           <Button type="button" size="sm" variant={editor.isActive("bold") ? "secondary" : "ghost"} aria-pressed={editor.isActive("bold")} onClick={() => editor.chain().focus().toggleBold().run()}>Bold</Button>
           <Button type="button" size="sm" variant={editor.isActive("italic") ? "secondary" : "ghost"} aria-pressed={editor.isActive("italic")} onClick={() => editor.chain().focus().toggleItalic().run()}>Italic</Button>
           <Button type="button" size="sm" variant={editor.isActive("bulletList") ? "secondary" : "ghost"} aria-pressed={editor.isActive("bulletList")} onClick={() => editor.chain().focus().toggleBulletList().run()}>Bullets</Button>

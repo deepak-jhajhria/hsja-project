@@ -14,6 +14,9 @@ on:
       - "docs/HSJA-UI-UPDATE-PHASE-26.md"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
       - "docs/HSJA-REDESIGN-PHASE-2.md"
+      - "docs/HSJA-REDESIGN-PHASE-3.md"
+      - "docs/HSJA-REDESIGN-PHASE-4.md"
+      - "docs/HSJA-REDESIGN-PHASE-5.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
@@ -33,6 +36,20 @@ jobs:
     name: Install, static checks and regression
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: hsja_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d hsja_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       # CI-only placeholders: build-time module evaluation must not use real databases or auth secrets.
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
@@ -55,6 +72,8 @@ jobs:
         run: bash scripts/install-phase1-quality-libraries.sh
       - name: Install first free ReUI Base UI component
         run: bash scripts/install-reui-foundation.sh
+      - name: Prepare isolated PostgreSQL schema for browser tests
+        run: npx prisma db push
       - name: Check Phase 1 source inventory
         run: npm run test:phase1
       - name: Check Phase 2 forms inventory
@@ -63,6 +82,10 @@ jobs:
         run: npm run test:phase3
       - name: Check Phase 4 calendar and documents inventory
         run: npm run test:phase4
+      - name: Check Phase 5 media and upload inventory
+        run: npm run test:phase5
+      - name: Shared upload security regression
+        run: npm run test:phase24
       - name: Phase 26 database pool and audit checks
         run: npm run test:phase26
       - name: TypeScript
@@ -81,5 +104,5 @@ jobs:
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
-      - name: Phase 16 role-based portal browser QA
-        run: npm run test:phase16
+      - name: Responsive and role-based portal browser QA
+        run: npm run test:e2e

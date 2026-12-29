@@ -15,6 +15,19 @@ describe("shared AnalyticsChart", () => {
     expect(screen.getByRole("img", { name: "Monthly enrolments" })).toBeInTheDocument();
   });
 
+  it.each(["bar", "line", "area"] as const)("supports the %s chart variant", (type) => {
+    render(
+      <AnalyticsChart
+        label={`${type} chart`}
+        categoryKey="month"
+        data={[{ month: "Jan", enrolments: 12 }]}
+        series={[{ dataKey: "enrolments", label: "Enrolments", color: "#123D32" }]}
+        type={type}
+      />,
+    );
+    expect(screen.getByRole("img", { name: `${type} chart` })).toBeInTheDocument();
+  });
+
   it("renders a loading state", () => {
     render(
       <AnalyticsChart

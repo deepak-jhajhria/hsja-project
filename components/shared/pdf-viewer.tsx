@@ -18,7 +18,11 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
   useEffect(() => {
     let cancelled = false;
     documentRef.current = null;
+    renderTaskRef.current?.cancel();
+
     if (!file) return;
+
+    const currentFile = file;
 
     async function loadDocument() {
       setPage(1);
@@ -31,7 +35,7 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
           "pdfjs-dist/build/pdf.worker.min.mjs",
           import.meta.url,
         ).toString();
-        const bytes = new Uint8Array(await file!.arrayBuffer());
+        const bytes = new Uint8Array(await currentFile.arrayBuffer());
         const task = pdfjs.getDocument({ data: bytes });
         loadingTaskRef.current = task;
         const document = await task.promise;
@@ -101,7 +105,7 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
   }
 
   return (
-    <section aria-label="PDF preview" className={"min-w-0 space-y-3 " + className}>
+    <section aria-label="PDF preview" aria-busy={loading} className={"min-w-0 space-y-3 " + className}>
       {loading ? <p role="status" className="text-sm text-muted-foreground">Loading PDF…</p> : null}
       {error ? <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}
       <div className="flex min-w-0 justify-center overflow-auto rounded-xl border bg-muted/20 p-2 sm:p-4">

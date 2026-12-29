@@ -22,6 +22,7 @@ describe("shared FileUploader", () => {
     expect(input?.getAttribute("accept")).toContain("application/pdf");
     expect(input).not.toHaveAttribute("multiple");
     expect(screen.getByText("PDF files only.")).toBeInTheDocument();
+    expect(screen.getByText(/Maximum 10 MB per file/)).toBeInTheDocument();
   });
 
   it("forwards accepted files and supports multiple selection", async () => {
@@ -49,8 +50,22 @@ describe("shared FileUploader", () => {
     expect(onFiles).not.toHaveBeenCalled();
   });
 
-  it("disables selection when the uploader is disabled", () => {
+  it("enforces the configured multi-file limit and reports the rejected selection", async () => {
+    const onFiles = vi.fn();
+    const { container } = render(<FileUploader onFiles={onFiles} multiple maxFiles={1} />);
+    const input = container.querySelector<HTMLInputElement>('input[type="file"]');
+    const first = new File(["one"], "one.pdf", { type: "application/pdf" });
+    const second = new File(["two"], "two.pdf", { type: "application/pdf" });
+
+    fireEvent.change(input!, { target: { files: [first, second] } });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Too many files");
+    expect(onFiles).toHaveBeenCalledWith([first]);
+  });
+
+  it("disables selection accessibly when the uploader is disabled", () => {
     const { container } = render(<FileUploader onFiles={vi.fn()} disabled />);
     expect(container.querySelector('input[type="file"]')).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Drag files here or browse" })).toHaveAttribute("aria-disabled", "true");
   });
 });

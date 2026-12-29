@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, FormField, Input } from "@/components/ui";
 import { FileUploader } from "@/components/shared/file-uploader";
@@ -8,16 +8,29 @@ import { FileUploader } from "@/components/shared/file-uploader";
 type UploadResponse = {
   message?: string;
   success?: boolean;
+  id?: string;
 };
+
+const UPLOAD_TIMEOUT_MS = 60_000;
 
 export function MediaUpload() {
   const router = useRouter();
   const requestRef = useRef<XMLHttpRequest | null>(null);
+  const mountedRef = useRef(true);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
   const [succeeded, setSucceeded] = useState(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      requestRef.current?.abort();
+      requestRef.current = null;
+    };
+  }, []);
 
   function upload(formData: FormData): Promise<UploadResponse> {
     return new Promise((resolve, reject) => {
@@ -25,28 +38,37 @@ export function MediaUpload() {
       requestRef.current = request;
       request.open("POST", "/api/admin/media");
       request.responseType = "json";
+      request.timeout = UPLOAD_TIMEOUT_MS;
 
       request.upload.addEventListener("progress", (event) => {
-        if (event.lengthComputable) {
-          setProgress(Math.round((event.loaded / event.total) * 100));
+        if (mountedRef.current && event.lengthComputable && event.total > 0) {
+          setProgress(Math.min(100, Math.round((event.loaded / event.total) * 100)));
         }
       });
       request.addEventListener("load", () => {
         const result = (request.response ?? {}) as UploadResponse;
-        if (request.status >= 200 && request.status < 300) {
+        if (
+          request.status >= 200 &&
+          request.status < 300 &&
+          result.success === true &&
+          typeof result.id === "string" &&
+          result.id.length > 0
+        ) {
           resolve(result);
         } else {
-          reject(new Error(result.message || "Upload failed."));
+          reject(new Error(result.message || "The server did not confirm that the image was saved."));
         }
       });
       request.addEventListener("error", () => reject(new Error("Network error. Check your connection and try again.")));
       request.addEventListener("abort", () => reject(new Error("Upload cancelled.")));
+      request.addEventListener("timeout", () => reject(new Error("Upload timed out. Check your connection and try again.")));
       request.send(formData);
     });
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (requestRef.current) return;
     if (!file) {
       setMessage("Choose a JPG or PNG image before uploading.");
       setSucceeded(false);
@@ -63,6 +85,7 @@ export function MediaUpload() {
       const formData = new FormData(form);
       formData.append("file", file);
       await upload(formData);
+      if (!mountedRef.current) return;
       form.reset();
       setFile(null);
       setProgress(100);
@@ -70,10 +93,12 @@ export function MediaUpload() {
       setSucceeded(true);
       router.refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Upload failed.");
+      if (mountedRef.current) {
+        setMessage(error instanceof Error ? error.message : "Upload failed.");
+      }
     } finally {
       requestRef.current = null;
-      setBusy(false);
+      if (mountedRef.current) setBusy(false);
     }
   }
 
@@ -94,6 +119,7 @@ export function MediaUpload() {
           onFiles={(files) => {
             setFile(files[0] ?? null);
             setMessage("");
+            setSucceeded(false);
           }}
           accept={{ "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"] }}
           maxSize={1024 * 1024}
@@ -107,7 +133,17 @@ export function MediaUpload() {
               <p className="break-all text-sm font-medium">{file.name}</p>
               <p className="text-xs text-muted-foreground">{Math.max(1, Math.ceil(file.size / 1024))} KB selected</p>
             </div>
-            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setFile(null)}>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={busy}
+              onClick={() => {
+                setFile(null);
+                setMessage("");
+                setSucceeded(false);
+              }}
+            >
               Remove
             </Button>
           </div>

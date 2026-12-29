@@ -23,6 +23,13 @@ Add reusable calendar, date, drag-and-drop, PDF and spreadsheet foundations whil
 - pdf-utils: PDF page count and document merge helpers.
 - RichTextEditor: shared Tiptap editor, kept compatible with existing HTML content contracts.
 
+## Phase 4 hardening and verification additions
+- Theme FullCalendar surfaces with semantic HSJA tokens and preserve a usable compact mobile toolbar.
+- Give sortable lists semantic list/list-item markup, item-specific drag-handle labels and comfortable touch targets.
+- Make PDF preview clear stale loading state when the selected file is removed and expose busy state accessibly.
+- Prevent CSV/Excel formula injection, reject malformed CSV rows and normalize invalid Excel worksheet-name characters.
+- Cover calendar callback wiring, sortable-list semantics/reordering, PDF empty state and export safety with component/unit tests.
+
 ## Safety boundaries
 - No database migrations or API contract changes.
 - No automatic event persistence; consumers own validated save actions.
