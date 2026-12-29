@@ -301,7 +301,7 @@ a {
   --primary-foreground: #fff;
   --secondary: #E8F0EC;
   --secondary-foreground: #263238;
-  --muted: #F0F3F8;
+  --muted: #EEF1EE;
   --muted-foreground: #65736D;
   --accent: #E8F0EC;
   --accent-foreground: #263238;
@@ -340,7 +340,7 @@ a {
   align-items: center;
   gap: 12px;
   padding: 22px 19px 18px;
-  border-bottom: 1px solid #EEF1F6;
+  border-bottom: 1px solid #E4E8E5;
 }
 
 .hsja-admin-brand>span {
@@ -687,7 +687,7 @@ a {
 }
 
 .hsja-dashboard-welcome {
-  border: 1px solid #E0E8FF;
+  border: 1px solid #F5E8C6;
   background: linear-gradient(110deg, #FFFFFF, #E8F0EC);
   border-radius: 16px;
   padding: 18px 20px;
@@ -703,7 +703,7 @@ a {
 }
 
 .hsja-stat-featured {
-  background: linear-gradient(135deg, #123D32, #2342BD);
+  background: linear-gradient(135deg, #123D32, #205646);
   color: #fff;
   border-color: transparent;
 }
