@@ -23,3 +23,8 @@ export const hindiPages={
 } as const;
 export type HindiPage=keyof typeof hindiPages;
 export function isHindiPage(slug:string):slug is HindiPage{return Object.prototype.hasOwnProperty.call(hindiPages,slug);}
+export function hindiPathForEnglishPath(path:string):string|null{
+ if(path==="/")return "/hi";
+ const slug=path.startsWith("/")?path.slice(1):path;
+ return isHindiPage(slug)?`/hi/${slug}`:null;
+}
