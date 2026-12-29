@@ -57,6 +57,7 @@ export function FileUploader({
     <div className="min-w-0 space-y-2">
       <div
         {...getRootProps({
+          role: "button",
           "aria-label": label,
           "aria-describedby": [description ? helpId : null, rejectionMessages.length ? errorsId : null]
             .filter(Boolean)
