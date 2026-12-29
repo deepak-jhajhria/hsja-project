@@ -58,7 +58,7 @@ const adminSidebar = read("components/admin/sidebar.tsx");
 const adminHeader = read("components/admin/header.tsx");
 const adminSectionHeading = read("components/admin/dashboard/section-heading.tsx");
 assert.match(adminDashboard, /bg-gradient-to-br from-blue-950/);
-assert.match(adminDashboard, /xl:grid-cols-\\[minmax\\(0,1\\.35fr\\)_minmax\\(300px,1fr\\)\\]/);
+assert.ok(adminDashboard.includes("xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,1fr)]"), "Admin dashboard analytics should use responsive Tailwind grid utilities.");
 assert.match(read("components/admin/dashboard/dashboard-summary.tsx"), /grid-cols-2.*sm:grid-cols-3/s);
 assert.match(read("components/admin/dashboard/quick-actions.tsx"), /sm:grid-cols-2.*xl:grid-cols-3/s);
 assert.match(adminShell, /lg:!flex/);
@@ -76,7 +76,14 @@ for (const file of [
   "components/admin/dashboard/recent-payments.tsx",
   "components/admin/dashboard/recent-refunds.tsx",
 ]) {
-  assert.match(read(file), /AdminSectionHeading|grid-cols-2|hover:-translate-y-0\\.5|rounded-2xl/, "Admin dashboard should use reusable components and Tailwind utilities: " + file);
+  const source = read(file);
+  assert.ok(
+    source.includes("AdminSectionHeading") ||
+    source.includes("grid-cols-2") ||
+    source.includes("hover:-translate-y-0.5") ||
+    source.includes("rounded-2xl"),
+    "Admin dashboard should use reusable components and Tailwind utilities: " + file
+  );
 }
 assert.match(read("components/shared/file-uploader.tsx"), /rounded-xl/);
 assert.match(read("components/shared/rich-text-editor.tsx"), /rounded-xl/);
