@@ -13,11 +13,11 @@ try{
  const {editorialKeys,editorialPath,languageAlternates,validateEditorialCopy,readEditorial,changeEditorial}=require(join(dir,'editorial-policy.js'));
  const {englishEditorialDefaults}=require(join(dir,'editorial-defaults.js'));
  const {canViewAdminPath}=require(join(dir,'auth/admin-read-policy.js'));
- eq(editorialKeys.length,27);eq(new Set(editorialKeys).size,27);eq(editorialKeys.includes("career"),true);
+ eq(editorialKeys.length,37);eq(new Set(editorialKeys).size,37);eq(editorialKeys.includes("career"),true);
  for(const key of editorialKeys){eq(typeof editorialPath(key),'string');eq(editorialPath(key).startsWith('/'),true)}
  for(const copy of Object.values(englishEditorialDefaults))eq(validateEditorialCopy(copy),copy);
  for(const key of ['__proto__','constructor','admin','api','hi-admin','/about','../../about','']){eq(editorialPath(key),null);eq(changeEditorial({},key,0,'save',{}),null)}
- eq(editorialPath('home'),'/');eq(editorialPath('hi-home'),'/hi');eq(languageAlternates('hi-about'),{'en-IN':'/about','hi-IN':'/hi/about'});eq(languageAlternates('home'),{'en-IN':'/','hi-IN':'/hi'});eq(languageAlternates('donate'),undefined);
+ eq(editorialPath('home'),'/');eq(editorialPath('hi-home'),'/hi');eq(languageAlternates('hi-about'),{'en-IN':'/about','hi-IN':'/hi/about'});eq(languageAlternates('home'),{'en-IN':'/','hi-IN':'/hi'});eq(languageAlternates('donate'),{'en-IN':'/donate','hi-IN':'/hi/donate'});
  const copy={title:'Updated public heading',body:'Verified draft text for review.',seoTitle:'HSJA heading',seoDescription:'Verified description for search.'};
  eq(validateEditorialCopy({...copy,title:'  Updated public heading  '}),copy);
  for(const patch of [{title:'a'},{title:'<script>'},{title:'a\nb'},{body:'x'.repeat(2001)},{body:'bad\u0000text'},{seoTitle:'x'.repeat(101)},{seoDescription:'x'.repeat(321)},{seoDescription:'bad\nline'},{seoTitle:1},{body:null}])eq(validateEditorialCopy({...copy,...patch}),null);

@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+const read = p => readFileSync(p,"utf8");
+const payments=read("app/admin/payments/page.tsx");
+for(const marker of ["PaymentRecordsTable","RefundRecordsTable","chronologicalPayments","previousPaid","remainingBalance","getRefundableBalance","requireOrganizationRole"]) assert.ok(payments.includes(marker),marker);
+assert.ok(!payments.includes("<table"));
+for(const p of ["app/admin/reports/page.tsx","app/admin/finance/page.tsx"]) assert.ok(read(p).includes("FinancialSummaryTable"));
+const actions=read("components/admin/payments/finance-records-table.tsx");
+for(const marker of ["PaymentReceiptButton","RefundActions","mobileCard","onResetFilters"]) assert.ok(actions.includes(marker),marker);
+assert.ok(read("app/admin/accounts/page.tsx").includes('aria-label="Accounts pagination"'));
+console.log("PASS: Finance and payment tables share responsive controls and preserve existing action wiring.");

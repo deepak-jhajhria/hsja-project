@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -65,19 +65,31 @@ export function PortalShell({
 }) {
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
   const links = navigation[role];
   const rootPath = `/${role.toLowerCase().replace("_admin", "")}`;
   const activeLink = links.find((item) => pathname === item.href || (item.href !== rootPath && pathname.startsWith(`${item.href}/`)));
 
   return (
     <div className="hsja-workspace-shell">
+      <Link href="#workspace-main" className="fixed left-2.5 top-2.5 z-[200] -translate-y-[160%] rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-bold text-white shadow-xl focus:translate-y-0">Skip to main content</Link>
       <aside className={`hsja-workspace-sidebar ${mobileOpen ? "is-open" : ""}`}>
         <Link href="/" className="hsja-workspace-brand" onClick={() => setMobileOpen(false)}>
           <span className="hsja-workspace-brand-mark"><GraduationCap size={22} /></span>
           <span><strong>HSJA</strong><small>{roleLabels[role]}</small></span>
         </Link>
         <div className="hsja-workspace-nav-label">WORKSPACE</div>
-        <nav aria-label={`${roleLabels[role]} navigation`} className="hsja-workspace-nav">
+        <nav id="workspace-navigation" aria-label={`${roleLabels[role]} navigation`} className="hsja-workspace-nav">
           {links.map(({ label, href, icon: Icon }) => {
             const active = pathname === href || (href !== `/${role.toLowerCase().replace("_admin", "")}` && pathname.startsWith(`${href}/`));
             return (
@@ -112,10 +124,12 @@ export function PortalShell({
       <div className="hsja-workspace-main">
         <header className="hsja-workspace-topbar">
           <button
+            ref={menuButtonRef}
             type="button"
             className="hsja-workspace-menu-button"
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
+            aria-controls="workspace-navigation"
             onClick={() => setMobileOpen((open) => !open)}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -128,7 +142,7 @@ export function PortalShell({
             <span className="hsja-workspace-status"><i /> Secure workspace</span>
           </div>
         </header>
-        <main className="hsja-workspace-content hsja-portal">{children}</main>
+        <main id="workspace-main" tabIndex={-1} className="hsja-workspace-content hsja-portal">{children}</main>
       </div>
     </div>
   );

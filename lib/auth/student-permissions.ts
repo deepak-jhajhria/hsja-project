@@ -25,6 +25,7 @@ export async function checkStudentPermission() {
         select: {
           id: true,
           admissionNo: true,
+          organizationId: true,
         },
       },
       branchMemberships: {
@@ -37,6 +38,11 @@ export async function checkStudentPermission() {
         },
         select: {
           branchId: true,
+          branch: {
+            select: {
+              organizationId: true,
+            },
+          },
         },
       },
     },
@@ -58,11 +64,22 @@ export async function checkStudentPermission() {
     };
   }
 
-  if (user.branchMemberships.length === 0) {
+  // A student profile belongs to one organisation. Never trust a membership
+  // from a different organisation to grant access to this profile's records.
+  const branchIds = user.branchMemberships
+    .filter(
+      (membership) =>
+        user.studentProfile?.organizationId !== null &&
+        user.studentProfile?.organizationId !== undefined &&
+        membership.branch.organizationId === user.studentProfile.organizationId
+    )
+    .map((membership) => membership.branchId);
+
+  if (branchIds.length === 0) {
     return {
       authorized: false as const,
       status: 403,
-      message: "No active training centre assigned",
+      message: "No active training centre assigned to this organisation",
     };
   }
 
@@ -74,9 +91,7 @@ export async function checkStudentPermission() {
       email: user.email,
       status: user.status,
       studentProfile: user.studentProfile,
-      branchIds: user.branchMemberships.map(
-        (membership) => membership.branchId
-      ),
+      branchIds,
     },
   };
 }

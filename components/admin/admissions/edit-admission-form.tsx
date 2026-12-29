@@ -1,164 +1,74 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { Alert, Button, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, SelectField, Textarea } from "@/components/ui";
 
 type Admission = {
-    id: string;
-    status: "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED" | "DROPPED";
-    remarks: string | null;
+  id: string;
+  status: "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED" | "DROPPED";
+  remarks: string | null;
 };
 
-type Props = {
-    admission: Admission;
-};
+const statusOptions = [
+  { value: "PENDING", label: "Pending" },
+  { value: "CONFIRMED", label: "Confirmed" },
+  { value: "CANCELLED", label: "Cancelled" },
+  { value: "COMPLETED", label: "Completed" },
+  { value: "DROPPED", label: "Dropped" },
+];
 
-export function EditAdmissionForm({ admission }: Props) {
-    const router = useRouter();
+export function EditAdmissionForm({ admission }: { admission: Admission }) {
+  const router = useRouter();
+  const [isOpen, setIsOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({ status: admission.status, remarks: admission.remarks || "" });
 
-    const [isOpen, setIsOpen] = useState(false);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
+  function resetForm() {
+    setForm({ status: admission.status, remarks: admission.remarks || "" });
+    setError("");
+  }
 
-    const [form, setForm] = useState({
-        status: admission.status,
-        remarks: admission.remarks || "",
-    });
-
-    async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-        e.preventDefault();
-
-        setError("");
-        setSuccess("");
-        setLoading(true);
-
-        try {
-            const response = await fetch(`/api/admissions/${admission.id}`, {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(form),
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                setError(result.error || "Admission update failed.");
-                return;
-            }
-
-            setSuccess("Admission updated successfully!");
-            setIsOpen(false);
-            router.refresh();
-        } catch {
-            setError("Something went wrong. Please try again.");
-        } finally {
-            setLoading(false);
-        }
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const response = await fetch("/api/admissions/" + admission.id, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Admission update failed.");
+      setIsOpen(false);
+      router.refresh();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    return (
-        <div>
-            <button
-                type="button"
-                onClick={() => {
-                    setForm({
-                        status: admission.status,
-                        remarks: admission.remarks || "",
-                    });
-                    setError("");
-                    setSuccess("");
-                    setIsOpen(true);
-                }}
-                className="rounded-md bg-emerald-600 px-3 py-1.5 text-sm text-white hover:bg-emerald-700"
-            >
-                Edit
-            </button>
-
-            {isOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-                    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-                        <h2 className="mb-5 text-lg font-semibold text-gray-900">
-                            Edit Admission
-                        </h2>
-
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <div>
-                                <label className="mb-1 block text-sm font-medium text-gray-700">
-                                    Admission Status
-                                </label>
-
-                                <select
-                                    value={form.status}
-                                    onChange={(e) =>
-                                        setForm({
-                                            ...form,
-                                            status: e.target.value as Admission["status"],
-                                        })
-                                    }
-                                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900"
-                                >
-                                    <option value="PENDING">Pending</option>
-                                    <option value="CONFIRMED">Confirmed</option>
-                                    <option value="CANCELLED">Cancelled</option>
-                                    <option value="COMPLETED">Completed</option>
-                                    <option value="DROPPED">Dropped</option>
-                                </select>
-                            </div>
-
-                            <div>
-                                <label className="mb-1 block text-sm font-medium text-gray-700">
-                                    Remarks
-                                </label>
-
-                                <textarea
-                                    value={form.remarks}
-                                    onChange={(e) =>
-                                        setForm({
-                                            ...form,
-                                            remarks: e.target.value,
-                                        })
-                                    }
-                                    rows={3}
-                                    maxLength={1000}
-                                    className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900"
-                                    placeholder="Enter remarks..."
-                                />
-                            </div>
-
-                            {error && (
-                                <p className="text-sm text-red-600">{error}</p>
-                            )}
-
-                            {success && (
-                                <p className="text-sm text-green-600">{success}</p>
-                            )}
-
-                            <div className="flex justify-end gap-3">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsOpen(false)}
-                                    disabled={loading}
-                                    className="rounded-md border px-4 py-2 text-sm text-gray-700"
-                                >
-                                    Cancel
-                                </button>
-
-                                <button
-                                    type="submit"
-                                    disabled={loading}
-                                    className="rounded-md bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700 disabled:opacity-50"
-                                >
-                                    {loading ? "Updating..." : "Update Admission"}
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger render={<Button type="button" size="sm" variant="outline" onClick={resetForm}>Edit</Button>} />
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader><DialogTitle>Edit admission</DialogTitle></DialogHeader>
+        <form onSubmit={handleSubmit} className="grid gap-4">
+          <SelectField id="admission-status" name="status" label="Admission status" value={form.status} onValueChange={(value) => setForm({ ...form, status: (value || "PENDING") as Admission["status"] })} options={statusOptions} />
+          <div className="grid gap-1.5">
+            <label htmlFor="admission-remarks" className="text-sm font-semibold">Remarks</label>
+            <Textarea id="admission-remarks" value={form.remarks} onChange={(event) => setForm({ ...form, remarks: event.target.value })} rows={3} maxLength={1000} placeholder="Enter remarks…" />
+          </div>
+          {error ? <Alert variant="destructive" role="alert">{error}</Alert> : null}
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={loading} onClick={() => setIsOpen(false)}>Cancel</Button>
+            <Button type="submit" disabled={loading}>{loading ? "Updating…" : "Update admission"}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
 }

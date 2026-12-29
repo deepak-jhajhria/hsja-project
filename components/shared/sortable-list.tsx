@@ -5,30 +5,34 @@ import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, us
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-function SortableRow({ id, children }: { id: string; children: ReactNode }) {
+function SortableRow({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
   return (
-    <div
+    <li
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className={isDragging ? "relative z-10 opacity-70" : ""}
+      className={isDragging ? "relative z-10 list-none opacity-70" : "list-none"}
     >
       <div className="flex items-center gap-2">
-        <button type="button" aria-label="Reorder item" className="cursor-grab touch-none rounded p-2 text-muted-foreground hover:bg-muted active:cursor-grabbing" {...attributes} {...listeners}>⠿</button>
+        <button type="button" aria-label={"Reorder " + label} className="min-h-11 min-w-11 cursor-grab touch-none rounded-lg text-muted-foreground hover:bg-muted active:cursor-grabbing" {...attributes} {...listeners}>⠿</button>
         <div className="min-w-0 flex-1">{children}</div>
       </div>
-    </div>
+    </li>
   );
 }
 
 export function SortableList<T>({
   items,
   getId,
+  getLabel,
+  label = "Reorderable list",
   onChange,
   renderItem,
 }: {
   items: T[];
   getId: (item: T) => string;
+  getLabel?: (item: T, index: number) => string;
+  label?: string;
   onChange: (items: T[]) => void;
   renderItem: (item: T, index: number) => ReactNode;
 }) {
@@ -47,11 +51,13 @@ export function SortableList<T>({
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
       <SortableContext items={items.map(getId)} strategy={verticalListSortingStrategy}>
-        <div className="space-y-2">
+        <ul aria-label={label} className="m-0 list-none space-y-2 p-0">
           {items.map((item, index) => (
-            <SortableRow key={getId(item)} id={getId(item)}>{renderItem(item, index)}</SortableRow>
+            <SortableRow key={getId(item)} id={getId(item)} label={getLabel?.(item, index) ?? "item " + (index + 1)}>
+              {renderItem(item, index)}
+            </SortableRow>
           ))}
-        </div>
+        </ul>
       </SortableContext>
     </DndContext>
   );

@@ -11,6 +11,13 @@ This release applies one reusable visual system across the existing HSJA applica
 - Branch, Teacher, and Staff topbar titles reflect the active navigation item.
 - Public website keeps the HSJA forest-and-gold brand while receiving the shared card, form, table, and focus refinements.
 - Shared Base UI button and card primitives use consistent rounded, readable defaults.
+- Phase 8 standardises payment, refund, finance journal, teacher assignment, and central role workflows on reusable shared form controls.
+- Phase 9 standardises Branch, Staff, Teacher, and Student verification workflows on shared dynamic form controls and responsive feedback patterns.
+- Phase 10 standardises public website and CMS page, news, media, editorial, workspace and navigation workflows on shared responsive controls.
+- Phase 11 adds offline release/security smoke checks and documents the cross-portal browser QA release gate.
+- Phase 12 adds skip navigation, Escape-key/focus restoration for mobile menus, Hindi language semantics and automated accessibility regression checks.
+- Phase 13 expands Hindi public information coverage from 10 to 20 pages and keeps editorial CMS keys, language switching and SEO alternates aligned with the shared page registry.
+- Phase 14 adds a ten-viewport responsive QA matrix, fixes Hindi navigation route continuity, and standardises 44px mobile navigation/dialog touch targets across shared portal primitives.
 - Shared PageHeader, StatCard, DataTable, status, calendar, uploader, editor, cropper, command-menu, and sortable-list primitives remain reusable.
 - Responsive layout rules cover desktop, tablet, and mobile, with reduced-motion support and visible keyboard focus.
 

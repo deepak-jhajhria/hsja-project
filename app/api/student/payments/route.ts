@@ -19,6 +19,9 @@ export async function GET() {
       where: {
         admission: {
           studentId: permission.user.studentProfile.id,
+          // Never return payment records from another or unassigned centre.
+          branchId: { in: permission.user.branchIds },
+          branch: { status: "ACTIVE" },
         },
       },
       orderBy: {

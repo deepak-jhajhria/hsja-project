@@ -5,12 +5,10 @@ import {
     IndianRupee,
     Receipt,
     Wallet,
-    RotateCcw,
 } from "lucide-react";
 import { PaymentForm } from "@/components/admin/payments/payment-form";
-import { PaymentReceiptButton } from "@/components/admin/payments/payment-receipt-button";
+import { PaymentRecordsTable, RefundRecordsTable } from "@/components/admin/payments/finance-records-table";
 import { RefundForm } from "@/components/admin/payments/refund-form";
-import { RefundActions } from "@/components/admin/payments/refund-actions";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 
 export default async function PaymentsPage() {
@@ -224,8 +222,123 @@ export default async function PaymentsPage() {
     const formatAmount = (amount: number) =>
         `₹${amount.toLocaleString("en-IN")}`;
 
+    const paymentRows = payments.map((payment) => {
+        const chronologicalPayments = [
+            ...payment.admission.payments,
+        ]
+            .filter(
+                (item) =>
+                    item.status === "COMPLETED"
+            )
+            .sort((a, b) => {
+                const aTime = (
+                    a.paidAt ?? a.createdAt
+                ).getTime();
+
+                const bTime = (
+                    b.paidAt ?? b.createdAt
+                ).getTime();
+
+                return (
+                    aTime - bTime ||
+                    a.createdAt.getTime() -
+                        b.createdAt.getTime() ||
+                    a.id.localeCompare(b.id)
+                );
+            });
+
+        const currentIndex =
+            chronologicalPayments.findIndex(
+                (item) =>
+                    item.id === payment.id
+            );
+
+        const previousPaid =
+            currentIndex > 0
+                ? chronologicalPayments
+                      .slice(0, currentIndex)
+                      .reduce(
+                          (sum, item) =>
+                              sum +
+                              Number(item.amount),
+                          0
+                      )
+                : 0;
+
+        const remainingBalance = Math.max(
+            0,
+            Number(
+                payment.admission.courseFee
+            ) -
+                previousPaid -
+                Number(payment.amount)
+        );
+
+        return {
+            id: payment.id, reference: payment.receiptNumber || "—", name: payment.admission.student.user.name,
+            course: payment.admission.batch.course.name, amount: Number(payment.amount), method: payment.method.replaceAll("_", " "),
+            date: payment.paidAt?.toISOString() ?? "", status: payment.status, recordedBy: payment.recordedBy.name,
+            receipt: payment.status === "COMPLETED" && payment.receiptNumber && currentIndex !== -1 ? {
+                                                            id: payment.id,
+                                                            receiptNumber:
+                                                                payment.receiptNumber,
+                                                            amount: String(
+                                                                payment.amount
+                                                            ),
+                                                            method: payment.method,
+                                                            status: payment.status,
+                                                            paidAt:
+                                                                payment.paidAt?.toISOString() ??
+                                                                null,
+                                                            transactionReference:
+                                                                payment.transactionReference,
+                                                            notes: payment.notes,
+                                                            admission: {
+                                                                admissionNumber:
+                                                                    payment.admission.admissionNumber,
+                                                                courseFee: String(
+                                                                    payment.admission.courseFee
+                                                                ),
+                                                                student: {
+                                                                    admissionNo:
+                                                                        payment.admission.student.admissionNo,
+                                                                    user: {
+                                                                        name: payment.admission.student.user.name,
+                                                                        email: payment.admission.student.user.email,
+                                                                        phone: payment.admission.student.user.phone,
+                                                                    },
+                                                                },
+                                                                batch: {
+                                                                    course: {
+                                                                        name: payment.admission.batch.course.name,
+                                                                    },
+                                                                },
+                                                                branch: {
+                                                                    name: payment.admission.branch.name,
+                                                                },
+                                                            },
+                                                            recordedBy: {
+                                                                name: payment.recordedBy.name,
+                                                            },
+                                                            previousPaid: String(
+                                                                previousPaid
+                                                            ),
+                                                            remainingBalance:
+                                                                String(
+                                                                    remainingBalance
+                                                                ),
+                                                        } : null,
+        };
+    });
+    const refundRows = refunds.map((refund) => ({
+        id: refund.id, reference: refund.refundNumber, name: refund.payment.admission.student.user.name,
+        course: refund.payment.admission.batch.course.name, receiptNumber: refund.payment.receiptNumber || "—",
+        amount: Number(refund.amount), reason: refund.reason, date: refund.createdAt.toISOString(),
+        status: refund.status, transaction: refund.referenceNumber || "—", recordedBy: refund.recordedBy.name,
+    }));
+
     return (
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
             <div>
                 <h2 className="text-2xl font-bold text-gray-900">
                     Fees & Payments
@@ -298,7 +411,7 @@ export default async function PaymentsPage() {
             {/* Refund Management */}
 
             <div className="rounded-xl border bg-white">
-                <div className="flex items-center justify-between border-b px-5 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
                     <div>
                         <h3 className="font-semibold text-gray-900">
                             Refund Management
@@ -316,113 +429,13 @@ export default async function PaymentsPage() {
                     </span>
                 </div>
 
-                {refunds.length === 0 ? (
-                    <div className="p-10 text-center">
-                        <RotateCcw
-                            size={40}
-                            className="mx-auto text-gray-400"
-                        />
-                        <h3 className="mt-3 font-semibold text-gray-800">
-                            No Refund Requests
-                        </h3>
-                        <p className="mt-1 text-sm text-gray-500">
-                            Refund requests will appear here.
-                        </p>
-                    </div>
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
-                            <thead className="bg-gray-50 text-gray-600">
-                                <tr>
-                                    <th className="px-5 py-3">Refund No.</th>
-                                    <th className="px-5 py-3">Student</th>
-                                    <th className="px-5 py-3">Course</th>
-                                    <th className="px-5 py-3">Payment Receipt</th>
-                                    <th className="px-5 py-3">Refund Amount</th>
-                                    <th className="px-5 py-3">Reason</th>
-                                    <th className="px-5 py-3">Request Date</th>
-                                    <th className="px-5 py-3">Status</th>
-                                    <th className="px-5 py-3">Reference</th>
-                                    <th className="px-5 py-3">Recorded By</th>
-                                    <th className="px-5 py-3">Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody className="divide-y">
-                                {refunds.map((refund) => (
-                                    <tr key={refund.id}>
-                                        <td className="px-5 py-4 font-medium">
-                                            {refund.refundNumber}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            {refund.payment.admission.student.user.name}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            {refund.payment.admission.batch.course.name}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            {refund.payment.receiptNumber || "-"}
-                                        </td>
-
-                                        <td className="px-5 py-4 font-semibold">
-                                            {formatAmount(Number(refund.amount))}
-                                        </td>
-
-                                        <td className="max-w-48 px-5 py-4">
-                                            <p className="line-clamp-2">
-                                                {refund.reason}
-                                            </p>
-                                        </td>
-
-                                        <td className="whitespace-nowrap px-5 py-4">
-                                            {new Date(
-                                                refund.createdAt
-                                            ).toLocaleDateString("en-IN")}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                                    refund.status === "COMPLETED"
-                                                        ? "bg-green-100 text-green-700"
-                                                        : refund.status === "REJECTED"
-                                                        ? "bg-red-100 text-red-700"
-                                                        : "bg-yellow-100 text-yellow-700"
-                                                }`}
-                                            >
-                                                {refund.status}
-                                            </span>
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            {refund.referenceNumber || "-"}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            {refund.recordedBy.name}
-                                        </td>
-
-                                        <td className="px-5 py-4">
-                                            <RefundActions
-                                                refundId={refund.id}
-                                                status={refund.status}
-                                            />
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
+                <div className="min-w-0 p-3 sm:p-5"><RefundRecordsTable rows={refundRows} /></div>
             </div>
 
             {/* Payment Records */}
 
             <div className="rounded-xl border bg-white">
-                <div className="flex items-center justify-between border-b px-5 py-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-4 sm:px-5">
                     <h3 className="font-semibold text-gray-900">
                         All Payment Records
                     </h3>
@@ -432,215 +445,7 @@ export default async function PaymentsPage() {
                     </span>
                 </div>
 
-                {payments.length === 0 ? (
-                    <div className="p-10 text-center">
-                        <Receipt
-                            size={40}
-                            className="mx-auto text-gray-400"
-                        />
-                        <h3 className="mt-3 font-semibold text-gray-800">
-                            No Payments Found
-                        </h3>
-                        <p className="mt-1 text-sm text-gray-500">
-                            Student payment records will appear here.
-                        </p>
-                    </div>
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
-                            <thead className="bg-gray-50 text-gray-600">
-                                <tr>
-                                    <th className="px-5 py-3">Receipt No.</th>
-                                    <th className="px-5 py-3">Student</th>
-                                    <th className="px-5 py-3">Course</th>
-                                    <th className="px-5 py-3">Amount</th>
-                                    <th className="px-5 py-3">Method</th>
-                                    <th className="px-5 py-3">Payment Date</th>
-                                    <th className="px-5 py-3">Status</th>
-                                    <th className="px-5 py-3">Recorded By</th>
-                                    <th className="px-5 py-3">Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody className="divide-y">
-                                {payments.map((payment) => {
-                                    const chronologicalPayments = [
-                                        ...payment.admission.payments,
-                                    ]
-                                        .filter(
-                                            (item) =>
-                                                item.status === "COMPLETED"
-                                        )
-                                        .sort((a, b) => {
-                                            const aTime = (
-                                                a.paidAt ?? a.createdAt
-                                            ).getTime();
-
-                                            const bTime = (
-                                                b.paidAt ?? b.createdAt
-                                            ).getTime();
-
-                                            return (
-                                                aTime - bTime ||
-                                                a.createdAt.getTime() -
-                                                    b.createdAt.getTime() ||
-                                                a.id.localeCompare(b.id)
-                                            );
-                                        });
-
-                                    const currentIndex =
-                                        chronologicalPayments.findIndex(
-                                            (item) =>
-                                                item.id === payment.id
-                                        );
-
-                                    const previousPaid =
-                                        currentIndex > 0
-                                            ? chronologicalPayments
-                                                  .slice(0, currentIndex)
-                                                  .reduce(
-                                                      (sum, item) =>
-                                                          sum +
-                                                          Number(item.amount),
-                                                      0
-                                                  )
-                                            : 0;
-
-                                    const remainingBalance = Math.max(
-                                        0,
-                                        Number(
-                                            payment.admission.courseFee
-                                        ) -
-                                            previousPaid -
-                                            Number(payment.amount)
-                                    );
-
-                                    return (
-                                        <tr key={payment.id}>
-                                            <td className="px-5 py-4 font-medium">
-                                                {payment.receiptNumber || "-"}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.admission.student.user.name}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.admission.batch.course.name}
-                                            </td>
-
-                                            <td className="px-5 py-4 font-medium">
-                                                {formatAmount(
-                                                    Number(payment.amount)
-                                                )}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.method.replaceAll(
-                                                    "_",
-                                                    " "
-                                                )}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.paidAt
-                                                    ? new Date(
-                                                          payment.paidAt
-                                                      ).toLocaleDateString(
-                                                          "en-IN"
-                                                      )
-                                                    : "-"}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                <span
-                                                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                                        payment.status === "COMPLETED"
-                                                            ? "bg-green-100 text-green-700"
-                                                            : payment.status === "FAILED"
-                                                            ? "bg-red-100 text-red-700"
-                                                            : payment.status === "CANCELLED"
-                                                            ? "bg-gray-100 text-gray-700"
-                                                            : "bg-yellow-100 text-yellow-700"
-                                                    }`}
-                                                >
-                                                    {payment.status}
-                                                </span>
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.recordedBy.name}
-                                            </td>
-
-                                            <td className="px-5 py-4">
-                                                {payment.status === "COMPLETED" &&
-                                                payment.receiptNumber &&
-                                                currentIndex !== -1 ? (
-                                                    <PaymentReceiptButton
-                                                        payment={{
-                                                            id: payment.id,
-                                                            receiptNumber:
-                                                                payment.receiptNumber,
-                                                            amount: String(
-                                                                payment.amount
-                                                            ),
-                                                            method: payment.method,
-                                                            status: payment.status,
-                                                            paidAt:
-                                                                payment.paidAt?.toISOString() ??
-                                                                null,
-                                                            transactionReference:
-                                                                payment.transactionReference,
-                                                            notes: payment.notes,
-                                                            admission: {
-                                                                admissionNumber:
-                                                                    payment.admission.admissionNumber,
-                                                                courseFee: String(
-                                                                    payment.admission.courseFee
-                                                                ),
-                                                                student: {
-                                                                    admissionNo:
-                                                                        payment.admission.student.admissionNo,
-                                                                    user: {
-                                                                        name: payment.admission.student.user.name,
-                                                                        email: payment.admission.student.user.email,
-                                                                        phone: payment.admission.student.user.phone,
-                                                                    },
-                                                                },
-                                                                batch: {
-                                                                    course: {
-                                                                        name: payment.admission.batch.course.name,
-                                                                    },
-                                                                },
-                                                                branch: {
-                                                                    name: payment.admission.branch.name,
-                                                                },
-                                                            },
-                                                            recordedBy: {
-                                                                name: payment.recordedBy.name,
-                                                            },
-                                                            previousPaid: String(
-                                                                previousPaid
-                                                            ),
-                                                            remainingBalance:
-                                                                String(
-                                                                    remainingBalance
-                                                                ),
-                                                        }}
-                                                    />
-                                                ) : (
-                                                    <span className="text-gray-400">
-                                                        -
-                                                    </span>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
+                <div className="min-w-0 p-3 sm:p-5"><PaymentRecordsTable rows={paymentRows} /></div>
             </div>
         </div>
     );

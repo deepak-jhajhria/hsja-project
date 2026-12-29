@@ -3,17 +3,35 @@ import {z} from "zod";
 import {prisma} from "@/lib/prisma";
 import {checkApiPermission} from "@/lib/auth/api-permissions";
 import {consumeRateLimit} from "@/lib/security/rate-limit";
-import {legalKinds,isPublicLegalKind,requiresValidity,legalIsCurrent,isPdfHeader,validLegalDate,legalName} from "@/lib/legal-bank-policy";
+import {legalKinds,isPublicLegalKind,requiresValidity,legalIsCurrent,validLegalDate,legalName} from "@/lib/legal-bank-policy";
 import {todayIndia} from "@/lib/timetable-policy";
 import {uuid,text} from "@/lib/operations-validation";
+import {getOptionalSingleUploadFile,hasPdfSignature,isUploadRequestWithinLimit,matchesUploadFileExtension} from "@/lib/upload-validation";
 const draft=z.object({kind:z.enum(legalKinds),reference:text(100).min(2),authority:text(150).min(2),issuedOn:z.string().refine(validLegalDate),validUntil:z.string().refine(v=>v===""||validLegalDate(v))});
-export async function POST(req:Request){const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});try{
- const limit=await consumeRateLimit({key:`legal-upload:${p.user.id}`,limit:15,windowMs:3600000});if(!limit.allowed)return NextResponse.json({message:"Upload limit reached."},{status:429});
- const f=await req.formData();const d=draft.safeParse(Object.fromEntries(f));if(!d.success)return NextResponse.json({message:"Invalid registration metadata."},{status:400});const v=d.data;
- if(v.issuedOn>todayIndia()||(v.validUntil&&v.validUntil<v.issuedOn))return NextResponse.json({message:"Invalid issue or expiry dates."},{status:400});
- const file=f.get("file");let fileData:Uint8Array<ArrayBuffer>|undefined; if(file instanceof File&&file.size){if(file.size>1048576||file.type!=="application/pdf")return NextResponse.json({message:"Only PDF files up to 1 MB are accepted."},{status:415});fileData=new Uint8Array(await file.arrayBuffer());if(!isPdfHeader(fileData))return NextResponse.json({message:"Invalid PDF header."},{status:415});}
- await prisma.$transaction(async tx=>{const count=await tx.legalRecord.count({where:{organizationId:p.organizationId}});if(count>=100)throw new Error("QUOTA");const r=await tx.legalRecord.create({data:{organizationId:p.organizationId,recordedById:p.user.id,kind:v.kind,reference:v.reference,authority:v.authority,issuedOn:new Date(v.issuedOn+"T00:00:00Z"),validUntil:v.validUntil?new Date(v.validUntil+"T00:00:00Z"):null,sizeBytes:fileData?.length||0,...(fileData?{fileData}:{})},select:{id:true}});await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"CREATE_LEGAL_DRAFT",entity:"LegalRecord",entityId:r.id}});},{isolationLevel:"Serializable"});return NextResponse.json({success:true});
- }catch{return NextResponse.json({message:"Unable to save draft or storage limit reached."},{status:409});}}
+export async function POST(req:Request){
+ const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});
+ try{
+  const limit=await consumeRateLimit({key:`legal-upload:${p.user.id}`,limit:15,windowMs:3600000});
+  if(!limit.allowed)return NextResponse.json({message:"Upload limit reached."},{status:429});
+  if(!isUploadRequestWithinLimit(req,1048576))return NextResponse.json({message:"Upload request exceeds the 1 MB PDF limit."},{status:413});
+  const f=await req.formData(),d=draft.safeParse(Object.fromEntries(f));
+  if(!d.success)return NextResponse.json({message:"Invalid registration metadata."},{status:400});
+  const v=d.data;if(v.issuedOn>todayIndia()||(v.validUntil&&v.validUntil<v.issuedOn))return NextResponse.json({message:"Invalid issue or expiry dates."},{status:400});
+  const file=getOptionalSingleUploadFile(f);if(file===undefined)return NextResponse.json({message:"Select no more than one PDF file."},{status:400});
+  let fileData:Uint8Array<ArrayBuffer>|undefined;
+  if(file){
+   if(!file.size||file.size>1048576||file.type!=="application/pdf"||!matchesUploadFileExtension(file.name,file.type))return NextResponse.json({message:"Only matching PDF files up to 1 MB are accepted."},{status:415});
+   const bytes=new Uint8Array(await file.arrayBuffer());if(!hasPdfSignature(bytes))return NextResponse.json({message:"Invalid PDF signature."},{status:415});
+   fileData=bytes as Uint8Array<ArrayBuffer>;
+  }
+  await prisma.$transaction(async tx=>{
+   const count=await tx.legalRecord.count({where:{organizationId:p.organizationId}});if(count>=100)throw new Error("QUOTA");
+   const r=await tx.legalRecord.create({data:{organizationId:p.organizationId,recordedById:p.user.id,kind:v.kind,reference:v.reference,authority:v.authority,issuedOn:new Date(v.issuedOn+"T00:00:00Z"),validUntil:v.validUntil?new Date(v.validUntil+"T00:00:00Z"):null,sizeBytes:fileData?.length||0,...(fileData?{fileData}:{})},select:{id:true}});
+   await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"CREATE_LEGAL_DRAFT",entity:"LegalRecord",entityId:r.id}});
+  },{isolationLevel:"Serializable"});
+  return NextResponse.json({success:true});
+ }catch{return NextResponse.json({message:"Unable to save draft or storage limit reached."},{status:409});}
+}
 const change=z.discriminatedUnion("action",[z.object({action:z.literal("identity"),confirm:z.literal("yes")}),z.object({action:z.enum(["verify","publish","unpublish","archive"]),id:uuid,confirm:z.literal("yes")})]);
 export async function PATCH(req:Request){const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const d=change.safeParse(await req.json().catch(()=>null));if(!d.success)return NextResponse.json({message:"Explicit confirmation required."},{status:400});const v=d.data;try{await prisma.$transaction(async tx=>{
  if(v.action==="identity"){await tx.organization.update({where:{id:p.organizationId},data:{registeredName:legalName}});await tx.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"CONFIRM_REGISTERED_NAME",entity:"Organization",entityId:p.organizationId}});return;}

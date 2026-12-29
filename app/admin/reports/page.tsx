@@ -1,3 +1,4 @@
+import { FinancialSummaryTable } from "@/components/admin/financial-summary-table";
 
 import { prisma } from "@/lib/prisma";
 import {
@@ -295,43 +296,7 @@ export default async function ReportsPage() {
                     </h3>
                 </div>
 
-                {centreReports.length === 0 ? (
-                    <p className="p-8 text-center text-sm text-gray-500">
-                        No collection records found.
-                    </p>
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
-                            <thead className="bg-gray-50 text-gray-600">
-                                <tr>
-                                    <th className="px-5 py-3">Training Centre</th>
-                                    <th className="px-5 py-3">Received</th>
-                                    <th className="px-5 py-3">Refunded</th>
-                                    <th className="px-5 py-3">Net Collection</th>
-                                </tr>
-                            </thead>
-
-                            <tbody className="divide-y">
-                                {centreReports.map((centre) => (
-                                    <tr key={centre.name}>
-                                        <td className="px-5 py-4 font-medium text-gray-900">
-                                            {centre.name}
-                                        </td>
-                                        <td className="px-5 py-4 text-green-700">
-                                            {formatAmount(centre.received)}
-                                        </td>
-                                        <td className="px-5 py-4 text-red-600">
-                                            {formatAmount(centre.refunded)}
-                                        </td>
-                                        <td className="px-5 py-4 font-semibold text-gray-900">
-                                            {formatAmount(centre.netCollection)}
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
+                <div className="min-w-0 p-3 sm:p-5"><FinancialSummaryTable kind="collections" rows={centreReports.map(r => ({ name: r.name, received: r.received, refunded: r.refunded, net: r.netCollection }))} /></div>
             </div>
 
             {/* Record Counts */}

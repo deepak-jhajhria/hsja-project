@@ -1,7 +1,8 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { useApiQuery } from "@/hooks/use-api-query";
+import { queryKeys } from "@/lib/query-keys";
+import Link from "next/link";
 import {
     Users,
     UserCheck,
@@ -21,140 +22,56 @@ type SummaryData = {
 };
 
 const cards = [
-    {
-        key: "totalStudents",
-        title: "Total Students",
-        icon: Users,
-        color: "blue",
-    },
-    {
-        key: "activeStudents",
-        title: "Active Students",
-        icon: UserCheck,
-        color: "green",
-    },
-    {
-        key: "activeCourses",
-        title: "Active Courses",
-        icon: BookOpen,
-        color: "purple",
-    },
-    {
-        key: "activeCentres",
-        title: "Training Centres",
-        icon: Building2,
-        color: "orange",
-    },
-    {
-        key: "totalAdmissions",
-        title: "Total Admissions",
-        icon: ClipboardList,
-        color: "indigo",
-    },
-    {
-        key: "totalFeesReceived",
-        title: "Fees Received",
-        icon: IndianRupee,
-        color: "emerald",
-    },
+    { key: "totalStudents", title: "Total students", helper: "All registered learners", icon: Users, tone: "primary", href: "/admin/students" },
+    { key: "activeStudents", title: "Active students", helper: "Currently enrolled", icon: UserCheck, tone: "green", href: "/admin/students" },
+    { key: "activeCourses", title: "Active courses", helper: "Available programmes", icon: BookOpen, tone: "violet", href: "/admin/courses" },
+    { key: "activeCentres", title: "Training centres", helper: "Organisation locations", icon: Building2, tone: "amber", href: "/admin/branches" },
+    { key: "totalAdmissions", title: "Total admissions", helper: "Recorded applications", icon: ClipboardList, tone: "cyan", href: "/admin/admissions" },
+    { key: "totalFeesReceived", title: "Fees received", helper: "Recorded collections", icon: IndianRupee, tone: "emerald", href: "/admin/payments" },
 ] as const;
 
+const iconStyles = {
+    primary: "bg-primary/10 text-primary",
+    green: "bg-emerald-50 text-emerald-700",
+    violet: "bg-violet-50 text-violet-700",
+    amber: "bg-amber-50 text-amber-700",
+    cyan: "bg-cyan-50 text-cyan-700",
+    emerald: "bg-emerald-50 text-emerald-700",
+};
+
 export function DashboardSummary() {
-    const [data, setData] = useState<SummaryData | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const { data, isLoading: loading, error } = useApiQuery<SummaryData>(
+        queryKeys.dashboard.summary(),
+        "/api/admin/dashboard/summary",
+    );
 
-    useEffect(() => {
-        async function loadSummary() {
-            try {
-                const response = await fetch(
-                    "/api/admin/dashboard/summary"
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result.error || "Unable to load dashboard."
-                    );
-                }
-
-                setData(result);
-            } catch (err) {
-                setError(
-                    err instanceof Error
-                        ? err.message
-                        : "Something went wrong."
-                );
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        loadSummary();
-    }, []);
-
-    function formatValue(
-        key: (typeof cards)[number]["key"],
-        value: number
-    ) {
-        if (key === "totalFeesReceived") {
-            return `₹${value.toLocaleString("en-IN")}`;
-        }
-
-        return value.toLocaleString("en-IN");
-    }
-
-    const colorClasses = {
-        blue: "bg-blue-100 text-blue-700",
-        green: "bg-green-50 text-green-700",
-        purple: "bg-purple-50 text-purple-700",
-        orange: "bg-orange-50 text-orange-700",
-        indigo: "bg-indigo-50 text-indigo-700",
-        emerald: "bg-cyan-50 text-cyan-800",
-    };
-
-    if (error) {
-        return (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
-                {error}
-            </div>
-        );
-    }
+    const formatValue = (key: (typeof cards)[number]["key"], value: number) =>
+        key === "totalFeesReceived" ? `₹${value.toLocaleString("en-IN")}` : value.toLocaleString("en-IN");
 
     return (
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-            {cards.map((card) => {
-                const Icon = card.icon;
-
-                return (
-                    <div
-                        key={card.key}
-                        className={`hsja-stat-card ${card.key==="totalStudents"?"hsja-stat-featured":""}`}
-                    >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="hsja-stat-label">
-                                {card.title}
-                            </p>
-
-                            <div
-                                className={`rounded-lg p-2 sm:p-3 ${colorClasses[card.color]}`}
-                            >
-                                <Icon size={21} />
-                            </div>
-                        </div>
-
-                        <p className="hsja-stat-value">
-                            {loading
-                                ? "..."
-                                : formatValue(
-                                    card.key,
-                                    data?.[card.key] ?? 0
-                                )}
-                        </p>
-                    </div>
-                );
-            })}
-        </div>
+        <section className="min-w-0" aria-label="Organisation statistics">
+            {error ? <p className="mb-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive" role="alert">{error.message} Summary values may be temporarily unavailable.</p> : null}
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                {cards.map(({ key, title, helper, icon: Icon, tone, href }) => {
+                    const featured = key === "totalStudents";
+                    return (
+                        <Link
+                            key={key}
+                            href={href}
+                            className={`group grid min-h-[148px] min-w-0 grid-cols-[1fr_auto] content-start gap-x-2.5 gap-y-1.5 rounded-2xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[156px] sm:p-5 ${featured ? "border-primary bg-primary text-primary-foreground hover:border-primary" : "border-slate-200 bg-white text-slate-800 hover:border-primary/30"}`}
+                        >
+                            <span className={`col-start-2 row-span-2 grid size-10 place-items-center rounded-xl ${featured ? "bg-white/15 text-white" : iconStyles[tone]}`}>
+                                <Icon size={20} strokeWidth={1.9} />
+                            </span>
+                            <span className={`text-xs font-bold ${featured ? "text-blue-100" : "text-slate-600"}`}>{title}</span>
+                            <strong className="col-span-2 break-words text-2xl font-extrabold leading-tight tracking-tight tabular-nums sm:text-[1.85rem]" aria-live="polite">
+                                {loading ? <span className={`block h-7 w-20 animate-pulse rounded-lg motion-reduce:animate-none ${featured ? "bg-white/20" : "bg-slate-100"}`} aria-label="Loading" /> : formatValue(key, data?.[key] ?? 0)}
+                            </strong>
+                            <span className={`col-span-2 text-xs ${featured ? "text-blue-100/80" : "text-slate-400"}`}>{helper}</span>
+                        </Link>
+                    );
+                })}
+            </div>
+        </section>
     );
 }

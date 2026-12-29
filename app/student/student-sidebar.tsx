@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     BookOpen, CalendarDays, ClipboardCheck, ClipboardList, CreditCard,
     FileBadge, GraduationCap, LayoutDashboard, LogOut, Menu, Settings,
@@ -32,6 +32,17 @@ export default function StudentSidebar() {
     const pathname = usePathname();
     const router = useRouter();
     const [mobileOpen, setMobileOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {
+        if (!mobileOpen) return;
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key !== "Escape") return;
+            setMobileOpen(false);
+            window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+        }
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [mobileOpen]);
 
     async function handleLogout() {
         try {
@@ -50,6 +61,7 @@ export default function StudentSidebar() {
     return (
         <>
             <button
+                ref={menuButtonRef}
                 type="button"
                 className="hsja-student-mobile-trigger print:hidden"
                 aria-label="Open student navigation"

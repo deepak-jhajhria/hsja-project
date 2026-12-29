@@ -1,239 +1,116 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { Alert, Button, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, FormField, Input, SelectField } from "@/components/ui";
 
 type Branch = {
-    id: string;
-    name: string;
-    code: string;
-    type: "HEAD_OFFICE" | "TRAINING_CENTRE";
-    status: "ACTIVE" | "INACTIVE";
-    address: string | null;
-    city: string | null;
-    district: string | null;
-    state: string | null;
-    postalCode: string | null;
-    phone: string | null;
-    email: string | null;
+  id: string;
+  name: string;
+  code: string;
+  type: "HEAD_OFFICE" | "TRAINING_CENTRE";
+  status: "ACTIVE" | "INACTIVE";
+  address: string | null;
+  city: string | null;
+  district: string | null;
+  state: string | null;
+  postalCode: string | null;
+  phone: string | null;
+  email: string | null;
 };
 
+const typeOptions = [
+  { value: "TRAINING_CENTRE", label: "Training Centre" },
+  { value: "HEAD_OFFICE", label: "Head Office" },
+];
+const statusOptions = [
+  { value: "ACTIVE", label: "Active" },
+  { value: "INACTIVE", label: "Inactive" },
+];
+
 export function EditBranchForm({ branch }: { branch: Branch }) {
-    const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [form, setForm] = useState({
+    name: branch.name,
+    code: branch.code,
+    type: branch.type,
+    address: branch.address || "",
+    city: branch.city || "",
+    district: branch.district || "",
+    state: branch.state || "",
+    postalCode: branch.postalCode || "",
+    phone: branch.phone || "",
+    email: branch.email || "",
+    status: branch.status,
+  });
 
-    const [form, setForm] = useState({
-        name: branch.name,
-        code: branch.code,
-        type: branch.type,
-        address: branch.address || "",
-        city: branch.city || "",
-        district: branch.district || "",
-        state: branch.state || "",
-        postalCode: branch.postalCode || "",
-        phone: branch.phone || "",
-        email: branch.email || "",
-        status: branch.status,
+  function resetForm() {
+    setForm({
+      name: branch.name,
+      code: branch.code,
+      type: branch.type,
+      address: branch.address || "",
+      city: branch.city || "",
+      district: branch.district || "",
+      state: branch.state || "",
+      postalCode: branch.postalCode || "",
+      phone: branch.phone || "",
+      email: branch.email || "",
+      status: branch.status,
     });
+    setMessage("");
+  }
 
-    const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState("");
+  function updateField(field: keyof typeof form, value: string) {
+    setForm((current) => ({ ...current, [field]: value }));
+  }
 
-    function updateField(field: keyof typeof form, value: string) {
-        setForm((previous) => ({
-            ...previous,
-            [field]: value,
-        }));
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/branches/" + branch.id, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Update failed.");
+      setOpen(false);
+      window.location.reload();
+    } catch (cause) {
+      setMessage(cause instanceof Error ? cause.message : "Something went wrong.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    async function handleSubmit(
-        event: React.FormEvent<HTMLFormElement>
-    ) {
-        event.preventDefault();
-        setLoading(true);
-        setMessage("");
-
-        try {
-            const response = await fetch(`/api/branches/${branch.id}`, {
-                method: "PATCH",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(form),
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                setMessage(result.message || "Update failed");
-                return;
-            }
-
-            setOpen(false);
-            window.location.reload();
-        } catch {
-            setMessage("Something went wrong");
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    return (
-        <div>
-            <button
-                type="button"
-                onClick={() => {
-                    setForm({
-                        name: branch.name,
-                        code: branch.code,
-                        type: branch.type,
-                        address: branch.address || "",
-                        city: branch.city || "",
-                        district: branch.district || "",
-                        state: branch.state || "",
-                        postalCode: branch.postalCode || "",
-                        phone: branch.phone || "",
-                        email: branch.email || "",
-                        status: branch.status,
-                    });
-
-                    setOpen(true);
-                    setMessage("");
-                }}
-                className="rounded-lg border px-3 py-1.5 text-sm font-medium text-emerald-700 hover:bg-emerald-50"
-            >
-                Edit
-            </button>
-
-            {open && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-                    <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6">
-                        <h3 className="mb-5 text-lg font-semibold">
-                            Edit Training Centre
-                        </h3>
-
-                        <form
-                            onSubmit={handleSubmit}
-                            className="grid gap-4 md:grid-cols-2"
-                        >
-                            <input
-                                required
-                                value={form.name}
-                                onChange={(e) => updateField("name", e.target.value)}
-                                placeholder="Centre Name"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                required
-                                value={form.code}
-                                onChange={(e) =>
-                                    updateField("code", e.target.value.toUpperCase())
-                                }
-                                placeholder="Centre Code"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <select
-                                value={form.type}
-                                onChange={(e) => updateField("type", e.target.value)}
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            >
-                                <option value="TRAINING_CENTRE">Training Centre</option>
-                                <option value="HEAD_OFFICE">Head Office</option>
-                            </select>
-                            <div>
-                                <label className="mb-1 block text-sm font-medium text-gray-700">
-                                    Centre Status
-                                </label>
-
-                                <select
-                                    value={form.status}
-                                    onChange={(e) =>
-                                        setForm({ ...form, status: e.target.value as "ACTIVE" | "INACTIVE" })
-                                    }
-                                    className="w-full rounded-lg border px-3 py-2 text-sm"
-                                >
-                                    <option value="ACTIVE">Active</option>
-                                    <option value="INACTIVE">Inactive</option>
-                                </select>
-                            </div>
-                            <input
-                                value={form.phone}
-                                onChange={(e) => updateField("phone", e.target.value)}
-                                placeholder="Phone"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                type="email"
-                                value={form.email}
-                                onChange={(e) => updateField("email", e.target.value)}
-                                placeholder="Email"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                value={form.address}
-                                onChange={(e) => updateField("address", e.target.value)}
-                                placeholder="Full Address"
-                                className="rounded-lg border px-3 py-2 text-sm md:col-span-2"
-                            />
-
-                            <input
-                                value={form.city}
-                                onChange={(e) => updateField("city", e.target.value)}
-                                placeholder="City / Village"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                value={form.district}
-                                onChange={(e) => updateField("district", e.target.value)}
-                                placeholder="District"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                value={form.state}
-                                onChange={(e) => updateField("state", e.target.value)}
-                                placeholder="State"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            <input
-                                value={form.postalCode}
-                                onChange={(e) => updateField("postalCode", e.target.value)}
-                                placeholder="PIN Code"
-                                className="rounded-lg border px-3 py-2 text-sm"
-                            />
-
-                            {message && (
-                                <p className="text-sm text-red-600 md:col-span-2">
-                                    {message}
-                                </p>
-                            )}
-
-                            <div className="flex gap-2 md:col-span-2">
-                                <button
-                                    type="submit"
-                                    disabled={loading}
-                                    className="rounded-lg bg-emerald-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
-                                >
-                                    {loading ? "Updating..." : "Update Centre"}
-                                </button>
-
-                                <button
-                                    type="button"
-                                    onClick={() => setOpen(false)}
-                                    className="rounded-lg border px-4 py-2 text-sm"
-                                >
-                                    Cancel
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            )}
-        </div>
-    );
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger render={<Button type="button" size="sm" variant="outline" onClick={resetForm}>Edit</Button>} />
+      <DialogContent className="sm:max-w-2xl">
+        <DialogHeader><DialogTitle>Edit training centre</DialogTitle></DialogHeader>
+        <form onSubmit={handleSubmit} className="grid min-w-0 gap-4 sm:grid-cols-2">
+          <FormField id="edit-branch-name" label="Centre name *"><Input id="edit-branch-name" value={form.name} onChange={(event) => updateField("name", event.target.value)} required /></FormField>
+          <FormField id="edit-branch-code" label="Centre code *"><Input id="edit-branch-code" value={form.code} onChange={(event) => updateField("code", event.target.value.toUpperCase())} required /></FormField>
+          <SelectField id="edit-branch-type" name="type" label="Centre type" value={form.type} onValueChange={(value) => updateField("type", value || "TRAINING_CENTRE")} options={typeOptions} />
+          <SelectField id="edit-branch-status" name="status" label="Centre status" value={form.status} onValueChange={(value) => setForm({ ...form, status: (value || "ACTIVE") as Branch["status"] })} options={statusOptions} />
+          <FormField id="edit-branch-phone" label="Phone"><Input id="edit-branch-phone" value={form.phone} onChange={(event) => updateField("phone", event.target.value)} /></FormField>
+          <FormField id="edit-branch-email" label="Email"><Input id="edit-branch-email" type="email" value={form.email} onChange={(event) => updateField("email", event.target.value)} /></FormField>
+          <FormField id="edit-branch-address" label="Full address" className="sm:col-span-2"><Input id="edit-branch-address" value={form.address} onChange={(event) => updateField("address", event.target.value)} /></FormField>
+          <FormField id="edit-branch-city" label="City / village"><Input id="edit-branch-city" value={form.city} onChange={(event) => updateField("city", event.target.value)} /></FormField>
+          <FormField id="edit-branch-district" label="District"><Input id="edit-branch-district" value={form.district} onChange={(event) => updateField("district", event.target.value)} /></FormField>
+          <FormField id="edit-branch-state" label="State"><Input id="edit-branch-state" value={form.state} onChange={(event) => updateField("state", event.target.value)} /></FormField>
+          <FormField id="edit-branch-postal" label="PIN code"><Input id="edit-branch-postal" value={form.postalCode} onChange={(event) => updateField("postalCode", event.target.value)} /></FormField>
+          {message ? <div className="sm:col-span-2"><Alert variant="destructive" role="alert">{message}</Alert></div> : null}
+          <DialogFooter className="sm:col-span-2">
+            <Button type="button" variant="outline" disabled={loading} onClick={() => setOpen(false)}>Cancel</Button>
+            <Button type="submit" disabled={loading}>{loading ? "Updating…" : "Update centre"}</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
 }

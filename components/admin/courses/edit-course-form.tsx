@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Alert, Button, Input, SelectField, Textarea } from "@/components/ui";
 
 type Category = {
   id: string;
@@ -114,13 +115,13 @@ export function EditCourseForm({
 
   return (
     <div>
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(!open)}
         className="rounded-md border border-emerald-600 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
       >
         Edit
-      </button>
+      </Button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
@@ -130,7 +131,7 @@ export function EditCourseForm({
           >
             <h3 className="text-lg font-semibold">Edit Course</h3>
 
-            <input
+            <Input
               required
               value={form.name}
               onChange={(e) => updateField("name", e.target.value)}
@@ -138,7 +139,7 @@ export function EditCourseForm({
               placeholder="Course Name"
             />
 
-            <input
+            <Input
               required
               value={form.code}
               onChange={(e) => updateField("code", e.target.value)}
@@ -146,20 +147,9 @@ export function EditCourseForm({
               placeholder="Course Code"
             />
 
-            <select
-              required
-              value={form.categoryId}
-              onChange={(e) => updateField("categoryId", e.target.value)}
-              className="w-full rounded-lg border px-3 py-2"
-            >
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
+            <SelectField id="edit-course-category" name="categoryId" label="Course category *" value={form.categoryId} onValueChange={(value) => updateField("categoryId", value || "")} required options={categories.map((category) => ({ value: category.id, label: category.name }))} />
 
-            <textarea
+            <Textarea
               value={form.description}
               onChange={(e) => updateField("description", e.target.value)}
               className="w-full rounded-lg border px-3 py-2"
@@ -167,7 +157,7 @@ export function EditCourseForm({
               rows={3}
             />
 
-            <textarea
+            <Textarea
               value={form.syllabus}
               onChange={(e) => updateField("syllabus", e.target.value)}
               className="w-full rounded-lg border px-3 py-2"
@@ -192,7 +182,7 @@ export function EditCourseForm({
                   Prerequisites
                 </label>
 
-                <textarea
+                <Textarea
                   value={form.prerequisites}
                   onChange={(e) =>
                     updateField("prerequisites", e.target.value)
@@ -213,7 +203,7 @@ export function EditCourseForm({
                   Learning Outcomes
                 </label>
 
-                <textarea
+                <Textarea
                   value={form.learningOutcomes}
                   onChange={(e) =>
                     updateField("learningOutcomes", e.target.value)
@@ -231,7 +221,7 @@ export function EditCourseForm({
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <input
+              <Input
                 required
                 type="number"
                 min="1"
@@ -243,7 +233,7 @@ export function EditCourseForm({
                 placeholder="Duration"
               />
 
-              <input
+              <Input
                 required
                 type="number"
                 min="0"
@@ -266,7 +256,7 @@ export function EditCourseForm({
                 </p>
               </div>
 
-              <input
+              <Input
                 maxLength={200}
                 value={form.metaTitle}
                 onChange={(e) => updateField("metaTitle", e.target.value)}
@@ -274,7 +264,7 @@ export function EditCourseForm({
                 placeholder="SEO Title"
               />
 
-              <textarea
+              <Textarea
                 maxLength={500}
                 rows={3}
                 value={form.metaDescription}
@@ -290,7 +280,7 @@ export function EditCourseForm({
                   Social Sharing (Open Graph)
                 </h4>
 
-                <input
+                <Input
                   maxLength={200}
                   value={form.ogTitle}
                   onChange={(e) => updateField("ogTitle", e.target.value)}
@@ -298,7 +288,7 @@ export function EditCourseForm({
                   placeholder="Social Sharing Title"
                 />
 
-                <textarea
+                <Textarea
                   maxLength={500}
                   rows={3}
                   value={form.ogDescription}
@@ -309,7 +299,7 @@ export function EditCourseForm({
                   placeholder="Social Sharing Description"
                 />
 
-                <input
+                <Input
                   type="url"
                   value={form.ogImageUrl}
                   onChange={(e) => updateField("ogImageUrl", e.target.value)}
@@ -320,46 +310,27 @@ export function EditCourseForm({
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-700">
-                Course Status
-              </label>
-
-              <select
-                value={form.status}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    status: e.target.value as typeof form.status,
-                  })
-                }
-                className="w-full rounded-lg border px-3 py-2 text-sm outline-none focus:border-emerald-500"
-              >
-                <option value="DRAFT">Draft</option>
-                <option value="ACTIVE">Active</option>
-                <option value="INACTIVE">Inactive</option>
-              </select>
+              <SelectField id="edit-course-status" name="status" label="Course status" value={form.status} onValueChange={(value) => setForm({ ...form, status: (value || "DRAFT") as typeof form.status })} options={[{ value: "DRAFT", label: "Draft" }, { value: "ACTIVE", label: "Active" }, { value: "INACTIVE", label: "Inactive" }]} />
             </div>
 
-            {message && (
-              <p className="text-sm text-red-600">{message}</p>
-            )}
+            {message && <Alert variant="destructive" role="alert">{message}</Alert>}
 
             <div className="flex justify-end gap-3">
-              <button
+              <Button
                 type="button"
                 onClick={() => setOpen(false)}
                 className="rounded-lg border px-4 py-2"
               >
                 Cancel
-              </button>
+              </Button>
 
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
                 className="rounded-lg bg-emerald-600 px-4 py-2 text-white disabled:opacity-50"
               >
                 {loading ? "Updating..." : "Update Course"}
-              </button>
+              </Button>
             </div>
           </form>
         </div>

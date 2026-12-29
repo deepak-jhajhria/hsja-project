@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { checkStudentPermission } from "@/lib/auth/student-permissions";
@@ -6,7 +6,7 @@ import { consumeRateLimit } from "@/lib/security/rate-limit";
 
 const idSchema = z.string().uuid();
 
-export async function GET(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
+export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
   const permission = await checkStudentPermission();
   if (!permission.authorized) return NextResponse.json({ success: false, message: permission.message }, { status: permission.status });
   const { id } = await context.params;

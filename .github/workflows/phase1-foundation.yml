@@ -1,0 +1,111 @@
+name: HSJA Redesign Foundation Checks
+
+on:
+  pull_request:
+    branches: [ui-complete-update]
+    paths:
+      - "app/**"
+      - "components/**"
+      - "hooks/**"
+      - "lib/**"
+      - "scripts/**"
+      - "tests/security/**"
+      - "prisma.config.ts"
+      - "docs/HSJA-UI-UPDATE-PHASE-26.md"
+      - "docs/HSJA-REDESIGN-PHASE-1.md"
+      - "docs/HSJA-REDESIGN-PHASE-2.md"
+      - "docs/HSJA-REDESIGN-PHASE-3.md"
+      - "docs/HSJA-REDESIGN-PHASE-4.md"
+      - "docs/HSJA-REDESIGN-PHASE-5.md"
+      - "docs/HSJA-REDESIGN-PHASE-6.md"
+      - "components.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/phase1-foundation.yml"
+  push:
+    branches: [ui-complete-update]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: phase1-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  foundation:
+    name: Install, static checks and regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: hsja_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d hsja_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      # CI-only placeholders: build-time module evaluation must not use real databases or auth secrets.
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
+      DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
+      NEON_AUTH_BASE_URL: https://auth-ci.invalid
+      NEON_AUTH_COOKIE_SECRET: ci-only-cookie-secret-not-for-production-1234567890
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install current dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install complete UI stack
+        run: npm run setup:ui
+      - name: Install test and accessibility stack
+        run: bash scripts/install-phase1-quality-libraries.sh
+      - name: Install first free ReUI Base UI component
+        run: bash scripts/install-reui-foundation.sh
+      - name: Prepare isolated PostgreSQL schema for browser tests
+        run: npx prisma db push
+      - name: Check Phase 1 source inventory
+        run: npm run test:phase1
+      - name: Check Phase 2 forms inventory
+        run: npm run test:phase2
+      - name: Check Phase 3 data and dashboard inventory
+        run: npm run test:phase3
+      - name: Check Phase 4 calendar and documents inventory
+        run: npm run test:phase4
+      - name: Check Phase 5 media and upload inventory
+        run: npm run test:phase5
+      - name: Check Phase 6 core admin workflows inventory
+        run: npm run test:phase6
+      - name: Shared upload security regression
+        run: npm run test:phase24
+      - name: Phase 26 database pool and audit checks
+        run: npm run test:phase26
+      - name: TypeScript
+        run: npx tsc --noEmit --incremental false
+      - name: ESLint
+        run: npm run lint
+      - name: Existing design system regression
+        run: npm run test:design-system
+      - name: Recruitment regression
+        run: npm run test:recruitment
+      - name: V15 regression
+        run: npm run test:v15-regression
+      - name: Unit and accessibility component tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Responsive and role-based portal browser QA
+        run: npm run test:e2e

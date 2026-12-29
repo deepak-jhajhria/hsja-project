@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import {eligibleDobRange,isAgeEligible} from "@/lib/recruitment-age.js";
+import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -364,7 +365,7 @@ export function JobApplicationForm({
         </div>
         <p>Save your private tracking code separately. It is needed to retrieve your PDF and check interview status. Do not share it publicly.</p>
         <code className="block break-all rounded-lg bg-muted p-3 text-sm">{receipt.secret}</code>
-        <button
+        <Button
           type="button"
           className="hsja-button hsja-button-outline"
           onClick={async () => {
@@ -375,35 +376,35 @@ export function JobApplicationForm({
               setMessage("Please copy the two values manually.");
             }
           }}
-        >Copy registration &amp; tracking code</button>
+        >Copy registration &amp; tracking code</Button>
         <div className="flex flex-wrap gap-3">
-          <button type="button" disabled={busy || !!pendingFiles} className="hsja-button hsja-button-primary" onClick={download}>
+          <Button type="button" disabled={busy || !!pendingFiles} className="hsja-button hsja-button-primary" onClick={download}>
             <Download size={18} />{busy ? "Preparing PDF…" : "Download application PDF"}
-          </button>
+          </Button>
           <Link href="/application-status" className="hsja-button hsja-button-outline">Track application</Link>
         </div>
         <div className="rounded-xl border p-4 space-y-2">
           <h3 className="font-bold">Document upload status</h3>
-          <p className="text-sm" role="status">{uploadMessage || "Checking Aadhaar upload…"}</p>
+          <Alert role="status">{uploadMessage || "Checking Aadhaar upload…"}</Alert>
           {pendingFiles && (
-            <button type="button" disabled={uploadBusy} onClick={retryDocuments} className="hsja-button hsja-button-outline">
+            <Button type="button" disabled={uploadBusy} onClick={retryDocuments} className="hsja-button hsja-button-outline">
               <RefreshCw size={16} />{uploadBusy ? "Uploading…" : "Retry document upload"}
-            </button>
+            </Button>
           )}
         </div>
         {resumeEnabled && (
           <form onSubmit={uploadResume} className="hsja-form space-y-3 rounded-xl border p-4">
             <h3 className="font-bold">Attach optional resume</h3>
-            <label>Resume PDF (maximum 100 KB)<input name="file" type="file" accept="application/pdf,.pdf" required /></label>
-            <label><input type="checkbox" name="consent" value="yes" required /> I consent to authorised HSJA recruitment staff reviewing my resume. Do not include government IDs or bank details.</label>
-            <button disabled={resumeBusy} className="hsja-button hsja-button-primary">{resumeBusy ? "Uploading…" : "Upload resume"}</button>
-            {resumeMessage && <p role="status">{resumeMessage}</p>}
+            <label>Resume PDF (maximum 100 KB)<Input name="file" type="file" accept="application/pdf,.pdf" required /></label>
+            <label><Checkbox name="consent" value="yes" required /> I consent to authorised HSJA recruitment staff reviewing my resume. Do not include government IDs or bank details.</label>
+            <Button disabled={resumeBusy} className="hsja-button hsja-button-primary">{resumeBusy ? "Uploading…" : "Upload resume"}</Button>
+            {resumeMessage && <Alert role="status">{resumeMessage}</Alert>}
           </form>
         )}
         <div className="rounded-xl bg-muted/30 p-4 text-sm">
           <strong>Important for interview:</strong> Bring a printed copy of this complete application PDF, your original Aadhaar card and the original certificates for every qualification entered. HSJA will check the originals in person. This PDF is not an interview call letter.
         </div>
-        {message && <p role="status">{message}</p>}
+        {message && <Alert role="status">{message}</Alert>}
       </section>
     );
   }
@@ -433,29 +434,30 @@ export function JobApplicationForm({
       <fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
         {preferences.map((value, index) => (
-          <label key={index}>Preference {index + 1} *
-            <select
-              value={value}
-              onChange={(event) => {
-                const next = [...preferences];
-                next[index] = event.target.value;
-                if (next[index] && next.some((item, itemIndex) => itemIndex !== index && item === next[index])) {
-                  setMessage("Each preference must be different.");
-                  next[index] = "";
-                } else {
-                  setMessage("");
-                }
-                setPreferences(next);
-                setPreview(false);
-              }}
-              required
-            >
-              <option value="">Select post preference {index + 1}</option>
-              {targets.filter((target) => !preferences.some((item, itemIndex) => itemIndex !== index && item === target.id) || target.id === value).map((target) => (
-                <option key={target.id} value={target.id}>{target.label}</option>
-              ))}
-            </select>
-          </label>
+          <SelectField
+            key={index}
+            id={"job-preference-" + index}
+            name={"preference-" + index}
+            label={"Preference " + (index + 1) + " *"}
+            value={value}
+            onValueChange={(nextValue) => {
+              const next = [...preferences];
+              next[index] = nextValue || "";
+              if (next[index] && next.some((item, itemIndex) => itemIndex !== index && item === next[index])) {
+                setMessage("Each preference must be different.");
+                next[index] = "";
+              } else {
+                setMessage("");
+              }
+              setPreferences(next);
+              setPreview(false);
+            }}
+            required
+            placeholder={"Select post preference " + (index + 1)}
+            options={targets
+              .filter((target) => !preferences.some((item, itemIndex) => itemIndex !== index && item === target.id) || target.id === value)
+              .map((target) => ({ value: target.id, label: target.label }))}
+          />
         ))}
       </fieldset>
 
@@ -464,29 +466,29 @@ export function JobApplicationForm({
           <fieldset className="space-y-3">
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label>Full name as on Aadhaar card *<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
-              <label>Date of birth *<input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
-              <label>Mobile number *<input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
-              <label>Email address *<input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+              <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
+              <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
+              <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
+              <label>Email address *<Input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
             </div>
-            <label>Correspondence address *<textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
+            <label>Correspondence address *<Textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
             <div className="grid gap-3 sm:grid-cols-3">
-              <label>City / district *<input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
-              <label>State *<input name="state" required minLength={2} maxLength={80} defaultValue="Haryana" /></label>
-              <label>PIN code *<input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} /></label>
+              <label>City / district *<Input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
+              <label>State *<Input name="state" required minLength={2} maxLength={80} defaultValue="Haryana" /></label>
+              <label>PIN code *<Input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} /></label>
             </div>
-            <input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
+            <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
             <label className="block rounded-lg border border-dashed p-3">
               Aadhaar number (12 digits) *
-              <input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
+              <Input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
               <span className="block text-xs text-muted-foreground">Used only to prevent repeat applications. HSJA stores a keyed one-way hash, not the Aadhaar number itself. No UIDAI verification or OTP is performed.</span>
             </label>
             <label className="block rounded-lg border border-dashed p-3">
               Upload masked Aadhaar card copy *
-              <input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+              <Input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
               <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
             </label>
-            <label className="flex items-start gap-2 text-sm"><input type="checkbox" name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
+            <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
           </fieldset>
         </div>
 
@@ -499,7 +501,7 @@ export function JobApplicationForm({
               <div className="text-center text-muted-foreground"><Camera size={32} className="mx-auto" /><span className="text-xs">Photo preview</span></div>
             )}
           </div>
-          <label>Attach recent photo<input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
+          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
           <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. The photo is optional; bring a printed photo if requested in the interview instructions.</p>
         </aside>
       </div>
@@ -511,51 +513,51 @@ export function JobApplicationForm({
             <div className="flex items-center justify-between gap-2">
               <strong>Qualification {index + 1}</strong>
               {rows.length > 1 && (
-                <button type="button" className="hsja-button hsja-button-outline" onClick={() => { setRows((old) => old.filter((item) => item !== id)); setPreview(false); }}>
+                <Button type="button" className="hsja-button hsja-button-outline" onClick={() => { setRows((old) => old.filter((item) => item !== id)); setPreview(false); }}>
                   <Trash2 size={15} /> Remove
-                </button>
+                </Button>
               )}
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
-              <label>Qualification level *<select name={`level-${id}`} required defaultValue={index === 0 ? "Class 8" : "Class 10"}>{levels.map((level) => <option key={level}>{level}</option>)}</select></label>
-              <label>School / college / university *<input name={`institution-${id}`} required minLength={2} maxLength={140} /></label>
-              <label>Board / university *<input name={`board-${id}`} required minLength={2} maxLength={140} /></label>
-              <label>Original certificate number *<input name={`certificateNumber-${id}`} required minLength={1} maxLength={100} /></label>
-              <label>Examination roll number *<input name={`rollNumber-${id}`} required minLength={1} maxLength={100} /></label>
-              <label>Certificate issue date *<input name={`issueDate-${id}`} type="date" min="1950-01-01" max={today} required /></label>
-              <label>Passing year *<input name={`year-${id}`} required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} /></label>
-              <label>Marks / grade *<input name={`result-${id}`} required maxLength={80} placeholder="Percentage / grade / CGPA" /></label>
+              <SelectField id={"education-level-" + id} name={`level-${id}`} label="Qualification level *" required defaultValue={index === 0 ? "Class 8" : "Class 10"} options={levels.map((level) => ({ value: level, label: level }))} />
+              <label>School / college / university *<Input name={`institution-${id}`} required minLength={2} maxLength={140} /></label>
+              <label>Board / university *<Input name={`board-${id}`} required minLength={2} maxLength={140} /></label>
+              <label>Original certificate number *<Input name={`certificateNumber-${id}`} required minLength={1} maxLength={100} /></label>
+              <label>Examination roll number *<Input name={`rollNumber-${id}`} required minLength={1} maxLength={100} /></label>
+              <label>Certificate issue date *<Input name={`issueDate-${id}`} type="date" min="1950-01-01" max={today} required /></label>
+              <label>Passing year *<Input name={`year-${id}`} required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} /></label>
+              <label>Marks / grade *<Input name={`result-${id}`} required maxLength={80} placeholder="Percentage / grade / CGPA" /></label>
             </div>
             <label className="block rounded-lg border border-dashed p-3">
               Upload {index === 0 ? "minimum qualification" : "this qualification"} certificate copy (optional)
-              <input name={`educationDoc-${id}`} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
+              <Input name={`educationDoc-${id}`} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
               <span className="mt-1 block text-xs text-muted-foreground">Optional · PDF/JPG/PNG · Maximum 100 KB. Original certificate must be brought to interview.</span>
             </label>
           </div>
         ))}
-        <button type="button" disabled={rows.length >= 8} className="hsja-button hsja-button-outline" onClick={() => { const id = nextRow.current++; setRows((old) => [...old, id]); setPreview(false); }}>
+        <Button type="button" disabled={rows.length >= 8} className="hsja-button hsja-button-outline" onClick={() => { const id = nextRow.current++; setRows((old) => [...old, id]); setPreview(false); }}>
           <Plus size={16} /> Add other qualification
-        </button>
+        </Button>
         <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
       </fieldset>
 
       <fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
-        <label>Work experience * (write Fresher if none)<textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
-        <label>Skills and computer knowledge *<textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
+        <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
+        <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label>Availability / notice period *<input name="availability" required minLength={2} maxLength={120} placeholder="Immediate / 30 days" /></label>
-          <label>Preferred work location (optional)<input name="preferredLocation" maxLength={120} defaultValue="Hisar" /></label>
+          <label>Availability / notice period *<Input name="availability" required minLength={2} maxLength={120} placeholder="Immediate / 30 days" /></label>
+          <label>Preferred work location (optional)<Input name="preferredLocation" maxLength={120} defaultValue="Hisar" /></label>
         </div>
-        <label>Why are you suitable for these vacancies? *<textarea name="statement" required minLength={10} maxLength={3000} rows={4} /></label>
-        <label>Other supporting documents (optional)<input name="otherDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span className="text-xs text-muted-foreground">Experience proof or additional qualification documents · PDF/JPG/PNG · Maximum 100 KB each · Up to four files.</span></label>
+        <label>Why are you suitable for these vacancies? *<Textarea name="statement" required minLength={10} maxLength={3000} rows={4} /></label>
+        <label>Other supporting documents (optional)<Input name="otherDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span className="text-xs text-muted-foreground">Experience proof or additional qualification documents · PDF/JPG/PNG · Maximum 100 KB each · Up to four files.</span></label>
       </fieldset>
 
       <fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">05. Declaration &amp; consent</legend>
-        <label className="flex items-start gap-2"><input type="checkbox" name="declaration" value="yes" required /> I declare that the information and certificate details provided are true and that I will bring the original Aadhaar card and original educational certificates for in-person verification.</label>
-        <label className="flex items-start gap-2"><input type="checkbox" name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
-        <div hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        <label className="flex items-start gap-2"><Checkbox name="declaration" value="yes" required /> I declare that the information and certificate details provided are true and that I will bring the original Aadhaar card and original educational certificates for in-person verification.</label>
+        <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
+        <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
       </fieldset>
 
@@ -581,10 +583,10 @@ export function JobApplicationForm({
       )}
 
       <div className="flex flex-wrap gap-3">
-        <button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : preview ? "Confirm & submit application" : "Review application"}</button>
-        {preview && <button type="button" className="hsja-button hsja-button-outline" disabled={busy} onClick={() => setPreview(false)}>Edit details</button>}
+        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : preview ? "Confirm & submit application" : "Review application"}</Button>
+        {preview && <Button type="button" className="hsja-button hsja-button-outline" disabled={busy} onClick={() => setPreview(false)}>Edit details</Button>}
       </div>
-      {message && <p role="alert" className="break-words">{message}</p>}
+      {message && <Alert variant="destructive" role="alert" className="break-words">{message}</Alert>}
     </form>
   );
 }
