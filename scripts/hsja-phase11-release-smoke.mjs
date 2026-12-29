@@ -72,7 +72,7 @@ const routeContracts = [
   ["app/api/admin/roles/route.ts", ["checkApiPermission", '["SUPER_ADMIN"]', "auditLog.create"]],
   ["app/api/admin/finance/route.ts", ["checkApiPermission", '"FINANCE"', "isolationLevel:\"Serializable\""]],
   ["app/api/admin/media/route.ts", ["checkApiPermission", 'form.get("approved")!=="yes"', "MAX_PUBLIC_IMAGE_BYTES", "imageMime"]],
-  ["app/api/student/documents/route.ts", ["checkStudentPermission", "MAX_FILE_SIZE", "detectMime"]],
+  ["app/api/student/documents/route.ts", ["checkStudentPermission", "MAX_FILE_SIZE", "detectUploadMime"]],
   ["app/api/student/documents/[id]/download/route.ts", ["checkStudentPermission", "studentId: permission.user.studentProfile.id", '"Cache-Control": "private, no-store']],
 ];
 for (const [file, tokens] of routeContracts) {
