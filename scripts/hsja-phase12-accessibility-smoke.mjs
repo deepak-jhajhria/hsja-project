@@ -47,8 +47,8 @@ for (const [name, file, target] of workspaces) {
 
 // Mobile and disclosure navigation must expose their state and return focus on Escape.
 const websiteHeader = read("components/website/header.tsx");
-check(websiteHeader.includes('aria-label="Main navigation"'), "Public desktop navigation must have a landmark label.");
-check(websiteHeader.includes('aria-label="Mobile navigation"'), "Public mobile navigation must have a landmark label.");
+check(websiteHeader.includes('aria-label={inHindi ? "मुख्य नेविगेशन" : "Main navigation"}'), "Public desktop navigation must have a localized landmark label.");
+check(websiteHeader.includes('aria-label={inHindi ? "मोबाइल नेविगेशन" : "Mobile navigation"}'), "Public mobile navigation must have a localized landmark label.");
 check(websiteHeader.includes('aria-controls="hsja-mobile-navigation"') && websiteHeader.includes('id="hsja-mobile-navigation"'), "Public mobile menu control must reference its navigation.");
 check(websiteHeader.includes('aria-controls="hsja-portal-navigation"') && websiteHeader.includes('id="hsja-portal-navigation"'), "Public portal disclosure must reference its content.");
 check(websiteHeader.includes("event.key !== \"Escape\"") && websiteHeader.includes("menuButtonRef.current?.focus()"), "Public mobile navigation must close on Escape and restore focus.");
