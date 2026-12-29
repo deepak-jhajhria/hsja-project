@@ -30,15 +30,18 @@ npm run test:phase11
 
 The Phase 11 script is an offline source/contract test. It does not claim to replace real database, provider, browser, cross-tenant or end-to-end tests.
 
-## Current preview target
+## Current preview and branch state
 - Repository: `deepak-jhajhria/hsja-project`
 - Branch: `ui-complete-update`
-- Preview commit under review: `7f2f02e2d06d2ed8ce5787899a4cf7ca87666c78`
-- Preview deployment: `https://hsja-project-5vt6rbn25-deepak-jhajhrias-projects.vercel.app`
-- Vercel state at initial QA: `READY`
+- Latest Phase 11 branch commit: `3e1444ebbb6e14898aea673f1be5d024f91f09b1`
+- CI run for that exact commit: [GitHub Actions run 52484892827](https://github.com/deepak-jhajhria/hsja-project/actions/runs/52484892827) — `success`
+- Runtime preview available: `https://hsja-project-5vt6rbn25-deepak-jhajhrias-projects.vercel.app`
+- Runtime preview commit: `7f2f02e2d06d2ed8ce5787899a4cf7ca87666c78` — `READY`
+- The latest branch contains the Phase 11 QA scripts/docs and a small Admin search accessibility fix after that preview commit. The preview is therefore a useful Phase 10 runtime candidate, but is not an exact build of the latest branch SHA.
+- An attempt to create a fresh preview for the latest branch SHA was rejected by Vercel with `402 payment_required`: the team's deployment API daily limit (`api-deployments-free-per-day`, more than 100) has been reached; Vercel advised retrying after 24 hours. No production deployment or project setting was changed.
 - Vercel project deployment protection has SSO enabled for non-custom domains. Keep protection enabled; use an authorised browser session for visual review rather than weakening access controls.
 
-The CI test additions create a newer branch commit. A new exact-commit preview should be used after that commit's workflow and deployment complete.
+The exact latest-commit preview remains blocked until Vercel's deployment quota resets or the team resolves the quota. Do not promote or use the older preview as proof of the latest branch build.
 
 ## Manual browser QA — release gate
 Mark each item only after testing against the exact candidate preview build with an authorised test account and isolated test data.
