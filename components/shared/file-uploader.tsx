@@ -1,0 +1,55 @@
+"use client";
+
+import { useDropzone, type Accept } from "react-dropzone";
+import { CloudArrowUp } from "@phosphor-icons/react";
+import { cn } from "@/lib/utils";
+
+export function FileUploader({
+  onFiles,
+  accept,
+  multiple = false,
+  maxSize = 10 * 1024 * 1024,
+  disabled = false,
+  className,
+  label = "Drag files here or browse",
+}: {
+  onFiles: (files: File[]) => void;
+  accept?: Accept;
+  multiple?: boolean;
+  maxSize?: number;
+  disabled?: boolean;
+  className?: string;
+  label?: string;
+}) {
+  const { getRootProps, getInputProps, isDragActive, fileRejections } = useDropzone({
+    accept,
+    multiple,
+    maxSize,
+    disabled,
+    onDrop: onFiles,
+  });
+
+  return (
+    <div className="space-y-2">
+      <div
+        {...getRootProps()}
+        className={cn(
+          "flex min-h-28 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-5 text-center transition-colors",
+          isDragActive ? "border-primary bg-primary/5" : "hover:border-primary/60 hover:bg-muted/40",
+          disabled && "cursor-not-allowed opacity-50",
+          className,
+        )}
+      >
+        <input {...getInputProps()} />
+        <CloudArrowUp className="size-7 text-muted-foreground" />
+        <span className="text-sm font-medium">{isDragActive ? "Drop files to upload" : label}</span>
+        <span className="text-xs text-muted-foreground">Maximum file size: {Math.round(maxSize / 1024 / 1024)} MB</span>
+      </div>
+      {fileRejections.length ? (
+        <p role="alert" className="text-xs text-destructive">
+          {fileRejections.map(({ file, errors }) => `${file.name}: ${errors.map((error) => error.message).join(", ")}`).join("; ")}
+        </p>
+      ) : null}
+    </div>
+  );
+}

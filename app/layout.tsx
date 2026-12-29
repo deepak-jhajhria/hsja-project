@@ -6,6 +6,7 @@ import { Inter, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import {PwaRegistration} from "@/components/portal/pwa-registration";
+import { AppProviders } from "@/components/providers/app-providers";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -53,6 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={cn(
         "h-full",
         "antialiased",
@@ -63,7 +65,7 @@ export default function RootLayout({
       )}
     >
       <body className="flex min-h-full flex-col">
-        {children}
+        <AppProviders>{children}</AppProviders>
         <PwaRegistration/>
       </body>
     </html>

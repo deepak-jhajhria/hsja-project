@@ -1,3 +1,4 @@
+@import "react-day-picker/style.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -34,6 +35,34 @@
   --hsja-container: 1200px;
   --hsja-section-space: 80px;
   --hsja-card-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+}
+
+.dark {
+  --background: #101815;
+  --foreground: #e8efeb;
+  --card: #17221d;
+  --card-foreground: #e8efeb;
+  --popover: #17221d;
+  --popover-foreground: #e8efeb;
+  --primary: #8bc6a8;
+  --primary-foreground: #102018;
+  --secondary: #263a30;
+  --secondary-foreground: #e8efeb;
+  --muted: #26332d;
+  --muted-foreground: #a7b5ad;
+  --accent: #d8a63b;
+  --accent-foreground: #17221d;
+  --destructive: #f07878;
+  --border: #34453c;
+  --input: #405348;
+  --ring: #d8a63b;
+  --hsja-forest: #8bc6a8;
+  --hsja-gold: #e2b74f;
+  --hsja-soft: #101815;
+  --hsja-mint: #263a30;
+  --hsja-ink: #e8efeb;
+  --hsja-muted: #a7b5ad;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -906,3 +935,13 @@ a {
   width: 0;
   height: 0;
 }
+/* Shared rich-text editor and FullCalendar theme tokens. */
+.tiptap { min-height: 10rem; outline: none; }
+.tiptap p.is-editor-empty:first-child::before { color: var(--muted-foreground); content: attr(data-placeholder); float: left; height: 0; pointer-events: none; }
+.tiptap ul { list-style: disc; padding-left: 1.5rem; }
+.tiptap ol { list-style: decimal; padding-left: 1.5rem; }
+.tiptap a { color: var(--primary); text-decoration: underline; }
+.hsja-calendar { --fc-border-color: var(--border); --fc-page-bg-color: var(--card); --fc-neutral-bg-color: var(--muted); --fc-list-event-hover-bg-color: var(--muted); --fc-today-bg-color: color-mix(in srgb, var(--accent) 12%, transparent); --fc-button-bg-color: var(--primary); --fc-button-border-color: var(--primary); --fc-button-hover-bg-color: color-mix(in srgb, var(--primary) 85%, black); --fc-button-hover-border-color: var(--primary); --fc-button-active-bg-color: var(--primary); --fc-button-active-border-color: var(--primary); }
+.hsja-calendar .fc { font-size: .875rem; }
+.hsja-calendar .fc .fc-toolbar-title { font-size: 1rem; font-weight: 650; }
+.hsja-calendar .fc .fc-button { border-radius: .375rem; box-shadow: none; font-size: .75rem; text-transform: capitalize; }
