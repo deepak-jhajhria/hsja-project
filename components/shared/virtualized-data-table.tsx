@@ -97,7 +97,6 @@ export function VirtualizedDataTable<TData extends RowData, TValue = unknown>({
         ref={scrollRef}
         role="region"
         aria-label={label}
-        aria-rowcount={rows.length + 1}
         tabIndex={0}
         style={{ height, maxHeight: "70vh" }}
         className="w-full min-w-0 overflow-auto overscroll-contain rounded-xl border focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
