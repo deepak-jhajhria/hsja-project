@@ -17,7 +17,7 @@ describe("shared data export helpers", () => {
   });
 
   it("rejects malformed CSV rows instead of silently importing partial records", async () => {
-    const file = new File(["name,amount\\nAsha,1250,unexpected"], "broken.csv", { type: "text/csv" });
+    const file = new File(["name,amount\nAsha,1250,unexpected"], "broken.csv", { type: "text/csv" });
     await expect(parseCsvFile<{ name: string; amount: string }>(file)).rejects.toThrow("CSV contains malformed rows");
   });
 
