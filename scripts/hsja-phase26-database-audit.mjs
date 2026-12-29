@@ -58,7 +58,7 @@ try {
       },
       null,
       2,
-    ) + "\\n",
+    ) + "\n",
   );
 
   await client.query("ROLLBACK");
@@ -66,7 +66,7 @@ try {
 } catch {
   if (client) await client.query("ROLLBACK").catch(() => undefined);
   process.stderr.write(
-    "Development database audit failed. Check the private DATABASE_URL and Development database access.\\n",
+    "Development database audit failed. Check the private DATABASE_URL and Development database access.\n",
   );
   process.exitCode = 1;
 } finally {
