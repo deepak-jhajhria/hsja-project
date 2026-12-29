@@ -57,13 +57,15 @@ const adminShell = read("components/admin/admin-shell.tsx");
 const adminSidebar = read("components/admin/sidebar.tsx");
 const adminHeader = read("components/admin/header.tsx");
 const adminSectionHeading = read("components/admin/dashboard/section-heading.tsx");
-for (const token of ["hsja-admin-dashboard-welcome", "hsja-admin-metrics-grid", "hsja-admin-quick-actions", "hsja-admin-module-grid"]) {
-  assert.ok(adminDashboard.includes(token) || css.includes(token), "Missing admin dashboard layer " + token + ".");
-}
-assert.match(adminShell, /hsja-admin-skip-link/);
-assert.match(adminSidebar, /hsja-admin-nav-assurance/);
-assert.match(adminHeader, /hsja-admin-website-link/);
-assert.match(adminSectionHeading, /hsja-admin-section-heading/);
+assert.match(adminDashboard, /bg-gradient-to-br from-blue-950/);
+assert.match(adminDashboard, /xl:grid-cols-\\[minmax\\(0,1\\.35fr\\)_minmax\\(300px,1fr\\)\\]/);
+assert.match(read("components/admin/dashboard/dashboard-summary.tsx"), /grid-cols-2.*sm:grid-cols-3/s);
+assert.match(read("components/admin/dashboard/quick-actions.tsx"), /sm:grid-cols-2.*xl:grid-cols-3/s);
+assert.match(adminShell, /lg:!flex/);
+assert.match(adminSidebar, /Role-based access enabled/);
+assert.match(adminHeader, /View website/);
+assert.match(adminSectionHeading, /text-base font-extrabold/);
+assert.ok(!css.includes("HSJA Admin Portal — Phase 3 workspace finish"), "Phase 3 component styles should stay in Tailwind, not globals.css.");
 for (const file of [
   "components/admin/dashboard/dashboard-summary.tsx",
   "components/admin/dashboard/activity-summary.tsx",
@@ -74,7 +76,7 @@ for (const file of [
   "components/admin/dashboard/recent-payments.tsx",
   "components/admin/dashboard/recent-refunds.tsx",
 ]) {
-  assert.match(read(file), /AdminSectionHeading|hsja-admin-metric-card|hsja-admin-activity-card/, "Admin dashboard should use shared visual primitives: " + file);
+  assert.match(read(file), /AdminSectionHeading|grid-cols-2|hover:-translate-y-0\\.5|rounded-2xl/, "Admin dashboard should use reusable components and Tailwind utilities: " + file);
 }
 assert.match(read("components/shared/file-uploader.tsx"), /rounded-xl/);
 assert.match(read("components/shared/rich-text-editor.tsx"), /rounded-xl/);
@@ -83,4 +85,4 @@ console.log("PASS: HSJA Design System V2 covers " + routes.length + " app route 
 console.log("PASS: Admin, Branch, Teacher, Staff, Student, and public website design layers are present.");
 console.log("PASS: Shared form controls, dialogs, tables, menus, uploaders, editors, and empty states are polished.");
 console.log("PASS: Branch, Teacher, and Staff dashboards use reusable design-system components.");
-console.log("PASS: Admin dashboard, metrics, navigation, tables, and section headings use reusable Phase 3 components.");
+console.log("PASS: Admin dashboard, metrics, navigation, tables, and section headings use Tailwind utilities; Phase 3 component CSS is absent from globals.css.");
