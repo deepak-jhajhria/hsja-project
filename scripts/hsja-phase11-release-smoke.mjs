@@ -52,7 +52,7 @@ for (const file of [
   "app/teacher/attendance/[id]/page.tsx",
   "app/staff/tasks/page.tsx",
   "app/student/attendance/page.tsx",
-  "app/student/documents/page.tsx",
+  "app/student/profile/page.tsx",
 ]) check(existsSync(join(root, file)), `Missing critical route: ${file}`);
 
 // Authentication and authorisation invariants.
