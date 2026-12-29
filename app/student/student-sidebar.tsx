@@ -33,7 +33,16 @@ export default function StudentSidebar() {
     const router = useRouter();
     const [mobileOpen, setMobileOpen] = useState(false);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
-    useEffect(() => {\n        if (!mobileOpen) return;\n        function onKeyDown(event: KeyboardEvent) {\n            if (event.key !== "Escape") return;\n            setMobileOpen(false);\n            menuButtonRef.current?.focus();\n        }\n        window.addEventListener("keydown", onKeyDown);\n        return () => window.removeEventListener("keydown", onKeyDown);\n    }, [mobileOpen]);
+    useEffect(() => {
+        if (!mobileOpen) return;
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key !== "Escape") return;
+            setMobileOpen(false);
+            menuButtonRef.current?.focus();
+        }
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [mobileOpen]);
 
     async function handleLogout() {
         try {
