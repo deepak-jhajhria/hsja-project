@@ -17,13 +17,16 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
 
   useEffect(() => {
     let cancelled = false;
-    setPage(1);
-    setPageCount(0);
-    setError(null);
     documentRef.current = null;
-    if (!file) return;
+    if (!file) {
+      setPageCount(0);
+      return;
+    }
 
     async function loadDocument() {
+      setPage(1);
+      setPageCount(0);
+      setError(null);
       setLoading(true);
       try {
         const pdfjs = await import("pdfjs-dist");
