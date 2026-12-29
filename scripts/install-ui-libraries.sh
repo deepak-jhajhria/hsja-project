@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install the remaining open-source UI libraries.
-# Version-sensitive packages (TanStack Table and FullCalendar) are pinned
-# separately in fix-ui-dependencies.sh to keep their APIs compatible.
+# Install the remaining shared UI libraries. Existing packages are retained;
+# npm updates package.json and package-lock.json together in the user's checkout.
 npm install --no-audit --no-fund \
   @tanstack/react-virtual \
   @tanstack/react-query \
@@ -26,6 +25,8 @@ npm install --no-audit --no-fund \
   sonner \
   next-themes \
   cmdk \
-  motion
+  motion \
+  embla-carousel-react \
+  swiper
 
 bash scripts/fix-ui-dependencies.sh
