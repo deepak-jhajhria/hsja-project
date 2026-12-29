@@ -18,7 +18,7 @@ export function SearchInput({
   return (
     <div className={`relative w-full min-w-0 ${className}`}>
       <Input
-        type="text"
+        type="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
