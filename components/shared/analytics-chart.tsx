@@ -70,7 +70,7 @@ export function AnalyticsChart<TData extends object>({
         {type === "bar" ? (
           <BarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={categoryKey} tick={{ fontSize: 11 }} tickLine={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
             <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
             <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
             {series.length > 1 ? <Legend /> : null}
@@ -79,7 +79,7 @@ export function AnalyticsChart<TData extends object>({
         ) : type === "area" ? (
           <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={categoryKey} tick={{ fontSize: 11 }} tickLine={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
             <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
             <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
             {series.length > 1 ? <Legend /> : null}
@@ -88,7 +88,7 @@ export function AnalyticsChart<TData extends object>({
         ) : (
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
             <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={categoryKey} tick={{ fontSize: 11 }} tickLine={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
             <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
             <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
             {series.length > 1 ? <Legend /> : null}
