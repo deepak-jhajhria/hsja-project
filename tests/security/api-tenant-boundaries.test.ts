@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   refundFindFirst: vi.fn(),
   auditCreate: vi.fn(),
   branchFindFirst: vi.fn(),
+  batchFindFirst: vi.fn(),
   userCreate: vi.fn(),
   studentProfileCreate: vi.fn(),
   admissionCreate: vi.fn(),
@@ -44,6 +45,7 @@ vi.mock("../../lib/prisma", () => ({
       createMany: mocks.auditCreateMany,
     },
     branch: { findFirst: mocks.branchFindFirst },
+    batch: { findFirst: mocks.batchFindFirst },
     user: { create: mocks.userCreate },
     studentProfile: { create: mocks.studentProfileCreate },
     admission: { create: mocks.admissionCreate },
@@ -116,6 +118,7 @@ beforeEach(() => {
   mocks.auditCreate.mockResolvedValue({});
   mocks.paymentFindMany.mockResolvedValue([]);
   mocks.branchFindFirst.mockResolvedValue(null);
+  mocks.batchFindFirst.mockResolvedValue(null);
   mocks.userCreate.mockResolvedValue({ id: "new-user" });
   mocks.studentProfileCreate.mockResolvedValue({ id: "new-student" });
   mocks.admissionCreate.mockResolvedValue({ id: "new-admission" });
@@ -291,8 +294,18 @@ describe("branch student registration API boundary", () => {
     const response = await branchRegisterStudent(request("/api/branch/register-student", "POST", body));
     expect(response.status).toBe(409);
     expect(mocks.transaction).toHaveBeenCalledOnce();
-    expect(mocks.branchFindFirst).not.toHaveBeenCalled();
-    // The route resolves the batch through the transaction client; the transaction
-    // mock forwards to this same mocked Prisma method only when explicitly wired.
+    expect(mocks.batchFindFirst).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({
+        id: body.batchId,
+        branch: expect.objectContaining({
+          id: { in: ["branch-1", "branch-2"] },
+          organizationId: "org-1",
+          status: "ACTIVE",
+        }),
+      }),
+    }));
+    expect(mocks.userCreate).not.toHaveBeenCalled();
+    expect(mocks.studentProfileCreate).not.toHaveBeenCalled();
+    expect(mocks.admissionCreate).not.toHaveBeenCalled();
   });
 });
