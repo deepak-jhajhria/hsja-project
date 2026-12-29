@@ -87,7 +87,7 @@ function scanRequest(request) {
 
     socket.once("connect", async () => {
       try {
-        await writeSocket(socket, Buffer.from("zINSTREAM\\0"));
+        await writeSocket(socket, Buffer.from("zINSTREAM\0"));
         for await (const chunk of request) {
           total += chunk.length;
           if (total > MAX_BYTES) throw new Error("File exceeds scanner size limit.");
@@ -118,7 +118,7 @@ function sendJson(response, status, body) {
 const server = createServer(async (request, response) => {
   if (request.method === "GET" && request.url === "/health") {
     try {
-      const pong = await clamdCommand("zPING\\0");
+      const pong = await clamdCommand("zPING\0");
       if (pong !== "PONG") throw new Error("clamd health check failed.");
       return sendJson(response, 200, { status: "ok" });
     } catch {
@@ -135,7 +135,7 @@ const server = createServer(async (request, response) => {
   }
 
   const declared = request.headers["content-length"];
-  if (typeof declared !== "string" || !/^\\d+$/.test(declared)) {
+  if (typeof declared !== "string" || !/^\d+$/.test(declared)) {
     return sendJson(response, 411, { status: "content_length_required" });
   }
   const size = Number(declared);
