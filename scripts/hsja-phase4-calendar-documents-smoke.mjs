@@ -43,6 +43,9 @@ for (const path of [
   "components/shared/__tests__/date-utils.test.ts",
   "components/shared/__tests__/data-export.test.ts",
   "components/shared/__tests__/pdf-utils.test.ts",
+  "components/shared/__tests__/calendar-view.test.tsx",
+  "components/shared/__tests__/sortable-list.test.tsx",
+  "components/shared/__tests__/pdf-viewer.test.tsx",
   "scripts/hsja-phase4-calendar-documents-smoke.mjs",
 ]) {
   assert.ok(existsSync(join(root, path)), "Missing Phase 4 component or helper: " + path);
@@ -52,11 +55,17 @@ const calendar = read("components/shared/calendar-view.tsx");
 for (const feature of ["eventDrop", "eventResize", "selectable", "editable"]) {
   assert.ok(calendar.includes(feature), "CalendarView must support " + feature + ".");
 }
+assert.ok(read("components/shared/calendar-view.module.css").includes("--fc-button-bg-color: var(--primary)"),
+  "Calendar controls must use semantic HSJA theme tokens.");
 assert.ok(read("components/shared/calendar-view.module.css").includes("@media (max-width: 640px)"),
   "Calendar styles must define a mobile breakpoint.");
+const sortable = read("components/shared/sortable-list.tsx");
+assert.ok(sortable.includes("role=\"list\"") && sortable.includes("getLabel"),
+  "Sortable lists must expose semantic list markup and descriptive drag handles.");
 const viewer = read("components/shared/pdf-viewer.tsx");
 assert.ok(viewer.includes('import("pdfjs-dist")'), "PDF preview must use PDF.js.");
 assert.ok(viewer.includes("aria-live"), "PDF page navigation must announce its state.");
+assert.ok(viewer.includes("aria-busy={loading}"), "PDF preview must announce document loading state.");
 const editor = read("components/shared/rich-text-editor.tsx");
 assert.ok(editor.includes("setContent") && editor.includes("aria-multiline"),
   "Tiptap editor must support controlled content and accessible multiline editing.");
@@ -72,6 +81,8 @@ assert.ok(pdf.includes("PDFDocument.load") && pdf.includes("copyPages"),
 console.log("PASS: FullCalendar, date-fns, dnd-kit, PDF, Excel/CSV and Tiptap dependencies are present.");
 console.log("PASS: Responsive calendar supports selection, drag and resize callbacks.");
 console.log("PASS: Shared PDF.js viewer and pdf-lib helpers are present.");
+console.log("PASS: Calendar, sortable-list and PDF viewer component tests are present.");
+console.log("PASS: Spreadsheet exports neutralize formula-like values and validate CSV imports.");
 console.log("PASS: CSV and Excel export helpers use PapaParse and ExcelJS.");
 console.log("PASS: Shared Tiptap editor supports controlled HTML and accessible editing.");
 console.log("NOTE: Run unit tests, TypeScript, lint, production build and browser QA before Phase 4 acceptance.");
