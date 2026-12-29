@@ -1,13 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { axe, toHaveNoViolations } from "jest-axe";
+import axe from "axe-core";
 import { EmptyState } from "../empty-state";
 import { ErrorState } from "../error-state";
 import { FormField } from "../form-field";
 import { LoadingState } from "../loading-state";
 import { StatusBadge } from "../status-badge";
 
-expect.extend(toHaveNoViolations);
 
 describe("shared foundation components", () => {
   it("associates form labels with their controls and shows validation messages", () => {
@@ -17,7 +16,7 @@ describe("shared foundation components", () => {
       </FormField>,
     );
 
-    expect(screen.getByLabelText("Email address *")).toBeInTheDocument();
+    expect(screen.getByLabelText("Email address")).toBeInTheDocument();
     expect(screen.getByText("Use your registered email")).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("Email is required");
   });
@@ -42,6 +41,6 @@ describe("shared foundation components", () => {
 
   it("keeps the empty state free of detectable accessibility violations", async () => {
     const { container } = render(<EmptyState title="No records found" />);
-    expect(await axe(container)).toHaveNoViolations();
+    const results = await axe.run(container);\n    expect(results.violations).toHaveLength(0);
   });
 });
