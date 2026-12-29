@@ -7,7 +7,6 @@ import { FormField } from "../form-field";
 import { LoadingState } from "../loading-state";
 import { StatusBadge } from "../status-badge";
 
-
 describe("shared foundation components", () => {
   it("associates form labels with their controls and shows validation messages", () => {
     render(
@@ -41,6 +40,7 @@ describe("shared foundation components", () => {
 
   it("keeps the empty state free of detectable accessibility violations", async () => {
     const { container } = render(<EmptyState title="No records found" />);
-    const results = await axe.run(container);\n    expect(results.violations).toHaveLength(0);
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
   });
 });
