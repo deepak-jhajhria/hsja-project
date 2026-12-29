@@ -2223,3 +2223,21 @@ body {
     padding: 18px;
   }
 }
+
+
+/* Phase 9: reliable pointer affordances for every enabled interactive control. */
+:where(a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [data-slot="button"]:not([data-disabled="true"]), [data-slot="select-trigger"]:not([data-disabled="true"]), [data-slot="dropdown-menu-trigger"]:not([data-disabled="true"]), summary, label[for]) {
+  cursor: pointer;
+}
+:where(a[aria-disabled="true"], button:disabled, [role="button"][aria-disabled="true"], [data-disabled="true"]) {
+  cursor: not-allowed;
+}
+:where([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
+  opacity: 1 !important;
+  background-color: #fff !important;
+  isolation: isolate;
+  z-index: 10000;
+}
+.dark :where([data-slot="select-content"], [data-slot="dropdown-menu-content"]) {
+  background-color: #020617 !important;
+}
