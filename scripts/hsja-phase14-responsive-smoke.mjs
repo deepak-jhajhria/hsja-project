@@ -105,11 +105,11 @@ try {
   check(sheet.includes("data-[side=right]:w-3/4") && sheet.includes("data-[side=right]:sm:max-w-sm"), "Mobile sheets must remain bounded by viewport width.");
 
   // Common interactive targets should be comfortably tappable on touch devices.
-  const adminIcon = css.match(/\.hsja-admin-icon-button\s*\\{([^}]+)\\}/)?.[1] ?? "";
-  const workspaceMenu = css.match(/\.hsja-workspace-menu-button\s*\\{([^}]+)\\}/)?.[1] ?? "";
+  const adminIcon = css.match(/\.hsja-admin-icon-button\s*\{([^}]+)\}/)?.[1] ?? "";
+  const workspaceMenu = css.match(/\.hsja-workspace-menu-button\s*\{([^}]+)\}/)?.[1] ?? "";
   check(/width:\s*44px/.test(adminIcon) && /height:\s*44px/.test(adminIcon), "Admin icon controls must have 44px touch targets.");
   check(/width:\s*44px/.test(workspaceMenu) && /height:\s*44px/.test(workspaceMenu), "Workspace menu controls must have 44px touch targets.");
-  check(/\.hsja-student-mobile-trigger\s*\\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s.test(css), "Student mobile menu trigger must have a 44px touch target.");
+  check(/\.hsja-student-mobile-trigger\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px;/s.test(css), "Student mobile menu trigger must have a 44px touch target.");
   check(/min-height:\s*44px/.test(css.slice(css.indexOf(".hsja-button {"), css.indexOf(".hsja-button:hover"))), "Shared buttons must have a 44px minimum height.");
   check(dialog.includes("min-h-11 min-w-11") && sheet.includes("min-h-11 min-w-11"), "Dialog and sheet close controls must have 44px minimum touch targets.");
 
