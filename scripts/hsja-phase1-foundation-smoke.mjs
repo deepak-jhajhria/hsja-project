@@ -25,7 +25,7 @@ for (const dependency of [
   "react-hook-form", "zod", "@hookform/resolvers", "react-day-picker",
   "react-dropzone", "react-easy-crop", "@dnd-kit/core", "@fullcalendar/react",
   "date-fns", "pdfjs-dist", "pdf-lib", "@react-pdf/renderer", "exceljs",
-  "papaparse", "@tiptap/react", "next-intl"
+  "papaparse", "@tiptap/react", "next-intl", "embla-carousel-react", "swiper"
 ]) {
   assert.ok(pkg.dependencies?.[dependency], `Missing required runtime dependency: ${dependency}`);
 }
@@ -33,7 +33,7 @@ for (const dependency of [
 assert.equal(shadcn.registries?.["@reui"], "https://reui.io/r/{style}/{name}.json",
   "Official ReUI registry must be configured.");
 assert.match(shadcn.style, /^base-/, "Use a Base UI-compatible ReUI style.");
-assert.equal(shadcn.iconLibrary, "lucide", "Lucide must be the default icon library for new components.");
+assert.equal(shadcn.iconLibrary, "lucide", "Lucide must be the default icon library for new components.");\n\nfor (const dependency of ["@playwright/test", "vitest", "@testing-library/react", "@testing-library/jest-dom", "@testing-library/user-event", "msw", "axe-core", "@axe-core/playwright", "eslint-plugin-jsx-a11y"]) {\n  assert.ok(pkg.devDependencies?.[dependency], `Missing quality dependency: ${dependency}`);\n}
 
 for (const file of [
   "components/providers/app-providers.tsx",
@@ -45,7 +45,7 @@ for (const file of [
   "components/shared/table-toolbar.tsx",
   "components/shared/responsive-table-frame.tsx",
   "components/shared/visually-hidden.tsx",
-  "components/shared/index.ts",
+  "components/shared/index.ts",\n  "vitest.config.ts",\n  "playwright.config.ts",\n  "tests/setup.ts",\n  "tests/mocks/server.ts",\n  "components/shared/__tests__/foundation.test.tsx",\n  "tests/e2e/phase1.spec.ts",
   "components/shared/page-header.tsx",
   "components/shared/stat-card.tsx",
   "components/shared/file-uploader.tsx",
