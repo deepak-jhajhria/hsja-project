@@ -16,6 +16,9 @@ npm run test:phase4
 echo "== Phase 5 media and upload inventory =="
 npm run test:phase5
 
+echo "== Shared upload security regression =="
+npm run test:phase24
+
 echo "== Existing design-system regression =="
 npm run test:design-system
 
