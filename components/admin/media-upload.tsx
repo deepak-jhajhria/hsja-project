@@ -1,37 +1,83 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, FormField, Input } from "@/components/ui";
+import { FileUploader } from "@/components/shared/file-uploader";
+
+type UploadResponse = {
+  message?: string;
+  success?: boolean;
+};
 
 export function MediaUpload() {
   const router = useRouter();
+  const requestRef = useRef<XMLHttpRequest | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [message, setMessage] = useState("");
   const [succeeded, setSucceeded] = useState(false);
 
+  function upload(formData: FormData): Promise<UploadResponse> {
+    return new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest();
+      requestRef.current = request;
+      request.open("POST", "/api/admin/media");
+      request.responseType = "json";
+
+      request.upload.addEventListener("progress", (event) => {
+        if (event.lengthComputable) {
+          setProgress(Math.round((event.loaded / event.total) * 100));
+        }
+      });
+      request.addEventListener("load", () => {
+        const result = (request.response ?? {}) as UploadResponse;
+        if (request.status >= 200 && request.status < 300) {
+          resolve(result);
+        } else {
+          reject(new Error(result.message || "Upload failed."));
+        }
+      });
+      request.addEventListener("error", () => reject(new Error("Network error. Check your connection and try again.")));
+      request.addEventListener("abort", () => reject(new Error("Upload cancelled.")));
+      request.send(formData);
+    });
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
+    if (!file) {
+      setMessage("Choose a JPG or PNG image before uploading.");
+      setSucceeded(false);
+      return;
+    }
+
     setBusy(true);
+    setProgress(0);
     setMessage("");
     setSucceeded(false);
+
     try {
-      const response = await fetch("/api/admin/media", {
-        method: "POST",
-        body: new FormData(form),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Upload failed.");
-      form.reset();
+      const formData = new FormData(event.currentTarget);
+      formData.append("file", file);
+      await upload(formData);
+      event.currentTarget.reset();
+      setFile(null);
+      setProgress(100);
       setMessage("Image saved as a private draft. Review and publish it from the media library.");
       setSucceeded(true);
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Upload failed.");
     } finally {
+      requestRef.current = null;
       setBusy(false);
     }
+  }
+
+  function cancelUpload() {
+    requestRef.current?.abort();
   }
 
   return (
@@ -40,18 +86,54 @@ export function MediaUpload() {
         <h2 className="font-bold text-primary">Upload approved website image</h2>
         <p className="mt-1 text-sm text-muted-foreground">JPG or PNG, maximum 1 MB. New uploads are private drafts until reviewed.</p>
       </div>
+
       <FormField id="media-file" label="Image file">
-        <Input id="media-file" type="file" name="file" accept="image/jpeg,image/png" required />
+        <FileUploader
+          onFiles={(files) => {
+            setFile(files[0] ?? null);
+            setMessage("");
+          }}
+          accept={{ "image/jpeg": [".jpg", ".jpeg"], "image/png": [".png"] }}
+          maxSize={1024 * 1024}
+          disabled={busy}
+          label="Choose a JPG or PNG image"
+          description="Select one image. Images larger than 1 MB or with unsupported file types are rejected."
+        />
+        {file ? (
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 p-3">
+            <div className="min-w-0">
+              <p className="break-all text-sm font-medium">{file.name}</p>
+              <p className="text-xs text-muted-foreground">{Math.max(1, Math.ceil(file.size / 1024))} KB selected</p>
+            </div>
+            <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => setFile(null)}>
+              Remove
+            </Button>
+          </div>
+        ) : null}
       </FormField>
+
       <FormField id="media-alt-text" label="Descriptive alt text" description="Describe the meaningful content of the image for visitors using assistive technology.">
-        <Input id="media-alt-text" name="altText" required minLength={3} maxLength={200} />
+        <Input id="media-alt-text" name="altText" required minLength={3} maxLength={200} disabled={busy} />
       </FormField>
+
       <label className="flex min-w-0 items-start gap-2 text-sm leading-relaxed">
-        <Input className="mt-0.5 size-4 h-4 w-4 shrink-0 accent-primary" type="checkbox" name="approved" value="yes" required />
+        <Input className="mt-0.5 size-4 h-4 w-4 shrink-0 accent-primary" type="checkbox" name="approved" value="yes" required disabled={busy} />
         <span>I have permission to publish this image and have removed private information and metadata.</span>
       </label>
+
+      {busy ? (
+        <div className="space-y-2" aria-live="polite">
+          <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+            <span>Uploading image</span>
+            <span>{progress}%</span>
+          </div>
+          <progress aria-label="Upload progress" className="h-2 w-full accent-primary" value={progress} max={100} />
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={busy}>{busy ? "Uploading…" : "Upload draft"}</Button>
+        <Button type="submit" disabled={busy || !file}>{busy ? "Uploading…" : "Upload draft"}</Button>
+        {busy ? <Button type="button" variant="outline" onClick={cancelUpload}>Cancel upload</Button> : null}
         {message ? <Alert role={succeeded ? "status" : "alert"} variant={succeeded ? "success" : "destructive"} className="min-w-0 flex-1">{message}</Alert> : null}
       </div>
     </form>
