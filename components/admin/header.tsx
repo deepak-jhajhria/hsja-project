@@ -34,13 +34,12 @@ export function AdminHeader({
   const permitted = (href: string) => groups.some((group) => group.links.some((item) => item.href === href));
 
   return (
-    <header className="hsja-admin-header print:hidden"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          setMobileOpen(false);
-          setSearchOpen(false);
-        }
-      }}>
+    <header className="hsja-admin-header print:hidden" onKeyDown={(event) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setSearchOpen(false);
+      }
+    }}>
       <div className="hsja-admin-topbar">
         <button type="button" className="hsja-admin-icon-button lg:hidden"
           aria-label={mobileOpen ? "Close admin menu" : "Open admin menu"}
@@ -49,10 +48,10 @@ export function AdminHeader({
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
 
-        <div className="hsja-admin-title">
-          <span className="hsja-admin-title-kicker">HSJA MANAGEMENT CONSOLE</span>
-          <p>{active?.group.label ?? "Workspace"}</p>
-          {active && !active.group.direct ? <span>{active.item.label}</span> : null}
+        <div className="min-w-0 leading-tight">
+          <span className="block text-[.6rem] font-extrabold tracking-[.14em] text-slate-400">HSJA MANAGEMENT CONSOLE</span>
+          <p className="text-base font-extrabold text-slate-800">{active?.group.label ?? "Workspace"}</p>
+          {active && !active.group.direct ? <span className="mt-1 block text-xs text-slate-500">{active.item.label}</span> : null}
         </div>
 
         <div className="hsja-admin-search"
@@ -96,7 +95,8 @@ export function AdminHeader({
 
         <div className="hsja-admin-tools">
           {permitted("/") ? (
-            <Link href="/" target="_blank" rel="noreferrer" className="hsja-admin-website-link">
+            <Link href="/" target="_blank" rel="noreferrer"
+              className="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
               <span>View website</span><ExternalLink size={15} aria-hidden="true" />
             </Link>
           ) : null}
