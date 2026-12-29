@@ -12,7 +12,7 @@ export default defineConfig({
     setupFiles: ["./tests/setup.ts"],
     // Keep Vitest limited to component/unit tests. Node:test legacy suites and
     // Playwright specs are run by their own runners.
-    include: ["components/shared/**/*.test.{ts,tsx}", "components/shared/**/*.spec.{ts,tsx}"],
+    include: ["components/shared/**/*.test.{ts,tsx}", "components/shared/**/*.spec.{ts,tsx}", "tests/security/**/*.test.{ts,tsx}"],
     exclude: ["tests/e2e/**", "node_modules/**", ".next/**"],
     restoreMocks: true,
     clearMocks: true,
