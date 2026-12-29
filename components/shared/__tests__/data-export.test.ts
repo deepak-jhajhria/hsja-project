@@ -9,7 +9,7 @@ describe("shared data export helpers", () => {
   });
 
   it("parses CSV files into typed row objects", async () => {
-    const file = new File(["name,amount\\nAsha,1250"], "payments.csv", { type: "text/csv" });
+    const file = new File(["name,amount\nAsha,1250"], "payments.csv", { type: "text/csv" });
     await expect(parseCsvFile<{ name: string; amount: string }>(file)).resolves.toEqual([
       { name: "Asha", amount: "1250" },
     ]);
