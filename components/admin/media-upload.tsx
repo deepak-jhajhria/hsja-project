@@ -1,4 +1,59 @@
 "use client";
-import {useState,type FormEvent} from "react";
-import {useRouter} from "next/navigation";
-export function MediaUpload(){const router=useRouter();const [busy,setBusy]=useState(false),[message,setMessage]=useState("");async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const form=e.currentTarget;setBusy(true);setMessage("");try{const res=await fetch("/api/admin/media",{method:"POST",body:new FormData(form)});const result=await res.json();if(!res.ok)throw new Error(result.message||"Upload failed.");form.reset();setMessage("Image saved as draft. Publish after review.");router.refresh();}catch(err){setMessage(err instanceof Error?err.message:"Upload failed.");}finally{setBusy(false);}}return <form className="hsja-card hsja-form space-y-3 p-4" onSubmit={submit}><h2 className="font-bold text-primary">Upload approved website image</h2><label>JPG or PNG, maximum 1 MB<input type="file" name="file" accept="image/jpeg,image/png" required/></label><label>Descriptive alt text<input name="altText" required maxLength={200}/></label><label className="flex items-start gap-2"><input className="mt-1" type="checkbox" name="approved" value="yes" required/>I have permission to publish this image and have removed private information and metadata.</label><button className="hsja-button hsja-button-primary" disabled={busy}>{busy?"Uploading…":"Upload draft"}</button><p role="status">{message}</p></form>}
+
+import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import { Alert, Button, FormField, Input } from "@/components/ui";
+
+export function MediaUpload() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [succeeded, setSucceeded] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setBusy(true);
+    setMessage("");
+    setSucceeded(false);
+    try {
+      const response = await fetch("/api/admin/media", {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Upload failed.");
+      form.reset();
+      setMessage("Image saved as a private draft. Review and publish it from the media library.");
+      setSucceeded(true);
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Upload failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="grid min-w-0 gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5" onSubmit={submit}>
+      <div>
+        <h2 className="font-bold text-primary">Upload approved website image</h2>
+        <p className="mt-1 text-sm text-muted-foreground">JPG or PNG, maximum 1 MB. New uploads are private drafts until reviewed.</p>
+      </div>
+      <FormField id="media-file" label="Image file">
+        <Input id="media-file" type="file" name="file" accept="image/jpeg,image/png" required />
+      </FormField>
+      <FormField id="media-alt-text" label="Descriptive alt text" description="Describe the meaningful content of the image for visitors using assistive technology.">
+        <Input id="media-alt-text" name="altText" required minLength={3} maxLength={200} />
+      </FormField>
+      <label className="flex min-w-0 items-start gap-2 text-sm leading-relaxed">
+        <Input className="mt-0.5 size-4 h-4 w-4 shrink-0 accent-primary" type="checkbox" name="approved" value="yes" required />
+        <span>I have permission to publish this image and have removed private information and metadata.</span>
+      </label>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" disabled={busy}>{busy ? "Uploading…" : "Upload draft"}</Button>
+        {message ? <Alert role={succeeded ? "status" : "alert"} variant={succeeded ? "success" : "destructive"} className="min-w-0 flex-1">{message}</Alert> : null}
+      </div>
+    </form>
+  );
+}
