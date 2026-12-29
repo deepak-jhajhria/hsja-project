@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 export function PdfViewer({ file, className = "" }: { file: File | null; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const documentRef = useRef<PDFDocumentProxy | null>(null);
+  const loadingTaskRef = useRef<{ destroy: () => Promise<void> } | null>(null);
   const renderTaskRef = useRef<RenderTask | null>(null);
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
@@ -32,9 +33,10 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
         ).toString();
         const bytes = new Uint8Array(await file!.arrayBuffer());
         const task = pdfjs.getDocument({ data: bytes });
+        loadingTaskRef.current = task;
         const document = await task.promise;
         if (cancelled) {
-          await document.destroy();
+          await task.destroy();
           return;
         }
         documentRef.current = document;
@@ -50,9 +52,10 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
     return () => {
       cancelled = true;
       renderTaskRef.current?.cancel();
-      const document = documentRef.current;
       documentRef.current = null;
-      if (document) void document.destroy();
+      const loadingTask = loadingTaskRef.current;
+      loadingTaskRef.current = null;
+      if (loadingTask) void loadingTask.destroy();
     };
   }, [file]);
 
