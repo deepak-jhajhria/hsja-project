@@ -71,7 +71,7 @@ jobs:
       - name: Install first free ReUI Base UI component
         run: bash scripts/install-reui-foundation.sh
       - name: Prepare isolated PostgreSQL schema for browser tests
-        run: npx prisma db push --skip-generate
+        run: npx prisma db push
       - name: Check Phase 1 source inventory
         run: npm run test:phase1
       - name: Check Phase 2 forms inventory
