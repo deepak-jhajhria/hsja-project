@@ -96,7 +96,7 @@ export function AdminHeader({
         <div className="hsja-admin-tools">
           {permitted("/") ? (
             <Link href="/" target="_blank" rel="noreferrer"
-              className="inline-flex min-h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
+              className="hidden min-h-9 items-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-xs font-bold text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 lg:inline-flex">
               <span>View website</span><ExternalLink size={15} aria-hidden="true" />
             </Link>
           ) : null}
