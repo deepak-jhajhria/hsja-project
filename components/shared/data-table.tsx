@@ -13,7 +13,7 @@ import {
   type RowData,
   type SortingState,
 } from "@tanstack/react-table";
-import { CaretDown, CaretUp, MagnifyingGlass } from "@phosphor-icons/react";
+import { ChevronDown, ChevronUp, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -57,8 +57,8 @@ export function DataTable<TData extends RowData, TValue = unknown>({
 
   return (
     <section className="hsja-data-table space-y-3">
-      <div className="relative max-w-sm">
-        <MagnifyingGlass className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="relative w-full min-w-0 sm:max-w-sm">
+        <Search aria-hidden="true" className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           aria-label="Search table"
           className="pl-8"
@@ -82,8 +82,8 @@ export function DataTable<TData extends RowData, TValue = unknown>({
                         type="button"
                       >
                         {flexRender(header.column.columnDef.header, header.getContext())}
-                        {header.column.getIsSorted() === "asc" ? <CaretUp className="size-3" /> : null}
-                        {header.column.getIsSorted() === "desc" ? <CaretDown className="size-3" /> : null}
+                        {header.column.getIsSorted() === "asc" ? <ChevronUp aria-hidden="true" className="size-3" /> : null}
+                        {header.column.getIsSorted() === "desc" ? <ChevronDown aria-hidden="true" className="size-3" /> : null}
                       </button>
                     )}
                   </TableHead>
