@@ -60,7 +60,7 @@ assert.ok(read("components/shared/calendar-view.module.css").includes("--fc-butt
 assert.ok(read("components/shared/calendar-view.module.css").includes("@media (max-width: 640px)"),
   "Calendar styles must define a mobile breakpoint.");
 const sortable = read("components/shared/sortable-list.tsx");
-assert.ok(sortable.includes("role=\"list\"") && sortable.includes("getLabel"),
+assert.ok(sortable.includes("<ul aria-label={label}") && sortable.includes("getLabel"),
   "Sortable lists must expose semantic list markup and descriptive drag handles.");
 const viewer = read("components/shared/pdf-viewer.tsx");
 assert.ok(viewer.includes('import("pdfjs-dist")'), "PDF preview must use PDF.js.");
