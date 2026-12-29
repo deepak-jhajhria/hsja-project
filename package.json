@@ -22,7 +22,9 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:phase2": "node scripts/hsja-phase2-forms-smoke.mjs",
-    "verify:phase2": "bash scripts/verify-phase2.sh"
+    "verify:phase2": "bash scripts/verify-phase2.sh",
+    "test:phase3": "node scripts/hsja-phase3-data-smoke.mjs",
+    "verify:phase3": "bash scripts/verify-phase3.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
