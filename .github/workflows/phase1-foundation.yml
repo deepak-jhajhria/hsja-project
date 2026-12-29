@@ -9,6 +9,9 @@ on:
       - "hooks/**"
       - "lib/**"
       - "scripts/**"
+      - "tests/security/**"
+      - "prisma.config.ts"
+      - "docs/HSJA-UI-UPDATE-PHASE-26.md"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
       - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
@@ -31,7 +34,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      # CI-only placeholders: build-time module evaluation must not use real databases or auth secrets.
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
       DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
+      NEON_AUTH_BASE_URL: https://auth-ci.invalid
+      NEON_AUTH_COOKIE_SECRET: ci-only-cookie-secret-not-for-production-1234567890
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -56,6 +63,8 @@ jobs:
         run: npm run test:phase3
       - name: Check Phase 4 calendar and documents inventory
         run: npm run test:phase4
+      - name: Phase 26 database pool and audit checks
+        run: npm run test:phase26
       - name: TypeScript
         run: npx tsc --noEmit --incremental false
       - name: ESLint

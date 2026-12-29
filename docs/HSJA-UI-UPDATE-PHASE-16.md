@@ -12,7 +12,7 @@ Verify the five portal entry points and their unauthenticated access boundaries 
 - Each unauthenticated dashboard route is checked to redirect to its matching role login page.
 - The unauthorized page's homepage and login-selection links are verified.
 - `scripts/hsja-phase16-portal-qa-smoke.mjs` checks the server-side role guards, portal route map, isolated role navigation, admin permission-filtered navigation and branch/batch data scoping.
-- `npm run test:phase16` runs the source-level role QA plus the Phase 1 and Phase 15 browser regression suites.
+- `npm run test:phase16` runs the source-level role QA plus the dedicated Phase 16 portal browser suite. The Phase 1 and Phase 15 public-site browser suites remain available through `npm run test:phase15`; run them against a Development environment with the website database configured, because their dynamic public pages require live database-backed content.
 
 ## Run locally
 

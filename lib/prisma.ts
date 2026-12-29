@@ -1,5 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
+import { getDatabasePoolConfig } from "./database-pool-config";
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -9,6 +10,7 @@ if (!connectionString) {
 
 const adapter = new PrismaPg({
   connectionString,
+  ...getDatabasePoolConfig(),
 });
 
 const globalForPrisma = globalThis as unknown as {

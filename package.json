@@ -40,7 +40,7 @@
     "test:phase12:ui": "node scripts/hsja-phase12-dashboard-tables-smoke.mjs",
     "test:phase13:ui": "node scripts/hsja-phase13-financial-tables-smoke.mjs",
     "test:phase15": "playwright test tests/e2e/phase1.spec.ts tests/e2e/phase15-responsive.spec.ts",
-    "test:phase16": "node scripts/hsja-phase16-portal-qa-smoke.mjs && playwright test tests/e2e/phase1.spec.ts tests/e2e/phase15-responsive.spec.ts tests/e2e/phase16-portals.spec.ts",
+    "test:phase16": "node scripts/hsja-phase16-portal-qa-smoke.mjs && playwright test tests/e2e/phase16-portals.spec.ts",
     "test:phase17": "vitest run tests/security/proxy.test.ts",
     "test:phase18": "vitest run tests/security/authorization.test.ts",
     "test:phase19": "vitest run tests/security/tenant-access.test.ts",
@@ -48,7 +48,9 @@
     "test:phase21": "vitest run tests/security/student-data-boundaries.test.ts",
     "test:phase22": "vitest run tests/security/branch-portal-api-boundaries.test.ts",
     "test:phase23": "vitest run tests/security/document-download-boundaries.test.ts",
-    "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs"
+    "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs",
+    "test:phase26": "vitest run tests/security/database-pool-config.test.ts && node scripts/hsja-phase26-database-performance-smoke.mjs",
+    "audit:database": "node scripts/hsja-phase26-database-audit.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
