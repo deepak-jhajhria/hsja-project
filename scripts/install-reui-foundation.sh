@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# ReUI is a shadcn-compatible source registry, not an npm dependency.
-# components.json must contain the @reui registry before running this script.
+# Install the shared ReUI Alert primitive first. The free c-alert-1 example
+# imports this source component from @/components/reui/alert.
+npx shadcn@latest add @reui/alert
 npx shadcn@latest add @reui/c-alert-1
 
 echo
-echo "Installed the first ReUI Base UI component example."
-echo "Review the generated source and adapt its tokens before using it in production pages."
+echo "ReUI Alert primitive and free example installed."
+echo "Review the generated source and align it with HSJA tokens before broad reuse."
