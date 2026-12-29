@@ -29,6 +29,11 @@ vi.mock("../../lib/auth/student-permissions", () => ({
 vi.mock("../../lib/auth/branch-access", () => ({
   checkBranchAccess: mocks.checkBranchAccess,
 }));
+vi.mock("next/server", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("next/server")>();
+  return { ...actual, connection: vi.fn().mockResolvedValue(undefined) };
+});
+
 vi.mock("../../lib/prisma", () => ({
   prisma: {
     payment: {
