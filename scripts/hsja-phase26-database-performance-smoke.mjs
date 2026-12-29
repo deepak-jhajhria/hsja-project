@@ -34,6 +34,10 @@ for (const indexName of [
 }
 
 assert.ok(audit.includes('HSJA_DB_AUDIT_TARGET !== "DEVELOPMENT"'));
+assert.ok(audit.includes("HSJA_DEVELOPMENT_DATABASE_NAME"));
+assert.ok(audit.includes("HSJA_DEVELOPMENT_DATABASE_HOST"));
+assert.ok(audit.includes("configuredDatabaseHost !== expectedDatabaseHost"));
+assert.ok(audit.includes("identity.rows[0]?.database_name !== expectedDatabaseName"));
 assert.ok(audit.includes("BEGIN READ ONLY"));
 assert.ok(audit.includes("pg_indexes"));
 assert.ok(audit.includes("pg_stat_user_tables"));
