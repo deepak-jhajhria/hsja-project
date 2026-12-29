@@ -136,6 +136,10 @@ response = proxy(request("/not-an-api", "POST", { "sec-fetch-site": "cross-site"
 equal(response.status, 200, "Non-API routes must pass through the API perimeter.");
 
 // Response hardening and private-route indexing policy.
+const adminHeader = read("components/admin/header.tsx");
+check(!adminHeader.includes("aria-expanded={searchOpen"), "Search textbox must not expose an unsupported expanded state.");
+check(adminHeader.includes('aria-controls="admin-search-results"'), "Admin search results must remain programmatically associated with the search field.");
+
 const nextConfig = read("next.config.ts");
 for (const header of ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Strict-Transport-Security", "Content-Security-Policy-Report-Only"]) {
   check(nextConfig.includes(header), `Missing security response header: ${header}`);
