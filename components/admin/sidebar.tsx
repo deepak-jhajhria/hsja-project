@@ -21,8 +21,8 @@ export function AdminSidebar({
   const [open, setOpen] = useState<string | null>(active?.group.id ?? null);
 
   return (
-    <nav aria-label="Admin modules" className="hsja-admin-nav">
-      <p className="hsja-admin-nav-label">WORKSPACE MODULES</p>
+    <nav aria-label="Admin modules" className="hsja-admin-nav flex-1">
+      <p className="mb-1.5 px-2 text-[.65rem] font-extrabold tracking-[.14em] text-slate-400">WORKSPACE MODULES</p>
       {groups.map((group) => {
         const selected = active?.group.id === group.id;
         const expanded = open === group.id;
@@ -41,7 +41,7 @@ export function AdminSidebar({
         }
 
         return (
-          <section key={group.id} className="hsja-admin-nav-section">
+          <section key={group.id} className="min-w-0">
             <button type="button" className={`hsja-admin-group ${selected ? "is-active" : ""}`}
               aria-expanded={expanded} aria-controls={id}
               onClick={() => setOpen(expanded ? null : group.id)}>
@@ -65,7 +65,7 @@ export function AdminSidebar({
           </section>
         );
       })}
-      <div className="hsja-admin-nav-assurance">
+      <div className="mx-3 mb-4 mt-2 flex items-center gap-2 border-t border-slate-100 px-1 pt-3 text-[.7rem] font-semibold text-slate-500">
         <ShieldCheck size={15} aria-hidden="true" />
         <span>Role-based access enabled</span>
       </div>
