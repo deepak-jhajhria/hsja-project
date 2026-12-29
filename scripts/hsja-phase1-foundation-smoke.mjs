@@ -5,7 +5,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const read = (file) => readFileSync(join(root, file), "utf8");
 const pkg = JSON.parse(read("package.json"));
-const shadcn = JSON.parse(read("components.json"));
+const shadcn = JSON.parse(read("components.json"));\nconst tsconfig = JSON.parse(read("tsconfig.json"));
 
 function pageFiles(dir) {
   return readdirSync(join(root, dir), { withFileTypes: true }).flatMap((entry) => {
@@ -33,7 +33,7 @@ for (const dependency of [
 assert.equal(shadcn.registries?.["@reui"], "https://reui.io/r/{style}/{name}.json",
   "Official ReUI registry must be configured.");
 assert.match(shadcn.style, /^base-/, "Use a Base UI-compatible ReUI style.");
-assert.equal(shadcn.iconLibrary, "lucide", "Lucide must be the default icon library for new components.");
+assert.equal(shadcn.iconLibrary, "lucide", "Lucide must be the default icon library for new components.");\nassert.deepEqual(tsconfig.compilerOptions.paths["@/components/reui/*"], ["./src/components/reui/*"], "ReUI source alias must resolve registry-installed components.");
 
 for (const dependency of [
   "@playwright/test", "vitest", "@testing-library/react", "@testing-library/jest-dom",
