@@ -40,9 +40,9 @@ export function FileUploader({
   const helpId = `file-uploader-help-${id}`;
   const errorsId = `file-uploader-errors-${id}`;
   const safeMaxSize = Number.isFinite(maxSize) && maxSize > 0 ? maxSize : DEFAULT_MAX_FILE_SIZE;
-  const safeMaxFiles = multiple
-    ? Number.isSafeInteger(maxFiles) && (maxFiles ?? 0) > 0 ? maxFiles : undefined
-    : 1;
+  let safeMaxFiles: number | undefined;
+  if (!multiple) safeMaxFiles = 1;
+  else if (Number.isSafeInteger(maxFiles) && (maxFiles ?? 0) > 0) safeMaxFiles = maxFiles;
   const {
     getRootProps,
     getInputProps,
