@@ -20,13 +20,7 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
     documentRef.current = null;
     renderTaskRef.current?.cancel();
 
-    if (!file) {
-      setPage(1);
-      setPageCount(0);
-      setLoading(false);
-      setError(null);
-      return;
-    }
+    if (!file) return;
 
     const currentFile = file;
 
