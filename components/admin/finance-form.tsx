@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, Button, Checkbox, FormField } from "@/components/ui";
 
@@ -16,6 +16,7 @@ export function FinanceForm({
   endpoint?: string;
 }) {
   const router = useRouter();
+  const confirmId = useId();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -48,8 +49,8 @@ export function FinanceForm({
     <form onSubmit={submit} className="space-y-3">
       <fieldset disabled={busy} className="min-w-0 space-y-3">
         {children}
-        <FormField id="finance-confirm" label="I confirm this reviewed request">
-          <Checkbox id="finance-confirm" name="confirm" value="yes" required />
+        <FormField id={confirmId} label="I confirm this reviewed request">
+          <Checkbox id={confirmId} name="confirm" value="yes" required />
         </FormField>
         <Button type="submit" disabled={busy}>
           {busy ? "Processing…" : label}
