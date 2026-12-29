@@ -11,6 +11,7 @@ describe("secure upload validation",()=>{
  it("rejects oversized Content-Length before multipart parsing",()=>{
   expect(isUploadRequestWithinLimit(new Request("https://hsja.test",{headers:{"content-length":String(100*1024+64*1024+1)}}),100*1024)).toBe(false);
   expect(isUploadRequestWithinLimit(new Request("https://hsja.test",{headers:{"content-length":"1024"}}),100*1024)).toBe(true);
+  expect(isUploadRequestWithinLimit(new Request("https://hsja.test",{headers:{"content-length":"001024"}}),100*1024)).toBe(true);
  });
  it("handles absent, malformed and zero Content-Length safely",()=>{
   expect(isUploadRequestWithinLimit(new Request("https://hsja.test"),1024)).toBe(true);
