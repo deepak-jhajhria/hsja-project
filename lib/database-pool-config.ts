@@ -6,7 +6,7 @@ function readBoundedInteger(
   minimum: number,
   maximum: number,
 ): number {
-  if (value === undefined || value.trim() === "" || !/^\\d+$/.test(value.trim())) {
+  if (value === undefined || value.trim() === "" || !/^\d+$/.test(value.trim())) {
     return fallback;
   }
 
