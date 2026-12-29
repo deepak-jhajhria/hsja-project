@@ -11,6 +11,17 @@ export function toCsv<T extends Record<string, unknown>>(rows: T[]): string {
   return Papa.unparse(rows as object[], { header: true, skipEmptyLines: true });
 }
 
+export function parseCsvFile<T extends object>(file: File): Promise<T[]> {
+  return new Promise((resolve, reject) => {
+    Papa.parse<T>(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: (result) => resolve(result.data),
+      error: reject,
+    });
+  });
+}
+
 export async function createExcelWorkbook<T extends Record<string, unknown>>(
   rows: T[],
   columns: ExportColumn[],
