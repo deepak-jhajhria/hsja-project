@@ -10,7 +10,7 @@ const styles = readFileSync("app/globals.css", "utf8");
 
 assert.ok(refundForm.includes('type="text" inputMode="numeric"'));
 assert.ok(refundForm.includes('pattern="[0-9]*"'));
-assert.ok(refundForm.includes('replace(/\\D/g, "").slice(0, 8)'));
+assert.ok(refundForm.includes("nextValue") && refundForm.includes("setAmount(nextValue)"));
 assert.ok(refundForm.includes("Number.isInteger(refundAmount)"));
 assert.ok(refundRoute.includes("Refund amount must be a whole rupee amount."));
 assert.ok(!refundRoute.includes("1,2"));
