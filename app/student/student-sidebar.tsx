@@ -1,41 +1,45 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import {
+    BookOpen, CalendarDays, ClipboardCheck, ClipboardList, CreditCard,
+    FileBadge, GraduationCap, LayoutDashboard, LogOut, Menu, Settings,
+    UserRound, Wallet, X,
+} from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 
 const navigation = [
-    { name: "Dashboard", href: "/student", active: true },
-    { name: "My Courses", href: "/student/courses", active: true },
-    { name: "My Fees", href: "/student/fees", active: true },
-    { name: "Bank UPI payment", href: "/student/bank-payment", active: true },
-    { name: "My Profile", href: "/student/profile", active: true },
-    { name: "Notifications", href: "/student/notifications", active: true },
-    { name: "Attendance", href: "/student/attendance", active: true },
-    { name: "My timetable", href: "/student/timetable", active: true },
-    { name: "My curriculum", href: "/student/curriculum", active: true },
-    { name: "Learning & notices", href: "/student/resources", active: true },
-    { name: "Assignments & progress", href: "/student/assignments", active: true },
-    { name: "Quizzes & results", href: "/student/quizzes", active: true },
-    { name: "Written assessments", href: "/student/written-exams", active: true },
-    { name: "Student ID & certificates", href: "/student/credentials", active: true },
-    { name: "Settings", href: "/student/settings", active: true },
+    { name: "Dashboard", href: "/student", icon: LayoutDashboard },
+    { name: "My Courses", href: "/student/courses", icon: BookOpen },
+    { name: "My Fees", href: "/student/fees", icon: Wallet },
+    { name: "Bank UPI payment", href: "/student/bank-payment", icon: CreditCard },
+    { name: "My Profile", href: "/student/profile", icon: UserRound },
+    { name: "Notifications", href: "/student/notifications", icon: ClipboardList },
+    { name: "Attendance", href: "/student/attendance", icon: ClipboardCheck },
+    { name: "My timetable", href: "/student/timetable", icon: CalendarDays },
+    { name: "My curriculum", href: "/student/curriculum", icon: GraduationCap },
+    { name: "Learning & notices", href: "/student/resources", icon: BookOpen },
+    { name: "Assignments & progress", href: "/student/assignments", icon: ClipboardCheck },
+    { name: "Quizzes & results", href: "/student/quizzes", icon: ClipboardList },
+    { name: "Written assessments", href: "/student/written-exams", icon: FileBadge },
+    { name: "Student ID & certificates", href: "/student/credentials", icon: FileBadge },
+    { name: "Settings", href: "/student/settings", icon: Settings },
 ];
 
 export default function StudentSidebar() {
     const pathname = usePathname();
     const router = useRouter();
+    const [mobileOpen, setMobileOpen] = useState(false);
 
     async function handleLogout() {
         try {
             const { error } = await authClient.signOut();
-
             if (error) {
                 alert(error.message || "Logout failed");
                 return;
             }
-
             router.replace("/auth/student");
             router.refresh();
         } catch {
@@ -44,45 +48,71 @@ export default function StudentSidebar() {
     }
 
     return (
-        <aside className="hsja-student-sidebar flex w-full shrink-0 flex-col border-r border-border bg-primary text-white md:sticky md:top-0 md:h-screen md:w-64 md:overflow-y-auto print:hidden">
-            <div className="hsja-student-brand border-b p-6">
-                <h2 className="text-xl font-bold">HSJA</h2>
-                <p className="mt-1 text-sm text-white/75">
-                    Student Portal
-                </p>
-            </div>
-
-            <nav aria-label="Student portal navigation" className="hsja-student-nav grid grid-cols-1 gap-1 min-[375px]:grid-cols-2 p-3 md:flex-1 md:grid-cols-1">
-                {navigation.map((item) => (
-                    <div key={item.name}>
-                        {item.active ? (
-                            <Link
-                                href={item.href}
-                                className={`hsja-student-link block rounded-lg px-4 py-3 text-sm font-medium ${pathname === item.href
-                                    ? "bg-secondary text-primary"
-                                    : "text-white hover:bg-white/15"
-                                    }`}
-                            >
-                                {item.name}
-                            </Link>
-                        ) : (
-                            <div className="flex items-center justify-between rounded-lg px-4 py-3 text-sm text-gray-400">
-                                <span>{item.name}</span>
-                                <span className="text-xs">Coming Soon</span>
-                            </div>
-                        )}
-                    </div>
-                ))}
-            </nav>
-
-            <div className="hsja-student-logout border-t p-4">
+        <>
+            <button
+                type="button"
+                className="hsja-student-mobile-trigger print:hidden"
+                aria-label="Open student navigation"
+                aria-controls="student-navigation"
+                aria-expanded={mobileOpen}
+                hidden={mobileOpen}
+                onClick={() => setMobileOpen(true)}
+            >
+                <Menu size={20} />
+            </button>
+            {mobileOpen ? (
                 <button
-                    onClick={handleLogout}
-                    className="w-full rounded-lg px-4 py-3 text-left text-sm font-medium text-white hover:bg-white/15"
-                >
-                    Logout
-                </button>
-            </div>
-        </aside>
+                    type="button"
+                    className="hsja-student-backdrop print:hidden"
+                    aria-label="Close student navigation"
+                    onClick={() => setMobileOpen(false)}
+                />
+            ) : null}
+            <aside className={`hsja-student-sidebar print:hidden ${mobileOpen ? "is-open" : ""}`}>
+                <div className="hsja-student-brand">
+                    <div className="hsja-student-brand-copy">
+                        <span className="hsja-student-brand-mark"><GraduationCap size={22} /></span>
+                        <span>
+                            <strong>HSJA</strong>
+                            <small>Student Portal</small>
+                        </span>
+                    </div>
+                    <button
+                        type="button"
+                        className="hsja-student-close"
+                        aria-label="Close student navigation"
+                        onClick={() => setMobileOpen(false)}
+                    >
+                        <X size={19} />
+                    </button>
+                </div>
+
+                <div className="hsja-student-nav-label">MY LEARNING</div>
+                <nav id="student-navigation" aria-label="Student portal navigation" className="hsja-student-nav">
+                    {navigation.map(({ name, href, icon: Icon }) => {
+                        const active = pathname === href || (href !== "/student" && pathname.startsWith(`${href}/`));
+                        return (
+                            <Link
+                                key={href}
+                                href={href}
+                                aria-current={active ? "page" : undefined}
+                                onClick={() => setMobileOpen(false)}
+                                className={`hsja-student-link ${active ? "is-active" : ""}`}
+                            >
+                                <Icon size={18} aria-hidden="true" />
+                                <span>{name}</span>
+                            </Link>
+                        );
+                    })}
+                </nav>
+
+                <div className="hsja-student-logout">
+                    <button onClick={handleLogout} type="button">
+                        <LogOut size={17} aria-hidden="true" />
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+        </>
     );
 }

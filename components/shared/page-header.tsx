@@ -12,7 +12,7 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="hsja-shared-page-header flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <header data-slot="page-header" className="hsja-shared-page-header flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0 space-y-1">
         {eyebrow ? <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{eyebrow}</p> : null}
         <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{title}</h1>

@@ -1,32 +1,27 @@
-# HSJA Design System v2 — Phase 1
+# HSJA Design System V2 — Complete UI rollout
 
-This update establishes a shared visual layer and consistent workspace shells without changing database schemas, API contracts, authentication providers, or business rules.
+This release applies one reusable visual system across the existing HSJA application routes. The rollout is implemented primarily through shared workspace shells, shared UI primitives, and scoped global design tokens so the 137 route pages receive a consistent UI update together without rewriting their data-access or business logic independently.
 
-## Included in this phase
+## Included
 
-- Shared portal shell for Branch Admin, Teacher, and Staff workspaces.
-- Responsive portal navigation with mobile drawer, role-specific navigation, and existing logout action.
-- Student portal navigation and content styling aligned with the shared workspace design.
-- Admin workspace visual refresh: sidebar, header, spacing, forms, cards, and tables.
-- Public website shell and shared card/form/table visual refinements.
-- Shared `PageHeader` and `StatCard` primitives adopted by the Admin and Student dashboards.
-- Existing `DataTable`, `CalendarView`, file upload, editor, cropper, command menu, and sortable-list primitives remain available for subsequent page-by-page adoption.
+- Shared visual tokens for workspace colours, surfaces, borders, radii, shadows, and spacing.
+- Unified Admin, Branch, Teacher, Staff, and Student workspace typography, cards, forms, buttons, tables, and dialogs.
+- Consistent blue/slate workspace theme aligned with the updated Admin Dashboard.
+- Student navigation redesigned as a responsive mobile drawer with active route state and logout action preserved.
+- Branch, Teacher, and Staff topbar titles reflect the active navigation item.
+- Public website keeps the HSJA forest-and-gold brand while receiving the shared card, form, table, and focus refinements.
+- Shared Base UI button and card primitives use consistent rounded, readable defaults.
+- Shared PageHeader, StatCard, DataTable, status, calendar, uploader, editor, cropper, command-menu, and sortable-list primitives remain reusable.
+- Responsive layout rules cover desktop, tablet, and mobile, with reduced-motion support and visible keyboard focus.
 
-## Design principles
+## Safety boundaries
 
-1. Reuse shared shells and design tokens instead of duplicating layout CSS.
-2. Prefer existing shadcn/Base UI primitives and the installed open-source libraries.
-3. Keep server-side access checks in the existing route layouts.
-4. Keep data access and page-specific business logic in the existing server components.
-5. Make visual changes mobile-first and preserve keyboard focus visibility.
+- No database schema or data migration changes.
+- No API route contracts or request/response shapes changed.
+- No authentication provider, session, role, permission, or access-check logic changed.
+- Existing route-level business logic and server-side authorization remain in place.
+- UI changes are centralised so later refinements can be made once and applied across the workspaces.
 
-## Verification
+## Verification scope
 
-- TypeScript/TSX syntax transpilation passed for all changed TSX files.
-- Recruitment offline smoke tests passed (249 + 66 assertions).
-- Regression suite passed (17 scripts, including the existing offline route/contract checks).
-- Full `next build`, full project typecheck, and browser-based visual QA were not run in this packaging environment because `npm ci` did not complete before the environment timeout. Run the project's normal local checks before deploying.
-
-## Next phase
-
-Adopt shared `PageHeader`, `StatCard`, `DataTable`, form fields, file upload, calendar, and document components in the remaining individual pages. This first phase changes the shared shells and common visual layer; it does not claim that all 138 page files have been individually rewritten.
+The CSS and component changes are source-level UI changes. Run the project's TypeScript check, ESLint, recruitment smoke tests, V15 regression suite, and production build before deployment. Browser-based checks are still required for real-device visual QA, especially responsive tables, forms, dialogs, calendars, and long pages.

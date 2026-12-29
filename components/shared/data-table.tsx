@@ -56,7 +56,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
   });
 
   return (
-    <section className="space-y-3">
+    <section className="hsja-data-table space-y-3">
       <div className="relative max-w-sm">
         <MagnifyingGlass className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -67,7 +67,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
           onChange={(event) => setGlobalFilter(event.target.value)}
         />
       </div>
-      <div className="rounded-lg border">
+      <div className="hsja-data-table-frame overflow-hidden rounded-xl border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
@@ -111,7 +111,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
         </Table>
       </div>
       <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <span>{table.getFilteredRowModel().rows.length} record(s)</span>
+        <span aria-live="polite">{table.getFilteredRowModel().rows.length} record(s)</span>
         <div className="flex items-center gap-2">
           <span>Page {table.getState().pagination.pageIndex + 1} of {Math.max(table.getPageCount(), 1)}</span>
           <Button size="sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>Previous</Button>
