@@ -1,4 +1,4 @@
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -17,14 +17,13 @@ export function SearchInput({
 }) {
   return (
     <div className={`relative w-full min-w-0 ${className}`}>
-      <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
-        type="search"
+        type="text"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-10 w-full pl-9 pr-10 text-sm"
+        className="h-11 w-full px-3.5 pr-10 text-sm"
       />
       {value && onClear ? (
         <Button type="button" variant="ghost" size="icon-sm" aria-label="Clear search" onClick={onClear} className="absolute right-1 top-1/2 -translate-y-1/2">

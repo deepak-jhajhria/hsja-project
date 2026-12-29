@@ -22,7 +22,7 @@ type SummaryData = {
 };
 
 const cards = [
-    { key: "totalStudents", title: "Total students", helper: "All registered learners", icon: Users, tone: "blue", href: "/admin/students" },
+    { key: "totalStudents", title: "Total students", helper: "All registered learners", icon: Users, tone: "primary", href: "/admin/students" },
     { key: "activeStudents", title: "Active students", helper: "Currently enrolled", icon: UserCheck, tone: "green", href: "/admin/students" },
     { key: "activeCourses", title: "Active courses", helper: "Available programmes", icon: BookOpen, tone: "violet", href: "/admin/courses" },
     { key: "activeCentres", title: "Training centres", helper: "Organisation locations", icon: Building2, tone: "amber", href: "/admin/branches" },
@@ -31,7 +31,7 @@ const cards = [
 ] as const;
 
 const iconStyles = {
-    blue: "bg-blue-50 text-blue-700",
+    primary: "bg-primary/10 text-primary",
     green: "bg-emerald-50 text-emerald-700",
     violet: "bg-violet-50 text-violet-700",
     amber: "bg-amber-50 text-amber-700",
@@ -51,14 +51,14 @@ export function DashboardSummary() {
     return (
         <section className="min-w-0" aria-label="Organisation statistics">
             {error ? <p className="mb-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive" role="alert">{error.message} Summary values may be temporarily unavailable.</p> : null}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                 {cards.map(({ key, title, helper, icon: Icon, tone, href }) => {
                     const featured = key === "totalStudents";
                     return (
                         <Link
                             key={key}
                             href={href}
-                            className={`group grid min-h-[140px] min-w-0 grid-cols-[1fr_auto] content-start gap-x-2.5 gap-y-1.5 rounded-2xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[148px] sm:p-[17px] ${featured ? "border-blue-700 bg-gradient-to-br from-blue-700 to-blue-800 text-white hover:border-blue-800" : "border-slate-200 bg-white text-slate-800 hover:border-blue-200"}`}
+                            className={`group grid min-h-[148px] min-w-0 grid-cols-[1fr_auto] content-start gap-x-2.5 gap-y-1.5 rounded-2xl border p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[156px] sm:p-5 ${featured ? "border-primary bg-primary text-primary-foreground hover:border-primary" : "border-slate-200 bg-white text-slate-800 hover:border-primary/30"}`}
                         >
                             <span className={`col-start-2 row-span-2 grid size-10 place-items-center rounded-xl ${featured ? "bg-white/15 text-white" : iconStyles[tone]}`}>
                                 <Icon size={20} strokeWidth={1.9} />

@@ -19,7 +19,7 @@ export function AdminSectionHeading({
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
         {Icon ? (
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-blue-700 shadow-sm" aria-hidden="true">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary shadow-sm" aria-hidden="true">
             <Icon size={18} strokeWidth={1.9} />
           </span>
         ) : null}
@@ -29,7 +29,7 @@ export function AdminSectionHeading({
         </div>
       </div>
       {href && linkLabel ? (
-        <Link href={href} className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-blue-700 transition-colors hover:text-blue-900 hover:underline">
+        <Link href={href} className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-primary transition-colors hover:text-foreground hover:underline">
           {linkLabel}
           <ArrowRight size={15} aria-hidden="true" />
         </Link>

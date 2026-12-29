@@ -21,7 +21,7 @@ const actions = [
 ];
 
 const iconStyles: Record<string, string> = {
-    blue: "bg-blue-50 text-blue-700",
+    blue: "bg-primary/10 text-primary",
     violet: "bg-violet-50 text-violet-700",
     teal: "bg-teal-50 text-teal-700",
     amber: "bg-amber-50 text-amber-700",
@@ -37,12 +37,12 @@ export function QuickActions() {
                 description="Common tasks, one click away."
                 icon={Zap}
             />
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {actions.map(({ title, description, href, icon: Icon, tone }) => (
                     <Link
                         key={href}
                         href={href}
-                        className="group flex min-w-0 min-h-[78px] items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none"
+                        className="group flex min-w-0 min-h-[88px] items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none"
                     >
                         <span className={`grid size-11 shrink-0 place-items-center rounded-xl ${iconStyles[tone]}`}>
                             <Icon size={20} strokeWidth={1.9} />
@@ -51,7 +51,7 @@ export function QuickActions() {
                             <strong className="text-sm font-extrabold text-slate-800">{title}</strong>
                             <small className="text-xs leading-relaxed text-slate-500">{description}</small>
                         </span>
-                        <ArrowUpRight size={17} className="shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700 motion-reduce:transition-none" aria-hidden="true" />
+                        <ArrowUpRight size={17} className="shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary motion-reduce:transition-none" aria-hidden="true" />
                     </Link>
                 ))}
             </div>

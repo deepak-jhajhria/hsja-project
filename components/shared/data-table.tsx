@@ -89,7 +89,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
   };
 
   return (
-    <section className="hsja-data-table min-w-0 space-y-4" aria-label={label}>
+    <section className="hsja-data-table min-w-0 space-y-5" aria-label={label}>
       <TableToolbar
         search={globalFilter}
         onSearchChange={(value) => {
@@ -178,7 +178,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
             <span>Rows per page</span>
             <select
               aria-label="Rows per page"
-              className="h-9 min-w-[4.5rem] rounded-lg border border-input bg-background px-2.5 text-sm font-medium text-foreground shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+              className="hsja-native-select h-10 min-w-[5.25rem] rounded-lg border border-input bg-background text-sm font-medium text-foreground shadow-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
               value={pagination.pageSize}
               onChange={(event) => table.setPageSize(Number(event.target.value))}
             >

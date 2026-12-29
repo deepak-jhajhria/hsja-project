@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import {
+    ArrowUpRight,
     ClipboardList,
     CreditCard,
     RefreshCcw,
@@ -52,22 +53,22 @@ export async function ActivitySummary({ organizationId }: { organizationId: stri
                 description="A live snapshot of work moving through the organisation."
                 icon={CheckCircle}
             />
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {activities.map(({ title, value, href, icon: Icon, tone, note }) => (
                     <Link
                         key={title}
                         href={href}
-                        className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
+                        className="group flex min-h-[104px] min-w-0 items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none sm:p-5"
                     >
                         <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${iconStyles[tone]}`}>
                             <Icon size={19} strokeWidth={1.9} />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                            <small className="text-xs font-semibold text-slate-500">{title}</small>
-                            <strong className="text-xl font-extrabold leading-tight tabular-nums text-slate-800">{value.toLocaleString("en-IN")}</strong>
-                            <em className="text-[.68rem] not-italic text-slate-400">{note}</em>
+                            <small className="text-sm font-semibold text-muted-foreground">{title}</small>
+                            <strong className="text-2xl font-extrabold leading-tight tabular-nums text-foreground">{value.toLocaleString("en-IN")}</strong>
+                            <em className="text-xs not-italic text-muted-foreground">{note}</em>
                         </span>
-                        <span className="text-slate-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-700 motion-reduce:transition-none" aria-hidden="true">↗</span>
+                        <span className="text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none" aria-hidden="true"><ArrowUpRight size={17} /></span>
                     </Link>
                 ))}
             </div>
