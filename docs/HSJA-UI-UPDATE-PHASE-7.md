@@ -1,13 +1,21 @@
-# HSJA UI Update — Phase 7: Student management forms
+# HSJA UI Update — Phase 7: Admin data tables & management
 
-## Changes
-- Migrated Student registration and Student profile editing to shared Base UI Dialog, Input, SelectField, Button, FormField, and Alert primitives.
-- Consolidated repeated personal/address fields into typed field definitions.
-- Improved long-form dialog scrolling and mobile responsiveness.
-- Preserved student create/update API routes, request fields, nullable email/phone/date handling, and router refresh behavior.
+## Scope
+- Strengthen the shared TanStack-powered DataTable as the standard for Admin data-management screens.
+- Provide a consistent toolbar slot for search, filters and page actions.
+- Add responsive mobile-card rendering while retaining a keyboard-focusable, horizontally scrollable desktop table.
+- Add configurable page sizes, first/previous/next/last navigation, visible record ranges and accessible live result counts.
+- Migrate the Admin Students list to the shared table without changing student edit behavior, data shape, API routes or organization boundaries.
+- Keep the separate student admission-history section responsive.
 
-## Safety boundaries
-No database, authentication, authorization, or API contract changes.
+## Implementation notes
+- Use `components/shared/data-table.tsx` for reusable client-side table behavior.
+- Use `components/shared/table-toolbar.tsx` for consistent search, filter and action placement.
+- Provide `mobileCard` when a record needs a compact mobile presentation; keep the table itself available at the `sm` breakpoint and above.
+- Keep server-side authorization and organization-scoped queries in the page component. Pass only serializable row data into client table components.
+- Avoid changing API payloads, database schemas, permissions or business rules as part of visual table work.
 
 ## Verification
-Run TypeScript, lint, design-system, recruitment, regression, and production-build checks. Browser QA should verify long dialog scrolling, keyboard accessibility, and student form submissions.
+Run `npm run test:phase7` for Phase 7 source inventory. Run `npm run verify:phase7` for Phase 1–7 inventories, design-system and legacy regressions, unit/accessibility tests, TypeScript, ESLint, production build and responsive browser tests.
+
+Authenticated browser QA is still required for Admin-only tables and actions. Check desktop, tablet and narrow mobile layouts; search, sort, pagination, page-size changes, empty results, edit actions, focus visibility and horizontal scrolling. Do not mark Phase 7 accepted based on source smoke checks alone.
