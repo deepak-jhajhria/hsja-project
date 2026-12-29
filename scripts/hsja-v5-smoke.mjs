@@ -12,7 +12,7 @@ assert.equal(canCheckIn({...session,expiresAt:now},now),false);
 assert.equal(canCheckIn({...session,closedAt:now},now),false);
 const token=attendanceToken();assert.match(token,/^[a-f0-9]{48}$/);assert.match(tokenHash(token),/^[a-f0-9]{64}$/);assert.notEqual(tokenHash(token),tokenHash(attendanceToken()));
 assert.equal(MAX_PUBLIC_IMAGE_BYTES,1048576);
-assert.equal(imageMime(Uint8Array.from([137,80,78,71,13,10,26,10])),"image/png");
+assert.equal(imageMime(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/k2cAAAAASUVORK5CYII=","base64")),"image/png");
 assert.equal(imageMime(Uint8Array.from([255,216,255,0,255,217])),"image/jpeg");
 assert.equal(imageMime(Uint8Array.from([60,115,118,103])),null);
 assert.equal(imageMime(Uint8Array.from([255,216,255,0])),null);
