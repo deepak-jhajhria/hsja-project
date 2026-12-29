@@ -31,7 +31,9 @@ const navigation = [
 export default function StudentSidebar() {
     const pathname = usePathname();
     const router = useRouter();
-    const [mobileOpen, setMobileOpen] = useState(false);\n    const menuButtonRef = useRef<HTMLButtonElement>(null);\n    useEffect(() => {\n        if (!mobileOpen) return;\n        function onKeyDown(event: KeyboardEvent) {\n            if (event.key !== "Escape") return;\n            setMobileOpen(false);\n            menuButtonRef.current?.focus();\n        }\n        window.addEventListener("keydown", onKeyDown);\n        return () => window.removeEventListener("keydown", onKeyDown);\n    }, [mobileOpen]);
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    useEffect(() => {\n        if (!mobileOpen) return;\n        function onKeyDown(event: KeyboardEvent) {\n            if (event.key !== "Escape") return;\n            setMobileOpen(false);\n            menuButtonRef.current?.focus();\n        }\n        window.addEventListener("keydown", onKeyDown);\n        return () => window.removeEventListener("keydown", onKeyDown);\n    }, [mobileOpen]);
 
     async function handleLogout() {
         try {
@@ -50,6 +52,7 @@ export default function StudentSidebar() {
     return (
         <>
             <button
+                ref={menuButtonRef}
                 type="button"
                 className="hsja-student-mobile-trigger print:hidden"
                 aria-label="Open student navigation"
