@@ -12,6 +12,8 @@ import {
     ResponsiveContainer,
     Legend,
 } from "recharts";
+import { BarChart3 } from "lucide-react";
+import { AdminSectionHeading } from "./section-heading";
 
 type MonthData = {
     key: string;
@@ -70,14 +72,11 @@ export function MonthlyCollectionChart() {
 
     return (
         <div className="hsja-card min-w-0 p-3 sm:p-5">
-            <div className="mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">
-                    Monthly Collection
-                </h3>
-                <p className="mt-1 text-sm text-gray-500">
-                    Last 6 months payment and refund overview.
-                </p>
-            </div>
+            <AdminSectionHeading
+                title="Monthly collection"
+                description="Last 6 months payment and refund overview."
+                icon={BarChart3}
+            />
 
             {loading && (
                 <div className="flex h-72 items-center justify-center text-sm text-gray-500">
