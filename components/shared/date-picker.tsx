@@ -23,7 +23,7 @@ export function DatePicker({
       disabled={disabled ? true : undefined}
       startMonth={fromDate}
       endMonth={toDate}
-      className="rounded-lg border bg-card p-3"
+      className="hsja-date-picker rounded-xl border border-border bg-card p-4 shadow-sm"
       showOutsideDays
     />
   );
