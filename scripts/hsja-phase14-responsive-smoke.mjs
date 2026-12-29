@@ -93,10 +93,10 @@ try {
 
   // Layout primitives must contain their own overflow and viewport constraints.
   check(/\*\s*,\s*\*::before\s*,\s*\*::after\s*\{\s*box-sizing:\s*border-box\s*;/.test(css), "Global layout and pseudo-elements must use border-box sizing.");
-  check(css.includes(".hsja-container {\n  width: min(calc(100% - 2rem), var(--hsja-container));"), "Public content containers must be fluid and max-width constrained.");
+  check(/\.hsja-container\s*\{\s*width:\s*min\(calc\(100%\s*-\s*2rem\),\s*var\(--hsja-container\)\);/.test(css), "Public content containers must be fluid and max-width constrained.");
   check(css.includes("@media (max-width: 639px)") && css.includes("@media (max-width: 767px)") && css.includes("@media (max-width: 1023px)"), "Phone, mobile and portal breakpoints must all be present.");
   check(css.includes("@media (prefers-reduced-motion: reduce)"), "Responsive transitions must respect reduced-motion preferences.");
-  check(css.includes(".hsja-portal {\n  min-width: 0;\n  overflow-wrap: anywhere;"), "Portal content must be shrink-safe and wrap long text.");
+  check(/\.hsja-portal\s*\{\s*min-width:\s*0;\s*overflow-wrap:\s*anywhere;/.test(css), "Portal content must be shrink-safe and wrap long text.");
   check(css.includes(".hsja-workspace-sidebar.is-open") && css.includes("width: min(290px, calc(100vw - 52px));"), "Workspace drawer must fit narrow phone viewports.");
   check(css.includes("width: min(292px, calc(100vw - 48px));"), "Student drawer must fit narrow phone viewports.");
   check(table.includes('className="relative w-full overflow-x-auto"'), "Data tables must scroll within their own container rather than widening the page.");
