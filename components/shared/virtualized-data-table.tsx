@@ -12,9 +12,9 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { ChevronDown, ChevronUp, Search } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { EmptyState } from "@/components/shared/empty-state";
-import { Input } from "@/components/ui/input";
+import { TableToolbar } from "@/components/shared/table-toolbar";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export type VirtualizedDataTableProps<TData extends RowData, TValue = unknown> = {
@@ -83,16 +83,11 @@ export function VirtualizedDataTable<TData extends RowData, TValue = unknown>({
 
   return (
     <section className="hsja-virtualized-data-table min-w-0 space-y-3">
-      <div className="relative w-full min-w-0 sm:max-w-sm">
-        <Search aria-hidden="true" className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          aria-label={searchPlaceholder}
-          className="pl-8"
-          placeholder={searchPlaceholder}
-          value={globalFilter}
-          onChange={(event) => setGlobalFilter(event.target.value)}
-        />
-      </div>
+      <TableToolbar
+        search={globalFilter}
+        onSearchChange={setGlobalFilter}
+        searchPlaceholder={searchPlaceholder}
+      />
       <div
         ref={scrollRef}
         role="region"

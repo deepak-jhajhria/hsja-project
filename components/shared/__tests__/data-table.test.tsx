@@ -78,4 +78,27 @@ describe("shared DataTable", () => {
     expect(screen.getByText("Mobile student: Asha")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Scrollable data table" })).toBeInTheDocument();
   });
+
+  it("returns to the first page when a new search is entered", async () => {
+    const { userEvent } = await import("@testing-library/user-event");
+    const user = userEvent.setup();
+    render(
+      <DataTable
+        columns={columns}
+        data={[
+          { id: "ST-01", name: "Asha" },
+          { id: "ST-02", name: "Ravi" },
+          { id: "ST-03", name: "Meera" },
+        ]}
+        pageSize={1}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Next page" }));
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument();
+    await user.type(screen.getByRole("textbox", { name: "Search records..." }), "Meera");
+    expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
+    expect(screen.getByText("Meera")).toBeInTheDocument();
+  });
+
 });

@@ -90,7 +90,10 @@ export function DataTable<TData extends RowData, TValue = unknown>({
     <section className="hsja-data-table min-w-0 space-y-4" aria-label={label}>
       <TableToolbar
         search={globalFilter}
-        onSearchChange={setGlobalFilter}
+        onSearchChange={(value) => {
+          setGlobalFilter(value);
+          table.setPageIndex(0);
+        }}
         searchPlaceholder={searchPlaceholder}
         filters={filters}
         actions={actions}
@@ -164,7 +167,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
         </Table>
       </div>
 
-      <footer className="flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-card px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
+      <footer className="hsja-table-pagination flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-card px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
           <span aria-live="polite" className="text-xs text-muted-foreground">
             Showing <strong className="font-semibold tabular-nums text-foreground">{rangeStart}–{rangeEnd}</strong> of <strong className="font-semibold tabular-nums text-foreground">{filteredCount.toLocaleString()}</strong> records
