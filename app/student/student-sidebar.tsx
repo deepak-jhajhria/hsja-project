@@ -38,7 +38,7 @@ export default function StudentSidebar() {
         function onKeyDown(event: KeyboardEvent) {
             if (event.key !== "Escape") return;
             setMobileOpen(false);
-            menuButtonRef.current?.focus();
+            window.requestAnimationFrame(() => menuButtonRef.current?.focus());
         }
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
