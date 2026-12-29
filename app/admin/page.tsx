@@ -33,7 +33,7 @@ const modules = [
 
 function SectionSkeleton() {
     return (
-        <div className="hsja-admin-section-skeleton" aria-label="Loading dashboard section">
+        <div className="grid gap-3 py-2" aria-label="Loading dashboard section">
             <div className="h-5 w-44 rounded bg-slate-200" />
             <div className="h-3 w-64 max-w-full rounded bg-slate-100" />
             <div className="h-28 rounded-2xl border border-slate-100 bg-white" />
@@ -43,7 +43,7 @@ function SectionSkeleton() {
 
 function FullDashboard({ organizationId }: { organizationId: string }) {
     return (
-        <div className="hsja-admin-dashboard space-y-7">
+        <div className="mx-auto w-full max-w-[1560px] space-y-7">
             <PageHeader
                 eyebrow="Organisation overview"
                 title="Dashboard"
@@ -56,22 +56,22 @@ function FullDashboard({ organizationId }: { organizationId: string }) {
                 }
             />
 
-            <section className="hsja-admin-dashboard-welcome">
-                <div className="hsja-admin-dashboard-welcome-copy">
-                    <span className="hsja-admin-dashboard-eyebrow">YOUR ORGANISATION AT A GLANCE</span>
-                    <h2>Welcome to your management workspace</h2>
-                    <p>Monitor the work that matters and move quickly to the tools your team uses every day.</p>
+            <section className="relative flex min-h-[164px] items-center justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-indigo-600 p-[clamp(22px,3.4vw,38px)] text-white shadow-xl max-sm:min-h-[140px] max-sm:p-5">
+                <div className="relative z-10 max-w-[660px]">
+                    <span className="mb-2.5 inline-block text-[.65rem] font-extrabold tracking-[.15em] text-blue-100">YOUR ORGANISATION AT A GLANCE</span>
+                    <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Welcome to your management workspace</h2>
+                    <p className="mt-2 max-w-[560px] text-sm leading-relaxed text-white/80">Monitor the work that matters and move quickly to the tools your team uses every day.</p>
                 </div>
-                <div className="hsja-admin-dashboard-welcome-mark" aria-hidden="true">
-                    <span><Building2 size={27} /></span>
-                    <span><Users size={22} /></span>
-                    <span><CreditCard size={20} /></span>
+                <div className="relative hidden h-28 w-44 shrink-0 items-center justify-center sm:flex" aria-hidden="true">
+                    <span className="absolute grid size-16 -translate-x-9 translate-y-2 -rotate-6 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white backdrop-blur-sm"><Building2 size={27} /></span>
+                    <span className="absolute grid size-16 translate-x-8 -translate-y-3 rotate-6 place-items-center rounded-2xl border border-white/25 bg-white/10 text-white backdrop-blur-sm"><Users size={22} /></span>
+                    <span className="absolute grid size-12 translate-x-12 translate-y-9 rotate-6 place-items-center rounded-xl border border-white/25 bg-white/10 text-white backdrop-blur-sm"><CreditCard size={20} /></span>
                 </div>
             </section>
 
             <DashboardSummary />
 
-            <div className="hsja-dashboard-analytics hsja-admin-dashboard-analytics grid min-w-0 items-start gap-5">
+            <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,1fr)]">
                 <MonthlyCollectionChart />
                 <Suspense fallback={<SectionSkeleton />}>
                     <ActivitySummary organizationId={organizationId} />
@@ -84,7 +84,7 @@ function FullDashboard({ organizationId }: { organizationId: string }) {
 
             <QuickActions />
 
-            <div className="hsja-admin-dashboard-tables">
+            <div className="grid min-w-0 gap-7">
                 <Suspense fallback={<SectionSkeleton />}>
                     <RecentAdmissions organizationId={organizationId} />
                 </Suspense>
@@ -96,19 +96,19 @@ function FullDashboard({ organizationId }: { organizationId: string }) {
                 </Suspense>
             </div>
 
-            <section className="hsja-admin-dashboard-section">
-                <div className="hsja-admin-section-heading">
-                    <div className="hsja-admin-section-heading-copy">
-                        <span className="hsja-admin-section-icon"><BookOpen size={18} /></span>
-                        <div><h2>Management modules</h2><p>Jump directly into a core area of the organisation.</p></div>
+            <section className="min-w-0">
+                <div className="mb-4 flex items-center justify-between gap-4">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-blue-700 shadow-sm"><BookOpen size={18} /></span>
+                        <div><h2 className="text-base font-extrabold tracking-tight text-slate-800">Management modules</h2><p className="mt-0.5 text-xs text-slate-500">Jump directly into a core area of the organisation.</p></div>
                     </div>
                 </div>
-                <div className="hsja-admin-module-grid">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {modules.map(({ title, description, href, icon: Icon, tone }) => (
-                        <Link key={href} href={href} className="hsja-admin-module-card">
-                            <span className={`hsja-admin-module-icon is-${tone}`}><Icon size={20} /></span>
-                            <span className="hsja-admin-module-copy"><strong>{title}</strong><small>{description}</small></span>
-                            <ArrowUpRight size={17} className="hsja-admin-module-arrow" aria-hidden="true" />
+                        <Link key={href} href={href} className="group flex min-w-0 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+                            <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${({ blue: "bg-blue-50 text-blue-700", violet: "bg-violet-50 text-violet-700", teal: "bg-teal-50 text-teal-700", amber: "bg-amber-50 text-amber-700", green: "bg-emerald-50 text-emerald-700", slate: "bg-slate-100 text-slate-600" })[tone]}`}><Icon size={20} /></span>
+                            <span className="flex min-w-0 flex-1 flex-col gap-1"><strong className="text-sm font-bold text-slate-800">{title}</strong><small className="text-xs leading-relaxed text-slate-500">{description}</small></span>
+                            <ArrowUpRight size={17} className="shrink-0 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-700 motion-reduce:transition-none" aria-hidden="true" />
                         </Link>
                     ))}
                 </div>
