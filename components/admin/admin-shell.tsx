@@ -23,8 +23,13 @@ export function AdminShell({
 
   return (
     <div className="hsja-admin-shell">
-      <Link href="#admin-main" className="hsja-admin-skip-link">Skip to main content</Link>
-      <aside className="hsja-admin-sidebar print:hidden">
+      <Link
+        href="#admin-main"
+        className="fixed left-2.5 top-2.5 z-[200] -translate-y-[160%] rounded-lg bg-slate-900 px-3.5 py-2.5 text-sm font-bold text-white shadow-xl focus:translate-y-0"
+      >
+        Skip to main content
+      </Link>
+      <aside className="hsja-admin-sidebar !hidden !flex-col print:hidden lg:!flex">
         <Link href="/admin" className="hsja-admin-brand">
           <span><ShieldCheck size={23} /></span>
           <div>
@@ -33,9 +38,14 @@ export function AdminShell({
           </div>
         </Link>
         <AdminSidebar key={pathname} groups={groups} pathname={pathname} />
-        <div className="hsja-admin-sidebar-footer">
-          <span><ShieldCheck size={16} /></span>
-          <div><strong>Protected workspace</strong><small>Access follows your assigned role.</small></div>
+        <div className="mx-3.5 mb-4 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700">
+            <ShieldCheck size={16} />
+          </span>
+          <div>
+            <strong className="block text-xs font-extrabold text-slate-700">Protected workspace</strong>
+            <small className="mt-0.5 block text-[.68rem] leading-snug text-slate-500">Access follows your assigned role.</small>
+          </div>
         </div>
       </aside>
       <div className="hsja-admin-main">
