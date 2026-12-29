@@ -66,6 +66,8 @@ export function PortalShell({
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const links = navigation[role];
+  const rootPath = "/" + role.toLowerCase().replace("_admin", "");
+  const activeLink = links.find((item) => pathname === item.href || (item.href !== rootPath && pathname.startsWith(item.href + "/")));
 
   return (
     <div className="hsja-workspace-shell">
@@ -119,8 +121,8 @@ export function PortalShell({
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <div className="hsja-workspace-topbar-title">
-            <span>{roleLabels[role]}</span>
-            <small>Hindwan Seva Jyoti Association</small>
+            <span>{activeLink?.label ?? roleLabels[role]}</span>
+            <small>{roleLabels[role]} · Hindwan Seva Jyoti Association</small>
           </div>
           <div className="hsja-workspace-topbar-actions">
             <span className="hsja-workspace-status"><i /> Secure workspace</span>
