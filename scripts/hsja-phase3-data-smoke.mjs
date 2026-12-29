@@ -21,6 +21,7 @@ for (const path of [
   "components/shared/__tests__/virtualized-data-table.test.tsx",
   "components/shared/__tests__/analytics-chart.test.tsx",
   "components/shared/__tests__/query-keys.test.ts",
+  "components/shared/__tests__/api-query.test.tsx",
   "hooks/use-api-query.ts",
   "lib/query-keys.ts",
   "scripts/hsja-phase3-data-smoke.mjs",
@@ -39,6 +40,9 @@ const chart = read("components/shared/analytics-chart.tsx");
 for (const kind of ["BarChart", "LineChart", "AreaChart", "ResponsiveContainer"]) {
   assert.ok(chart.includes(kind), "Shared analytics chart must support " + kind + ".");
 }
+assert.ok(chart.includes('var(--border)'), "Chart grid and tooltip borders must follow semantic design tokens.");
+assert.ok(chart.includes('var(--muted-foreground)'), "Chart axes and legends must follow semantic text tokens.");
+assert.ok(!chart.includes('fill: "#64748B"'), "Chart must not hard-code the old slate axis palette.");
 const apiQuery = read("hooks/use-api-query.ts");
 assert.ok(apiQuery.includes("signal"), "API query requests must support cancellation.");
 assert.ok(apiQuery.includes('cache: "no-store"'), "API requests must not rely on browser HTTP caching.");

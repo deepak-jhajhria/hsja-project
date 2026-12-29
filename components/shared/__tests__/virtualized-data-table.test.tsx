@@ -25,6 +25,19 @@ describe("shared VirtualizedDataTable", () => {
     expect(screen.getByText("Asha")).toBeInTheDocument();
   });
 
+  it("renders a viewport-sized window instead of mounting every large-dataset row", () => {
+    const data = Array.from({ length: 200 }, (_, index) => ({
+      id: String(index + 1),
+      name: `Record ${index + 1}`,
+    }));
+
+    render(<VirtualizedDataTable columns={columns} data={data} height={320} overscan={4} />);
+
+    expect(screen.getByText("Record 1")).toBeInTheDocument();
+    expect(screen.queryByText("Record 200")).not.toBeInTheDocument();
+    expect(screen.getByText(/Showing 200 records/)).toBeInTheDocument();
+  });
+
   it("supports filtering without changing the original data", async () => {
     const { userEvent } = await import("@testing-library/user-event");
     const user = userEvent.setup();
