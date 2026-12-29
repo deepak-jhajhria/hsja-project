@@ -103,6 +103,10 @@ const teacherBatchScope = {
   },
   teachers: { some: { teacherId: "teacher-1" } },
 };
+const teacherLearningBatchScope = {
+  ...teacherBatchScope,
+  status: { in: ["RUNNING", "UPCOMING"] },
+};
 
 function request(path: string, body: unknown) {
   return new Request(`https://hsja.test${path}`, {
@@ -194,7 +198,7 @@ describe("teacher API centre and batch boundaries", () => {
       where: {
         id: submissionId,
         assignment: { organizationId: "org-1", kind: "ASSIGNMENT", status: "PUBLISHED" },
-        admission: { batch: teacherBatchScope },
+        admission: { batch: teacherLearningBatchScope },
       },
       include: {
         assignment: { select: { batchId: true, branchId: true } },
@@ -274,7 +278,7 @@ describe("admin staff task organisation boundary", () => {
       membershipId,
       title: "Prepare monthly report",
       body: "Compile and submit the centre report.",
-      dueAt: null,
+      dueAt: "",
     }));
     expect(response.status).toBe(409);
     expect(mocks.branchMembershipFindFirst).toHaveBeenCalledWith({
@@ -301,7 +305,7 @@ describe("admin staff task organisation boundary", () => {
       membershipId: "55555555-5555-4555-8555-555555555555",
       title: "Prepare monthly report",
       body: "Compile and submit the centre report.",
-      dueAt: null,
+      dueAt: "",
     }));
     expect(response.status).toBe(403);
     expect(mocks.transaction).not.toHaveBeenCalled();
