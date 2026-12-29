@@ -48,7 +48,7 @@ export async function RecentRefunds({organizationId}:{organizationId:string}) {
                 linkLabel="View all"
             />
 
-            <div className="hsja-admin-table-frame overflow-x-auto rounded-xl border bg-white">
+            <div className="max-w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm [&_table]:min-w-[720px]">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
