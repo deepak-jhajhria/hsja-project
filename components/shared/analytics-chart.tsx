@@ -23,7 +23,7 @@ export type AnalyticsChartSeries = {
   color: string;
 };
 
-export type AnalyticsChartProps<TData extends Record<string, string | number | null | undefined>> = {
+export type AnalyticsChartProps<TData extends object> = {
   data: TData[];
   categoryKey: keyof TData & string;
   series: AnalyticsChartSeries[];
@@ -36,7 +36,7 @@ export type AnalyticsChartProps<TData extends Record<string, string | number | n
   formatValue?: (value: number) => string;
 };
 
-export function AnalyticsChart<TData extends Record<string, string | number | null | undefined>>({
+export function AnalyticsChart<TData extends object>({
   data,
   categoryKey,
   series,
