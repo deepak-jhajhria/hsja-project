@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Label } from "@/components/ui/label";
 
 export function FormField({
   id,
@@ -21,10 +20,10 @@ export function FormField({
 
   return (
     <div className="grid min-w-0 gap-1.5">
-      <Label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
         {required ? <span aria-hidden="true" className="ml-1 text-destructive">*</span> : null}
-      </Label>
+      </label>
       {children}
       {hint ? <p id={hintId} className="text-xs text-muted-foreground">{hint}</p> : null}
       {error ? <p id={errorId} role="alert" className="text-xs font-medium text-destructive">{error}</p> : null}
