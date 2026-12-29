@@ -55,3 +55,6 @@ jobs:
 
       - name: Phase 11 release QA smoke tests
         run: npm run test:phase11
+
+      - name: Phase 12 accessibility smoke tests
+        run: npm run test:phase12
