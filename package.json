@@ -16,7 +16,8 @@
     "test:phase1": "node scripts/hsja-phase1-foundation-smoke.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:phase2": "node scripts/hsja-phase2-forms-smoke.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
