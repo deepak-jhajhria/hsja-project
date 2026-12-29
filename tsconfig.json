@@ -32,7 +32,8 @@
       "@/components/examples/*": [
         "./src/components/examples/*"
       ]
-    }
+    },
+    "allowImportingTsExtensions": true
   },
   "include": [
     "next-env.d.ts",
