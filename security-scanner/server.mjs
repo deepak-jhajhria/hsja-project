@@ -8,6 +8,8 @@ const CLAMD_PORT = Number(process.env.CLAMD_PORT || 3310);
 const API_TOKEN = process.env.SCANNER_API_TOKEN || "";
 const MAX_BYTES = 6 * 1024 * 1024;
 const SOCKET_TIMEOUT_MS = 30_000;
+const MAX_CONCURRENT_SCANS = 4;
+let activeScans = 0;
 
 if (API_TOKEN.length < 32) {
   throw new Error("SCANNER_API_TOKEN must contain at least 32 characters.");
@@ -143,12 +145,16 @@ const server = createServer(async (request, response) => {
     return sendJson(response, 413, { status: "file_too_large" });
   }
 
+  if (activeScans >= MAX_CONCURRENT_SCANS) return sendJson(response, 503, { status: "busy" });
+  activeScans += 1;
   try {
     const result = await scanRequest(request, size);
     if (result.status === "infected") return sendJson(response, 422, result);
     return sendJson(response, 200, result);
   } catch {
     return sendJson(response, 503, { status: "unavailable" });
+  } finally {
+    activeScans -= 1;
   }
 });
 
