@@ -57,7 +57,7 @@ const adminShell = read("components/admin/admin-shell.tsx");
 const adminSidebar = read("components/admin/sidebar.tsx");
 const adminHeader = read("components/admin/header.tsx");
 const adminSectionHeading = read("components/admin/dashboard/section-heading.tsx");
-assert.match(adminDashboard, /bg-gradient-to-br from-blue-950/);
+assert.match(adminDashboard, /className="hsja-dashboard-welcome[^"]*bg-gradient-to-br from-\[#123D32\] via-\[#205646\] to-\[#2F6B56\]/, "Admin welcome hero must retain the current HSJA green gradient.");
 assert.ok(adminDashboard.includes("xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,1fr)]"), "Admin dashboard analytics should use responsive Tailwind grid utilities.");
 assert.match(read("components/admin/dashboard/dashboard-summary.tsx"), /grid-cols-2.*sm:grid-cols-3/s);
 assert.match(read("components/admin/dashboard/quick-actions.tsx"), /sm:grid-cols-2.*xl:grid-cols-3/s);
