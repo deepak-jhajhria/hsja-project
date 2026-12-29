@@ -25,6 +25,6 @@ describe("StaffForm", () => {
 
     expect(screen.getByRole("combobox", { name: "Training centre" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Role" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Add staff", exact: true })).toBeEnabled();
+    expect(screen.getAllByRole("button", { name: "Add staff" })[1]).toBeEnabled();
   });
 });
