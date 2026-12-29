@@ -48,7 +48,9 @@
     "test:phase21": "vitest run tests/security/student-data-boundaries.test.ts",
     "test:phase22": "vitest run tests/security/branch-portal-api-boundaries.test.ts",
     "test:phase23": "vitest run tests/security/document-download-boundaries.test.ts",
-    "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs"
+    "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs",
+    "test:phase26": "vitest run tests/security/database-pool-config.test.ts && node scripts/hsja-phase26-database-performance-smoke.mjs",
+    "audit:database": "node scripts/hsja-phase26-database-audit.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
