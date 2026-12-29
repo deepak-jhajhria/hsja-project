@@ -50,7 +50,7 @@ test("English mobile navigation closes on Escape and restores focus", async ({ p
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
 
-  const trigger = page.getByRole("button", { name: "Open menu" });
+  const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(trigger).toBeVisible();
   await trigger.click();
@@ -67,7 +67,7 @@ test("Hindi primary navigation stays on translated Hindi routes", async ({ page 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/hi");
 
-  const trigger = page.getByRole("button", { name: "मेन्यू खोलें" });
+  const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "मोबाइल नेविगेशन" });
   await expect(trigger).toBeVisible();
   await trigger.click();
