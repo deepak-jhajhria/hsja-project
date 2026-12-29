@@ -35,6 +35,7 @@ for (const path of [
   "components/shared/sortable-list.tsx",
   "components/shared/rich-text-editor.tsx",
   "components/shared/pdf-viewer.tsx",
+  "components/shared/pdf-download-link.tsx",
   "components/shared/index.ts",
   "lib/date-utils.ts",
   "lib/data-export.ts",
@@ -60,9 +61,11 @@ const editor = read("components/shared/rich-text-editor.tsx");
 assert.ok(editor.includes("setContent") && editor.includes("aria-multiline"),
   "Tiptap editor must support controlled content and accessible multiline editing.");
 const exports = read("lib/data-export.ts");
-assert.ok(exports.includes("Papa.unparse") && exports.includes("ExcelJS.Workbook"),
+assert.ok(exports.includes("Papa.unparse") && exports.includes("Papa.parse") && exports.includes("ExcelJS.Workbook"),
   "CSV and Excel helpers must use their designated libraries.");
 const pdf = read("lib/pdf-utils.ts");
+assert.ok(read("components/shared/pdf-download-link.tsx").includes("PDFDownloadLink"),
+  "Printable PDFs must use the React PDF renderer download component.");
 assert.ok(pdf.includes("PDFDocument.load") && pdf.includes("copyPages"),
   "PDF helpers must inspect and merge PDFs with pdf-lib.");
 
