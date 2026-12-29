@@ -1,5 +1,4 @@
 
-import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { Building2 } from "lucide-react";
 import { AdminSectionHeading } from "./section-heading";
