@@ -289,7 +289,7 @@ async function Content({
 
             <SelectField id="finance-liquid-account" name="liquid" label="Receipt/disbursement account" defaultValue={liquidAccounts[0]} options={liquidAccounts.map(x=>({value:x,label:x}))}/>
 
-            <Note/>
+            <Note id="finance-source-note"/>
 
           </FinanceForm>
 
@@ -369,7 +369,7 @@ async function Content({
 
             <SelectField id="finance-credit" name="credit" label="Credit" defaultValue="OPENING_FUND" options={accounts.map(x=>({value:x,label:x}))}/>
 
-            <Note/>
+            <Note id="finance-manual-note"/>
 
           </FinanceForm>
 
@@ -457,7 +457,7 @@ async function Content({
 
                 <SelectField id={"finance-decision-" + j.id} name="decision" label="Decision" defaultValue="POSTED" options={[{value:"POSTED",label:"Approve and post"},{value:"REJECTED",label:"Reject"}]}/>
 
-                <Note/>
+                <Note id={"finance-review-note-" + j.id}/>
 
               </FinanceForm>
             )
@@ -488,7 +488,7 @@ async function Content({
 
                   <Input type="hidden" name="id" value={j.id}/>
 
-                  <Note/>
+                  <Note id={"finance-reversal-note-" + j.id}/>
 
                 </FinanceForm>
 
@@ -550,7 +550,7 @@ async function Content({
                 <Input id={"finance-journal-id-" + l.id} name="journalId" required list="bank-journal-ids"/>
               </FormField>
 
-              <Note/>
+              <Note id={"finance-match-note-" + l.id}/>
 
             </FinanceForm>
 
