@@ -64,10 +64,20 @@ export function VirtualizedDataTable<TData extends RowData, TValue = unknown>({
     overscan,
     initialRect: { width: 1024, height },
   });
-  const virtualRows = virtualizer.getVirtualItems();
+  const measuredRows = virtualizer.getVirtualItems();
+  // jsdom and not-yet-measured containers can report a zero viewport on first render.
+  // Render a small initial window until the real scroll viewport has been measured.
+  const virtualRows = measuredRows.length
+    ? measuredRows
+    : rows.slice(0, Math.min(rows.length, overscan + 1)).map((_, index) => ({
+        index,
+        start: index * rowHeight,
+        end: (index + 1) * rowHeight,
+        key: index,
+      }));
   const paddingTop = virtualRows.length ? virtualRows[0].start : 0;
   const paddingBottom = virtualRows.length
-    ? virtualizer.getTotalSize() - virtualRows[virtualRows.length - 1].end
+    ? Math.max(0, virtualizer.getTotalSize() - virtualRows[virtualRows.length - 1].end)
     : 0;
   const headerGroups = table.getHeaderGroups();
 
