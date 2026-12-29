@@ -162,7 +162,7 @@ export async function CentreOverview({organizationId}:{organizationId:string}) {
                 {centreData.length>0&&<article className="hsja-card border-blue-200 p-4"><h4 className="font-semibold text-primary">All centres · totals</h4><dl className="mt-3 grid grid-cols-2 gap-3 text-sm">{[["Students (centre counts)",totals.students],["Admissions",totals.admissions],["Fees received",formatCurrency(totals.received)],["Refunds",formatCurrency(totals.refunded)],["Net collection",formatCurrency(totals.net)]].map(([label,value])=><div key={label}><dt className="text-xs text-slate-500">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl></article>}
             </div>
             <div className="hidden overflow-x-auto rounded-xl border bg-white xl:block">
-                <table className="w-full text-left text-sm">
+                <table className="w-full min-w-[980px] text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
                             <th className="px-5 py-4 font-medium">Centre</th>
