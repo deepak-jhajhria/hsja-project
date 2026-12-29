@@ -59,8 +59,28 @@ export async function RecentRefunds({organizationId}:{organizationId:string}) {
                 </Link>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border bg-white">
-                <table className="w-full text-left text-sm">
+            <div className="grid gap-3 xl:hidden">
+                {refunds.map((refund) => (
+                    <article key={refund.id} className="hsja-card min-w-0 space-y-3 p-4">
+                        <div className="flex min-w-0 items-start justify-between gap-3">
+                            <div className="min-w-0">
+                                <h4 className="break-all font-semibold text-gray-900">{refund.refundNumber}</h4>
+                                <p className="mt-1 truncate text-xs text-gray-500">{refund.payment.admission.student.user.name}</p>
+                            </div>
+                            <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${statusStyles[refund.status] ?? "bg-gray-100 text-gray-700"}`}>{refund.status}</span>
+                        </div>
+                        <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Amount</dt><dd className="font-semibold tabular-nums text-gray-900">₹{Number(refund.amount).toLocaleString("en-IN")}</dd></div>
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Original receipt</dt><dd className="break-all font-medium text-gray-800">{refund.payment.receiptNumber || "—"}</dd></div>
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Request date</dt><dd className="font-medium text-gray-800">{new Date(refund.createdAt).toLocaleDateString("en-IN")}</dd></div>
+                            <div className="col-span-2 min-w-0"><dt className="text-xs text-gray-500">Reason</dt><dd className="break-words font-medium text-gray-800">{refund.reason}</dd></div>
+                        </dl>
+                    </article>
+                ))}
+                {refunds.length === 0 && <p className="hsja-card p-4 text-sm text-gray-500">No refund records found.</p>}
+            </div>
+            <div className="hidden overflow-x-auto rounded-xl border bg-white xl:block">
+                <table className="w-full min-w-[920px] text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
                             <th className="px-5 py-4 font-medium">
