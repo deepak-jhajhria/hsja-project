@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, HeartHandshake, LogIn } from "lucide-react";
 import { portalRoutes } from "@/lib/auth/portal-routes";
 import {isHindiPage} from "@/lib/hindi-pages";
@@ -17,6 +17,20 @@ export function WebsiteHeader({navigation=siteConfig.navigation,logoUrl=null}:{n
   const languageLabel=inHindi?"English":pathname==="/"||isHindiPage(slug)?"हिंदी":"हिंदी परिचय";
   const [open, setOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const portalButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open && !portalOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (open) menuButtonRef.current?.focus();
+      else portalButtonRef.current?.focus();
+      setOpen(false);
+      setPortalOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, portalOpen]);
   return <header className="hsja-site-header sticky top-0 z-50 border-b border-border bg-white/95 text-primary shadow-[0_2px_12px_rgba(18,61,50,.04)] backdrop-blur-xl">
     <div className="hsja-container flex min-h-[78px] items-center justify-between gap-2 sm:gap-3">
       <Link href="/" className="flex min-w-0 items-center gap-3" aria-label="HSJA home">
@@ -25,8 +39,8 @@ export function WebsiteHeader({navigation=siteConfig.navigation,logoUrl=null}:{n
       </Link>
       <nav aria-label="Main navigation" className="hidden min-w-0 items-center gap-0.5 overflow-x-auto xl:flex">{navigation.map(item => { const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`); return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`relative flex min-h-11 shrink-0 items-center rounded-lg px-1.5 text-xs font-semibold transition hover:bg-secondary hover:text-primary ${active ? "bg-secondary text-primary after:absolute after:inset-x-2.5 after:bottom-0 after:h-[2px] after:bg-accent" : "text-[#34443D]"}`}>{item.label}</Link>; })}</nav>
       <Link href={counterpart} lang={inHindi?"en":"hi"} hrefLang={inHindi?"en":"hi"} onClick={()=>{setOpen(false);setPortalOpen(false);}} className="shrink-0 rounded-lg border border-border px-2 py-2 text-xs font-bold sm:px-3 sm:text-sm">{languageLabel}</Link>
-      <div className="relative hidden xl:block"><button type="button" onClick={() => setPortalOpen(v => !v)} aria-expanded={portalOpen} className="hsja-button hsja-button-primary"><LogIn size={16}/> Portal <ChevronDown size={15}/></button>{portalOpen && <div className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-white p-2 shadow-xl">{portalRoutes.map(p=><Link key={p.role} href={p.login} onClick={()=>{setOpen(false);setPortalOpen(false);}} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-secondary">{p.label} login</Link>)}<Link href="/auth/sign-up" onClick={() => { setOpen(false); setPortalOpen(false); }} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-secondary">Activate student account</Link></div>}</div>
-      <button type="button" onClick={() => setOpen(v => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="hsja-mobile-navigation" className="grid size-11 shrink-0 place-items-center rounded-lg border border-border text-primary xl:hidden">{open ? <X/> : <Menu/>}</button>
+      <div className="relative hidden xl:block"><button ref={portalButtonRef} type="button" onClick={() => setPortalOpen(v => !v)} aria-controls="hsja-portal-navigation" aria-expanded={portalOpen} className="hsja-button hsja-button-primary"><LogIn size={16}/> Portal <ChevronDown size={15}/></button>{portalOpen && <div id="hsja-portal-navigation" className="absolute right-0 mt-2 w-52 rounded-xl border border-border bg-white p-2 shadow-xl">{portalRoutes.map(p=><Link key={p.role} href={p.login} onClick={()=>{setOpen(false);setPortalOpen(false);}} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-secondary">{p.label} login</Link>)}<Link href="/auth/sign-up" onClick={() => { setOpen(false); setPortalOpen(false); }} className="block rounded-lg px-3 py-3 text-sm font-semibold hover:bg-secondary">Activate student account</Link></div>}</div>
+      <button ref={menuButtonRef} type="button" onClick={() => setOpen(v => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="hsja-mobile-navigation" className="grid size-11 shrink-0 place-items-center rounded-lg border border-border text-primary xl:hidden">{open ? <X/> : <Menu/>}</button>
     </div>
     {open && <nav id="hsja-mobile-navigation" aria-label="Mobile navigation" className="max-h-[75vh] overflow-y-auto border-t border-border bg-white px-4 py-3 shadow-lg xl:hidden"><div className="hsja-container flex flex-col">{navigation.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-foreground hover:bg-secondary">{item.label}</Link>)}<div className="mt-2 grid grid-cols-2 gap-2">{portalRoutes.map(p=><Link key={p.role} href={p.login} onClick={()=>setOpen(false)} className="rounded-lg border p-3 text-sm font-semibold">{p.label} login</Link>)}<Link href="/auth/sign-in" onClick={() => { setOpen(false); setPortalOpen(false); }} className="hsja-button hsja-button-primary"><LogIn size={15}/> Portal Login</Link><Link href="/admission" onClick={() => setOpen(false)} className="hsja-button hsja-button-gold">Enquiry</Link></div></div></nav>}
   </header>;
