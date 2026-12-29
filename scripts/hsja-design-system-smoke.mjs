@@ -139,7 +139,7 @@ for (const file of [
   for (const tag of ["button", "select", "textarea"]) {
     assert.ok(!new RegExp("<" + tag + "(?:\\s|>)").test(source), "Use the shared " + tag + " component in " + file + ".");
   }
-  assert.ok(!/<input(?:\s|>)/i.test(source), "Use the shared Input component in " + file + ".");
+  assert.ok(!/<input(?:\s|>)/.test(source), "Use the shared Input component in " + file + ".");
 }
 
 console.log("PASS: HSJA Design System V2 covers " + routes.length + " app route pages through shared shells and tokens.");
