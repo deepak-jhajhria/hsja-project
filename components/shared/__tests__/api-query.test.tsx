@@ -16,7 +16,7 @@ function createWrapper() {
   });
 
   return function Wrapper({ children }: PropsWithChildren) {
-    return createElement(QueryClientProvider, { client, children });
+    return createElement(QueryClientProvider, { client }, children);
   };
 }
 
