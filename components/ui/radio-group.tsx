@@ -10,6 +10,7 @@ type RadioOption = {
 
 function RadioGroup({
   name,
+  label,
   value,
   defaultValue,
   onValueChange,
@@ -19,6 +20,7 @@ function RadioGroup({
   className,
 }: {
   name: string;
+  label: string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -27,8 +29,6 @@ function RadioGroup({
   disabled?: boolean;
   className?: string;
 }) {
-  const generatedName = React.useId();
-  const groupName = name || generatedName;
   return (
     <div
       role="radiogroup"
@@ -39,7 +39,7 @@ function RadioGroup({
         <label key={option.value} className={cn("flex min-w-0 items-start gap-2.5 text-sm", (disabled || option.disabled) ? "cursor-not-allowed opacity-50" : "cursor-pointer")}>
           <input
             type="radio"
-            name={groupName}
+            name={name}
             value={option.value}
             checked={value === undefined ? undefined : value === option.value}
             defaultChecked={defaultValue === option.value}
