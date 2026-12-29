@@ -66,8 +66,8 @@ export function PortalShell({
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const links = navigation[role];
-  const rootPath = "/" + role.toLowerCase().replace("_admin", "");
-  const activeLink = links.find((item) => pathname === item.href || (item.href !== rootPath && pathname.startsWith(item.href + "/")));
+  const rootPath = `/${role.toLowerCase().replace("_admin", "")}`;
+  const activeLink = links.find((item) => pathname === item.href || (item.href !== rootPath && pathname.startsWith(`${item.href}/`)));
 
   return (
     <div className="hsja-workspace-shell">

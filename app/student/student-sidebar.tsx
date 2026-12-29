@@ -49,35 +49,68 @@ export default function StudentSidebar() {
 
     return (
         <>
-            <button type="button" className="hsja-student-mobile-trigger print:hidden"
-                aria-label="Open student navigation" aria-controls="student-navigation"
-                aria-expanded={mobileOpen} hidden={mobileOpen} onClick={() => setMobileOpen(true)}>
+            <button
+                type="button"
+                className="hsja-student-mobile-trigger print:hidden"
+                aria-label="Open student navigation"
+                aria-controls="student-navigation"
+                aria-expanded={mobileOpen}
+                hidden={mobileOpen}
+                onClick={() => setMobileOpen(true)}
+            >
                 <Menu size={20} />
             </button>
-            {mobileOpen ? <button type="button" className="hsja-student-backdrop print:hidden"
-                aria-label="Close student navigation" onClick={() => setMobileOpen(false)} /> : null}
-            <aside className={"hsja-student-sidebar print:hidden " + (mobileOpen ? "is-open" : "")}>
+            {mobileOpen ? (
+                <button
+                    type="button"
+                    className="hsja-student-backdrop print:hidden"
+                    aria-label="Close student navigation"
+                    onClick={() => setMobileOpen(false)}
+                />
+            ) : null}
+            <aside className={`hsja-student-sidebar print:hidden ${mobileOpen ? "is-open" : ""}`}>
                 <div className="hsja-student-brand">
                     <div className="hsja-student-brand-copy">
                         <span className="hsja-student-brand-mark"><GraduationCap size={22} /></span>
-                        <span><strong>HSJA</strong><small>Student Portal</small></span>
+                        <span>
+                            <strong>HSJA</strong>
+                            <small>Student Portal</small>
+                        </span>
                     </div>
-                    <button type="button" className="hsja-student-close" aria-label="Close student navigation"
-                        onClick={() => setMobileOpen(false)}><X size={19} /></button>
+                    <button
+                        type="button"
+                        className="hsja-student-close"
+                        aria-label="Close student navigation"
+                        onClick={() => setMobileOpen(false)}
+                    >
+                        <X size={19} />
+                    </button>
                 </div>
+
                 <div className="hsja-student-nav-label">MY LEARNING</div>
                 <nav id="student-navigation" aria-label="Student portal navigation" className="hsja-student-nav">
                     {navigation.map(({ name, href, icon: Icon }) => {
-                        const active = pathname === href || (href !== "/student" && pathname.startsWith(href + "/"));
-                        return <Link key={href} href={href} aria-current={active ? "page" : undefined}
-                            onClick={() => setMobileOpen(false)}
-                            className={"hsja-student-link " + (active ? "is-active" : "")}>
-                            <Icon size={18} aria-hidden="true" /><span>{name}</span>
-                        </Link>;
+                        const active = pathname === href || (href !== "/student" && pathname.startsWith(`${href}/`));
+                        return (
+                            <Link
+                                key={href}
+                                href={href}
+                                aria-current={active ? "page" : undefined}
+                                onClick={() => setMobileOpen(false)}
+                                className={`hsja-student-link ${active ? "is-active" : ""}`}
+                            >
+                                <Icon size={18} aria-hidden="true" />
+                                <span>{name}</span>
+                            </Link>
+                        );
                     })}
                 </nav>
+
                 <div className="hsja-student-logout">
-                    <button onClick={handleLogout} type="button"><LogOut size={17} aria-hidden="true" /><span>Logout</span></button>
+                    <button onClick={handleLogout} type="button">
+                        <LogOut size={17} aria-hidden="true" />
+                        <span>Logout</span>
+                    </button>
                 </div>
             </aside>
         </>
