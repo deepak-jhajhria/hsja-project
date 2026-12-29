@@ -8,6 +8,8 @@ const requiredFiles = [
   "components/shared/data-table.tsx",
   "components/shared/table-toolbar.tsx",
   "components/admin/students/students-data-table.tsx",
+  "components/admin/students/edit-student-form.tsx",
+  "components/admin/admissions/student-form.tsx",
   "app/admin/students/page.tsx",
   "components/shared/__tests__/data-table.test.tsx",
 ];
@@ -25,10 +27,22 @@ for (const feature of [
   assert.ok(table.includes(feature), "Shared DataTable must provide " + feature + ".");
 }
 
+const registrationForm = read("components/admin/admissions/student-form.tsx");
+for (const feature of ["Dialog", "FormField", "Input", "SelectField", "Alert", 'fetch("/api/students"', "router.refresh()", "max-h-[90dvh]"]) {
+  assert.ok(registrationForm.includes(feature), "Student registration must retain " + feature + ".");
+}
+
+const editForm = read("components/admin/students/edit-student-form.tsx");
+for (const feature of ["Dialog", "FormField", "Input", "SelectField", "Alert", 'fetch("/api/students/"', "router.refresh()", "max-h-[90dvh]"]) {
+  assert.ok(editForm.includes(feature), "Student profile editing must retain " + feature + ".");
+}
+
 const studentTable = read("components/admin/students/students-data-table.tsx");
 for (const feature of [
   "DataTable", "mobileCard", "EditStudentForm", "Badge",
   "Search students by name",
+  "Filter students by status",
+  "onResetFilters",
 ]) {
   assert.ok(studentTable.includes(feature), "Students table must include " + feature + ".");
 }
@@ -52,6 +66,7 @@ for (const feature of [
   assert.ok(tests.includes(feature), "DataTable regression tests must cover " + feature + ".");
 }
 
+console.log("PASS: Student registration and profile editing retain shared responsive form primitives and API contracts.");
 console.log("PASS: Shared DataTable supports search, sorting, pagination, page sizing and empty states.");
 console.log("PASS: Shared DataTable supports responsive mobile-card rendering and keyboard-accessible table scrolling.");
 console.log("PASS: Students management uses the shared responsive table and retains edit actions.");
