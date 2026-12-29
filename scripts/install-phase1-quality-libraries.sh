@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Phase 1 quality/testing toolchain. This updates package.json and package-lock.json.
-npm install --save-dev \
-  @playwright/test \
-  vitest \
+# Keep Vitest 3 compatible with the repository's current @types/node ^20.
+# Avoid --force/--legacy-peer-deps: resolve the peer range intentionally.
+npm install --save-dev --no-audit --no-fund \
+  @playwright/test@^1.52.0 \
+  vitest@^3.2.4 \
   @testing-library/react \
   @testing-library/jest-dom \
   @testing-library/user-event \
