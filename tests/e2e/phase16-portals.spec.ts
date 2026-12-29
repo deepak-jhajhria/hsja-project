@@ -1,4 +1,18 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+function collectClientDiagnostics(page: Page) {
+  const issues: string[] = [];
+  page.on("pageerror", error => issues.push(`pageerror: ${error.message}`));
+  page.on("console", message => {
+    if (message.type() === "error") issues.push(`console: ${message.text()}`);
+  });
+  page.on("requestfailed", request => {
+    if (request.url().includes("/_next/")) {
+      issues.push(`requestfailed: ${request.url()} (${request.failure()?.errorText ?? "unknown"})`);
+    }
+  });
+  return issues;
+}
 
 const portals = [
   { role: "ADMIN", label: "Admin", login: "/auth/admin", home: "/admin" },
@@ -29,6 +43,7 @@ async function expectNoHorizontalOverflow(page: import("@playwright/test").Page,
 
 for (const portal of portals) {
   test(`${portal.label} login presents the correct role and accessible form controls`, async ({ page }) => {
+    const clientIssues = collectClientDiagnostics(page);
     await page.goto(portal.login);
 
     await expect(page).toHaveURL(new RegExp(`${portal.login.replaceAll("/", "\\/")}(?:\\?|$)`));
@@ -50,7 +65,12 @@ for (const portal of portals) {
 
     const showPassword = page.getByRole("button", { name: "Show password" });
     await showPassword.click();
-    await expect(password).toHaveAttribute("type", "text");
+    try {
+      await expect(password).toHaveAttribute("type", "text");
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(`${detail}\\nClient runtime diagnostics:\\n${clientIssues.length ? clientIssues.join("\\n") : "No page errors or failed Next.js requests were captured."}`);
+    }
     await page.getByRole("button", { name: "Hide password" }).click();
     await expect(password).toHaveAttribute("type", "password");
 
