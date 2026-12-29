@@ -7,8 +7,6 @@ import {
 
 const APPLY = process.argv.includes("--apply");
 const BATCH_SIZE = 25;
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
-
 const targets = [
   { name: "student documents", table: '"StudentDocument"', mime: '"mimeType"' },
   { name: "recruitment documents", table: '"ApplicationDocument"', mime: '"mimeType"' },
@@ -17,14 +15,11 @@ const targets = [
   { name: "legal records", table: '"LegalRecord"', mime: "'application/pdf'::text" },
 ];
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL is required. Use the existing private Development .env.");
-}
-if (APPLY && process.env.HSJA_RESCAN_TARGET !== "DEVELOPMENT") {
-  throw new Error("Write mode requires HSJA_RESCAN_TARGET=DEVELOPMENT.");
-}
+const totals = { clean: 0, infected: 0 };
+if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is required. Use the existing private Development .env.");
+if (process.env.HSJA_RESCAN_TARGET !== "DEVELOPMENT") throw new Error("Set HSJA_RESCAN_TARGET=DEVELOPMENT for both dry-run and apply mode.");
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 2 });
 
-const totals = { clean: 0, infected: 0, skipped: 0 };
 try {
   for (const target of targets) {
     let cursorAt = null;
@@ -72,7 +67,7 @@ try {
     process.stdout.write(`Scanned ${target.name}.\\n`);
   }
   process.stdout.write(
-    `${APPLY ? "APPLIED" : "DRY RUN"} — clean: ${totals.clean}, infected: ${totals.infected}, skipped: ${totals.skipped}.\\n`,
+    `${APPLY ? "APPLIED" : "DRY RUN"} — clean: ${totals.clean}, infected: ${totals.infected}.\\n`,
   );
 } catch (error) {
   process.stderr.write("Legacy rescan stopped safely. No unscanned file was marked clean.\n");
