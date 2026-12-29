@@ -30,7 +30,9 @@
     "test:phase5": "node scripts/hsja-phase5-media-upload-smoke.mjs",
     "verify:phase5": "bash scripts/verify-phase5.sh",
     "test:phase6": "node scripts/hsja-phase6-admin-workflows-smoke.mjs",
-    "verify:phase6": "bash scripts/verify-phase6.sh"
+    "verify:phase6": "bash scripts/verify-phase6.sh",
+    "test:phase7": "node scripts/hsja-phase7-admin-tables-smoke.mjs",
+    "verify:phase7": "bash scripts/verify-phase7.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
