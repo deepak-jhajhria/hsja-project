@@ -9,7 +9,8 @@ on:
       - "hooks/**"
       - "lib/**"
       - "scripts/**"
-      - "docs/HSJA-REDESIGN-PHASE-1.md"\n      - "docs/HSJA-REDESIGN-PHASE-2.md"
+      - "docs/HSJA-REDESIGN-PHASE-1.md"
+      - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
@@ -47,6 +48,8 @@ jobs:
         run: bash scripts/install-reui-foundation.sh
       - name: Check Phase 1 source inventory
         run: npm run test:phase1
+      - name: Check Phase 2 forms inventory
+        run: npm run test:phase2
       - name: TypeScript
         run: npx tsc --noEmit --incremental false
       - name: ESLint
