@@ -70,7 +70,7 @@ const orgPermission = {
 };
 const studentPermission = {
   authorized: true,
-  user: { id: "student-user-1", studentProfile: { id: "student-profile-1" } },
+  user: { id: "student-user-1", studentProfile: { id: "student-profile-1" }, branchIds: ["branch-1", "branch-2"] },
 };
 const branchPermission = {
   organizationId: "org-1",
@@ -270,7 +270,7 @@ describe("student payment API ownership boundary", () => {
     const response = await getStudentPayments();
     expect(response.status).toBe(200);
     expect(mocks.paymentFindMany).toHaveBeenCalledWith(expect.objectContaining({
-      where: { admission: { studentId: "student-profile-1" } },
+      where: { admission: { studentId: "student-profile-1", branchId: { in: ["branch-1", "branch-2"] }, branch: { status: "ACTIVE" } } },
     }));
     const body = await response.json();
     expect(body).toMatchObject({ success: true, payments: [] });
