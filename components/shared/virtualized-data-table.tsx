@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -62,13 +62,14 @@ export function VirtualizedDataTable<TData extends RowData, TValue = unknown>({
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
     overscan,
+    initialRect: { width: 1024, height },
   });
   const virtualRows = virtualizer.getVirtualItems();
   const paddingTop = virtualRows.length ? virtualRows[0].start : 0;
   const paddingBottom = virtualRows.length
     ? virtualizer.getTotalSize() - virtualRows[virtualRows.length - 1].end
     : 0;
-  const headerGroups = useMemo(() => table.getHeaderGroups(), [table]);
+  const headerGroups = table.getHeaderGroups();
 
   return (
     <section className="hsja-virtualized-data-table min-w-0 space-y-3">
