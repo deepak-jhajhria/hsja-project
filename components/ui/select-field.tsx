@@ -20,7 +20,7 @@ export function SelectField({ id, name, label, options, defaultValue, value, onV
 }) {
   return (
     <FormField id={id} label={label} description={description} className={className}>
-      <Select name={name} defaultValue={defaultValue || undefined} value={value} onValueChange={onValueChange} required={required}>
+      <Select name={name} defaultValue={defaultValue || undefined} value={value === "" ? null : value} onValueChange={onValueChange} required={required}>
         <SelectTrigger id={id} className="w-full"><SelectValue placeholder={placeholder} /></SelectTrigger>
         <SelectContent>
           {options.map((option) => <SelectItem key={option.value} value={option.value} disabled={option.disabled}>{option.label}</SelectItem>)}

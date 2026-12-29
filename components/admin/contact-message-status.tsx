@@ -54,7 +54,7 @@ export function ContactMessageStatus({
       <FormField id={"contact-follow-up-" + id} label="Follow-up date">
         <Input id={"contact-follow-up-" + id} type="date" name="followUpAt" defaultValue={followUp} />
       </FormField>
-      <SelectField id={"contact-assignee-" + id} name="assignedToId" label="Assigned staff" defaultValue={assignedToId} options={[{ value: "", label: "Unassigned" }, ...staff.map((member) => ({ value: member.id, label: member.name }))]} />
+      <SelectField id={"contact-assignee-" + id} name="assignedToId" label="Assigned staff" defaultValue={assignedToId || undefined} placeholder="Unassigned" options={staff.map((member) => ({ value: member.id, label: member.name }))} />
       <FormField id={"contact-activity-" + id} label="Contact history note (optional)">
         <Textarea id={"contact-activity-" + id} name="activityNote" maxLength={1000} rows={2} />
       </FormField>

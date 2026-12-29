@@ -53,8 +53,8 @@ export function CourseFilters({ courses, categories }: { courses: Course[]; cate
           <FormField id="course-search" label="Search courses">
             <Input id="course-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name or code…" />
           </FormField>
-          <SelectField id="course-category-filter" name="category" label="Category" value={categoryId} onValueChange={(value) => setCategoryId(value || "")} options={[{ value: "", label: "All categories" }, ...categories.map((category) => ({ value: category.id, label: category.name }))]} />
-          <SelectField id="course-status-filter" name="status" label="Status" value={status} onValueChange={(value) => setStatus(value || "")} options={[{ value: "", label: "All statuses" }, { value: "DRAFT", label: "Draft" }, { value: "ACTIVE", label: "Active" }, { value: "INACTIVE", label: "Inactive" }]} />
+          <SelectField id="course-category-filter" name="category" label="Category" value={categoryId || null} onValueChange={(value) => setCategoryId(value || "")} placeholder="All categories" options={categories.map((category) => ({ value: category.id, label: category.name }))} />
+          <SelectField id="course-status-filter" name="status" label="Status" value={status || null} onValueChange={(value) => setStatus(value || "")} placeholder="All statuses" options={[{ value: "DRAFT", label: "Draft" }, { value: "ACTIVE", label: "Active" }, { value: "INACTIVE", label: "Inactive" }]} />
         </CardContent>
       </Card>
 
