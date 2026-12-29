@@ -26,7 +26,7 @@ async function AuthenticatedStudentLayout({
   return (
     <div className="min-h-screen bg-background md:flex">
       <StudentSidebar />
-      <main className="hsja-student-content hsja-portal min-w-0 flex-1 overflow-x-auto">{children}</main>
+      <main id="student-main" tabIndex={-1} className="hsja-student-content hsja-portal min-w-0 flex-1 overflow-x-auto">{children}</main>
     </div>
   );
 }
