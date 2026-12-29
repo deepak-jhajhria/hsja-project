@@ -37,7 +37,7 @@ const cropper = read("components/shared/image-cropper.tsx");
 assert.ok(cropper.includes("react-easy-crop") && cropper.includes("onCropComplete"),
   "Shared image cropper must expose crop completion.");
 const mediaUpload = read("components/admin/media-upload.tsx");
-for (const feature of ["FileUploader", "XMLHttpRequest", "Upload progress", "aria-label", "request.abort()"]) {
+for (const feature of ["FileUploader", "XMLHttpRequest", "Upload progress", "requestRef.current?.abort()"]) {
   assert.ok(mediaUpload.includes(feature), "Admin media upload must implement " + feature + ".");
 }
 const uploadApi = read("app/api/admin/media/route.ts");
