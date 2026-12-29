@@ -1,7 +1,8 @@
 
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { ArrowRight, Building2 } from "lucide-react";
+import { Building2 } from "lucide-react";
+import { AdminSectionHeading } from "./section-heading";
 
 export async function CentreOverview({organizationId}:{organizationId:string}) {
     const [branches, admissions, studentAdmissions, payments, refunds] =
@@ -134,24 +135,13 @@ export async function CentreOverview({organizationId}:{organizationId:string}) {
 
     return (
         <section className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <h3 className="text-lg font-semibold text-gray-900">
-                        Centre-wise Overview
-                    </h3>
-                    <p className="text-sm text-gray-500">
-                        Training centre performance and collections.
-                    </p>
-                </div>
-
-                <Link
-                    href="/admin/branches"
-                    className="flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                >
-                    View Centres
-                    <ArrowRight size={16} />
-                </Link>
-            </div>
+            <AdminSectionHeading
+                title="Centre-wise overview"
+                description="Training centre performance and collections."
+                icon={Building2}
+                href="/admin/branches"
+                linkLabel="View centres"
+            />
 
             <div className="grid gap-3 xl:hidden">
                 {centreData.map(centre=><article key={centre.id} className="hsja-card min-w-0 p-4">
@@ -161,7 +151,7 @@ export async function CentreOverview({organizationId}:{organizationId:string}) {
                 {centreData.length===0&&<p className="hsja-card p-4 text-sm text-slate-500">No training centres found.</p>}
                 {centreData.length>0&&<article className="hsja-card border-blue-200 p-4"><h4 className="font-semibold text-primary">All centres · totals</h4><dl className="mt-3 grid grid-cols-2 gap-3 text-sm">{[["Students (centre counts)",totals.students],["Admissions",totals.admissions],["Fees received",formatCurrency(totals.received)],["Refunds",formatCurrency(totals.refunded)],["Net collection",formatCurrency(totals.net)]].map(([label,value])=><div key={label}><dt className="text-xs text-slate-500">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl></article>}
             </div>
-            <div className="hidden overflow-x-auto rounded-xl border bg-white xl:block">
+            <div className="hsja-admin-table-frame hidden overflow-x-auto rounded-xl border bg-white xl:block">
                 <table className="w-full text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
