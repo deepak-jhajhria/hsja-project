@@ -49,7 +49,7 @@
     "test:phase22": "vitest run tests/security/branch-portal-api-boundaries.test.ts",
     "test:phase23": "vitest run tests/security/document-download-boundaries.test.ts",
     "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs",
-    "test:phase25": "vitest run tests/security/malware-scanner.test.ts && node scripts/hsja-phase25-malware-smoke.mjs",
+    "test:phase25": "node --check security-scanner/server.mjs && node --check scripts/hsja-phase25-rescan-legacy-uploads.mjs && vitest run tests/security/malware-scanner.test.ts && node scripts/hsja-phase25-malware-smoke.mjs",
     "rescan:legacy-uploads": "node --experimental-strip-types scripts/hsja-phase25-rescan-legacy-uploads.mjs"
   },
   "dependencies": {
