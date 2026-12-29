@@ -29,6 +29,7 @@ type DataTableProps<TData extends RowData, TValue = unknown> = {
   getRowId?: (row: TData, index: number) => string;
   label?: string;
   filters?: ReactNode;
+  onResetFilters?: () => void;
   actions?: ReactNode;
   mobileCard?: (row: TData) => ReactNode;
 };
@@ -43,6 +44,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
   getRowId,
   label = "Data table",
   filters,
+  onResetFilters,
   actions,
   mobileCard,
 }: DataTableProps<TData, TValue>) {
@@ -87,7 +89,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
         searchPlaceholder={searchPlaceholder}
         filters={filters}
         actions={actions}
-        onReset={globalFilter || filters ? resetTable : undefined}
+        onReset={globalFilter || onResetFilters ? () => { resetTable(); onResetFilters?.(); } : undefined}
       />
 
       {mobileCard ? (
