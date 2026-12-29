@@ -24,3 +24,4 @@ export { VirtualizedDataTable } from "./virtualized-data-table";
 export type { VirtualizedDataTableProps } from "./virtualized-data-table";
 export { AnalyticsChart } from "./analytics-chart";
 export type { AnalyticsChartProps, AnalyticsChartSeries } from "./analytics-chart";
+export { PdfViewer } from "./pdf-viewer";
