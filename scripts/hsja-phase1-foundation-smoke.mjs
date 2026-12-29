@@ -69,7 +69,7 @@ for (const file of [
   "playwright.config.ts",
   "tests/setup.ts",
   "tests/mocks/server.ts",
-  "components/shared/__tests__/foundation.test.tsx",
+  "components/shared/__tests__/foundation.test.tsx",\n  "components/shared/__tests__/data-table.test.tsx",
   "tests/e2e/phase1.spec.ts"
 ]) {
   assert.ok(existsSync(join(root, file)), `Missing reusable foundation file: ${file}`);
@@ -89,5 +89,5 @@ for (const token of ["--background", "--foreground", "--primary", "--border", "-
 console.log(`PASS: ${routes.length} existing application page routes discovered.`);
 console.log("PASS: Core UI, data, forms, calendar, document, editor and localization dependencies are present.");
 console.log("PASS: ReUI registry and Lucide default icon configuration are present.");
-console.log("PASS: Shared components, test configuration and all portal/public layouts are present.");
+const dataTableSource = read("components/shared/data-table.tsx");\nassert.ok(dataTableSource.includes("overflow-x-auto"), "Shared DataTable must allow horizontal scrolling.");\nassert.ok(dataTableSource.includes("tabIndex={0}"), "Shared DataTable scroll region must be keyboard focusable.");\nassert.ok(read("components/shared/file-uploader.tsx").includes("lucide-react"), "Shared FileUploader must use the standard Lucide icon library.");\n\nconsole.log("PASS: Shared components, test configuration and all portal/public layouts are present.");
 console.log("NOTE: Source inventory only; run typecheck, lint, build and browser QA before marking Phase 1 complete.");
