@@ -1,0 +1,50 @@
+services:
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    volumes:
+      - clamav_database:/var/lib/clamav
+    networks:
+      - scanner_private
+
+  scanner-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      CLAMD_HOST: clamav
+      CLAMD_PORT: "3310"
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN:?Set SCANNER_API_TOKEN in the scanner host environment}
+    depends_on:
+      - clamav
+    expose:
+      - "8080"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    networks:
+      - scanner_private
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN:?Set CLOUDFLARED_TUNNEL_TOKEN in the scanner host environment}
+    depends_on:
+      - scanner-api
+    networks:
+      - scanner_private
+
+volumes:
+  clamav_database:
+
+networks:
+  scanner_private:
