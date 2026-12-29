@@ -9,6 +9,9 @@ on:
       - "hooks/**"
       - "lib/**"
       - "scripts/**"
+      - "tests/security/**"
+      - "prisma.config.ts"
+      - "docs/HSJA-UI-UPDATE-PHASE-26.md"
       - "docs/HSJA-REDESIGN-PHASE-1.md"
       - "docs/HSJA-REDESIGN-PHASE-2.md"
       - "components.json"
@@ -56,6 +59,8 @@ jobs:
         run: npm run test:phase3
       - name: Check Phase 4 calendar and documents inventory
         run: npm run test:phase4
+      - name: Phase 26 database pool and audit checks
+        run: npm run test:phase26
       - name: TypeScript
         run: npx tsc --noEmit --incremental false
       - name: ESLint
