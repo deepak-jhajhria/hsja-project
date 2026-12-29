@@ -67,10 +67,10 @@ assert.match(adminHeader, /View website/);
 assert.match(adminSectionHeading, /text-base font-extrabold/);
 const sharedSelect = read("components/ui/select.tsx");
 assert.ok(
-  (sharedSelect.match(/z-\\[(?:9999|10000)\\]/g) ?? []).length >= 2,
+  (sharedSelect.match(/z-\[(?:9999|10000)\]/g) ?? []).length >= 2,
   "Shared select positioner and popup must render above surrounding form fields."
 );
-assert.match(sharedSelect, /\\[background-color:#fff\\].*dark:\\[background-color:#020617\\]/, "Shared select menus must keep an opaque surface in light and dark themes.");
+assert.match(sharedSelect, /\[background-color:#fff\].*dark:\[background-color:#020617\]/, "Shared select menus must keep an opaque surface in light and dark themes.");
 assert.match(sharedSelect, /alignItemWithTrigger = false/, "Select menus should open from the trigger without shifting the selected item over adjacent fields.");
 for (const file of [
   "components/admin/dashboard/recent-admissions.tsx",
