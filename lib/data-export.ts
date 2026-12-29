@@ -9,11 +9,11 @@ export type ExportColumn = {
 
 const spreadsheetFormulaPrefix = /^[\u0000-\u0020]*[=+\-@]/;
 
-function safeSpreadsheetText(value: string): string {
+export function safeSpreadsheetText(value: string): string {
   return spreadsheetFormulaPrefix.test(value) ? "'" + value : value;
 }
 
-function safeSpreadsheetValue(value: unknown): unknown {
+export function safeSpreadsheetValue(value: unknown): unknown {
   if (typeof value === "string") return safeSpreadsheetText(value);
   if (value === null || value === undefined || typeof value === "number" || typeof value === "boolean" || value instanceof Date) {
     return value;
@@ -51,6 +51,14 @@ export function parseCsvFile<T extends object>(file: File): Promise<T[]> {
   });
 }
 
+export function sanitizeWorksheetName(sheetName: string): string {
+  return sheetName
+    .replace(/[\\/*?:\[\]]/g, " ")
+    .replace(/^'+|'+$/g, "")
+    .trim()
+    .slice(0, 31) || "Report";
+}
+
 export async function createExcelWorkbook<T extends Record<string, unknown>>(
   rows: T[],
   columns: ExportColumn[],
@@ -59,11 +67,7 @@ export async function createExcelWorkbook<T extends Record<string, unknown>>(
   const workbook = new ExcelJS.Workbook();
   workbook.creator = "HSJA Platform";
   workbook.created = new Date();
-  const normalizedSheetName = sheetName
-    .replace(/[\\/*?:\[\]]/g, " ")
-    .replace(/^'+|'+$/g, "")
-    .trim()
-    .slice(0, 31) || "Report";
+  const normalizedSheetName = sanitizeWorksheetName(sheetName);
   const worksheet = workbook.addWorksheet(normalizedSheetName);
   worksheet.columns = columns.map((column) => ({
     header: safeSpreadsheetText(column.header),
