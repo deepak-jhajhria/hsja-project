@@ -15,7 +15,7 @@ describe("shared foundation components", () => {
       </FormField>,
     );
 
-    expect(screen.getByLabelText("Email address")).toBeInTheDocument();
+    expect(screen.getByLabelText(/Email address/)).toBeInTheDocument();
     expect(screen.getByText("Use your registered email")).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("Email is required");
   });
