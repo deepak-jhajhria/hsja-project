@@ -92,7 +92,7 @@ try {
   check(studentSidebar.includes("menuButtonRef.current?.focus()"), "Student navigation must restore focus after Escape.");
 
   // Layout primitives must contain their own overflow and viewport constraints.
-  check(css.includes("* {\n  box-sizing: border-box;"), "Global layout must use border-box sizing.");
+  check(/\*\s*,\s*\*::before\s*,\s*\*::after\s*\{\s*box-sizing:\s*border-box\s*;/.test(css), "Global layout and pseudo-elements must use border-box sizing.");
   check(css.includes(".hsja-container {\n  width: min(calc(100% - 2rem), var(--hsja-container));"), "Public content containers must be fluid and max-width constrained.");
   check(css.includes("@media (max-width: 639px)") && css.includes("@media (max-width: 767px)") && css.includes("@media (max-width: 1023px)"), "Phone, mobile and portal breakpoints must all be present.");
   check(css.includes("@media (prefers-reduced-motion: reduce)"), "Responsive transitions must respect reduced-motion preferences.");
