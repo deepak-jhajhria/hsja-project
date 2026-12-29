@@ -80,6 +80,28 @@ for (const file of [
 const centreOverview = read("components/admin/dashboard/centre-overview.tsx");
 assert.match(centreOverview, /2xl:hidden/, "Centre overview must use responsive cards before wide desktop.");
 assert.match(centreOverview, /2xl:block/, "Centre overview must keep a desktop table at wide breakpoints.");
+const portalActionForm = read("components/portal/action-form.tsx");
+assert.match(portalActionForm, /import \\{ Alert, Button \\} from "@\\/components\\/ui"/, "Portal action forms must use shared feedback and submit controls.");
+for (const file of [
+  "app/branch/register-student/page.tsx",
+  "app/branch/operations/page.tsx",
+  "app/staff/tasks/page.tsx",
+  "app/staff/enquiries/page.tsx",
+  "app/teacher/written-exams/page.tsx",
+  "components/portal/quiz-forms.tsx",
+]) {
+  const source = read(file);
+  assert.ok(source.includes("SelectField"), "Portal workflows must use the shared dynamic SelectField: " + file);
+  assert.ok(!/<select(?:\\s|>)/.test(source), "Portal workflows must not introduce native select controls: " + file);
+}
+for (const file of [
+  "components/portal/identity-check.tsx",
+  "components/portal/attendance-form.tsx",
+  "components/portal/check-in-form.tsx",
+]) {
+  const source = read(file);
+  assert.ok(source.includes("@/components/ui"), "Student and attendance workflows must use shared controls: " + file);
+}
 assert.ok(!css.includes("HSJA Admin Portal — Phase 3 workspace finish"), "Phase 3 component styles should stay in Tailwind, not globals.css.");
 for (const file of [
   "components/admin/dashboard/dashboard-summary.tsx",
