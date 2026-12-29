@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
     Users,
     UserCheck,
@@ -21,42 +21,12 @@ type SummaryData = {
 };
 
 const cards = [
-    {
-        key: "totalStudents",
-        title: "Total Students",
-        icon: Users,
-        color: "blue",
-    },
-    {
-        key: "activeStudents",
-        title: "Active Students",
-        icon: UserCheck,
-        color: "green",
-    },
-    {
-        key: "activeCourses",
-        title: "Active Courses",
-        icon: BookOpen,
-        color: "purple",
-    },
-    {
-        key: "activeCentres",
-        title: "Training Centres",
-        icon: Building2,
-        color: "orange",
-    },
-    {
-        key: "totalAdmissions",
-        title: "Total Admissions",
-        icon: ClipboardList,
-        color: "indigo",
-    },
-    {
-        key: "totalFeesReceived",
-        title: "Fees Received",
-        icon: IndianRupee,
-        color: "emerald",
-    },
+    { key: "totalStudents", title: "Total students", helper: "All registered learners", icon: Users, tone: "blue", href: "/admin/students" },
+    { key: "activeStudents", title: "Active students", helper: "Currently enrolled", icon: UserCheck, tone: "green", href: "/admin/students" },
+    { key: "activeCourses", title: "Active courses", helper: "Available programmes", icon: BookOpen, tone: "violet", href: "/admin/courses" },
+    { key: "activeCentres", title: "Training centres", helper: "Organisation locations", icon: Building2, tone: "amber", href: "/admin/branches" },
+    { key: "totalAdmissions", title: "Total admissions", helper: "Recorded applications", icon: ClipboardList, tone: "cyan", href: "/admin/admissions" },
+    { key: "totalFeesReceived", title: "Fees received", helper: "Recorded collections", icon: IndianRupee, tone: "emerald", href: "/admin/payments" },
 ] as const;
 
 export function DashboardSummary() {
@@ -65,96 +35,44 @@ export function DashboardSummary() {
     const [error, setError] = useState("");
 
     useEffect(() => {
+        const controller = new AbortController();
         async function loadSummary() {
             try {
-                const response = await fetch(
-                    "/api/admin/dashboard/summary"
-                );
-
+                const response = await fetch("/api/admin/dashboard/summary", { signal: controller.signal, cache: "no-store" });
                 const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result.error || "Unable to load dashboard."
-                    );
-                }
-
+                if (!response.ok) throw new Error(result.error || "Unable to load dashboard.");
                 setData(result);
             } catch (err) {
-                setError(
-                    err instanceof Error
-                        ? err.message
-                        : "Something went wrong."
-                );
+                if (err instanceof Error && err.name === "AbortError") return;
+                setError(err instanceof Error ? err.message : "Something went wrong.");
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
-
         loadSummary();
+        return () => controller.abort();
     }, []);
 
-    function formatValue(
-        key: (typeof cards)[number]["key"],
-        value: number
-    ) {
-        if (key === "totalFeesReceived") {
-            return `₹${value.toLocaleString("en-IN")}`;
-        }
-
-        return value.toLocaleString("en-IN");
-    }
-
-    const colorClasses = {
-        blue: "bg-blue-100 text-blue-700",
-        green: "bg-green-50 text-green-700",
-        purple: "bg-purple-50 text-purple-700",
-        orange: "bg-orange-50 text-orange-700",
-        indigo: "bg-indigo-50 text-indigo-700",
-        emerald: "bg-cyan-50 text-cyan-800",
-    };
-
-    if (error) {
-        return (
-            <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
-                {error}
-            </div>
-        );
-    }
+    const formatValue = (key: (typeof cards)[number]["key"], value: number) =>
+        key === "totalFeesReceived" ? `₹${value.toLocaleString("en-IN")}` : value.toLocaleString("en-IN");
 
     return (
-        <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
-            {cards.map((card) => {
-                const Icon = card.icon;
-
-                return (
-                    <div
-                        key={card.key}
-                        className={`hsja-stat-card ${card.key==="totalStudents"?"hsja-stat-featured":""}`}
-                    >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="hsja-stat-label">
-                                {card.title}
-                            </p>
-
-                            <div
-                                className={`rounded-lg p-2 sm:p-3 ${colorClasses[card.color]}`}
-                            >
-                                <Icon size={21} />
-                            </div>
-                        </div>
-
-                        <p className="hsja-stat-value">
-                            {loading
-                                ? "..."
-                                : formatValue(
-                                    card.key,
-                                    data?.[card.key] ?? 0
-                                )}
-                        </p>
-                    </div>
-                );
-            })}
-        </div>
+        <section className="hsja-admin-dashboard-section" aria-label="Organisation statistics">
+            {error ? <p className="hsja-admin-inline-error" role="status">{error} Summary values may be temporarily unavailable.</p> : null}
+            <div className="hsja-admin-metrics-grid">
+                {cards.map(({ key, title, helper, icon: Icon, tone, href }) => (
+                    <Link key={key} href={href} className={`hsja-admin-metric-card ${key === "totalStudents" ? "is-featured" : ""}`}>
+                        <span className={`hsja-admin-metric-icon is-${tone}`}>
+                            <Icon size={20} strokeWidth={1.9} />
+                        </span>
+                        <span className="hsja-admin-metric-label">{title}</span>
+                        <strong className="hsja-admin-metric-value" aria-live="polite">
+                            {loading ? <span className="hsja-admin-value-skeleton" aria-label="Loading" /> : formatValue(key, data?.[key] ?? 0)}
+                        </strong>
+                        <span className="hsja-admin-metric-helper">{helper}</span>
+                    </Link>
+                ))}
+            </div>
+        </section>
     );
 }
