@@ -46,6 +46,17 @@ Back up or create a disposable Neon Development branch first. With the existing 
 HSJA_DB_AUDIT_TARGET=DEVELOPMENT npm run audit:database
 ```
 
+The audit requires three independent confirmations before connecting: the explicit `HSJA_DB_AUDIT_TARGET=DEVELOPMENT` flag, the exact expected database name in `HSJA_DEVELOPMENT_DATABASE_NAME`, and the exact expected host in `HSJA_DEVELOPMENT_DATABASE_HOST`. It compares both name and host with the actual connection before reading statistics. If either identity does not match, it exits without running the audit queries.
+
+Example (replace both placeholders with values copied from the Neon Development connection details; never use Production values):
+
+```bash
+HSJA_DB_AUDIT_TARGET=DEVELOPMENT \
+HSJA_DEVELOPMENT_DATABASE_NAME="<exact-development-database-name>" \
+HSJA_DEVELOPMENT_DATABASE_HOST="<exact-development-host>" \
+npm run audit:database
+```
+
 The audit opens a read-only transaction and checks the existing Admission, Payment, PaymentRefund, WebsitePage and News indexes. It reports cumulative PostgreSQL sequential/index scan counters. It does not create, drop, or modify indexes, records, or schema.
 
 The counters are workload-dependent and resettable. A high sequential-scan count alone is not proof that an index is missing or needed. Review representative query plans with `EXPLAIN (ANALYZE, BUFFERS)` using safe Development data before proposing any index change.
