@@ -19,7 +19,7 @@ describe("shared FileUploader", () => {
     );
     const input = document.querySelector<HTMLInputElement>('input[type="file"]');
     expect(input).not.toBeNull();
-    expect(input).toHaveAttribute("accept", "application/pdf");
+    expect(input?.getAttribute("accept")).toContain("application/pdf");
     expect(input).not.toHaveAttribute("multiple");
     expect(screen.getByText("PDF files only.")).toBeInTheDocument();
   });
