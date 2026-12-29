@@ -52,6 +52,30 @@ const branchPortal = read("components/portal/branch-portal.tsx");
 for (const component of ["PageHeader", "StatCard", "StatusBadge", "EmptyState"]) {
   assert.ok(branchPortal.includes(component), "Branch/Teacher/Staff dashboard must use " + component + ".");
 }
+const adminDashboard = read("app/admin/page.tsx");
+const adminShell = read("components/admin/admin-shell.tsx");
+const adminSidebar = read("components/admin/sidebar.tsx");
+const adminHeader = read("components/admin/header.tsx");
+const adminSectionHeading = read("components/admin/dashboard/section-heading.tsx");
+for (const token of ["hsja-admin-dashboard-welcome", "hsja-admin-metrics-grid", "hsja-admin-quick-actions", "hsja-admin-module-grid"]) {
+  assert.ok(adminDashboard.includes(token) || css.includes(token), "Missing admin dashboard layer " + token + ".");
+}
+assert.match(adminShell, /hsja-admin-skip-link/);
+assert.match(adminSidebar, /hsja-admin-nav-assurance/);
+assert.match(adminHeader, /hsja-admin-website-link/);
+assert.match(adminSectionHeading, /hsja-admin-section-heading/);
+for (const file of [
+  "components/admin/dashboard/dashboard-summary.tsx",
+  "components/admin/dashboard/activity-summary.tsx",
+  "components/admin/dashboard/quick-actions.tsx",
+  "components/admin/dashboard/centre-overview.tsx",
+  "components/admin/dashboard/monthly-collection-chart.tsx",
+  "components/admin/dashboard/recent-admissions.tsx",
+  "components/admin/dashboard/recent-payments.tsx",
+  "components/admin/dashboard/recent-refunds.tsx",
+]) {
+  assert.match(read(file), /AdminSectionHeading|hsja-admin-metric-card|hsja-admin-activity-card/, "Admin dashboard should use shared visual primitives: " + file);
+}
 assert.match(read("components/shared/file-uploader.tsx"), /rounded-xl/);
 assert.match(read("components/shared/rich-text-editor.tsx"), /rounded-xl/);
 
@@ -59,3 +83,4 @@ console.log("PASS: HSJA Design System V2 covers " + routes.length + " app route 
 console.log("PASS: Admin, Branch, Teacher, Staff, Student, and public website design layers are present.");
 console.log("PASS: Shared form controls, dialogs, tables, menus, uploaders, editors, and empty states are polished.");
 console.log("PASS: Branch, Teacher, and Staff dashboards use reusable design-system components.");
+console.log("PASS: Admin dashboard, metrics, navigation, tables, and section headings use reusable Phase 3 components.");
