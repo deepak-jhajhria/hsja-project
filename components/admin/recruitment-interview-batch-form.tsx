@@ -55,7 +55,7 @@ export function RecruitmentInterviewBatchForm({
     const data = new FormData(event.currentTarget);
     const references = Array.from(new Set([
       ...selected,
-      ...manual.split(/[\\s,;]+/).map((item) => item.trim().toUpperCase()).filter(Boolean),
+      ...manual.split(/[\s,;]+/).map((item) => item.trim().toUpperCase()).filter(Boolean),
     ]));
     if (!references.length) {
       setMessage("Select candidates or paste their registration numbers.");
