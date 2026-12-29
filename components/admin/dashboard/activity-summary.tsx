@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { AdminSectionHeading } from "./section-heading";
 
-const iconStyles = {
+const iconStyles: Record<string, string> = {
     amber: "bg-amber-50 text-amber-700",
     orange: "bg-orange-50 text-orange-700",
     rose: "bg-rose-50 text-rose-700",
