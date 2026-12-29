@@ -46,7 +46,8 @@
     "test:phase19": "vitest run tests/security/tenant-access.test.ts",
     "test:phase20": "vitest run tests/security/api-tenant-boundaries.test.ts",
     "test:phase21": "vitest run tests/security/student-data-boundaries.test.ts",
-    "test:phase22": "vitest run tests/security/branch-portal-api-boundaries.test.ts"
+    "test:phase22": "vitest run tests/security/branch-portal-api-boundaries.test.ts",
+    "test:phase23": "vitest run tests/security/document-download-boundaries.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
