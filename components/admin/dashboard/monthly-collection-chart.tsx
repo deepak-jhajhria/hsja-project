@@ -63,9 +63,9 @@ export function MonthlyCollectionChart() {
         categoryKey="month"
         data={report?.months ?? []}
         series={[
-          { dataKey: "received", label: "Received", color: "var(--chart-1)" },
-          { dataKey: "refunded", label: "Refunded", color: "var(--chart-2)" },
-          { dataKey: "netCollection", label: "Net collection", color: "var(--chart-3)" },
+          { dataKey: "received", label: "Received", color: "#2563EB" },
+          { dataKey: "refunded", label: "Refunded", color: "#E11D48" },
+          { dataKey: "netCollection", label: "Net collection", color: "#059669" },
         ]}
         type="bar"
         height={300}

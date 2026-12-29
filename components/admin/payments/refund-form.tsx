@@ -30,7 +30,7 @@ export function RefundForm({ payments }: { payments: RefundPayment[] }) {
     setSuccess("");
     if (!selectedPayment) return setError("Please select a payment.");
     const refundAmount = Number(amount);
-    if (!Number.isFinite(refundAmount) || refundAmount <= 0) return setError("Enter a valid refund amount.");
+    if (!Number.isInteger(refundAmount) || refundAmount <= 0) return setError("Enter a whole-rupee refund amount without decimals.");
     if (refundAmount > selectedPayment.refundableBalance) return setError("Refund amount cannot exceed the refundable balance.");
     if (!reason.trim()) return setError("Please enter a refund reason.");
 
@@ -90,7 +90,22 @@ export function RefundForm({ payments }: { payments: RefundPayment[] }) {
           )}
 
           <FormField id="refund-amount" label="Refund Amount (₹) *">
-            <Input id="refund-amount" type="number" min="0.01" step="0.01" max={selectedPayment?.refundableBalance} value={amount} onChange={(event) => setAmount(event.target.value)} required placeholder="Enter refund amount" />
+            <Input
+              id="refund-amount"
+              type="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
+              maxLength={8}
+              autoComplete="off"
+              value={amount}
+              onChange={(event) => setAmount(event.target.value.replace(/\D/g, "").slice(0, 8))}
+              required
+              placeholder="Enter whole rupees only"
+              aria-describedby="refund-amount-help"
+            />
+            <p id="refund-amount-help" className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              Enter whole rupees only. Decimal values are not accepted.
+            </p>
           </FormField>
           <FormField id="refund-reason" label="Refund Reason *">
             <Textarea id="refund-reason" value={reason} onChange={(event) => setReason(event.target.value)} required maxLength={1000} rows={3} placeholder="Enter reason for refund…" />

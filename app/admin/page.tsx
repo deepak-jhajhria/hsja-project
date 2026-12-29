@@ -52,7 +52,7 @@ function SectionSkeleton() {
 
 function FullDashboard({ organizationId }: { organizationId: string }) {
     return (
-        <div className="mx-auto w-full max-w-[1560px] space-y-7">
+        <div className="hsja-admin-dashboard mx-auto w-full max-w-[1560px]">
             <PageHeader
                 eyebrow="Organisation overview"
                 title="Dashboard"
@@ -65,9 +65,9 @@ function FullDashboard({ organizationId }: { organizationId: string }) {
                 }
             />
 
-            <section className="relative flex min-h-[164px] items-center justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-indigo-600 p-[clamp(22px,3.4vw,38px)] text-white shadow-xl max-sm:min-h-[140px] max-sm:p-5">
+            <section className="hsja-dashboard-welcome relative flex min-h-[164px] items-center justify-between gap-6 overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-800 to-indigo-600 p-[clamp(22px,3.4vw,38px)] text-white shadow-xl max-sm:min-h-[140px] max-sm:p-5">
                 <div className="relative z-10 max-w-[660px]">
-                    <span className="mb-2.5 inline-block text-[.65rem] font-extrabold tracking-[.15em] text-blue-100">YOUR ORGANISATION AT A GLANCE</span>
+                    <span className="hsja-dashboard-welcome-eyebrow mb-2.5 inline-block text-[.65rem] font-extrabold tracking-[.15em] text-blue-100">YOUR ORGANISATION AT A GLANCE</span>
                     <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">Welcome to your management workspace</h2>
                     <p className="mt-2 max-w-[560px] text-sm leading-relaxed text-white/80">Monitor the work that matters and move quickly to the tools your team uses every day.</p>
                 </div>

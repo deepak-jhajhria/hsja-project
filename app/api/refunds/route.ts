@@ -9,7 +9,7 @@ const refundSchema = z.object({
   amount: z
     .string()
     .regex(/^\d{1,8}(\.\d{1,2})?$/, "Invalid refund amount")
-    .max(11),
+    .max(8),
   reason: z.string().trim().min(3).max(1000),
 });
 

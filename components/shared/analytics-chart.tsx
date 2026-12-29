@@ -68,30 +68,30 @@ export function AnalyticsChart<TData extends object>({
     <div role="img" aria-label={label} className="w-full min-w-0" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         {type === "bar" ? (
-          <BarChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
-            <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
-            <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
-            {series.length > 1 ? <Legend /> : null}
+          <BarChart data={data} barGap={6} barCategoryGap="20%" margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
+            <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" vertical={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
+            <Tooltip contentStyle={{ borderRadius: 12, borderColor: "#E2E8F0", boxShadow: "0 8px 24px rgba(15, 23, 42, .10)" }} labelStyle={{ color: "#1E293B", fontWeight: 700 }} formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
+            {series.length > 1 ? <Legend iconType="circle" wrapperStyle={{ paddingTop: 12, color: "#475569", fontSize: 12 }} /> : null}
             {series.map((item) => <Bar key={item.dataKey} dataKey={item.dataKey} name={item.label} fill={item.color} radius={[4, 4, 0, 0]} maxBarSize={48} />)}
           </BarChart>
         ) : type === "area" ? (
           <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
-            <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
-            <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
-            {series.length > 1 ? <Legend /> : null}
+            <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" vertical={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
+            <Tooltip contentStyle={{ borderRadius: 12, borderColor: "#E2E8F0", boxShadow: "0 8px 24px rgba(15, 23, 42, .10)" }} labelStyle={{ color: "#1E293B", fontWeight: 700 }} formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
+            {series.length > 1 ? <Legend iconType="circle" wrapperStyle={{ paddingTop: 12, color: "#475569", fontSize: 12 }} /> : null}
             {series.map((item) => <Area key={item.dataKey} type="monotone" dataKey={item.dataKey} name={item.label} stroke={item.color} fill={item.color} fillOpacity={0.16} strokeWidth={2} />)}
           </AreaChart>
         ) : (
           <LineChart data={data} margin={{ top: 8, right: 8, bottom: 4, left: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" vertical={false} />
-            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11 }} tickLine={false} />
-            <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
-            <Tooltip formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
-            {series.length > 1 ? <Legend /> : null}
+            <CartesianGrid stroke="#E2E8F0" strokeDasharray="3 3" vertical={false} />
+            <XAxis dataKey={(row: TData) => row[categoryKey]} tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: "#64748B" }} tickLine={false} axisLine={false} tickFormatter={axisFormatter} width={64} />
+            <Tooltip contentStyle={{ borderRadius: 12, borderColor: "#E2E8F0", boxShadow: "0 8px 24px rgba(15, 23, 42, .10)" }} labelStyle={{ color: "#1E293B", fontWeight: 700 }} formatter={(value) => formatValue ? formatValue(Number(value)) : String(value ?? "")} />
+            {series.length > 1 ? <Legend iconType="circle" wrapperStyle={{ paddingTop: 12, color: "#475569", fontSize: 12 }} /> : null}
             {series.map((item) => <Line key={item.dataKey} type="monotone" dataKey={item.dataKey} name={item.label} stroke={item.color} strokeWidth={2} dot={false} activeDot={{ r: 4 }} />)}
           </LineChart>
         )}

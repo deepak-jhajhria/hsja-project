@@ -2300,3 +2300,72 @@ body {
     gap: .4rem;
   }
 }
+
+
+/* Phase 11: dashboard visual hierarchy, accessible chart palette and spacing. */
+.hsja-admin-dashboard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.55;
+}
+.hsja-admin-dashboard > * {
+  min-width: 0;
+}
+.hsja-admin-dashboard h2 {
+  line-height: 1.3;
+}
+.hsja-admin-dashboard :where(p) {
+  line-height: 1.55;
+}
+.hsja-dashboard-welcome h2 {
+  color: #fff !important;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.hsja-dashboard-welcome p {
+  color: rgba(255, 255, 255, .88) !important;
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.hsja-dashboard-welcome-eyebrow {
+  color: #dbeafe !important;
+  line-height: 1.4;
+}
+.hsja-admin-content .hsja-dashboard-welcome {
+  border-color: rgba(255, 255, 255, .16);
+  background-image: linear-gradient(115deg, #172554 0%, #1e40af 52%, #4338ca 100%);
+  box-shadow: 0 12px 28px rgba(30, 64, 175, .18);
+}
+.hsja-admin-dashboard > [data-slot="page-header"] {
+  margin-bottom: 0;
+}
+.hsja-admin-dashboard .hsja-card {
+  line-height: 1.55;
+}
+.hsja-admin-dashboard .hsja-card h2,
+.hsja-admin-dashboard section > div h2 {
+  line-height: 1.3;
+}
+.hsja-admin-content [data-slot="page-header"] h1 {
+  color: #1e2b45 !important;
+  line-height: 1.15;
+}
+.hsja-admin-content [data-slot="page-header"] p {
+  line-height: 1.55;
+}
+@media (max-width: 639px) {
+  .hsja-admin-dashboard {
+    gap: 1.25rem;
+  }
+  .hsja-dashboard-welcome {
+    align-items: flex-start;
+  }
+  .hsja-dashboard-welcome h2 {
+    max-width: 32rem;
+    font-size: 1.2rem;
+  }
+}
