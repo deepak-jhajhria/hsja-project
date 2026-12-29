@@ -81,7 +81,7 @@ const centreOverview = read("components/admin/dashboard/centre-overview.tsx");
 assert.match(centreOverview, /2xl:hidden/, "Centre overview must use responsive cards before wide desktop.");
 assert.match(centreOverview, /2xl:block/, "Centre overview must keep a desktop table at wide breakpoints.");
 const portalActionForm = read("components/portal/action-form.tsx");
-assert.match(portalActionForm, /import \\{ Alert, Button \\} from "@\\/components\\/ui"/, "Portal action forms must use shared feedback and submit controls.");
+assert.ok(portalActionForm.includes('import { Alert, Button } from "@/components/ui"'), "Portal action forms must use shared feedback and submit controls.");
 for (const file of [
   "app/branch/register-student/page.tsx",
   "app/branch/operations/page.tsx",
@@ -92,7 +92,7 @@ for (const file of [
 ]) {
   const source = read(file);
   assert.ok(source.includes("SelectField"), "Portal workflows must use the shared dynamic SelectField: " + file);
-  assert.ok(!/<select(?:\\s|>)/.test(source), "Portal workflows must not introduce native select controls: " + file);
+  assert.ok(!source.includes("<select"), "Portal workflows must not introduce native select controls: " + file);
 }
 for (const file of [
   "components/portal/identity-check.tsx",
