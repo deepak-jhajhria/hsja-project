@@ -3,11 +3,11 @@ import {z} from "zod";
 import {prisma} from "@/lib/prisma";
 import {checkApiPermission} from "@/lib/auth/api-permissions";
 import {consumeRateLimit} from "@/lib/security/rate-limit";
-import {legalKinds,isPublicLegalKind,requiresValidity,legalIsCurrent,isPdfHeader,validLegalDate,legalName} from "@/lib/legal-bank-policy";
+import {legalKinds,isPublicLegalKind,requiresValidity,legalIsCurrent,validLegalDate,legalName} from "@/lib/legal-bank-policy";
 import {todayIndia} from "@/lib/timetable-policy";
 import {uuid,text} from "@/lib/operations-validation";
-const draft=z.object({kind:z.enum(legalKinds),reference:text(100).min(2),authority:text(150).min(2),issuedOn:z.string().refine(validLegalDate),validUntil:z.string().refine(v=>v===""||validLegalDate(v))});
 import {getOptionalSingleUploadFile,hasPdfSignature,isUploadRequestWithinLimit,matchesUploadFileExtension} from "@/lib/upload-validation";
+const draft=z.object({kind:z.enum(legalKinds),reference:text(100).min(2),authority:text(150).min(2),issuedOn:z.string().refine(validLegalDate),validUntil:z.string().refine(v=>v===""||validLegalDate(v))});
 export async function POST(req:Request){
  const p=await checkApiPermission(["SUPER_ADMIN"]);if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});
  try{
