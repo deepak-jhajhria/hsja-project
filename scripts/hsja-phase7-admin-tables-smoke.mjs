@@ -10,6 +10,8 @@ const requiredFiles = [
   "components/admin/students/students-data-table.tsx",
   "components/admin/students/edit-student-form.tsx",
   "components/admin/admissions/student-form.tsx",
+  "components/admin/admissions/admissions-data-table.tsx",
+  "app/admin/admissions/page.tsx",
   "app/admin/students/page.tsx",
   "components/shared/__tests__/data-table.test.tsx",
 ];
@@ -69,7 +71,24 @@ for (const feature of [
 console.log("PASS: Student registration and profile editing retain shared responsive form primitives and API contracts.");
 console.log("PASS: Shared DataTable supports search, sorting, pagination, page sizing and empty states.");
 console.log("PASS: Shared DataTable supports responsive mobile-card rendering and keyboard-accessible table scrolling.");
+const admissionsTable = read("components/admin/admissions/admissions-data-table.tsx");
+for (const feature of ["DataTable", "mobileCard", "EditAdmissionForm", "Filter admissions by status"]) {
+  assert.ok(admissionsTable.includes(feature), "Admissions table must include " + feature + ".");
+}
+
+const admissionsPage = read("app/admin/admissions/page.tsx");
+assert.ok(admissionsPage.includes("requireOrganizationRole"),
+  "Admissions page must retain organization-scoped authorization.");
+assert.ok(admissionsPage.includes("where: { branch: { organizationId } }"),
+  "Admissions query must remain organization-scoped.");
+assert.ok(admissionsPage.includes("AdmissionsDataTable"),
+  "Admissions page must use the shared responsive table.");
+assert.ok(!admissionsPage.includes("<table"),
+  "Admissions page should not retain its duplicated raw HTML table.");
+
 console.log("PASS: Students management uses the shared responsive table and retains edit actions.");
+console.log("PASS: Admissions management uses the shared responsive table, status filters and edit actions.");
+
 console.log("PASS: Organization-scoped student authorization and queries remain in place.");
 console.log("PASS: DataTable tests cover search, navigation, page sizing and mobile-card rendering.");
 console.log("NOTE: Run unit tests, TypeScript, lint, production build and authenticated browser QA before Phase 7 acceptance.");
