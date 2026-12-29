@@ -2,7 +2,7 @@ name: HSJA Redesign Phase 1
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, redesign-phase-1-foundation]
     paths:
       - "app/**"
       - "components/**"
@@ -15,7 +15,7 @@ on:
       - "package-lock.json"
       - ".github/workflows/phase1-foundation.yml"
   push:
-    branches: [redesign-phase-1-foundation]
+    branches: [redesign-phase-1-foundation, redesign-phase-2-forms]
 
 permissions:
   contents: read
