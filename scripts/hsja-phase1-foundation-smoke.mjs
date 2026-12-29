@@ -36,7 +36,7 @@ assert.match(shadcn.style, /^base-/, "Use a Base UI-compatible ReUI style.");
 
 for (const file of [
   "components/providers/app-providers.tsx",
-  "components/shared/data-table.tsx",
+  "components/shared/data-table.tsx",\n  "components/shared/form-field.tsx",\n  "components/shared/section-card.tsx",\n  "components/shared/loading-state.tsx",\n  "components/shared/error-state.tsx",\n  "components/shared/table-toolbar.tsx",\n  "components/shared/responsive-table-frame.tsx",\n  "components/shared/visually-hidden.tsx",\n  "components/shared/index.ts",
   "components/shared/page-header.tsx",
   "components/shared/stat-card.tsx",
   "components/shared/file-uploader.tsx",
