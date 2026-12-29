@@ -14,6 +14,7 @@ This release applies one reusable visual system across the existing HSJA applica
 - Phase 8 standardises payment, refund, finance journal, teacher assignment, and central role workflows on reusable shared form controls.
 - Phase 9 standardises Branch, Staff, Teacher, and Student verification workflows on shared dynamic form controls and responsive feedback patterns.
 - Phase 10 standardises public website and CMS page, news, media, editorial, workspace and navigation workflows on shared responsive controls.
+- Phase 11 adds offline release/security smoke checks and documents the cross-portal browser QA release gate.
 - Shared PageHeader, StatCard, DataTable, status, calendar, uploader, editor, cropper, command-menu, and sortable-list primitives remain reusable.
 - Responsive layout rules cover desktop, tablet, and mobile, with reduced-motion support and visible keyboard focus.
 
