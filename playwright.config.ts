@@ -14,7 +14,9 @@ export default defineConfig({
   webServer: {
     command: "npm run start",
     url: "http://127.0.0.1:3000",
-    reuseExistingServer: !process.env.CI,
+    // Never silently reuse a possibly stale Next.js development process for production E2E.
+    // Opt in only when an intentionally managed production server is already running.
+    reuseExistingServer: process.env.PLAYWRIGHT_REUSE_EXISTING_SERVER === "1",
     timeout: 120_000,
   },
 });
