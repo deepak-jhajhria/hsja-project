@@ -14,7 +14,9 @@ describe("StaffForm", () => {
     await user.click(screen.getByRole("button", { name: "Add staff" }));
 
     expect(screen.getByRole("dialog", { name: "Add new staff" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Add staff" })[1]).toBeDisabled();
+    const submitButton = screen.getByRole("dialog", { name: "Add new staff" }).querySelector<HTMLButtonElement>('button[type="submit"]');
+    expect(submitButton).not.toBeNull();
+    expect(submitButton).toBeDisabled();
     expect(screen.getByRole("status")).toHaveTextContent("Create a centre before adding staff.");
   });
 
@@ -25,6 +27,8 @@ describe("StaffForm", () => {
 
     expect(screen.getByRole("combobox", { name: "Training centre" })).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Role" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "Add staff" })[1]).toBeEnabled();
+    const submitButton = screen.getByRole("dialog", { name: "Add new staff" }).querySelector<HTMLButtonElement>('button[type="submit"]');
+    expect(submitButton).not.toBeNull();
+    expect(submitButton).toBeEnabled();
   });
 });
