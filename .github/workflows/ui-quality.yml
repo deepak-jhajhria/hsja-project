@@ -38,6 +38,24 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma generate
 
+      - name: Install complete UI library stack
+        run: npm run setup:ui
+
+      - name: Install test and accessibility libraries
+        run: bash scripts/install-phase1-quality-libraries.sh
+
+      - name: Install ReUI foundation component
+        run: bash scripts/install-reui-foundation.sh
+
+      - name: Phase 1 foundation smoke tests
+        run: npm run test:phase1
+
+      - name: Phase 2 forms smoke tests
+        run: npm run test:phase2
+
+      - name: Shared component unit tests
+        run: npm test
+
       - name: TypeScript
         run: npx tsc --noEmit --incremental false
 
