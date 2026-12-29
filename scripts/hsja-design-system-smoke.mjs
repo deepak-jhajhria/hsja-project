@@ -65,6 +65,21 @@ assert.match(adminShell, /lg:!flex/);
 assert.match(adminSidebar, /Role-based access enabled/);
 assert.match(adminHeader, /View website/);
 assert.match(adminSectionHeading, /text-base font-extrabold/);
+const sharedSelect = read("components/ui/select.tsx");
+assert.match(sharedSelect, /z-\\[9999\\]/, "Shared select menus must render above surrounding form fields.");
+assert.match(sharedSelect, /alignItemWithTrigger = false/, "Select menus should open from the trigger without shifting the selected item over adjacent fields.");
+for (const file of [
+  "components/admin/dashboard/recent-admissions.tsx",
+  "components/admin/dashboard/recent-payments.tsx",
+  "components/admin/dashboard/recent-refunds.tsx",
+]) {
+  const source = read(file);
+  assert.match(source, /lg:hidden/, "Dashboard list must provide mobile cards: " + file);
+  assert.match(source, /overflow-x-auto/, "Dashboard table must remain horizontally scrollable on compact desktop widths: " + file);
+}
+const centreOverview = read("components/admin/dashboard/centre-overview.tsx");
+assert.match(centreOverview, /2xl:hidden/, "Centre overview must use responsive cards before wide desktop.");
+assert.match(centreOverview, /2xl:block/, "Centre overview must keep a desktop table at wide breakpoints.");
 assert.ok(!css.includes("HSJA Admin Portal — Phase 3 workspace finish"), "Phase 3 component styles should stay in Tailwind, not globals.css.");
 for (const file of [
   "components/admin/dashboard/dashboard-summary.tsx",
