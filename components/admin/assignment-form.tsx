@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, Badge, Button, Card, CardContent, FormField, SelectField, Separator } from "@/components/ui";
+import { Alert, Badge, Button, Card, CardContent, SelectField } from "@/components/ui";
 
 type Batch = { id: string; name: string; branchId: string };
 type Teacher = { id: string; name: string; branchId: string };
@@ -90,7 +90,7 @@ export function AssignmentForm({
 
       <Card>
         <CardContent className="divide-y p-0">
-          {assignments.map((assignment, index) => (
+          {assignments.map((assignment) => (
             <div key={assignment.batchId + "-" + assignment.teacherId} className="flex flex-wrap items-center justify-between gap-3 p-4">
               <div className="min-w-0">
                 <p className="font-medium">{assignment.batch}</p>
@@ -102,7 +102,6 @@ export function AssignmentForm({
                   if (window.confirm("Remove assignment?")) void save(assignment.batchId, assignment.teacherId, true);
                 }}>Remove</Button>
               </div>
-              {index < assignments.length - 1 ? <Separator className="hidden" /> : null}
             </div>
           ))}
           {!assignments.length && <p className="p-5 text-sm text-muted-foreground">No teacher assignments yet.</p>}
