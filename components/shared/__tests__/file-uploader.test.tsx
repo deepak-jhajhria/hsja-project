@@ -60,7 +60,7 @@ describe("shared FileUploader", () => {
     fireEvent.change(input!, { target: { files: [first, second] } });
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Too many files");
-    expect(onFiles).not.toHaveBeenCalled();
+    expect(onFiles).toHaveBeenCalledWith([first]);
   });
 
   it("disables selection accessibly when the uploader is disabled", () => {
