@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Input, Textarea } from "@/components/ui";
 import { Plus, Save, Send } from "lucide-react";
 
 export function NewsForm() {
@@ -104,7 +105,7 @@ export function NewsForm() {
                         <label className="mb-2 block text-sm font-medium text-gray-700">
                             News Title *
                         </label>
-                        <input
+                        <Input
                             type="text"
                             value={form.title}
                             onChange={(e) => handleTitleChange(e.target.value)}
@@ -117,7 +118,7 @@ export function NewsForm() {
                         <label className="mb-2 block text-sm font-medium text-gray-700">
                             URL Slug *
                         </label>
-                        <input
+                        <Input
                             type="text"
                             value={form.slug}
                             onChange={(e) =>
@@ -144,7 +145,7 @@ export function NewsForm() {
                     <label className="mb-2 block text-sm font-medium text-gray-700">
                         Short Description
                     </label>
-                    <textarea
+                    <Textarea
                         value={form.excerpt}
                         onChange={(e) =>
                             setForm((prev) => ({
@@ -162,7 +163,7 @@ export function NewsForm() {
                     <label className="mb-2 block text-sm font-medium text-gray-700">
                         Full News Content *
                     </label>
-                    <textarea
+                    <Textarea
                         value={form.content}
                         onChange={(e) =>
                             setForm((prev) => ({
@@ -180,7 +181,7 @@ export function NewsForm() {
                     <label className="mb-2 block text-sm font-medium text-gray-700">
                         Featured Image URL
                     </label>
-                    <input
+                    <Input
                         type="url"
                         value={form.featuredImageUrl}
                         onChange={(e) =>
@@ -204,7 +205,7 @@ export function NewsForm() {
                             <label className="mb-2 block text-sm font-medium text-gray-700">
                                 Meta Title
                             </label>
-                            <input
+                            <Input
                                 type="text"
                                 value={form.metaTitle}
                                 onChange={(e) =>
@@ -222,7 +223,7 @@ export function NewsForm() {
                             <label className="mb-2 block text-sm font-medium text-gray-700">
                                 Meta Description
                             </label>
-                            <textarea
+                            <Textarea
                                 value={form.metaDescription}
                                 onChange={(e) =>
                                     setForm((prev) => ({
@@ -239,7 +240,7 @@ export function NewsForm() {
                 </div>
 
                 <div className="flex flex-wrap justify-end gap-3 border-t pt-5">
-                    <button
+                    <Button
                         type="button"
                         onClick={() => handleSubmit(false)}
                         disabled={loading}
@@ -247,9 +248,9 @@ export function NewsForm() {
                     >
                         <Save size={16} />
                         {loading ? "Saving..." : "Save as Draft"}
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button
                         type="button"
                         onClick={() => handleSubmit(true)}
                         disabled={loading}
@@ -257,7 +258,7 @@ export function NewsForm() {
                     >
                         <Send size={16} />
                         {loading ? "Saving..." : "Publish News"}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

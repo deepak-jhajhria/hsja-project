@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Input, Textarea } from "@/components/ui";
 
 type NewsData = {
     id: string;
@@ -90,7 +91,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     News Title
                 </label>
-                <input
+                <Input
                     name="title"
                     value={formData.title}
                     onChange={handleChange}
@@ -105,7 +106,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     URL Slug
                 </label>
-                <input
+                <Input
                     name="slug"
                     value={formData.slug}
                     onChange={handleChange}
@@ -118,7 +119,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     Short Description
                 </label>
-                <textarea
+                <Textarea
                     name="excerpt"
                     value={formData.excerpt}
                     onChange={handleChange}
@@ -132,7 +133,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     Full News Content
                 </label>
-                <textarea
+                <Textarea
                     name="content"
                     value={formData.content}
                     onChange={handleChange}
@@ -146,7 +147,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     Featured Image URL
                 </label>
-                <input
+                <Input
                     name="featuredImageUrl"
                     type="url"
                     value={formData.featuredImageUrl}
@@ -159,7 +160,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     Meta Title
                 </label>
-                <input
+                <Input
                     name="metaTitle"
                     value={formData.metaTitle}
                     onChange={handleChange}
@@ -172,7 +173,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 <label className="mb-1 block text-sm font-medium">
                     Meta Description
                 </label>
-                <textarea
+                <Textarea
                     name="metaDescription"
                     value={formData.metaDescription}
                     onChange={handleChange}
@@ -183,7 +184,7 @@ export function EditNewsForm({ news }: { news: NewsData }) {
             </div>
 
             <label className="flex items-center gap-2">
-                <input
+                <Input
                     type="checkbox"
                     checked={formData.isPublished}
                     onChange={(e) =>
@@ -198,13 +199,13 @@ export function EditNewsForm({ news }: { news: NewsData }) {
                 </span>
             </label>
 
-            <button
+            <Button
                 type="submit"
                 disabled={loading}
                 className="rounded-lg bg-emerald-600 px-5 py-2 text-white hover:bg-emerald-700 disabled:opacity-50"
             >
                 {loading ? "Saving..." : "Save Changes"}
-            </button>
+            </Button>
         </form>
     );
 }
