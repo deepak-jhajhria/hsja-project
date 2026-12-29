@@ -33,10 +33,19 @@ for (const dependency of [
 assert.equal(shadcn.registries?.["@reui"], "https://reui.io/r/{style}/{name}.json",
   "Official ReUI registry must be configured.");
 assert.match(shadcn.style, /^base-/, "Use a Base UI-compatible ReUI style.");
+assert.equal(shadcn.iconLibrary, "lucide", "Lucide must be the default icon library for new components.");
 
 for (const file of [
   "components/providers/app-providers.tsx",
-  "components/shared/data-table.tsx",\n  "components/shared/form-field.tsx",\n  "components/shared/section-card.tsx",\n  "components/shared/loading-state.tsx",\n  "components/shared/error-state.tsx",\n  "components/shared/table-toolbar.tsx",\n  "components/shared/responsive-table-frame.tsx",\n  "components/shared/visually-hidden.tsx",\n  "components/shared/index.ts",
+  "components/shared/data-table.tsx",
+  "components/shared/form-field.tsx",
+  "components/shared/section-card.tsx",
+  "components/shared/loading-state.tsx",
+  "components/shared/error-state.tsx",
+  "components/shared/table-toolbar.tsx",
+  "components/shared/responsive-table-frame.tsx",
+  "components/shared/visually-hidden.tsx",
+  "components/shared/index.ts",
   "components/shared/page-header.tsx",
   "components/shared/stat-card.tsx",
   "components/shared/file-uploader.tsx",
@@ -45,7 +54,7 @@ for (const file of [
   "components/shared/image-cropper.tsx",
   "components/shared/sortable-list.tsx",
   "components/shared/command-menu.tsx",
-  "hooks/use-ui-store.ts",
+  "hooks/use-ui-store.ts"
 ]) {
   assert.ok(existsSync(join(root, file)), `Missing reusable foundation file: ${file}`);
 }
@@ -63,6 +72,6 @@ for (const token of ["--background", "--foreground", "--primary", "--border", "-
 
 console.log(`PASS: ${routes.length} existing application page routes discovered.`);
 console.log("PASS: Core UI, data, forms, calendar, document, editor and localization dependencies are present.");
-console.log("PASS: ReUI registry is configured for the existing Base UI shadcn style.");
+console.log("PASS: ReUI registry and Lucide default icon configuration are present.");
 console.log("PASS: Shared components and all portal/public layouts are present.");
-console.log("NOTE: This is a source inventory smoke test, not a substitute for typecheck, lint, build or browser QA.");
+console.log("NOTE: Source inventory only; run typecheck, lint, build and browser QA before marking Phase 1 complete.");
