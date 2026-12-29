@@ -45,7 +45,7 @@ export async function RecentPayments({organizationId}:{organizationId:string}) {
 
     return (
         <section className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h3 className="text-lg font-semibold text-gray-900">
                         Recent Payments
