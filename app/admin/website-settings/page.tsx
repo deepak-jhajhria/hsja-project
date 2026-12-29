@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
 import { ActionForm } from "@/components/portal/action-form";
 import { linkLines, publicPaths, readPresentation } from "@/lib/website-presentation";
-import { FormField, Textarea } from "@/components/ui";
+import { FormField, Input, Textarea } from "@/components/ui";
 
 async function Content() {
   await connection();
@@ -36,7 +36,7 @@ async function Content() {
           <section key={index} className="grid min-w-0 gap-3 border-t border-border pt-4">
             <h2 className="font-semibold text-foreground">Footer group {index + 1}</h2>
             <FormField id={`website-footer-title-${index + 1}`} label="Group heading">
-              <input id={`website-footer-title-${index + 1}`} name={`footerTitle${index + 1}`} defaultValue={presentation.footer[index]?.title || ""} maxLength={40} className="h-10 w-full min-w-0 rounded-lg border border-input bg-background px-3 text-sm" />
+              <Input id={`website-footer-title-${index + 1}`} name={`footerTitle${index + 1}`} defaultValue={presentation.footer[index]?.title || ""} maxLength={40} />
             </FormField>
             <FormField id={`website-footer-links-${index + 1}`} label="Footer links" description="One entry per line: Label | /path">
               <Textarea id={`website-footer-links-${index + 1}`} name={`footerLinks${index + 1}`} defaultValue={linkLines(presentation.footer[index]?.links || [])} rows={5} />
