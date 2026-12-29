@@ -11,6 +11,7 @@ This release applies one reusable visual system across the existing HSJA applica
 - Branch, Teacher, and Staff topbar titles reflect the active navigation item.
 - Public website keeps the HSJA forest-and-gold brand while receiving the shared card, form, table, and focus refinements.
 - Shared Base UI button and card primitives use consistent rounded, readable defaults.
+- Phase 8 standardises payment, refund, finance journal, teacher assignment, and central role workflows on reusable shared form controls.
 - Shared PageHeader, StatCard, DataTable, status, calendar, uploader, editor, cropper, command-menu, and sortable-list primitives remain reusable.
 - Responsive layout rules cover desktop, tablet, and mobile, with reduced-motion support and visible keyboard focus.
 
