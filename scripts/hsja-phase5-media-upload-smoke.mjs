@@ -29,7 +29,7 @@ for (const file of [
 }
 
 const uploader = read("components/shared/file-uploader.tsx");
-for (const feature of ["useDropzone", "maxFiles", "fileRejections", "aria-describedby", "role=\"alert\"", "onFiles(acceptedFiles)"]) {
+for (const feature of ["useDropzone", "safeMaxFiles", "fileRejections", "aria-describedby", "aria-disabled", "formatFileSize", "role=\"alert\"", "onFiles(acceptedFiles)"]) {
   assert.ok(uploader.includes(feature), "Shared FileUploader must implement " + feature + ".");
 }
 assert.ok(read("components/shared/index.ts").includes('export { FileUploader } from "./file-uploader"'),
