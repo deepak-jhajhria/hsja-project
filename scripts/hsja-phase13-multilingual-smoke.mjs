@@ -89,7 +89,7 @@ try {
   check(donation.includes("ऑनलाइन दान") && donation.includes("बैंक विवरण"), "Hindi donation guidance must disclose that online payment is unavailable and bank details must not be sent.");
   check(donation.includes("विदेशी स्रोत"), "Hindi donation guidance must retain the foreign-source restriction.");
   check(donation.includes("कर लाभ"), "Hindi donation guidance must avoid implying a tax benefit.");
-  check(hindiPages.join.body.includes("गारंटी नहीं"), "Hindi join page must not promise employment or volunteer placement.");
+  check((hindiPages.join.body + hindiPages.join.sections.flat().join(" ")).includes("गारंटी नहीं"), "Hindi join page must not promise employment or volunteer placement.");
   check(hindiPages.admission.body.includes("प्रवेश की पुष्टि नहीं"), "Hindi admission page must not imply an enquiry guarantees admission.");
   check(hindiPages.courses.body.includes("सक्रिय पाठ्यक्रमों"), "Hindi course page must direct users to current published course availability.");
   check(hindiPages.events.body.includes("स्वीकृत और प्रकाशित"), "Hindi events page must distinguish approved published activities.");
