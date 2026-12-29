@@ -18,10 +18,7 @@ export function PdfViewer({ file, className = "" }: { file: File | null; classNa
   useEffect(() => {
     let cancelled = false;
     documentRef.current = null;
-    if (!file) {
-      setPageCount(0);
-      return;
-    }
+    if (!file) return;
 
     async function loadDocument() {
       setPage(1);
