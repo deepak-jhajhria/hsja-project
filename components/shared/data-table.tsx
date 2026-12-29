@@ -172,7 +172,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
       <footer className="hsja-table-pagination flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-card px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
         <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
           <span aria-live="polite" className="text-xs text-muted-foreground">
-            Showing <strong className="font-semibold tabular-nums text-foreground">{rangeStart}–{rangeEnd}</strong> of <strong className="font-semibold tabular-nums text-foreground">{filteredCount.toLocaleString()}</strong> records
+            Showing {rangeStart}-{rangeEnd} of {filteredCount.toLocaleString()} records
           </span>
           <label className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-medium text-muted-foreground">
             <span>Rows per page</span>
@@ -188,7 +188,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
         </div>
         <nav aria-label={`${label} pagination`} className="flex min-w-0 flex-wrap items-center gap-1.5 sm:justify-end">
           <span className="mr-2 whitespace-nowrap text-xs font-medium text-muted-foreground">
-            Page <strong className="text-foreground">{Math.min(pageIndex + 1, pageCount)}</strong> of <strong className="text-foreground">{pageCount}</strong>
+            Page {Math.min(pageIndex + 1, pageCount)} of {pageCount}
           </span>
           <Button aria-label="First page" size="icon" variant="outline" className="size-9 rounded-lg" disabled={!table.getCanPreviousPage()} onClick={() => table.setPageIndex(0)}><ChevronsLeft aria-hidden="true" /></Button>
           <Button aria-label="Previous page" size="icon" variant="outline" className="size-9 rounded-lg" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}><ChevronLeft aria-hidden="true" /></Button>
