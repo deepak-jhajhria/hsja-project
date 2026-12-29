@@ -34,6 +34,20 @@ jobs:
     name: Install, static checks and regression
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: hsja_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d hsja_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     env:
       # CI-only placeholders: build-time module evaluation must not use real databases or auth secrets.
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
@@ -56,6 +70,8 @@ jobs:
         run: bash scripts/install-phase1-quality-libraries.sh
       - name: Install first free ReUI Base UI component
         run: bash scripts/install-reui-foundation.sh
+      - name: Prepare isolated PostgreSQL schema for browser tests
+        run: npx prisma db push --skip-generate
       - name: Check Phase 1 source inventory
         run: npm run test:phase1
       - name: Check Phase 2 forms inventory
