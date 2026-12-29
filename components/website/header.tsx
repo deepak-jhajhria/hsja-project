@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X, HeartHandshake, LogIn } from "lucide-react";
 import { portalRoutes } from "@/lib/auth/portal-routes";
-import {isHindiPage} from "@/lib/hindi-pages";
+import {hindiPathForEnglishPath,isHindiPage} from "@/lib/hindi-pages";
 import { siteConfig } from "@/src/config/site.config";
 
 const hindiNavigationLabels: Record<string, string> = {
@@ -26,7 +26,7 @@ export function WebsiteHeader({navigation=siteConfig.navigation,logoUrl=null}:{n
   const slug=inHindi?pathname.slice(4):pathname.slice(1);
   const counterpart=inHindi?(isHindiPage(slug)?`/${slug}`:"/"):(isHindiPage(slug)?`/hi/${slug}`:"/hi");
   const languageLabel=inHindi?"English":pathname==="/"||isHindiPage(slug)?"हिंदी":"हिंदी परिचय";
-  const displayNavigation = inHindi ? navigation.map((item) => ({ ...item, label: hindiNavigationLabels[item.href] ?? item.label })) : navigation;
+  const displayNavigation = inHindi ? navigation.map((item) => ({ ...item, href: hindiPathForEnglishPath(item.href) ?? item.href, label: hindiNavigationLabels[item.href] ?? item.label })) : navigation;
   const [open, setOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
