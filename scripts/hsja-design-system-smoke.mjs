@@ -118,7 +118,7 @@ for (const file of [
   const source = read(file);
   assert.ok(source.includes("@/components/ui"), "Form must use shared UI primitives: " + file);
   for (const tag of ["button", "select", "textarea"]) {
-    assert.ok(!new RegExp("<" + tag + "(?:\\\\s|>)", "i").test(source), "Use the shared " + tag + " component in " + file + ".");
+    assert.ok(!new RegExp("<" + tag + "(?:\\s|>)", "i").test(source), "Use the shared " + tag + " component in " + file + ".");
   }
   if (file !== "components/website/contact-form.tsx") {
     assert.ok(!/<input(?:\\s|>)/i.test(source), "Use the shared Input component in " + file + ".");
