@@ -17,7 +17,7 @@ describe("BatchForm", () => {
 
     fireEvent.change(screen.getByLabelText("Start date *"), { target: { value: "2027-02-10" } });
     fireEvent.change(screen.getByLabelText("End date"), { target: { value: "2027-02-09" } });
-    fireEvent.submit(screen.getByRole("form"));
+    fireEvent.submit(screen.getByLabelText("Start date *").closest("form")!);
 
     expect(screen.getByRole("alert")).toHaveTextContent("End date cannot be before start date.");
     expect(fetchMock).not.toHaveBeenCalled();
