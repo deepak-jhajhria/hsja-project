@@ -84,7 +84,9 @@
   --radius-lg: var(--radius);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
