@@ -124,10 +124,12 @@ export function PortalShell({
       <div className="hsja-workspace-main">
         <header className="hsja-workspace-topbar">
           <button
+            ref={menuButtonRef}
             type="button"
             className="hsja-workspace-menu-button"
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
+            aria-controls="workspace-navigation"
             onClick={() => setMobileOpen((open) => !open)}
           >
             {mobileOpen ? <X size={20} /> : <Menu size={20} />}
