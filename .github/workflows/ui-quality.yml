@@ -62,5 +62,8 @@ jobs:
       - name: Phase 13 multilingual smoke tests
         run: npm run test:phase13
 
+      - name: Phase 14 responsive readiness smoke tests
+        run: npm run test:phase14
+
       - name: Phase 14 responsive design smoke tests
         run: npm run test:phase14
