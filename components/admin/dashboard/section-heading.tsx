@@ -16,20 +16,20 @@ export function AdminSectionHeading({
   linkLabel?: string;
 }) {
   return (
-    <div className="hsja-admin-section-heading">
-      <div className="hsja-admin-section-heading-copy">
+    <div className="mb-4 flex items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         {Icon ? (
-          <span className="hsja-admin-section-icon" aria-hidden="true">
+          <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-blue-700 shadow-sm" aria-hidden="true">
             <Icon size={18} strokeWidth={1.9} />
           </span>
         ) : null}
         <div className="min-w-0">
-          <h2>{title}</h2>
-          {description ? <p>{description}</p> : null}
+          <h2 className="text-base font-extrabold tracking-tight text-slate-800">{title}</h2>
+          {description ? <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{description}</p> : null}
         </div>
       </div>
       {href && linkLabel ? (
-        <Link href={href} className="hsja-admin-section-link">
+        <Link href={href} className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-blue-700 transition-colors hover:text-blue-900 hover:underline">
           {linkLabel}
           <ArrowRight size={15} aria-hidden="true" />
         </Link>
