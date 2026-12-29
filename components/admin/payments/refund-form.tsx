@@ -98,7 +98,10 @@ export function RefundForm({ payments }: { payments: RefundPayment[] }) {
               maxLength={8}
               autoComplete="off"
               value={amount}
-              onChange={(event) => {\n                const nextValue = event.target.value;\n                if (/^\\d{0,8}$/.test(nextValue)) setAmount(nextValue);\n              }}
+              onChange={(event) => {
+                const nextValue = event.target.value;
+                if (/^\d{0,8}$/.test(nextValue)) setAmount(nextValue);
+              }}
               required
               placeholder="Enter whole rupees only"
               aria-describedby="refund-amount-help"
