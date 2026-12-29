@@ -19,29 +19,28 @@ export function RichTextEditor({
   const editor = useEditor({
     immediatelyRender: false,
     editable,
-    extensions: [
-      StarterKit,
-      Placeholder.configure({ placeholder }),
-    ],
+    extensions: [StarterKit, Placeholder.configure({ placeholder })],
     content,
     onUpdate: ({ editor: current }) => onChange?.(current.getHTML()),
     editorProps: {
       attributes: {
-        class: "prose prose-sm min-h-40 max-w-none p-3 text-foreground outline-none dark:prose-invert",
+        class: "prose prose-sm min-h-48 max-w-none p-4 text-sm leading-7 text-foreground outline-none dark:prose-invert",
       },
     },
   });
 
-  if (!editor) return <div className="min-h-40 animate-pulse rounded-lg border bg-muted/40" />;
+  if (!editor) {
+    return <div className="min-h-48 animate-pulse rounded-xl border bg-muted/30" />;
+  }
 
   return (
-    <div className="overflow-hidden rounded-lg border">
+    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       {editable ? (
-        <div className="flex flex-wrap gap-1 border-b bg-muted/30 p-2">
-          <Button size="sm" variant={editor.isActive("bold") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleBold().run()}>Bold</Button>
-          <Button size="sm" variant={editor.isActive("italic") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleItalic().run()}>Italic</Button>
-          <Button size="sm" variant={editor.isActive("bulletList") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleBulletList().run()}>Bullets</Button>
-          <Button size="sm" variant={editor.isActive("orderedList") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleOrderedList().run()}>Numbered list</Button>
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-border bg-muted/30 p-2">
+          <Button type="button" size="sm" variant={editor.isActive("bold") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleBold().run()}>Bold</Button>
+          <Button type="button" size="sm" variant={editor.isActive("italic") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleItalic().run()}>Italic</Button>
+          <Button type="button" size="sm" variant={editor.isActive("bulletList") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleBulletList().run()}>Bullets</Button>
+          <Button type="button" size="sm" variant={editor.isActive("orderedList") ? "secondary" : "ghost"} onClick={() => editor.chain().focus().toggleOrderedList().run()}>Numbered list</Button>
         </div>
       ) : null}
       <EditorContent editor={editor} />
