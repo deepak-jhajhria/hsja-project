@@ -3,11 +3,15 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Menu, X, HeartHandshake, LogIn } from "lucide-react";
 import { portalRoutes } from "@/lib/auth/portal-routes";
 import {hindiPathForEnglishPath,isHindiPage} from "@/lib/hindi-pages";
 import { siteConfig } from "@/src/config/site.config";
+
+const subscribeToHydration = () => () => {};
+const getHydratedSnapshot = () => true;
+const getServerHydrationSnapshot = () => false;
 
 const hindiNavigationLabels: Record<string, string> = {
   "/": "मुख्य पृष्ठ",
@@ -29,12 +33,9 @@ export function WebsiteHeader({navigation=siteConfig.navigation,logoUrl=null}:{n
   const displayNavigation = inHindi ? navigation.map((item) => ({ ...item, href: hindiPathForEnglishPath(item.href) ?? item.href, label: hindiNavigationLabels[item.href] ?? item.label })) : navigation;
   const [open, setOpen] = useState(false);
   const [portalOpen, setPortalOpen] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
+  const hydrated = useSyncExternalStore(subscribeToHydration, getHydratedSnapshot, getServerHydrationSnapshot);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const portalButtonRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
   useEffect(() => {
     if (!open && !portalOpen) return;
     function onKeyDown(event: KeyboardEvent) {
