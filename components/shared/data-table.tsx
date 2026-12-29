@@ -32,6 +32,7 @@ type DataTableProps<TData extends RowData, TValue = unknown> = {
   onResetFilters?: () => void;
   actions?: ReactNode;
   mobileCard?: (row: TData) => ReactNode;
+  mobileCardBreakpoint?: "sm" | "lg";
 };
 
 export function DataTable<TData extends RowData, TValue = unknown>({
@@ -47,6 +48,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
   onResetFilters,
   actions,
   mobileCard,
+  mobileCardBreakpoint = "sm",
 }: DataTableProps<TData, TValue>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
@@ -101,7 +103,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
       />
 
       {mobileCard ? (
-        <div className="grid min-w-0 grid-cols-1 gap-3 sm:hidden">
+        <div className={`grid min-w-0 grid-cols-1 gap-3 ${mobileCardBreakpoint === "lg" ? "sm:grid-cols-2 lg:hidden" : "sm:hidden"}`}>
           {pageRows.length ? pageRows.map((row) => (
             <div key={row.id} className="min-w-0 rounded-xl border border-border/70 bg-card p-4 shadow-sm transition-shadow hover:shadow-md">
               {mobileCard(row.original)}
@@ -118,7 +120,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
         role="region"
         aria-label={`Scrollable ${label.toLowerCase()}`}
         tabIndex={0}
-        className={`hsja-data-table-frame w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-xl border border-border/80 bg-card shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring ${mobileCard ? "hidden sm:block" : ""}`}
+        className={`hsja-data-table-frame w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-xl border border-border/80 bg-card shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring ${mobileCard ? (mobileCardBreakpoint === "lg" ? "hidden lg:block" : "hidden sm:block") : ""}`}
       >
         <Table className="w-full min-w-[46rem]">
           <TableHeader className="[&_tr]:border-b [&_tr]:bg-muted/60">

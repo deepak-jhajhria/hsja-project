@@ -13,7 +13,7 @@
     "test:v15-regression": "node --experimental-strip-types scripts/hsja-v15-regression.mjs",
     "setup:ui": "bash scripts/install-ui-libraries.sh",
     "test:design-system": "node scripts/hsja-design-system-smoke.mjs",
-    "test:phase11": "node --experimental-strip-types scripts/hsja-phase11-release-smoke.mjs",
+    "test:phase11": "node --experimental-strip-types scripts/hsja-phase11-release-smoke.mjs && node scripts/hsja-phase11-refund-dashboard-visual-smoke.mjs",
     "test:phase12": "node --experimental-strip-types scripts/hsja-phase12-accessibility-smoke.mjs",
     "test:phase13": "node --experimental-strip-types scripts/hsja-phase13-multilingual-smoke.mjs",
     "test:phase14": "node --experimental-strip-types scripts/hsja-phase14-responsive-smoke.mjs",
@@ -37,7 +37,7 @@
     "verify:phase8": "bash scripts/verify-phase8.sh",
     "test:phase9": "node scripts/hsja-phase9-select-interaction-smoke.mjs",
     "test:phase10": "node scripts/hsja-phase10-responsive-tables-smoke.mjs",
-    "test:phase11": "node scripts/hsja-phase11-refund-dashboard-visual-smoke.mjs"
+    "test:phase12:ui": "node scripts/hsja-phase12-dashboard-tables-smoke.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

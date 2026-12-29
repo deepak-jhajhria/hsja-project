@@ -72,14 +72,13 @@ for (const file of [
   "components/admin/dashboard/recent-admissions.tsx",
   "components/admin/dashboard/recent-payments.tsx",
   "components/admin/dashboard/recent-refunds.tsx",
+  "components/admin/dashboard/centre-overview.tsx",
 ]) {
-  const source = read(file);
-  assert.match(source, /lg:hidden/, "Dashboard list must provide mobile cards: " + file);
-  assert.match(source, /overflow-x-auto/, "Dashboard table must remain horizontally scrollable on compact desktop widths: " + file);
+  assert.match(read(file), /DashboardRecordsTable/, "Dashboard list must reuse the responsive table: " + file);
 }
-const centreOverview = read("components/admin/dashboard/centre-overview.tsx");
-assert.match(centreOverview, /2xl:hidden/, "Centre overview must use responsive cards before wide desktop.");
-assert.match(centreOverview, /2xl:block/, "Centre overview must keep a desktop table at wide breakpoints.");
+assert.match(read("components/admin/dashboard/dashboard-records-table.tsx"), /mobileCardBreakpoint="lg"/);
+assert.match(read("components/shared/data-table.tsx"), /lg:hidden/);
+assert.match(read("components/shared/data-table.tsx"), /overflow-x-auto/);
 const portalActionForm = read("components/portal/action-form.tsx");
 assert.ok(portalActionForm.includes('import { Alert, Button } from "@/components/ui"'), "Portal action forms must use shared feedback and submit controls.");
 for (const file of [
