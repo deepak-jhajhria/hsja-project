@@ -70,7 +70,7 @@ const editor = read("components/shared/rich-text-editor.tsx");
 assert.ok(editor.includes("setContent") && editor.includes("aria-multiline"),
   "Tiptap editor must support controlled content and accessible multiline editing.");
 const exports = read("lib/data-export.ts");
-assert.ok(exports.includes("spreadsheetFormulaPrefix") && exports.includes("result.errors.length > 0"),
+assert.ok(exports.includes("safeSpreadsheetText") && exports.includes("safeSpreadsheetValue") && exports.includes("sanitizeWorksheetName") && exports.includes("result.errors.length > 0"),
   "Spreadsheet exports must neutralize formula injection and reject malformed CSV imports.");
 assert.ok(exports.includes("Papa.unparse") && exports.includes("Papa.parse") && exports.includes("ExcelJS.Workbook"),
   "CSV and Excel helpers must use their designated libraries.");
