@@ -19,7 +19,7 @@ describe("Phase 2 reusable form system", () => {
         <input />
       </FormField>,
     );
-    const input = screen.getByLabelText("Email");
+    const input = screen.getByLabelText(/Email/);
     expect(input).toHaveAttribute("id", "email");
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAttribute("aria-required", "true");
