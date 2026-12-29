@@ -52,20 +52,20 @@ export function BatchForm({ courses, branches }: BatchFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="grid min-w-0 gap-4">
-      <div className="grid min-w-0 gap-4 md:grid-cols-2">
-        <SelectField id="batch-course" name="courseId" label="Select course *" value={form.courseId} onValueChange={(value) => setForm({ ...form, courseId: value || "" })} required placeholder="Choose course" options={courses.map((course) => ({ value: course.id, label: course.name + " (" + course.code + ")" }))} />
-        <SelectField id="batch-branch" name="branchId" label="Training centre *" value={form.branchId} onValueChange={(value) => setForm({ ...form, branchId: value || "" })} required placeholder="Choose training centre" options={branches.map((branch) => ({ value: branch.id, label: branch.name + " (" + branch.code + ")" }))} />
-        <FormField id="batch-name" label="Batch name *"><Input id="batch-name" name="name" value={form.name} onChange={handleChange} required placeholder="Web Development Batch 01" /></FormField>
-        <FormField id="batch-code" label="Batch code *"><Input id="batch-code" name="code" value={form.code} onChange={handleChange} required placeholder="WEB-2026-01" /></FormField>
-        <FormField id="batch-start" label="Start date *"><Input id="batch-start" name="startDate" type="date" value={form.startDate} onChange={handleChange} required /></FormField>
-        <FormField id="batch-end" label="End date" ><Input id="batch-end" name="endDate" type="date" value={form.endDate} onChange={handleChange} min={form.startDate || undefined} /></FormField>
-        <FormField id="batch-capacity" label="Batch capacity"><Input id="batch-capacity" name="capacity" type="number" value={form.capacity} onChange={handleChange} min="1" placeholder="30" /></FormField>
+      <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+        <SelectField className="min-w-0" id="batch-course" name="courseId" label="Select course *" value={form.courseId} onValueChange={(value) => setForm({ ...form, courseId: value || "" })} required placeholder="Choose course" options={courses.map((course) => ({ value: course.id, label: course.name + " (" + course.code + ")" }))} />
+        <SelectField className="min-w-0" id="batch-branch" name="branchId" label="Training centre *" value={form.branchId} onValueChange={(value) => setForm({ ...form, branchId: value || "" })} required placeholder="Choose training centre" options={branches.map((branch) => ({ value: branch.id, label: branch.name + " (" + branch.code + ")" }))} />
+        <FormField className="min-w-0" id="batch-name" label="Batch name *"><Input id="batch-name" name="name" value={form.name} onChange={handleChange} required placeholder="Web Development Batch 01" /></FormField>
+        <FormField className="min-w-0" id="batch-code" label="Batch code *"><Input id="batch-code" name="code" value={form.code} onChange={handleChange} required placeholder="WEB-2026-01" /></FormField>
+        <FormField className="min-w-0" id="batch-start" label="Start date *"><Input id="batch-start" name="startDate" type="date" value={form.startDate} onChange={handleChange} required /></FormField>
+        <FormField className="min-w-0" id="batch-end" label="End date" ><Input id="batch-end" name="endDate" type="date" value={form.endDate} onChange={handleChange} min={form.startDate || undefined} /></FormField>
+        <FormField className="min-w-0" id="batch-capacity" label="Batch capacity"><Input id="batch-capacity" name="capacity" type="number" value={form.capacity} onChange={handleChange} min="1" placeholder="30" /></FormField>
       </div>
-      {error ? <Alert variant="destructive" role="alert">{error}</Alert> : null}
-      {success ? <Alert variant="success" role="status">{success}</Alert> : null}
-      {courses.length === 0 ? <Alert variant="warning">No active courses available. Create an active course first.</Alert> : null}
-      {branches.length === 0 ? <Alert variant="warning">No active training centres available.</Alert> : null}
-      <div><Button type="submit" disabled={loading || courses.length === 0 || branches.length === 0}>{loading ? "Creating batch…" : "Create batch"}</Button></div>
+      {error ? <div className="sm:col-span-2"><Alert variant="destructive" role="alert">{error}</Alert></div> : null}
+      {success ? <div className="sm:col-span-2"><Alert variant="success" role="status">{success}</Alert></div> : null}
+      {courses.length === 0 ? <div className="sm:col-span-2"><Alert variant="warning">No active courses available. Create an active course first.</Alert></div> : null}
+      {branches.length === 0 ? <div className="sm:col-span-2"><Alert variant="warning">No active training centres available.</Alert></div> : null}
+      <div className="sm:col-span-2"><Button type="submit" disabled={loading || courses.length === 0 || branches.length === 0}>{loading ? "Creating batch…" : "Create batch"}</Button></div>
     </form>
   );
 }
