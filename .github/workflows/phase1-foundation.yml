@@ -34,7 +34,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      # CI-only placeholders: build-time module evaluation must not use real databases or auth secrets.
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
       DIRECT_URL: postgresql://ci:ci@127.0.0.1:5432/hsja_ci
+      NEON_AUTH_BASE_URL: https://auth-ci.invalid
+      NEON_AUTH_COOKIE_SECRET: ci-only-cookie-secret-not-for-production-1234567890
     steps:
       - name: Checkout
         uses: actions/checkout@v4
