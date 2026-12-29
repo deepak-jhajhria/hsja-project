@@ -54,10 +54,12 @@ test("English mobile navigation closes on Escape and restores focus", async ({ p
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(trigger).toBeVisible();
   await trigger.click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(navigation).toBeVisible();
 
   await page.keyboard.press("Escape");
-  await expect(navigation).toBeHidden();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(navigation).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
 

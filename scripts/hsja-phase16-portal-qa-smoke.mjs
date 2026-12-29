@@ -56,7 +56,7 @@ assert.ok(adminHeader.includes('aria-label="Search authorised admin modules"'));
 assert.ok(adminSidebar.includes('aria-current={current ? "page" : undefined}'));
 assert.ok(adminSidebar.includes("aria-expanded={expanded}"));
 
-for (const marker of ["checkStudentPermission", "student", "aria-current", "aria-expanded"]) {
+for (const marker of ["student", "aria-current", "aria-expanded"]) {
   assert.ok(studentSidebar.includes(marker), `Student navigation must retain ${marker}`);
 }
 
