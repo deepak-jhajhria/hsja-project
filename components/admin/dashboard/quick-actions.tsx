@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
     UserPlus,
@@ -7,92 +6,41 @@ import {
     CalendarPlus,
     CreditCard,
     FileBarChart,
-    ArrowRight,
+    ArrowUpRight,
+    Zap,
 } from "lucide-react";
+import { AdminSectionHeading } from "./section-heading";
 
 const actions = [
-    {
-        title: "Add Student",
-        description: "Register a new student.",
-        href: "/admin/students",
-        icon: UserPlus,
-    },
-    {
-        title: "Create Admission",
-        description: "Create a student admission.",
-        href: "/admin/admissions",
-        icon: ClipboardPlus,
-    },
-    {
-        title: "Create Course",
-        description: "Add a new training course.",
-        href: "/admin/courses",
-        icon: BookOpen,
-    },
-    {
-        title: "Create Batch",
-        description: "Schedule a new batch.",
-        href: "/admin/batches",
-        icon: CalendarPlus,
-    },
-    {
-        title: "Record Payment",
-        description: "Record student fee payment.",
-        href: "/admin/payments",
-        icon: CreditCard,
-    },
-    {
-        title: "View Reports",
-        description: "Check collection and reports.",
-        href: "/admin/reports",
-        icon: FileBarChart,
-    },
+    { title: "Add Student", description: "Register a new student.", href: "/admin/students", icon: UserPlus, tone: "blue" },
+    { title: "Create Admission", description: "Start a student admission.", href: "/admin/admissions", icon: ClipboardPlus, tone: "violet" },
+    { title: "Create Course", description: "Add a training course.", href: "/admin/courses", icon: BookOpen, tone: "teal" },
+    { title: "Create Batch", description: "Schedule a new batch.", href: "/admin/batches", icon: CalendarPlus, tone: "amber" },
+    { title: "Record Payment", description: "Record a fee payment.", href: "/admin/payments", icon: CreditCard, tone: "green" },
+    { title: "View Reports", description: "Review centre and finance data.", href: "/admin/reports", icon: FileBarChart, tone: "slate" },
 ];
 
 export function QuickActions() {
     return (
-        <section className="space-y-4">
-            <div>
-                <h3 className="text-lg font-semibold text-gray-900">
-                    Quick Actions
-                </h3>
-                <p className="text-sm text-gray-500">
-                    Frequently used management shortcuts.
-                </p>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {actions.map((action) => {
-                    const Icon = action.icon;
-
-                    return (
-                        <Link
-                            key={action.href}
-                            href={action.href}
-                            className="group flex items-center justify-between rounded-xl border bg-white p-4 transition hover:border-blue-300 hover:shadow-sm"
-                        >
-                            <div className="flex items-center gap-3">
-                                <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
-                                    <Icon size={21} />
-                                </div>
-
-                                <div>
-                                    <h4 className="font-semibold text-gray-900">
-                                        {action.title}
-                                    </h4>
-                                    <p className="mt-1 text-xs text-gray-500">
-                                        {action.description}
-                                    </p>
-                                </div>
-                            </div>
-
-                            <ArrowRight
-                                size={18}
-                                className="shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
-                            />
-                        </Link>
-                    );
-                })}
+        <section className="hsja-admin-dashboard-section" aria-labelledby="admin-quick-actions">
+            <AdminSectionHeading
+                title="Quick actions"
+                description="Common tasks, one click away."
+                icon={Zap}
+            />
+            <div className="hsja-admin-quick-actions">
+                {actions.map(({ title, description, href, icon: Icon, tone }) => (
+                    <Link key={href} href={href} className="hsja-admin-quick-action">
+                        <span className={`hsja-admin-quick-action-icon is-${tone}`}>
+                            <Icon size={20} strokeWidth={1.9} />
+                        </span>
+                        <span className="hsja-admin-quick-action-copy">
+                            <strong>{title}</strong>
+                            <small>{description}</small>
+                        </span>
+                        <ArrowUpRight size={17} className="hsja-admin-quick-action-arrow" aria-hidden="true" />
+                    </Link>
+                ))}
             </div>
         </section>
     );
