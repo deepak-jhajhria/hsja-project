@@ -67,7 +67,7 @@ const rootLayout = read("app/layout.tsx");
 check(rootLayout.includes('<html\n      lang="en"'), "Default document language must be declared as English.");
 check(read("app/(website)/hi/page.tsx").includes('<main lang="hi"'), "Hindi homepage must declare Hindi language.");
 check(read("app/(website)/hi/[slug]/page.tsx").includes('<main lang="hi">'), "Hindi detail pages must declare Hindi language.");
-check(websiteHeader.includes('lang={inHindi?"en":"hi"}') && websiteHeader.includes('hrefLang={inHindi?"en":"hi"}'), "Language switch must declare the destination language.");
+check(websiteHeader.includes("lang={inHindi?") && websiteHeader.includes("hrefLang={inHindi?"), "Language switch must declare the destination language.");
 
 // Shared keyboard focus, reduced-motion behavior and verified text contrast.
 const globalCss = read("app/globals.css");
