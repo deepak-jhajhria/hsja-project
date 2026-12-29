@@ -5,6 +5,8 @@ import { useDropzone, type Accept } from "react-dropzone";
 import { CloudUpload } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+const DEFAULT_MAX_FILE_SIZE = 10 * 1024 * 1024;
+
 type FileUploaderProps = {
   onFiles: (files: File[]) => void;
   accept?: Accept;
@@ -17,11 +19,17 @@ type FileUploaderProps = {
   description?: string;
 };
 
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024) return `${bytes} bytes`;
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${Number((bytes / (1024 * 1024)).toFixed(2))} MB`;
+}
+
 export function FileUploader({
   onFiles,
   accept,
   multiple = false,
-  maxSize = 10 * 1024 * 1024,
+  maxSize = DEFAULT_MAX_FILE_SIZE,
   maxFiles,
   disabled = false,
   className,
@@ -31,6 +39,10 @@ export function FileUploader({
   const id = useId();
   const helpId = `file-uploader-help-${id}`;
   const errorsId = `file-uploader-errors-${id}`;
+  const safeMaxSize = Number.isFinite(maxSize) && maxSize > 0 ? maxSize : DEFAULT_MAX_FILE_SIZE;
+  const safeMaxFiles = multiple
+    ? Number.isSafeInteger(maxFiles) && (maxFiles ?? 0) > 0 ? maxFiles : undefined
+    : 1;
   const {
     getRootProps,
     getInputProps,
@@ -40,8 +52,8 @@ export function FileUploader({
   } = useDropzone({
     accept,
     multiple,
-    maxSize,
-    maxFiles,
+    maxSize: safeMaxSize,
+    maxFiles: safeMaxFiles,
     disabled,
     onDrop: (acceptedFiles) => {
       if (acceptedFiles.length > 0) onFiles(acceptedFiles);
@@ -52,6 +64,10 @@ export function FileUploader({
     name: file.name,
     messages: errors.map((error) => error.message),
   }));
+  const describedBy = [
+    description ? helpId : null,
+    rejectionMessages.length ? errorsId : null,
+  ].filter(Boolean).join(" ") || undefined;
 
   return (
     <div className="min-w-0 space-y-2">
@@ -59,9 +75,8 @@ export function FileUploader({
         {...getRootProps({
           role: "button",
           "aria-label": label,
-          "aria-describedby": [description ? helpId : null, rejectionMessages.length ? errorsId : null]
-            .filter(Boolean)
-            .join(" ") || undefined,
+          "aria-disabled": disabled,
+          "aria-describedby": describedBy,
         })}
         className={cn(
           "flex min-h-36 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
@@ -82,8 +97,8 @@ export function FileUploader({
               : label}
         </span>
         <span className="text-xs text-muted-foreground">
-          {multiple ? "Multiple files supported" : "One file at a time"} · Maximum {Math.max(1, Math.round(maxSize / 1024 / 1024))} MB per file
-          {maxFiles ? ` · Up to ${maxFiles} files` : ""}
+          {multiple ? "Multiple files supported" : "One file at a time"} · Maximum {formatFileSize(safeMaxSize)} per file
+          {safeMaxFiles ? ` · Up to ${safeMaxFiles} files` : ""}
         </span>
       </div>
       {description ? (
@@ -93,8 +108,8 @@ export function FileUploader({
       ) : null}
       {rejectionMessages.length > 0 ? (
         <ul id={errorsId} role="alert" className="space-y-1 text-xs text-destructive">
-          {rejectionMessages.map(({ name, messages }) => (
-            <li key={name}>
+          {rejectionMessages.map(({ name, messages }, index) => (
+            <li key={`${name}-${index}`}>
               <span className="font-medium">{name}:</span> {messages.join(", ")}
             </li>
           ))}
