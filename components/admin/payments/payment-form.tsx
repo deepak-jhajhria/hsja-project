@@ -65,21 +65,19 @@ export function PaymentForm({ admissions }: { admissions: Admission[] }) {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <FormField id="payment-admission" label="Select Admission *">
-            <SelectField
-              id="payment-admission"
-              name="admissionId"
-              label=""
-              value={form.admissionId}
-              onValueChange={(value) => update("admissionId", value || "")}
-              required
-              placeholder="Select student admission"
-              options={admissions.map((admission) => ({
-                value: admission.id,
-                label: admission.student.user.name + " — " + admission.batch.course.name + " (" + admission.admissionNumber + ")",
-              }))}
-            />
-          </FormField>
+          <SelectField
+            id="payment-admission"
+            name="admissionId"
+            label="Select Admission *"
+            value={form.admissionId}
+            onValueChange={(value) => update("admissionId", value || "")}
+            required
+            placeholder="Select student admission"
+            options={admissions.map((admission) => ({
+              value: admission.id,
+              label: admission.student.user.name + " — " + admission.batch.course.name + " (" + admission.admissionNumber + ")",
+            }))}
+          />
 
           {selectedAdmission && (
             <div className="grid gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm sm:grid-cols-2">
