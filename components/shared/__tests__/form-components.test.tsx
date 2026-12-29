@@ -1,3 +1,4 @@
+import React from "react";
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -45,14 +46,15 @@ describe("Phase 2 reusable form system", () => {
 
   it("updates and clears the search input", async () => {
     const user = userEvent.setup();
-    let value = "";
-    const onChange = (next: string) => { value = next; };
-    const { rerender } = render(<SearchInput value={value} onChange={onChange} onClear={() => { value = ""; }} placeholder="Search students" />);
+    function SearchHarness() {
+      const [value, setValue] = React.useState("");
+      return <SearchInput value={value} onChange={setValue} onClear={() => setValue("")} placeholder="Search students" />;
+    }
+    render(<SearchHarness />);
     await user.type(screen.getByRole("searchbox", { name: "Search students" }), "Asha");
-    expect(value).toBe("Asha");
-    rerender(<SearchInput value={value} onChange={onChange} onClear={() => { value = ""; }} placeholder="Search students" />);
+    expect(screen.getByRole("searchbox", { name: "Search students" })).toHaveValue("Asha");
     await user.click(screen.getByRole("button", { name: "Clear search" }));
-    expect(value).toBe("");
+    expect(screen.getByRole("searchbox", { name: "Search students" })).toHaveValue("");
   });
 
   it("exposes native accessible checkbox, switch, radio and textarea controls", () => {
