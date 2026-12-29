@@ -45,7 +45,7 @@ export async function RecentPayments({organizationId}:{organizationId:string}) {
 
     return (
         <section className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h3 className="text-lg font-semibold text-gray-900">
                         Recent Payments
@@ -64,8 +64,28 @@ export async function RecentPayments({organizationId}:{organizationId:string}) {
                 </Link>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border bg-white">
-                <table className="w-full text-left text-sm">
+            <div className="grid gap-3 xl:hidden">
+                {payments.map((payment) => (
+                    <article key={payment.id} className="hsja-card min-w-0 space-y-3 p-4">
+                        <div className="flex min-w-0 items-start justify-between gap-3">
+                            <div className="min-w-0">
+                                <h4 className="truncate font-semibold text-gray-900">{payment.admission.student.user.name}</h4>
+                                <p className="mt-1 break-all text-xs text-gray-500">{payment.receiptNumber || "No receipt number"}</p>
+                            </div>
+                            <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${statusStyles[payment.status] ?? "bg-gray-100 text-gray-700"}`}>{payment.status}</span>
+                        </div>
+                        <dl className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Amount</dt><dd className="font-semibold tabular-nums text-gray-900">₹{Number(payment.amount).toLocaleString("en-IN")}</dd></div>
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Course</dt><dd className="break-words font-medium text-gray-800">{payment.admission.batch.course.name}</dd></div>
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Method</dt><dd className="break-words font-medium text-gray-800">{payment.method.replaceAll("_", " ")}</dd></div>
+                            <div className="min-w-0"><dt className="text-xs text-gray-500">Payment date</dt><dd className="font-medium text-gray-800">{payment.paidAt ? new Date(payment.paidAt).toLocaleDateString("en-IN") : "—"}</dd></div>
+                        </dl>
+                    </article>
+                ))}
+                {payments.length === 0 && <p className="hsja-card p-4 text-sm text-gray-500">No payment records found.</p>}
+            </div>
+            <div className="hidden overflow-x-auto rounded-xl border bg-white xl:block">
+                <table className="w-full min-w-[920px] text-left text-sm">
                     <thead className="bg-gray-50 text-gray-600">
                         <tr>
                             <th className="px-5 py-4 font-medium">Student</th>
