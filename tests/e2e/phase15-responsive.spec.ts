@@ -53,6 +53,7 @@ test("English mobile navigation closes on Escape and restores focus", async ({ p
   const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "Mobile navigation" });
   await expect(trigger).toBeVisible();
+  await expect(trigger).toHaveAttribute("data-hydrated", "true");
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await expect(navigation).toBeVisible();
@@ -70,6 +71,7 @@ test("Hindi primary navigation stays on translated Hindi routes", async ({ page 
   const trigger = page.locator('button[aria-controls="hsja-mobile-navigation"]');
   const navigation = page.getByRole("navigation", { name: "मोबाइल नेविगेशन" });
   await expect(trigger).toBeVisible();
+  await expect(trigger).toHaveAttribute("data-hydrated", "true");
   await trigger.click();
   await expect(navigation).toBeVisible();
 

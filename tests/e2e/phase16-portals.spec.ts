@@ -35,7 +35,7 @@ for (const portal of portals) {
     await expect(page.getByRole("heading", { name: `${portal.label} sign in` })).toBeVisible();
 
     const email = page.getByLabel("Email address");
-    const password = page.getByLabel("Password");
+    const password = page.getByLabel("Password", { exact: true });
     await expect(email).toBeVisible();
     await expect(email).toHaveAttribute("type", "email");
     await expect(email).toHaveAttribute("required", "");
