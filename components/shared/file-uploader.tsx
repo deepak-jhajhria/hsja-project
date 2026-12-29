@@ -1,54 +1,103 @@
 "use client";
 
+import { useId } from "react";
 import { useDropzone, type Accept } from "react-dropzone";
 import { CloudUpload } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+type FileUploaderProps = {
+  onFiles: (files: File[]) => void;
+  accept?: Accept;
+  multiple?: boolean;
+  maxSize?: number;
+  maxFiles?: number;
+  disabled?: boolean;
+  className?: string;
+  label?: string;
+  description?: string;
+};
 
 export function FileUploader({
   onFiles,
   accept,
   multiple = false,
   maxSize = 10 * 1024 * 1024,
+  maxFiles,
   disabled = false,
   className,
   label = "Drag files here or browse",
-}: {
-  onFiles: (files: File[]) => void;
-  accept?: Accept;
-  multiple?: boolean;
-  maxSize?: number;
-  disabled?: boolean;
-  className?: string;
-  label?: string;
-}) {
-  const { getRootProps, getInputProps, isDragActive, fileRejections } = useDropzone({
+  description,
+}: FileUploaderProps) {
+  const id = useId();
+  const helpId = `file-uploader-help-${id}`;
+  const errorsId = `file-uploader-errors-${id}`;
+  const {
+    getRootProps,
+    getInputProps,
+    isDragActive,
+    isDragReject,
+    fileRejections,
+  } = useDropzone({
     accept,
     multiple,
     maxSize,
+    maxFiles,
     disabled,
-    onDrop: onFiles,
+    onDrop: (acceptedFiles) => {
+      if (acceptedFiles.length > 0) onFiles(acceptedFiles);
+    },
   });
 
+  const rejectionMessages = fileRejections.map(({ file, errors }) => ({
+    name: file.name,
+    messages: errors.map((error) => error.message),
+  }));
+
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <div
-        {...getRootProps({ "aria-label": label })}
+        {...getRootProps({
+          "aria-label": label,
+          "aria-describedby": [description ? helpId : null, rejectionMessages.length ? errorsId : null]
+            .filter(Boolean)
+            .join(" ") || undefined,
+        })}
         className={cn(
-          "flex min-h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          isDragActive ? "border-primary bg-primary/5" : "hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/5 hover:shadow-sm",
+          "flex min-h-36 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/20 p-6 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+          isDragActive && !isDragReject && "border-primary bg-primary/5",
+          isDragReject && "border-destructive bg-destructive/5",
+          !isDragActive && "hover:border-primary/60 hover:bg-primary/5",
           disabled && "cursor-not-allowed opacity-50",
           className,
         )}
       >
         <input {...getInputProps()} />
         <CloudUpload aria-hidden="true" className="size-7 text-muted-foreground" />
-        <span className="text-sm font-medium">{isDragActive ? "Drop files to upload" : label}</span>
-        <span className="text-xs text-muted-foreground">Maximum file size: {Math.round(maxSize / 1024 / 1024)} MB</span>
+        <span className="text-sm font-medium">
+          {isDragReject
+            ? "Some files are not accepted"
+            : isDragActive
+              ? "Drop files to upload"
+              : label}
+        </span>
+        <span className="text-xs text-muted-foreground">
+          {multiple ? "Multiple files supported" : "One file at a time"} · Maximum {Math.max(1, Math.round(maxSize / 1024 / 1024))} MB per file
+          {maxFiles ? ` · Up to ${maxFiles} files` : ""}
+        </span>
       </div>
-      {fileRejections.length ? (
-        <p role="alert" className="text-xs text-destructive">
-          {fileRejections.map(({ file, errors }) => `${file.name}: ${errors.map((error) => error.message).join(", ")}`).join("; ")}
+      {description ? (
+        <p id={helpId} className="text-xs leading-relaxed text-muted-foreground">
+          {description}
         </p>
+      ) : null}
+      {rejectionMessages.length > 0 ? (
+        <ul id={errorsId} role="alert" className="space-y-1 text-xs text-destructive">
+          {rejectionMessages.map(({ name, messages }) => (
+            <li key={name}>
+              <span className="font-medium">{name}:</span> {messages.join(", ")}
+            </li>
+          ))}
+        </ul>
       ) : null}
     </div>
   );
