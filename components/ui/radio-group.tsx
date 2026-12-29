@@ -32,7 +32,7 @@ function RadioGroup({
   return (
     <div
       role="radiogroup"
-      aria-label={name}
+      aria-label={label}
       className={cn("grid gap-3", orientation === "horizontal" && "grid-cols-1 sm:grid-cols-2", className)}
     >
       {options.map((option) => (
