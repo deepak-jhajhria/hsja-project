@@ -37,7 +37,8 @@
     "verify:phase8": "bash scripts/verify-phase8.sh",
     "test:phase9": "node scripts/hsja-phase9-select-interaction-smoke.mjs",
     "test:phase10": "node scripts/hsja-phase10-responsive-tables-smoke.mjs",
-    "test:phase12:ui": "node scripts/hsja-phase12-dashboard-tables-smoke.mjs"
+    "test:phase12:ui": "node scripts/hsja-phase12-dashboard-tables-smoke.mjs",
+    "test:phase13:ui": "node scripts/hsja-phase13-financial-tables-smoke.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

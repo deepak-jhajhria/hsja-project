@@ -1,3 +1,4 @@
+import { FinancialSummaryTable } from "@/components/admin/financial-summary-table";
 
 import {Suspense} from "react";
 import {connection} from "next/server";
@@ -168,43 +169,7 @@ async function Content({
         </p>
 
         {trial ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">Account</th>
-                  <th scope="col">Debit ₹</th>
-                  <th scope="col">Credit ₹</th>
-                  <th scope="col">Net Dr (+) / Cr (−)</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {trial.map(r=>(
-                  <tr key={r.account} className="border-b">
-                    <th
-                      scope="row"
-                      className="text-left py-2"
-                    >
-                      {r.account}
-                    </th>
-
-                    <td className="text-right">
-                      {r.debit}
-                    </td>
-
-                    <td className="text-right">
-                      {r.credit}
-                    </td>
-
-                    <td className="text-right">
-                      {r.balance}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <FinancialSummaryTable kind="trial" rows={trial.map(r => ({ name: r.account, debit: String(r.debit), credit: String(r.credit), net: String(r.balance) }))} />
         ):(
           <p>
             Report exceeds 20,000 entries.
