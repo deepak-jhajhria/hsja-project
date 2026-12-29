@@ -17,8 +17,9 @@ Add reusable calendar, date, drag-and-drop, PDF and spreadsheet foundations whil
 - CalendarView: responsive calendar with selectable dates and optional event move/resize callbacks.
 - SortableList: shared keyboard- and pointer-operable drag-and-drop list.
 - PdfViewer: responsive PDF.js preview with page navigation and loading/error states.
+- PdfDownloadLink: reusable @react-pdf/renderer download action for printable receipts, certificates and reports.
 - date-utils: common date formatting, day boundaries and day-difference helpers.
-- data-export: CSV serialization, Excel workbook generation and browser download helper.
+- data-export: CSV import, CSV serialization, Excel workbook generation and browser download helper.
 - pdf-utils: PDF page count and document merge helpers.
 - RichTextEditor: shared Tiptap editor, kept compatible with existing HTML content contracts.
 
