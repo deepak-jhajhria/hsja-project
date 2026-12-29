@@ -49,8 +49,11 @@ export default function StudentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <a href="#student-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-primary focus:shadow-xl">Skip to main content</a>\n    <Suspense fallback={<StudentLayoutLoading />}>
-      <AuthenticatedStudentLayout>{children}</AuthenticatedStudentLayout>
-    </Suspense>
+    <>
+      <a href="#student-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-primary focus:shadow-xl">Skip to main content</a>
+    <Suspense fallback={<StudentLayoutLoading />}>
+        <AuthenticatedStudentLayout>{children}</AuthenticatedStudentLayout>
+      </Suspense>
+    </>
   );
 }
