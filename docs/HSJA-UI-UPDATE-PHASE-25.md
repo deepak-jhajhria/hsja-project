@@ -68,9 +68,23 @@ npm run build
 
 Do not apply this migration to Production until the scanner has been deployed, the application environment variables are set, the legacy-file rescan plan is approved, and the complete release checks pass.
 
-## Existing file handling
+## Existing file handling and legacy rescan
 
-The migration marks all previously stored files `UNSCANNED`. They are intentionally hidden from download/public serving. Do not manually change their status to `CLEAN`. A controlled, audited legacy-file rescan utility is a required follow-up before restoring access to old uploads. Alternatively, users may re-upload documents after the scanner is live.
+The migration marks all previously stored files `UNSCANNED`. They are intentionally hidden from download/public serving. Do not manually change their status to `CLEAN`.
+
+After the private scanner and Development environment variables are configured, back up the Development database and run a dry run first:
+
+```bash
+HSJA_RESCAN_TARGET=DEVELOPMENT npm run rescan:legacy-uploads
+```
+
+Review the clean/infected totals. Only after reviewing the results, run the write mode:
+
+```bash
+HSJA_RESCAN_TARGET=DEVELOPMENT npm run rescan:legacy-uploads -- --apply
+```
+
+The script processes records in small batches, scans bytes without sending filenames or personal metadata, marks only explicit clean verdicts as `CLEAN`, and marks detections as `INFECTED`. Scanner or database failures stop the run; they never mark a file clean. Run it against Development first. Do not run it against Production until the Development results and backup/restore procedure have been reviewed.
 
 ## Current completion boundary
 
