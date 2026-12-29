@@ -12,9 +12,9 @@ import {Button, FormField, Input, SelectField, Textarea} from "@/components/ui";
 
 const fmt=(d:Date)=>d.toISOString().slice(0,10);
 
-const Note=()=> (
-  <FormField id="finance-note" label="Evidence / accountant note (no sensitive identifiers)">
-    <Textarea id="finance-note" name="note" minLength={5} maxLength={500} required/>
+const Note=({id}:{id:string})=> (
+  <FormField id={id} label="Evidence / accountant note (no sensitive identifiers)">
+    <Textarea id={id} name="note" minLength={5} maxLength={500} required/>
   </FormField>
 );
 
