@@ -88,6 +88,43 @@ for (const file of [
 assert.match(read("components/shared/file-uploader.tsx"), /rounded-xl/);
 assert.match(read("components/shared/rich-text-editor.tsx"), /rounded-xl/);
 
+
+assert.ok(existsSync(join(root, "components/ui/index.ts")), "Shared UI barrel export must exist.");
+for (const file of [
+  "components/ui/alert.tsx",
+  "components/ui/badge.tsx",
+  "components/ui/checkbox.tsx",
+  "components/ui/form-field.tsx",
+  "components/ui/label.tsx",
+  "components/ui/select-field.tsx",
+  "components/ui/textarea.tsx",
+]) {
+  assert.ok(existsSync(join(root, file)), "Missing shared UI primitive " + file + ".");
+}
+for (const file of [
+  "components/admin/recruitment-settings-form.tsx",
+  "components/admin/recruitment-interview-batch-form.tsx",
+  "components/admin/admissions/admission-form.tsx",
+  "components/admin/admissions/student-form.tsx",
+  "components/admin/students/edit-student-form.tsx",
+  "components/admin/branches/branch-form.tsx",
+  "components/admin/teachers/staff-form.tsx",
+  "components/admin/teachers/edit-staff-form.tsx",
+  "components/admin/batches/batch-form.tsx",
+  "components/portal/attendance-form.tsx",
+  "components/portal/check-in-form.tsx",
+  "components/website/resume-upload.tsx",
+]) {
+  const source = read(file);
+  assert.ok(source.includes("@/components/ui"), "Form must use shared UI primitives: " + file);
+  for (const tag of ["button", "select", "textarea"]) {
+    assert.ok(!new RegExp("<" + tag + "(?:\\\\s|>)", "i").test(source), "Use the shared " + tag + " component in " + file + ".");
+  }
+  if (file !== "components/website/contact-form.tsx") {
+    assert.ok(!/<input(?:\\s|>)/i.test(source), "Use the shared Input component in " + file + ".");
+  }
+}
+
 console.log("PASS: HSJA Design System V2 covers " + routes.length + " app route pages through shared shells and tokens.");
 console.log("PASS: Admin, Branch, Teacher, Staff, Student, and public website design layers are present.");
 console.log("PASS: Shared form controls, dialogs, tables, menus, uploaders, editors, and empty states are polished.");
