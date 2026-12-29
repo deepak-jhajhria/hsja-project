@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { Layers } from "lucide-react";
 import { BatchForm } from "@/components/admin/batches/batch-form";
 import { BatchesDataTable } from "@/components/admin/batches/batches-data-table";
 import { requireOrganizationRole } from "@/lib/auth/permissions";
