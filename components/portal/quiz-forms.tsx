@@ -30,6 +30,9 @@ export function QuizAuthor({ batches }: { batches: { id: string; name: string }[
     setSucceeded(false);
     try {
       const data = Object.fromEntries(new FormData(event.currentTarget));
+      for (const key of Object.keys(data)) {
+        if (key.startsWith("quizCorrectOption")) delete data[key];
+      }
       const response = await fetch("/api/teacher/quizzes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
