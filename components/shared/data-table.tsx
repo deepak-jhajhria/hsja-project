@@ -67,8 +67,8 @@ export function DataTable<TData extends RowData, TValue = unknown>({
           onChange={(event) => setGlobalFilter(event.target.value)}
         />
       </div>
-      <div className="hsja-data-table-frame overflow-hidden rounded-xl border">
-        <Table>
+      <div role="region" aria-label="Scrollable data table" tabIndex={0} className="hsja-data-table-frame w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-xl border focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">
+        <Table className="min-w-[42rem]">
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id}>
@@ -112,7 +112,7 @@ export function DataTable<TData extends RowData, TValue = unknown>({
       </div>
       <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
         <span aria-live="polite">{table.getFilteredRowModel().rows.length} record(s)</span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span>Page {table.getState().pagination.pageIndex + 1} of {Math.max(table.getPageCount(), 1)}</span>
           <Button size="sm" variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>Previous</Button>
           <Button size="sm" variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>Next</Button>
