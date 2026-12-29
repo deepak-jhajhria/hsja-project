@@ -9,8 +9,8 @@ import type {
   EventClickArg,
   EventDropArg,
   EventInput,
-  EventResizeDoneArg,
 } from "@fullcalendar/core";
+import type { EventResizeDoneArg } from "@fullcalendar/interaction";
 import styles from "./calendar-view.module.css";
 
 export function CalendarView({
