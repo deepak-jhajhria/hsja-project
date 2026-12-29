@@ -53,6 +53,9 @@ jobs:
       - name: Phase 2 forms smoke tests
         run: npm run test:phase2
 
+      - name: Phase 3 data and dashboard smoke tests
+        run: npm run test:phase3
+
       - name: Shared component unit tests
         run: npm test
 
