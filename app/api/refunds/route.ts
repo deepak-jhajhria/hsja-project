@@ -8,8 +8,8 @@ const refundSchema = z.object({
   paymentId: z.string().uuid(),
   amount: z
     .string()
-    .regex(/^\d{1,8}(\.\d{1,2})?$/, "Invalid refund amount")
-    .max(11),
+    .regex(/^\d{1,8}$/, "Refund amount must be a whole rupee amount.")
+    .max(8),
   reason: z.string().trim().min(3).max(1000),
 });
 

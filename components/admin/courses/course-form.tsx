@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Alert, Button, Input, SelectField, Textarea } from "@/components/ui";
 
 type Category = {
   id: string;
@@ -81,13 +82,13 @@ export function CourseForm({
 
   return (
     <div>
-      <button
+      <Button
         type="button"
         onClick={() => setOpen(!open)}
         className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
       >
         + Add New Course
-      </button>
+      </Button>
 
       {open && (
         <div className="mt-5 rounded-xl border bg-white p-6">
@@ -96,7 +97,7 @@ export function CourseForm({
           </h3>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            <input
+            <Input
               required
               placeholder="Course Name"
               value={form.name}
@@ -104,7 +105,7 @@ export function CourseForm({
               className="w-full rounded-lg border px-3 py-2"
             />
 
-            <input
+            <Input
               required
               placeholder="Course Code"
               value={form.code}
@@ -112,22 +113,9 @@ export function CourseForm({
               className="w-full rounded-lg border px-3 py-2"
             />
 
-            <select
-              required
-              value={form.categoryId}
-              onChange={(e) => updateField("categoryId", e.target.value)}
-              className="w-full rounded-lg border px-3 py-2"
-            >
-              <option value="">Select Category</option>
+            <SelectField id="new-course-category" name="categoryId" label="Course category *" value={form.categoryId} onValueChange={(value) => updateField("categoryId", value || "")} required placeholder="Select category" options={categories.map((category) => ({ value: category.id, label: category.name }))} />
 
-              {categories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.name}
-                </option>
-              ))}
-            </select>
-
-            <textarea
+            <Textarea
               placeholder="Course Description"
               value={form.description}
               onChange={(e) => updateField("description", e.target.value)}
@@ -135,7 +123,7 @@ export function CourseForm({
               className="w-full rounded-lg border px-3 py-2"
             />
 
-            <textarea
+            <Textarea
               placeholder="Course Syllabus (Topics, Modules, etc.)"
               value={form.syllabus}
               onChange={(e) => updateField("syllabus", e.target.value)}
@@ -160,7 +148,7 @@ export function CourseForm({
                   Prerequisites
                 </label>
 
-                <textarea
+                <Textarea
                   value={form.prerequisites}
                   onChange={(e) =>
                     updateField("prerequisites", e.target.value)
@@ -182,7 +170,7 @@ export function CourseForm({
                   Learning Outcomes
                 </label>
 
-                <textarea
+                <Textarea
                   value={form.learningOutcomes}
                   onChange={(e) =>
                     updateField("learningOutcomes", e.target.value)
@@ -201,7 +189,7 @@ export function CourseForm({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <input
+              <Input
                 required
                 type="number"
                 min="1"
@@ -213,7 +201,7 @@ export function CourseForm({
                 className="w-full rounded-lg border px-3 py-2"
               />
 
-              <input
+              <Input
                 required
                 type="number"
                 min="0"
@@ -236,7 +224,7 @@ export function CourseForm({
                 </p>
               </div>
 
-              <input
+              <Input
                 placeholder="SEO Title"
                 maxLength={200}
                 value={form.metaTitle}
@@ -244,7 +232,7 @@ export function CourseForm({
                 className="w-full rounded-lg border bg-white px-3 py-2"
               />
 
-              <textarea
+              <Textarea
                 placeholder="SEO Meta Description"
                 maxLength={500}
                 rows={3}
@@ -260,7 +248,7 @@ export function CourseForm({
                   Social Sharing (Open Graph)
                 </h4>
 
-                <input
+                <Input
                   placeholder="Social Sharing Title"
                   maxLength={200}
                   value={form.ogTitle}
@@ -268,7 +256,7 @@ export function CourseForm({
                   className="mb-3 w-full rounded-lg border bg-white px-3 py-2"
                 />
 
-                <textarea
+                <Textarea
                   placeholder="Social Sharing Description"
                   maxLength={500}
                   rows={3}
@@ -279,7 +267,7 @@ export function CourseForm({
                   className="mb-3 w-full rounded-lg border bg-white px-3 py-2"
                 />
 
-                <input
+                <Input
                   type="url"
                   placeholder="Social Sharing Image URL (https://...)"
                   value={form.ogImageUrl}
@@ -294,26 +282,24 @@ export function CourseForm({
             </p>
 
             <div className="flex gap-3">
-              <button
+              <Button
                 type="submit"
                 disabled={loading || categories.length === 0}
                 className="rounded-lg bg-emerald-600 px-5 py-2 text-white disabled:opacity-50"
               >
                 {loading ? "Saving..." : "Save Course"}
-              </button>
+              </Button>
 
-              <button
+              <Button
                 type="button"
                 onClick={() => setOpen(false)}
                 className="rounded-lg border px-5 py-2"
               >
                 Cancel
-              </button>
+              </Button>
             </div>
 
-            {message && (
-              <p className="text-sm text-red-600">{message}</p>
-            )}
+            {message && <Alert variant="destructive" role="alert">{message}</Alert>}
           </form>
         </div>
       )}

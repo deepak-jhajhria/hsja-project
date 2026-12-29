@@ -1,3 +1,4 @@
+import { FinancialSummaryTable } from "@/components/admin/financial-summary-table";
 
 import {Suspense} from "react";
 import {connection} from "next/server";
@@ -8,14 +9,14 @@ import {accounts,liquidAccounts,dateOnly,financialPosition} from "@/lib/finance-
 import {todayIndia} from "@/lib/timetable-policy";
 import {financeReport} from "@/lib/finance-report";
 import {FinanceForm} from "@/components/admin/finance-form";
+import {Button, FormField, Input, SelectField, Textarea} from "@/components/ui";
 
 const fmt=(d:Date)=>d.toISOString().slice(0,10);
 
-const Note=()=> (
-  <label>
-    Evidence / accountant note (no sensitive identifiers)
-    <textarea name="note" minLength={5} maxLength={500} required/>
-  </label>
+const Note=({id}:{id:string})=> (
+  <FormField id={id} label="Evidence / accountant note (no sensitive identifiers)">
+    <Textarea id={id} name="note" minLength={5} maxLength={500} required/>
+  </FormField>
 );
 
 async function Content({
@@ -154,19 +155,11 @@ async function Content({
         </h2>
 
         <form method="get" className="hsja-form">
-          <label>
-            Through (IST)
-            <input
-              name="through"
-              type="date"
-              max={today}
-              defaultValue={through}
-            />
-          </label>
+          <FormField id="finance-through" label="Through (IST)">
+            <Input id="finance-through" name="through" type="date" max={today} defaultValue={through}/>
+          </FormField>
 
-          <button className="hsja-button hsja-button-outline">
-            View
-          </button>
+          <Button type="submit" variant="outline">View</Button>
         </form>
 
         <p className="text-sm">
@@ -176,43 +169,7 @@ async function Content({
         </p>
 
         {trial ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr>
-                  <th scope="col">Account</th>
-                  <th scope="col">Debit ₹</th>
-                  <th scope="col">Credit ₹</th>
-                  <th scope="col">Net Dr (+) / Cr (−)</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {trial.map(r=>(
-                  <tr key={r.account} className="border-b">
-                    <th
-                      scope="row"
-                      className="text-left py-2"
-                    >
-                      {r.account}
-                    </th>
-
-                    <td className="text-right">
-                      {r.debit}
-                    </td>
-
-                    <td className="text-right">
-                      {r.credit}
-                    </td>
-
-                    <td className="text-right">
-                      {r.balance}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <FinancialSummaryTable kind="trial" rows={trial.map(r => ({ name: r.account, debit: String(r.debit), credit: String(r.credit), net: String(r.balance) }))} />
         ):(
           <p>
             Report exceeds 20,000 entries.
@@ -263,13 +220,9 @@ async function Content({
           year-end closure are not automated.
         </p>
 
-        <Link
-          prefetch={false}
-          href={`/api/admin/finance/export?month=${through.slice(0,7)}`}
-          className="hsja-button hsja-button-outline"
-        >
+        <Button render={<Link prefetch={false} href={`/api/admin/finance/export?month=${through.slice(0,7)}`}/>} variant="outline">
           Download posted journal CSV for selected month
-        </Link>
+        </Button>
 
       </article>
 
@@ -293,37 +246,15 @@ async function Content({
             label="Create source draft"
           >
 
-            <label>
-              Source type
+            <SelectField id="finance-source-kind" name="kind" label="Source type" defaultValue="FEE" options={["FEE","REFUND","DONATION","EXPENSE"].map(x=>({value:x,label:x}))}/>
 
-              <select name="kind">
-                {["FEE","REFUND","DONATION","EXPENSE"].map(x=>(
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
+            <FormField id="finance-source-id" label="Source UUID">
+              <Input id="finance-source-id" name="id" required placeholder="Copy source ID from list"/>
+            </FormField>
 
-            <label>
-              Source UUID
+            <SelectField id="finance-liquid-account" name="liquid" label="Receipt/disbursement account" defaultValue={liquidAccounts[0]} options={liquidAccounts.map(x=>({value:x,label:x}))}/>
 
-              <input
-                name="id"
-                required
-                placeholder="Copy source ID from list"
-              />
-            </label>
-
-            <label>
-              Receipt/disbursement account
-
-              <select name="liquid">
-                {liquidAccounts.map(x=>(
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-
-            <Note/>
+            <Note id="finance-source-note"/>
 
           </FinanceForm>
 
@@ -387,62 +318,23 @@ async function Content({
             label="Create manual draft"
           >
 
-            <label>
-              Unique external reference
+            <FormField id="finance-reference" label="Unique external reference">
+              <Input id="finance-reference" name="reference" maxLength={80} required/>
+            </FormField>
 
-              <input
-                name="reference"
-                maxLength={80}
-                required
-              />
-            </label>
+            <FormField id="finance-day" label="Date">
+              <Input id="finance-day" type="date" name="day" max={today} defaultValue={today} required/>
+            </FormField>
 
-            <label>
-              Date
+            <FormField id="finance-amount" label="Amount INR">
+              <Input id="finance-amount" name="amount" inputMode="decimal" required/>
+            </FormField>
 
-              <input
-                type="date"
-                name="day"
-                max={today}
-                defaultValue={today}
-                required
-              />
-            </label>
+            <SelectField id="finance-debit" name="debit" label="Debit" defaultValue={accounts[0]} options={accounts.map(x=>({value:x,label:x}))}/>
 
-            <label>
-              Amount INR
+            <SelectField id="finance-credit" name="credit" label="Credit" defaultValue="OPENING_FUND" options={accounts.map(x=>({value:x,label:x}))}/>
 
-              <input
-                name="amount"
-                inputMode="decimal"
-                required
-              />
-            </label>
-
-            <label>
-              Debit
-
-              <select name="debit">
-                {accounts.map(x=>(
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-
-            <label>
-              Credit
-
-              <select
-                name="credit"
-                defaultValue="OPENING_FUND"
-              >
-                {accounts.map(x=>(
-                  <option key={x}>{x}</option>
-                ))}
-              </select>
-            </label>
-
-            <Note/>
+            <Note id="finance-manual-note"/>
 
           </FinanceForm>
 
@@ -477,17 +369,9 @@ async function Content({
           label="Import statement evidence"
         >
 
-          <label>
-            CSV text
-
-            <textarea
-              name="csv"
-              rows={6}
-              maxLength={100000}
-              required
-              placeholder="Paste converted statement including header"
-            />
-          </label>
+          <FormField id="finance-csv" label="CSV text">
+            <Textarea id="finance-csv" name="csv" rows={6} maxLength={100000} required placeholder="Paste converted statement including header"/>
+          </FormField>
 
         </FinanceForm>
 
@@ -534,27 +418,11 @@ async function Content({
                 label="Review draft"
               >
 
-                <input
-                  type="hidden"
-                  name="id"
-                  value={j.id}
-                />
+                <Input type="hidden" name="id" value={j.id}/>
 
-                <label>
-                  Decision
+                <SelectField id={"finance-decision-" + j.id} name="decision" label="Decision" defaultValue="POSTED" options={[{value:"POSTED",label:"Approve and post"},{value:"REJECTED",label:"Reject"}]}/>
 
-                  <select name="decision">
-                    <option value="POSTED">
-                      Approve and post
-                    </option>
-
-                    <option value="REJECTED">
-                      Reject
-                    </option>
-                  </select>
-                </label>
-
-                <Note/>
+                <Note id={"finance-review-note-" + j.id}/>
 
               </FinanceForm>
             )
@@ -583,13 +451,9 @@ async function Content({
                   label="Create reversal draft"
                 >
 
-                  <input
-                    type="hidden"
-                    name="id"
-                    value={j.id}
-                  />
+                  <Input type="hidden" name="id" value={j.id}/>
 
-                  <Note/>
+                  <Note id={"finance-reversal-note-" + j.id}/>
 
                 </FinanceForm>
 
@@ -645,23 +509,13 @@ async function Content({
               label="Confirm one-to-one match"
             >
 
-              <input
-                type="hidden"
-                name="id"
-                value={l.id}
-              />
+              <Input type="hidden" name="id" value={l.id}/>
 
-              <label>
-                Posted bank journal ID
+              <FormField id={"finance-journal-id-" + l.id} label="Posted bank journal ID">
+                <Input id={"finance-journal-id-" + l.id} name="journalId" required list="bank-journal-ids"/>
+              </FormField>
 
-                <input
-                  name="journalId"
-                  required
-                  list="bank-journal-ids"
-                />
-              </label>
-
-              <Note/>
+              <Note id={"finance-match-note-" + l.id}/>
 
             </FinanceForm>
 

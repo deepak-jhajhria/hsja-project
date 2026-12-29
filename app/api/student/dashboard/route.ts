@@ -42,6 +42,13 @@ export async function GET() {
                 },
 
                 admissions: {
+                    // A student may only see admissions at currently assigned,
+                    // active centres within the organisation verified by the
+                    // student permission boundary.
+                    where: {
+                        branchId: { in: permission.user.branchIds },
+                        branch: { status: "ACTIVE" },
+                    },
                     orderBy: {
                         admissionDate: "desc",
                     },

@@ -1,127 +1,77 @@
-
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { prisma } from "@/lib/prisma";
+import Link from "next/link";
 import { Newspaper } from "lucide-react";
+import { prisma } from "@/lib/prisma";
 import { NewsForm } from "@/components/admin/news/news-form";
 import { EditNewsForm } from "@/components/admin/news/edit-news-form";
 import { EditNewsButton } from "@/components/admin/news/edit-news-button";
 import { ArchiveNewsButton } from "@/components/admin/news/archive-news-button";
+import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 
 async function NewsContent() {
-    await connection();
+  await connection();
+  const news = await prisma.news.findMany({
+    where: { isArchived: false },
+    orderBy: { createdAt: "desc" },
+  });
 
-    const news = await prisma.news.findMany({
-        where: {
-            isArchived: false,
-        },
-        orderBy: {
-            createdAt: "desc",
-        },
-    });
-
-    return (
-        <div className="space-y-6">
-            <div className="flex items-center gap-3">
-                <div className="rounded-lg bg-emerald-100 p-3">
-                    <Newspaper className="h-6 w-6 text-emerald-600" />
-                </div>
-
-                <div>
-                    <h1 className="text-2xl font-bold text-gray-900">
-                        News Management
-                    </h1>
-                    <p className="text-sm text-gray-500">
-                        Create and manage HSJA news and announcements.
-                    </p>
-                </div>
-            </div>
-
-            <NewsForm />
-
-            <div className="rounded-xl border bg-white">
-                <div className="border-b p-5">
-                    <h2 className="font-semibold text-gray-900">
-                        All News ({news.length})
-                    </h2>
-                </div>
-
-                {news.length === 0 ? (
-                    <div className="p-10 text-center text-sm text-gray-500">
-                        No news articles created yet.
-                    </div>
-                ) : (
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-sm">
-                            <thead className="bg-gray-50 text-gray-600">
-                                <tr>
-                                    <th className="p-4">News Title</th>
-                                    <th className="p-4">Slug</th>
-                                    <th className="p-4">Status</th>
-                                    <th className="p-4">Created</th>
-                                    <th className="p-4">Action</th>
-                                </tr>
-                            </thead>
-
-                            <tbody className="divide-y">
-                                {news.map((item) => (
-                                    <tr key={item.id}>
-                                        <td className="p-4 font-medium text-gray-900">
-                                            {item.title}
-                                        </td>
-
-                                        <td className="p-4 text-gray-600">
-                                            /news/{item.slug}
-                                        </td>
-
-                                        <td className="p-4">
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-xs font-medium ${
-                                                    item.isPublished
-                                                        ? "bg-green-100 text-green-700"
-                                                        : "bg-yellow-100 text-yellow-700"
-                                                }`}
-                                            >
-                                                {item.isPublished
-                                                    ? "Published"
-                                                    : "Draft"}
-                                            </span>
-                                        </td>
-
-                                        <td className="p-4 text-gray-500">
-                                            {item.createdAt.toLocaleDateString("en-IN")}
-                                        </td>
-
-                                        <td className="p-4">
-                                            <div className="flex items-center gap-2">
-                                                <EditNewsButton>
-                                                    <EditNewsForm news={item} />
-                                                </EditNewsButton>
-
-                                                <ArchiveNewsButton id={item.id} />
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-            </div>
+  return (
+    <section className="mx-auto w-full max-w-7xl min-w-0 space-y-6">
+      <header className="flex min-w-0 items-start gap-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-secondary text-primary"><Newspaper size={22} /></span>
+        <div className="min-w-0">
+          <h1 className="hsja-heading">News management</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Create and manage HSJA news articles and announcements.</p>
         </div>
-    );
+      </header>
+
+      <NewsForm />
+
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-primary">All news articles</h2>
+          <span className="text-sm text-muted-foreground">{news.length} active records</span>
+        </div>
+
+        {news.length ? (
+          <div className="grid min-w-0 gap-4 lg:grid-cols-2">
+            {news.map((item) => (
+              <Card key={item.id} className="min-w-0">
+                <CardHeader className="gap-2">
+                  <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+                    <CardTitle className="min-w-0 break-words text-base">{item.title}</CardTitle>
+                    <Badge variant={item.isPublished ? "success" : "secondary"}>{item.isPublished ? "Published" : "Draft"}</Badge>
+                  </div>
+                  <p className="break-all text-xs text-muted-foreground">/news/{item.slug}</p>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {item.excerpt ? <p className="line-clamp-3 break-words text-sm text-muted-foreground">{item.excerpt}</p> : null}
+                  <p className="text-xs text-muted-foreground">Created {item.createdAt.toLocaleDateString("en-IN")}</p>
+                  <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                    <EditNewsButton><EditNewsForm news={item} /></EditNewsButton>
+                    <ArchiveNewsButton id={item.id} />
+                    {item.isPublished ? <Link href={`/news/${item.slug}`} target="_blank" rel="noopener noreferrer" className="hsja-button hsja-button-outline">View article</Link> : null}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-2xl border border-dashed border-border bg-card p-8 text-center">
+            <p className="font-semibold text-foreground">No news articles yet</p>
+            <p className="mt-1 text-sm text-muted-foreground">Create a draft or publish your first article above.</p>
+          </div>
+        )}
+      </section>
+    </section>
+  );
 }
 
 export default function NewsPage() {
-    return (
-        <Suspense
-            fallback={
-                <div className="p-10 text-center text-gray-500">
-                    Loading News Management...
-                </div>
-            }
-        >
-            <NewsContent />
-        </Suspense>
-    );
+  return (
+    <Suspense fallback={<p className="p-6 text-sm text-muted-foreground">Loading news management…</p>}>
+      <NewsContent />
+    </Suspense>
+  );
 }

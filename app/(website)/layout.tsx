@@ -16,6 +16,9 @@ export default function WebsiteLayout({
 }) {
   return (
     <div className="hsja-site-shell flex min-h-screen flex-col">
+      <a href="#hsja-main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-primary focus:shadow-xl">
+        Skip to main content
+      </a>
       <Suspense
         fallback={
           <header
@@ -27,7 +30,7 @@ export default function WebsiteLayout({
         <ManagedHeader />
       </Suspense>
 
-      <div className="flex-1">{children}</div>
+      <div id="hsja-main-content" tabIndex={-1} className="flex-1 scroll-mt-24 outline-none">{children}</div>
 
       <Suspense fallback={<WebsiteFooter/>}><ManagedFooter/></Suspense>
     </div>
