@@ -121,7 +121,7 @@ for (const file of [
     assert.ok(!new RegExp("<" + tag + "(?:\\s|>)", "i").test(source), "Use the shared " + tag + " component in " + file + ".");
   }
   if (file !== "components/website/contact-form.tsx") {
-    assert.ok(!/<input(?:\\s|>)/i.test(source), "Use the shared Input component in " + file + ".");
+    assert.ok(!/<input(?:\s|>)/i.test(source), "Use the shared Input component in " + file + ".");
   }
 }
 
