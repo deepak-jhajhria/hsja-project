@@ -61,6 +61,9 @@ describe("shared DataTable", () => {
     await user.click(screen.getByRole("button", { name: "Next page" }));
     expect(screen.getByText("Ravi")).toBeInTheDocument();
     expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
+    await user.selectOptions(screen.getByRole("combobox", { name: "Rows per page" }), "25");
+    expect(screen.getByText("Showing 1-2 of 2 records")).toBeInTheDocument();
+    expect(screen.getByText("Asha")).toBeInTheDocument();
   });
 
   it("renders the supplied mobile card layout alongside the accessible desktop table", () => {
