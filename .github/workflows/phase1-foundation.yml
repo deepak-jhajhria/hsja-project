@@ -17,6 +17,7 @@ on:
       - "docs/HSJA-REDESIGN-PHASE-3.md"
       - "docs/HSJA-REDESIGN-PHASE-4.md"
       - "docs/HSJA-REDESIGN-PHASE-5.md"
+      - "docs/HSJA-REDESIGN-PHASE-6.md"
       - "components.json"
       - "package.json"
       - "package-lock.json"
@@ -84,6 +85,8 @@ jobs:
         run: npm run test:phase4
       - name: Check Phase 5 media and upload inventory
         run: npm run test:phase5
+      - name: Check Phase 6 core admin workflows inventory
+        run: npm run test:phase6
       - name: Shared upload security regression
         run: npm run test:phase24
       - name: Phase 26 database pool and audit checks
