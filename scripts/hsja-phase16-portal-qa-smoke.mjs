@@ -79,7 +79,6 @@ const adminCss = read("app/globals.css");
 const adminDashboard = read("app/admin/page.tsx");
 const dashboardSummary = read("components/admin/dashboard/dashboard-summary.tsx");
 const activitySummary = read("components/admin/dashboard/activity-summary.tsx");
-const organisationForm = read("components/admin/organisation-form.tsx");
 const tableToolbar = read("components/shared/table-toolbar.tsx");
 const searchInput = read("components/shared/search-input.tsx");
 const dataTable = read("components/shared/data-table.tsx");
