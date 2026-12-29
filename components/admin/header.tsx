@@ -67,7 +67,6 @@ export function AdminHeader({
           }} className="hsja-admin-search-field">
             <Search size={18} aria-hidden="true" />
             <input type="search" aria-label="Search authorised admin modules"
-              aria-expanded={searchOpen && Boolean(query.trim())}
               placeholder="Search modules..." value={query}
               onFocus={() => setSearchOpen(true)}
               onChange={(event) => {
