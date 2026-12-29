@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+echo "== Install Phase 1 UI dependencies =="
+npm run setup:ui
+
+echo "== Install Phase 1 test and accessibility dependencies =="
+bash scripts/install-phase1-quality-libraries.sh
+
+echo "== Install the configured ReUI foundation component =="
+bash scripts/install-reui-foundation.sh
+
 echo "== Phase 1 foundation inventory =="
 npm run test:phase1
 
