@@ -115,7 +115,7 @@ export async function BranchPortal({ role }: { role: PortalRole }) {
   });
 
   const studentCount = batches.reduce((total, batch) => total + batch.admissions.length, 0);
-  const activeBatchCount = batches.filter((batch) => batch.status === "ACTIVE").length;
+  const runningBatchCount = batches.filter((batch) => batch.status === "RUNNING").length;
   const copy = roleCopy[role];
 
   return (
@@ -129,8 +129,8 @@ export async function BranchPortal({ role }: { role: PortalRole }) {
       <section className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Workspace summary">
         <StatCard label="Assigned centres" value={user.branchMemberships.length} description="Active centre assignments" icon={<Building2 size={19} />} />
         <StatCard
-          label={role === "STAFF" ? "Assigned batches" : "Active batches"}
-          value={role === "STAFF" ? "—" : activeBatchCount}
+          label={role === "STAFF" ? "Assigned batches" : "Running batches"}
+          value={role === "STAFF" ? "—" : runningBatchCount}
           description={role === "STAFF" ? "Not part of staff workspace" : batches.length + " batches in your scope"}
           icon={<GraduationCap size={19} />}
         />
