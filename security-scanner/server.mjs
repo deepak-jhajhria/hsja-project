@@ -52,7 +52,7 @@ function clamdCommand(command) {
   });
 }
 
-function scanRequest(request) {
+function scanRequest(request, expectedSize) {
   return new Promise((resolve, reject) => {
     const socket = createConnection({ host: CLAMD_HOST, port: CLAMD_PORT });
     let total = 0;
@@ -96,7 +96,7 @@ function scanRequest(request) {
           await writeSocket(socket, length);
           await writeSocket(socket, chunk);
         }
-        if (total < 1) throw new Error("Empty scan request.");
+        if (total < 1 || total !== expectedSize) throw new Error("Request body size did not match Content-Length.");
         await writeSocket(socket, Buffer.alloc(4));
         socket.end();
       } catch (error) {
@@ -144,7 +144,7 @@ const server = createServer(async (request, response) => {
   }
 
   try {
-    const result = await scanRequest(request);
+    const result = await scanRequest(request, size);
     if (result.status === "infected") return sendJson(response, 422, result);
     return sendJson(response, 200, result);
   } catch {
