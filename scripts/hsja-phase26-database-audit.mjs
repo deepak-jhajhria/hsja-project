@@ -17,6 +17,24 @@ if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is required. Keep the connection string private.");
 }
 
+const expectedDatabaseName = process.env.HSJA_DEVELOPMENT_DATABASE_NAME?.trim();
+const expectedDatabaseHost = process.env.HSJA_DEVELOPMENT_DATABASE_HOST?.trim().toLowerCase();
+if (!expectedDatabaseName || !expectedDatabaseHost) {
+  throw new Error(
+    "Set HSJA_DEVELOPMENT_DATABASE_NAME and HSJA_DEVELOPMENT_DATABASE_HOST to the exact Development database identity before running this audit.",
+  );
+}
+
+let configuredDatabaseHost;
+try {
+  configuredDatabaseHost = new URL(process.env.DATABASE_URL).hostname.toLowerCase();
+} catch {
+  throw new Error("DATABASE_URL must be a valid PostgreSQL connection URL.");
+}
+if (configuredDatabaseHost !== expectedDatabaseHost) {
+  throw new Error("DATABASE_URL host does not match the explicitly approved Development database host.");
+}
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   max: 1,
@@ -32,6 +50,10 @@ try {
   const identity = await client.query(
     "SELECT current_database() AS database_name, current_schema() AS schema_name",
   );
+  if (identity.rows[0]?.database_name !== expectedDatabaseName) {
+    throw new Error("Connected database name does not match the explicitly approved Development database.");
+  }
+
   const indexes = await client.query(
     "SELECT indexname FROM pg_indexes WHERE schemaname = current_schema() AND indexname = ANY($1::text[]) ORDER BY indexname",
     [expectedIndexes],
@@ -49,6 +71,7 @@ try {
       {
         target: "DEVELOPMENT",
         database: identity.rows[0]?.database_name ?? "unknown",
+        host: configuredDatabaseHost,
         schema: identity.rows[0]?.schema_name ?? "unknown",
         expectedIndexCount: expectedIndexes.length,
         foundIndexCount: found.size,
