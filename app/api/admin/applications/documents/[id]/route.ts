@@ -3,9 +3,11 @@ import {z} from "zod";
 import {prisma} from "@/lib/prisma";
 import {checkApiPermission} from "@/lib/auth/api-permissions";
 import {consumeRateLimit} from "@/lib/security/rate-limit";
+import {consumeRateLimit} from "@/lib/security/rate-limit";
 export async function GET(_req:Request,{params}:{params:Promise<{id:string}>}){
  const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],"APPLICATIONS");if(!p.authorized)return new NextResponse(null,{status:p.status});
  const {id}=await params;if(!z.string().uuid().safeParse(id).success)return new NextResponse(null,{status:404});
+ const rate=await consumeRateLimit({key:`application-document-download:${p.user.id}`,limit:100,windowMs:3600000});if(!rate.allowed)return NextResponse.json({message:"Download limit reached."},{status:429,headers:{"Retry-After":String(Math.max(1,Math.ceil((rate.resetAt.getTime()-Date.now())/1000)))}});
  const rate=await consumeRateLimit({key:`application-document-download:${p.user.id}`,limit:100,windowMs:3600000});if(!rate.allowed)return NextResponse.json({message:"Download limit reached."},{status:429,headers:{"Retry-After":String(Math.max(1,Math.ceil((rate.resetAt.getTime()-Date.now())/1000)))}});
  const r=await prisma.applicationDocument.findFirst({where:{id,application:{organizationId:p.organizationId,kind:"JOB"}},select:{fileData:true,fileName:true,mimeType:true,sizeBytes:true}});if(!r?.fileData)return new NextResponse(null,{status:404});
  await prisma.auditLog.create({data:{organizationId:p.organizationId,actorId:p.user.id,action:"DOWNLOAD_RECRUITMENT_DOCUMENT",entity:"PublicApplication",entityId:id}});
