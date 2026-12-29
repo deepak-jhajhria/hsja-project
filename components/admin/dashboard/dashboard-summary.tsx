@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useApiQuery } from "@/hooks/use-api-query";
+import { queryKeys } from "@/lib/query-keys";
 import Link from "next/link";
 import {
     Users,
@@ -39,35 +40,17 @@ const iconStyles = {
 };
 
 export function DashboardSummary() {
-    const [data, setData] = useState<SummaryData | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-
-    useEffect(() => {
-        const controller = new AbortController();
-        async function loadSummary() {
-            try {
-                const response = await fetch("/api/admin/dashboard/summary", { signal: controller.signal, cache: "no-store" });
-                const result = await response.json();
-                if (!response.ok) throw new Error(result.error || "Unable to load dashboard.");
-                setData(result);
-            } catch (err) {
-                if (err instanceof Error && err.name === "AbortError") return;
-                setError(err instanceof Error ? err.message : "Something went wrong.");
-            } finally {
-                if (!controller.signal.aborted) setLoading(false);
-            }
-        }
-        loadSummary();
-        return () => controller.abort();
-    }, []);
+    const { data, isLoading: loading, error } = useApiQuery<SummaryData>(
+        queryKeys.dashboard.summary(),
+        "/api/admin/dashboard/summary",
+    );
 
     const formatValue = (key: (typeof cards)[number]["key"], value: number) =>
         key === "totalFeesReceived" ? `₹${value.toLocaleString("en-IN")}` : value.toLocaleString("en-IN");
 
     return (
         <section className="min-w-0" aria-label="Organisation statistics">
-            {error ? <p className="mb-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700" role="status">{error} Summary values may be temporarily unavailable.</p> : null}
+            {error ? <p className="mb-3 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-xs text-destructive" role="alert">{error.message} Summary values may be temporarily unavailable.</p> : null}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
                 {cards.map(({ key, title, helper, icon: Icon, tone, href }) => {
                     const featured = key === "totalStudents";
