@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   staffTaskUpdate: vi.fn(),
   branchMembershipFindFirst: vi.fn(),
   auditLogCreate: vi.fn(),
+  consumeRateLimit: vi.fn(),
   transaction: vi.fn(),
 }));
 
@@ -28,6 +29,9 @@ vi.mock("../../lib/auth/branch-access", () => ({
 }));
 vi.mock("../../lib/auth/api-permissions", () => ({
   checkApiPermission: mocks.checkApiPermission,
+}));
+vi.mock("../../lib/security/rate-limit", () => ({
+  consumeRateLimit: mocks.consumeRateLimit,
 }));
 vi.mock("../../lib/prisma", () => ({
   prisma: {
@@ -150,6 +154,7 @@ beforeEach(() => {
   mocks.writtenAttemptFindFirst.mockResolvedValue(null);
   mocks.staffTaskFindFirst.mockResolvedValue(null);
   mocks.branchMembershipFindFirst.mockResolvedValue(null);
+  mocks.consumeRateLimit.mockResolvedValue({ allowed: true, resetAt: new Date(Date.now() + 60_000) });
   mocks.transaction.mockImplementation(async (callback: (tx: ReturnType<typeof transactionClient>) => unknown) =>
     callback(transactionClient()),
   );
