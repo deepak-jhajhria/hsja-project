@@ -108,6 +108,8 @@ for (const file of [
   "components/admin/admissions/student-form.tsx",
   "components/admin/students/edit-student-form.tsx",
   "components/admin/branches/branch-form.tsx",
+  "components/admin/branches/edit-branch-form.tsx",
+  "components/admin/batches/edit-batch-form.tsx",
   "components/admin/teachers/staff-form.tsx",
   "components/admin/teachers/edit-staff-form.tsx",
   "components/admin/batches/batch-form.tsx",
