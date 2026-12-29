@@ -38,8 +38,41 @@ describe("shared DataTable", () => {
       />,
     );
 
-    await user.type(screen.getByRole("textbox", { name: "Search table" }), "Asha");
+    await user.type(screen.getByRole("textbox", { name: "Search records..." }), "Asha");
     expect(screen.getByText("Asha")).toBeInTheDocument();
     expect(screen.queryByText("Ravi")).not.toBeInTheDocument();
+  });
+
+  it("supports configurable page sizes and accessible page navigation", async () => {
+    const { userEvent } = await import("@testing-library/user-event");
+    const user = userEvent.setup();
+    render(
+      <DataTable
+        columns={columns}
+        data={[
+          { id: "ST-01", name: "Asha" },
+          { id: "ST-02", name: "Ravi" },
+        ]}
+        pageSize={1}
+      />,
+    );
+
+    expect(screen.getByText("Showing 1-1 of 2 records")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Next page" }));
+    expect(screen.getByText("Ravi")).toBeInTheDocument();
+    expect(screen.getByText("Page 2 of 2")).toBeInTheDocument();
+  });
+
+  it("renders the supplied mobile card layout alongside the accessible desktop table", () => {
+    render(
+      <DataTable
+        columns={columns}
+        data={[{ id: "ST-01", name: "Asha" }]}
+        mobileCard={(student) => <p>Mobile student: {student.name}</p>}
+      />,
+    );
+
+    expect(screen.getByText("Mobile student: Asha")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Scrollable data table" })).toBeInTheDocument();
   });
 });
