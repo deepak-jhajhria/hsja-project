@@ -36,6 +36,10 @@ assert.ok(read("components/shared/index.ts").includes('export { FileUploader } f
 const cropper = read("components/shared/image-cropper.tsx");
 assert.ok(cropper.includes("react-easy-crop") && cropper.includes("onCropComplete"),
   "Shared image cropper must expose crop completion.");
+const mediaUpload = read("components/admin/media-upload.tsx");
+for (const feature of ["FileUploader", "XMLHttpRequest", "Upload progress", "aria-label", "request.abort()"]) {
+  assert.ok(mediaUpload.includes(feature), "Admin media upload must implement " + feature + ".");
+}
 const uploadApi = read("app/api/admin/media/route.ts");
 for (const feature of ["checkApiPermission", "consumeRateLimit", "imageMime", "MAX_PUBLIC_IMAGE_BYTES", "organizationId", "auditLog"]) {
   assert.ok(uploadApi.includes(feature), "Media upload API must retain " + feature + ".");
@@ -52,6 +56,7 @@ assert.ok(adminMedia.includes("organizationId") && adminMedia.includes("MediaUpl
 
 console.log("PASS: React Dropzone and image cropper dependencies are present.");
 console.log("PASS: Shared FileUploader supports accessible validation and multi-file selection.");
+console.log("PASS: Admin media upload uses the shared dropzone with progress and cancellation.");
 console.log("PASS: Image cropper and shared exports are configured.");
 console.log("PASS: Admin media upload retains permission, rate-limit, quota and audit controls.");
 console.log("PASS: Media file signatures and published-only public delivery are enforced.");
