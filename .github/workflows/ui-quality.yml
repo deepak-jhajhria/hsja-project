@@ -52,3 +52,6 @@ jobs:
 
       - name: Regression tests
         run: npm run test:v15-regression
+
+      - name: Phase 11 release QA smoke tests
+        run: npm run test:phase11
