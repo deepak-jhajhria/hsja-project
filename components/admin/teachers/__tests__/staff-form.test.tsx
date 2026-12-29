@@ -14,7 +14,7 @@ describe("StaffForm", () => {
     await user.click(screen.getByRole("button", { name: "Add staff" }));
 
     expect(screen.getByRole("dialog", { name: "Add new staff" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Add staff", exact: true })).toBeDisabled();
+    expect(screen.getAllByRole("button", { name: "Add staff" })[1]).toBeDisabled();
     expect(screen.getByRole("status")).toHaveTextContent("Create a centre before adding staff.");
   });
 
