@@ -7,7 +7,7 @@ npm install --save-dev --no-audit --no-fund \
   @playwright/test@^1.52.0 \
   vitest@^3.2.4 \
   @testing-library/react \
-  @testing-library/jest-dom \
+  @testing-library/jest-dom@^6.9.1 \
   @testing-library/user-event \
   jsdom \
   msw \
