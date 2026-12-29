@@ -198,7 +198,10 @@ describe("teacher API centre and batch boundaries", () => {
       where: {
         id: submissionId,
         assignment: { organizationId: "org-1", kind: "ASSIGNMENT", status: "PUBLISHED" },
-        admission: { batch: teacherLearningBatchScope },
+        admission: {
+          batch: teacherLearningBatchScope,
+          status: { in: ["CONFIRMED", "COMPLETED"] },
+        },
       },
       include: {
         assignment: { select: { batchId: true, branchId: true } },
