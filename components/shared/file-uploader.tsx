@@ -98,7 +98,7 @@ export function FileUploader({
         </span>
         <span className="text-xs text-muted-foreground">
           {multiple ? "Multiple files supported" : "One file at a time"} · Maximum {formatFileSize(safeMaxSize)} per file
-          {safeMaxFiles ? ` · Up to ${safeMaxFiles} files` : ""}
+          {multiple && safeMaxFiles ? ` · Up to ${safeMaxFiles} ${safeMaxFiles === 1 ? "file" : "files"}` : ""}
         </span>
       </div>
       {description ? (
