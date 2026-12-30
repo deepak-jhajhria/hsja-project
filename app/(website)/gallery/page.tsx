@@ -19,19 +19,19 @@ const galleryVideos: {key: string; title: string; description?: string; width: n
   },
   {
     "key": "hsja-video-3627",
-    "title": "HSJA video update 2",
+    "title": "Animal care",
     "width": 464,
     "height": 832
   },
   {
     "key": "hsja-video-3629",
-    "title": "HSJA video update 3",
+    "title": "Community yoga session",
     "width": 1024,
     "height": 576
   },
   {
     "key": "hsja-video-3630",
-    "title": "HSJA video update 4",
+    "title": "Devotional gathering",
     "width": 848,
     "height": 478
   }
