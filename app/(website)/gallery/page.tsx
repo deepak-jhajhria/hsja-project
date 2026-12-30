@@ -20,6 +20,7 @@ function PublishedVideo(){return (
       <figcaption className="p-5">
         <h3 className="font-bold text-primary">Animal welfare</h3>
         <p id="animal-welfare-video-description" className="mt-2 text-sm leading-6 text-muted-foreground">A short video showing a dog lying outdoors.</p>
+        <p className="mt-3 border-t border-border pt-3 text-sm leading-6 text-primary"><span className="font-semibold">Video &amp; photo credit:</span> <span lang="hi" className="font-medium">डॉ. सुनीता कासनी दादरी — HSJA स्टेट प्रभारी</span></p>
       </figcaption>
     </figure>
   </section>
