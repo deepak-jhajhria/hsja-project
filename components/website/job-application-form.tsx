@@ -268,7 +268,7 @@ export function JobApplicationForm({
       for (const section of sections) {
         const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
         if (invalid) {
-          const fieldLabel = invalid.closest("label")?.textContent?.replace(/\\s+/g, " ").trim() || ({name:"Full name",fatherName:"Father’s name",motherName:"Mother’s name",phone:"Mobile number",alternatePhone:"Alternate mobile",houseNumber:"House number / street",address:"Correspondence address",village:"Village / town",postOffice:"Post office",block:"Block / tehsil",district:"District",state:"State",pin:"PIN code"} as Record<string,string>)[invalid.getAttribute("name") || ""];
+          const fieldLabel = invalid.closest("label")?.textContent?.replace(/\\s+/g, " ").trim() || ({name:"Full name",fatherName:"Father’s name",motherName:"Mother’s name",gender:"Gender",maritalStatus:"Marital status",phone:"Mobile number",alternatePhone:"Alternate mobile",houseNumber:"House number / street",address:"Correspondence address",village:"Village / town",postOffice:"Post office",block:"Block / tehsil",district:"District",state:"State",pin:"PIN code",aadhaarNumber:"Aadhaar number",aadhaarMaskedConfirmation:"Masked Aadhaar confirmation"} as Record<string,string>)[invalid.getAttribute("name") || ""];
           setMessage(fieldLabel ? `Please complete this required field: ${fieldLabel}` : "Please complete all required fields in this section.");
           invalid.focus();
           invalid.reportValidity();
