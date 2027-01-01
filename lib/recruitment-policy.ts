@@ -58,7 +58,7 @@ export function validateJobDetails(input:unknown,title:string,today:string,ageRu
  for(const raw of d.education){
   if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
   const e=raw as Record<string,unknown>;
-  if(typeof e.level!=="string"||!qualificationLevels.some(x=>x===e.level)||!englishText(e.institution,2,140)||!englishText(e.result,0,80)||typeof e.year!=="string"||!/^[0-9]{4}$/.test(e.year)||Number(e.year)<1950||Number(e.year)>Number(today.slice(0,4))+1)return null;
+  if(typeof e.level!=="string"||!qualificationLevels.some(x=>x===e.level)||!englishText(e.institution,2,140)||(e.result!==undefined&&!englishText(e.result,0,80))||typeof e.year!=="string"||!/^[0-9]{4}$/.test(e.year)||Number(e.year)<1950||Number(e.year)>Number(today.slice(0,4))+1)return null;
   if(version===2){
    if(!englishText(e.board,2,140)||!englishText(e.rollNumber,1,100))return null;
   }
