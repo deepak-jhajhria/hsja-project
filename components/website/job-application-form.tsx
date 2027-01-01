@@ -264,7 +264,14 @@ export function JobApplicationForm({
       const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
       for (const section of sections) {
         const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
-        if (invalid) { invalid.reportValidity(); return; }
+        if (invalid) {
+          const fieldLabel = invalid.closest("label")?.textContent?.replace(/\\s+/g, " ").trim();
+          setMessage(fieldLabel ? `Please complete this required field: ${fieldLabel}` : "Please complete all required fields in this section.");
+          invalid.focus();
+          invalid.reportValidity();
+          invalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
       }
       if (step === 3) {
         const reviewData = read(form);
@@ -659,7 +666,9 @@ export function JobApplicationForm({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <Button type="button" variant="outline" disabled={busy || step === 0} onClick={() => { setMessage(""); setStep(current => Math.max(0, current - 1)); }}>Previous</Button>
-        <Button  type="submit" disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}</Button>
+        <button type="submit" disabled={busy} aria-live="polite" className="hsja-button hsja-button-primary disabled:pointer-events-none disabled:opacity-60">
+          {busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}
+        </button>
       </div>
       {message && <Alert variant="destructive" role="alert" className="break-words">{message}</Alert>}
     </form>
