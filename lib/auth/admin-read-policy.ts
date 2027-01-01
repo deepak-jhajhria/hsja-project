@@ -66,6 +66,7 @@ export const pageGrants: Record<string,readonly AdminAction[]> = {
   "ngo": [
     "NGO"
   ],
+  "donations": ["NGO"],
   "ngo-programmes": [
     "NGO"
   ],
