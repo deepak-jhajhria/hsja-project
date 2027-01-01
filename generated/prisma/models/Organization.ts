@@ -317,6 +317,7 @@ export type OrganizationWhereInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
   publicApplications?: Prisma.PublicApplicationListRelationFilter
   recruitmentSettings?: Prisma.XOR<Prisma.RecruitmentSettingsNullableScalarRelationFilter, Prisma.RecruitmentSettingsWhereInput> | null
+  donations?: Prisma.DonationListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -369,6 +370,7 @@ export type OrganizationOrderByWithRelationInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryOrderByRelationAggregateInput
   publicApplications?: Prisma.PublicApplicationOrderByRelationAggregateInput
   recruitmentSettings?: Prisma.RecruitmentSettingsOrderByWithRelationInput
+  donations?: Prisma.DonationOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -424,6 +426,7 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   ngoLedgerEntries?: Prisma.NgoLedgerEntryListRelationFilter
   publicApplications?: Prisma.PublicApplicationListRelationFilter
   recruitmentSettings?: Prisma.XOR<Prisma.RecruitmentSettingsNullableScalarRelationFilter, Prisma.RecruitmentSettingsWhereInput> | null
+  donations?: Prisma.DonationListRelationFilter
 }, "id" | "registrationNo">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -532,6 +535,7 @@ export type OrganizationCreateInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -584,6 +588,7 @@ export type OrganizationUncheckedCreateInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -636,6 +641,7 @@ export type OrganizationUpdateInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -688,6 +694,7 @@ export type OrganizationUncheckedUpdateInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -996,6 +1003,20 @@ export type OrganizationUpdateOneRequiredWithoutNgoLedgerEntriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutNgoLedgerEntriesInput, Prisma.OrganizationUpdateWithoutNgoLedgerEntriesInput>, Prisma.OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput>
 }
 
+export type OrganizationCreateNestedOneWithoutDonationsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDonationsInput, Prisma.OrganizationUncheckedCreateWithoutDonationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDonationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutDonationsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutDonationsInput, Prisma.OrganizationUncheckedCreateWithoutDonationsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutDonationsInput
+  upsert?: Prisma.OrganizationUpsertWithoutDonationsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutDonationsInput, Prisma.OrganizationUpdateWithoutDonationsInput>, Prisma.OrganizationUncheckedUpdateWithoutDonationsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutRecruitmentSettingsInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutRecruitmentSettingsInput, Prisma.OrganizationUncheckedCreateWithoutRecruitmentSettingsInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutRecruitmentSettingsInput
@@ -1283,6 +1304,7 @@ export type OrganizationCreateWithoutBranchesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBranchesInput = {
@@ -1334,6 +1356,7 @@ export type OrganizationUncheckedCreateWithoutBranchesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBranchesInput = {
@@ -1401,6 +1424,7 @@ export type OrganizationUpdateWithoutBranchesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBranchesInput = {
@@ -1452,6 +1476,7 @@ export type OrganizationUncheckedUpdateWithoutBranchesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutOrganizationRolesInput = {
@@ -1503,6 +1528,7 @@ export type OrganizationCreateWithoutOrganizationRolesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
@@ -1554,6 +1580,7 @@ export type OrganizationUncheckedCreateWithoutOrganizationRolesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutOrganizationRolesInput = {
@@ -1621,6 +1648,7 @@ export type OrganizationUpdateWithoutOrganizationRolesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
@@ -1672,6 +1700,7 @@ export type OrganizationUncheckedUpdateWithoutOrganizationRolesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutStudentProfilesInput = {
@@ -1723,6 +1752,7 @@ export type OrganizationCreateWithoutStudentProfilesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
@@ -1774,6 +1804,7 @@ export type OrganizationUncheckedCreateWithoutStudentProfilesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutStudentProfilesInput = {
@@ -1841,6 +1872,7 @@ export type OrganizationUpdateWithoutStudentProfilesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
@@ -1892,6 +1924,7 @@ export type OrganizationUncheckedUpdateWithoutStudentProfilesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutContactMessagesInput = {
@@ -1943,6 +1976,7 @@ export type OrganizationCreateWithoutContactMessagesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
@@ -1994,6 +2028,7 @@ export type OrganizationUncheckedCreateWithoutContactMessagesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutContactMessagesInput = {
@@ -2061,6 +2096,7 @@ export type OrganizationUpdateWithoutContactMessagesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
@@ -2112,6 +2148,7 @@ export type OrganizationUncheckedUpdateWithoutContactMessagesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutWorkspaceRecordsInput = {
@@ -2163,6 +2200,7 @@ export type OrganizationCreateWithoutWorkspaceRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
@@ -2214,6 +2252,7 @@ export type OrganizationUncheckedCreateWithoutWorkspaceRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutWorkspaceRecordsInput = {
@@ -2281,6 +2320,7 @@ export type OrganizationUpdateWithoutWorkspaceRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
@@ -2332,6 +2372,7 @@ export type OrganizationUncheckedUpdateWithoutWorkspaceRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAuditLogsInput = {
@@ -2383,6 +2424,7 @@ export type OrganizationCreateWithoutAuditLogsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
@@ -2434,6 +2476,7 @@ export type OrganizationUncheckedCreateWithoutAuditLogsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAuditLogsInput = {
@@ -2501,6 +2544,7 @@ export type OrganizationUpdateWithoutAuditLogsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
@@ -2552,6 +2596,7 @@ export type OrganizationUncheckedUpdateWithoutAuditLogsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNotificationsInput = {
@@ -2603,6 +2648,7 @@ export type OrganizationCreateWithoutNotificationsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNotificationsInput = {
@@ -2654,6 +2700,7 @@ export type OrganizationUncheckedCreateWithoutNotificationsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNotificationsInput = {
@@ -2721,6 +2768,7 @@ export type OrganizationUpdateWithoutNotificationsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
@@ -2772,6 +2820,7 @@ export type OrganizationUncheckedUpdateWithoutNotificationsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNgoProjectsInput = {
@@ -2823,6 +2872,7 @@ export type OrganizationCreateWithoutNgoProjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
@@ -2874,6 +2924,7 @@ export type OrganizationUncheckedCreateWithoutNgoProjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNgoProjectsInput = {
@@ -2941,6 +2992,7 @@ export type OrganizationUpdateWithoutNgoProjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
@@ -2992,6 +3044,7 @@ export type OrganizationUncheckedUpdateWithoutNgoProjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNgoParticipantsInput = {
@@ -3043,6 +3096,7 @@ export type OrganizationCreateWithoutNgoParticipantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
@@ -3094,6 +3148,7 @@ export type OrganizationUncheckedCreateWithoutNgoParticipantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNgoParticipantsInput = {
@@ -3161,6 +3216,7 @@ export type OrganizationUpdateWithoutNgoParticipantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
@@ -3212,6 +3268,7 @@ export type OrganizationUncheckedUpdateWithoutNgoParticipantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
@@ -3263,6 +3320,7 @@ export type OrganizationCreateWithoutNgoLedgerEntriesInput = {
   ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
@@ -3314,6 +3372,7 @@ export type OrganizationUncheckedCreateWithoutNgoLedgerEntriesInput = {
   ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNgoLedgerEntriesInput = {
@@ -3381,6 +3440,7 @@ export type OrganizationUpdateWithoutNgoLedgerEntriesInput = {
   ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
@@ -3430,6 +3490,231 @@ export type OrganizationUncheckedUpdateWithoutNgoLedgerEntriesInput = {
   contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutDonationsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+  recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutDonationsInput = {
+  id?: string
+  name: string
+  registeredName: string
+  registrationNo?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  country?: string
+  publicContactApproved?: boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  legalRecords?: Prisma.LegalRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedCreateNestedManyWithoutOrganizationInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedCreateNestedManyWithoutOrganizationInput
+  automationRuns?: Prisma.AutomationRunUncheckedCreateNestedManyWithoutOrganizationInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedCreateNestedManyWithoutOrganizationInput
+  financeJournals?: Prisma.FinanceJournalUncheckedCreateNestedManyWithoutOrganizationInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedCreateNestedManyWithoutOrganizationInput
+  staffTasks?: Prisma.StaffTaskUncheckedCreateNestedManyWithoutOrganizationInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoGrants?: Prisma.NgoGrantUncheckedCreateNestedManyWithoutOrganizationInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedCreateNestedManyWithoutOrganizationInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOrganizationInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedCreateNestedManyWithoutOrganizationInput
+  branches?: Prisma.BranchUncheckedCreateNestedManyWithoutOrganizationInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedCreateNestedManyWithoutOrganizationInput
+  studentProfiles?: Prisma.StudentProfileUncheckedCreateNestedManyWithoutOrganizationInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedCreateNestedManyWithoutOrganizationInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutOrganizationInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutOrganizationInput
+  contactMessages?: Prisma.ContactMessageUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoProjects?: Prisma.NgoProjectUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
+  publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutDonationsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDonationsInput, Prisma.OrganizationUncheckedCreateWithoutDonationsInput>
+}
+
+export type OrganizationUpsertWithoutDonationsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutDonationsInput, Prisma.OrganizationUncheckedUpdateWithoutDonationsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutDonationsInput, Prisma.OrganizationUncheckedCreateWithoutDonationsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutDonationsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutDonationsInput, Prisma.OrganizationUncheckedUpdateWithoutDonationsInput>
+}
+
+export type OrganizationUpdateWithoutDonationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
+  publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+  recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutDonationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  registeredName?: Prisma.StringFieldUpdateOperationsInput | string
+  registrationNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.StringFieldUpdateOperationsInput | string
+  publicContactApproved?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  websitePresentation?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteLogoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  homepageLayout?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  accountInviteTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  hindiContent?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  websiteEditorial?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  automationSettings?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  communicationTemplate?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accountInviteDeliveries?: Prisma.AccountInviteDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  legalRecords?: Prisma.LegalRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankPaymentClaims?: Prisma.BankPaymentClaimUncheckedUpdateManyWithoutOrganizationNestedInput
+  sandboxCheckouts?: Prisma.SandboxCheckoutUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationRuns?: Prisma.AutomationRunUncheckedUpdateManyWithoutOrganizationNestedInput
+  automationDeliveries?: Prisma.AutomationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  communicationDeliveries?: Prisma.CommunicationDeliveryUncheckedUpdateManyWithoutOrganizationNestedInput
+  financeJournals?: Prisma.FinanceJournalUncheckedUpdateManyWithoutOrganizationNestedInput
+  bankStatementLines?: Prisma.BankStatementLineUncheckedUpdateManyWithoutOrganizationNestedInput
+  staffTasks?: Prisma.StaffTaskUncheckedUpdateManyWithoutOrganizationNestedInput
+  branchBudgets?: Prisma.BranchBudgetUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoGrants?: Prisma.NgoGrantUncheckedUpdateManyWithoutOrganizationNestedInput
+  scheduledNotices?: Prisma.ScheduledNoticeUncheckedUpdateManyWithoutOrganizationNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOrganizationNestedInput
+  courseSubjects?: Prisma.CourseSubjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  branches?: Prisma.BranchUncheckedUpdateManyWithoutOrganizationNestedInput
+  organizationRoles?: Prisma.OrganizationRoleUncheckedUpdateManyWithoutOrganizationNestedInput
+  studentProfiles?: Prisma.StudentProfileUncheckedUpdateManyWithoutOrganizationNestedInput
+  workspaceRecords?: Prisma.WorkspaceRecordUncheckedUpdateManyWithoutOrganizationNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutOrganizationNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutOrganizationNestedInput
+  contactMessages?: Prisma.ContactMessageUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoProjects?: Prisma.NgoProjectUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
+  ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
 }
@@ -3483,6 +3768,7 @@ export type OrganizationCreateWithoutRecruitmentSettingsInput = {
   ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutRecruitmentSettingsInput = {
@@ -3534,6 +3820,7 @@ export type OrganizationUncheckedCreateWithoutRecruitmentSettingsInput = {
   ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutRecruitmentSettingsInput = {
@@ -3601,6 +3888,7 @@ export type OrganizationUpdateWithoutRecruitmentSettingsInput = {
   ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutRecruitmentSettingsInput = {
@@ -3652,6 +3940,7 @@ export type OrganizationUncheckedUpdateWithoutRecruitmentSettingsInput = {
   ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutPublicApplicationsInput = {
@@ -3703,6 +3992,7 @@ export type OrganizationCreateWithoutPublicApplicationsInput = {
   ngoParticipants?: Prisma.NgoParticipantCreateNestedManyWithoutOrganizationInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
@@ -3754,6 +4044,7 @@ export type OrganizationUncheckedCreateWithoutPublicApplicationsInput = {
   ngoParticipants?: Prisma.NgoParticipantUncheckedCreateNestedManyWithoutOrganizationInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutPublicApplicationsInput = {
@@ -3821,6 +4112,7 @@ export type OrganizationUpdateWithoutPublicApplicationsInput = {
   ngoParticipants?: Prisma.NgoParticipantUpdateManyWithoutOrganizationNestedInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
@@ -3872,6 +4164,7 @@ export type OrganizationUncheckedUpdateWithoutPublicApplicationsInput = {
   ngoParticipants?: Prisma.NgoParticipantUncheckedUpdateManyWithoutOrganizationNestedInput
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMediaAssetsInput = {
@@ -3923,6 +4216,7 @@ export type OrganizationCreateWithoutMediaAssetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
@@ -3974,6 +4268,7 @@ export type OrganizationUncheckedCreateWithoutMediaAssetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMediaAssetsInput = {
@@ -4041,6 +4336,7 @@ export type OrganizationUpdateWithoutMediaAssetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
@@ -4092,6 +4388,7 @@ export type OrganizationUncheckedUpdateWithoutMediaAssetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCourseSubjectsInput = {
@@ -4143,6 +4440,7 @@ export type OrganizationCreateWithoutCourseSubjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
@@ -4194,6 +4492,7 @@ export type OrganizationUncheckedCreateWithoutCourseSubjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCourseSubjectsInput = {
@@ -4261,6 +4560,7 @@ export type OrganizationUpdateWithoutCourseSubjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
@@ -4312,6 +4612,7 @@ export type OrganizationUncheckedUpdateWithoutCourseSubjectsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutNgoGrantsInput = {
@@ -4363,6 +4664,7 @@ export type OrganizationCreateWithoutNgoGrantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
@@ -4414,6 +4716,7 @@ export type OrganizationUncheckedCreateWithoutNgoGrantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutNgoGrantsInput = {
@@ -4481,6 +4784,7 @@ export type OrganizationUpdateWithoutNgoGrantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
@@ -4532,6 +4836,7 @@ export type OrganizationUncheckedUpdateWithoutNgoGrantsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutScheduledNoticesInput = {
@@ -4583,6 +4888,7 @@ export type OrganizationCreateWithoutScheduledNoticesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
@@ -4634,6 +4940,7 @@ export type OrganizationUncheckedCreateWithoutScheduledNoticesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutScheduledNoticesInput = {
@@ -4701,6 +5008,7 @@ export type OrganizationUpdateWithoutScheduledNoticesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
@@ -4752,6 +5060,7 @@ export type OrganizationUncheckedUpdateWithoutScheduledNoticesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutStaffTasksInput = {
@@ -4803,6 +5112,7 @@ export type OrganizationCreateWithoutStaffTasksInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
@@ -4854,6 +5164,7 @@ export type OrganizationUncheckedCreateWithoutStaffTasksInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutStaffTasksInput = {
@@ -4921,6 +5232,7 @@ export type OrganizationUpdateWithoutStaffTasksInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
@@ -4972,6 +5284,7 @@ export type OrganizationUncheckedUpdateWithoutStaffTasksInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutBranchBudgetsInput = {
@@ -5023,6 +5336,7 @@ export type OrganizationCreateWithoutBranchBudgetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
@@ -5074,6 +5388,7 @@ export type OrganizationUncheckedCreateWithoutBranchBudgetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBranchBudgetsInput = {
@@ -5141,6 +5456,7 @@ export type OrganizationUpdateWithoutBranchBudgetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
@@ -5192,6 +5508,7 @@ export type OrganizationUncheckedUpdateWithoutBranchBudgetsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
@@ -5243,6 +5560,7 @@ export type OrganizationCreateWithoutAccountInviteDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
@@ -5294,6 +5612,7 @@ export type OrganizationUncheckedCreateWithoutAccountInviteDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAccountInviteDeliveriesInput = {
@@ -5361,6 +5680,7 @@ export type OrganizationUpdateWithoutAccountInviteDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
@@ -5412,6 +5732,7 @@ export type OrganizationUncheckedUpdateWithoutAccountInviteDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLegalRecordsInput = {
@@ -5463,6 +5784,7 @@ export type OrganizationCreateWithoutLegalRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLegalRecordsInput = {
@@ -5514,6 +5836,7 @@ export type OrganizationUncheckedCreateWithoutLegalRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLegalRecordsInput = {
@@ -5581,6 +5904,7 @@ export type OrganizationUpdateWithoutLegalRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLegalRecordsInput = {
@@ -5632,6 +5956,7 @@ export type OrganizationUncheckedUpdateWithoutLegalRecordsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutBankPaymentClaimsInput = {
@@ -5683,6 +6008,7 @@ export type OrganizationCreateWithoutBankPaymentClaimsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBankPaymentClaimsInput = {
@@ -5734,6 +6060,7 @@ export type OrganizationUncheckedCreateWithoutBankPaymentClaimsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBankPaymentClaimsInput = {
@@ -5801,6 +6128,7 @@ export type OrganizationUpdateWithoutBankPaymentClaimsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBankPaymentClaimsInput = {
@@ -5852,6 +6180,7 @@ export type OrganizationUncheckedUpdateWithoutBankPaymentClaimsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSandboxCheckoutsInput = {
@@ -5903,6 +6232,7 @@ export type OrganizationCreateWithoutSandboxCheckoutsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSandboxCheckoutsInput = {
@@ -5954,6 +6284,7 @@ export type OrganizationUncheckedCreateWithoutSandboxCheckoutsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSandboxCheckoutsInput = {
@@ -6021,6 +6352,7 @@ export type OrganizationUpdateWithoutSandboxCheckoutsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSandboxCheckoutsInput = {
@@ -6072,6 +6404,7 @@ export type OrganizationUncheckedUpdateWithoutSandboxCheckoutsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
@@ -6123,6 +6456,7 @@ export type OrganizationCreateWithoutCommunicationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
@@ -6174,6 +6508,7 @@ export type OrganizationUncheckedCreateWithoutCommunicationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCommunicationDeliveriesInput = {
@@ -6241,6 +6576,7 @@ export type OrganizationUpdateWithoutCommunicationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
@@ -6292,6 +6628,7 @@ export type OrganizationUncheckedUpdateWithoutCommunicationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutFinanceJournalsInput = {
@@ -6343,6 +6680,7 @@ export type OrganizationCreateWithoutFinanceJournalsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
@@ -6394,6 +6732,7 @@ export type OrganizationUncheckedCreateWithoutFinanceJournalsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutFinanceJournalsInput = {
@@ -6461,6 +6800,7 @@ export type OrganizationUpdateWithoutFinanceJournalsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
@@ -6512,6 +6852,7 @@ export type OrganizationUncheckedUpdateWithoutFinanceJournalsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutBankStatementLinesInput = {
@@ -6563,6 +6904,7 @@ export type OrganizationCreateWithoutBankStatementLinesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
@@ -6614,6 +6956,7 @@ export type OrganizationUncheckedCreateWithoutBankStatementLinesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutBankStatementLinesInput = {
@@ -6681,6 +7024,7 @@ export type OrganizationUpdateWithoutBankStatementLinesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
@@ -6732,6 +7076,7 @@ export type OrganizationUncheckedUpdateWithoutBankStatementLinesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAutomationRunsInput = {
@@ -6783,6 +7128,7 @@ export type OrganizationCreateWithoutAutomationRunsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAutomationRunsInput = {
@@ -6834,6 +7180,7 @@ export type OrganizationUncheckedCreateWithoutAutomationRunsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAutomationRunsInput = {
@@ -6901,6 +7248,7 @@ export type OrganizationUpdateWithoutAutomationRunsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAutomationRunsInput = {
@@ -6952,6 +7300,7 @@ export type OrganizationUncheckedUpdateWithoutAutomationRunsInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutAutomationDeliveriesInput = {
@@ -7003,6 +7352,7 @@ export type OrganizationCreateWithoutAutomationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAutomationDeliveriesInput = {
@@ -7054,6 +7404,7 @@ export type OrganizationUncheckedCreateWithoutAutomationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedCreateNestedManyWithoutOrganizationInput
   publicApplications?: Prisma.PublicApplicationUncheckedCreateNestedManyWithoutOrganizationInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  donations?: Prisma.DonationUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAutomationDeliveriesInput = {
@@ -7121,6 +7472,7 @@ export type OrganizationUpdateWithoutAutomationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput = {
@@ -7172,6 +7524,7 @@ export type OrganizationUncheckedUpdateWithoutAutomationDeliveriesInput = {
   ngoLedgerEntries?: Prisma.NgoLedgerEntryUncheckedUpdateManyWithoutOrganizationNestedInput
   publicApplications?: Prisma.PublicApplicationUncheckedUpdateManyWithoutOrganizationNestedInput
   recruitmentSettings?: Prisma.RecruitmentSettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  donations?: Prisma.DonationUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -7206,6 +7559,7 @@ export type OrganizationCountOutputType = {
   ngoParticipants: number
   ngoLedgerEntries: number
   publicApplications: number
+  donations: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -7235,6 +7589,7 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   ngoParticipants?: boolean | OrganizationCountOutputTypeCountNgoParticipantsArgs
   ngoLedgerEntries?: boolean | OrganizationCountOutputTypeCountNgoLedgerEntriesArgs
   publicApplications?: boolean | OrganizationCountOutputTypeCountPublicApplicationsArgs
+  donations?: boolean | OrganizationCountOutputTypeCountDonationsArgs
 }
 
 /**
@@ -7429,6 +7784,13 @@ export type OrganizationCountOutputTypeCountPublicApplicationsArgs<ExtArgs exten
   where?: Prisma.PublicApplicationWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountDonationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DonationWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -7480,6 +7842,7 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   ngoLedgerEntries?: boolean | Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>
   publicApplications?: boolean | Prisma.Organization$publicApplicationsArgs<ExtArgs>
   recruitmentSettings?: boolean | Prisma.Organization$recruitmentSettingsArgs<ExtArgs>
+  donations?: boolean | Prisma.Organization$donationsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -7587,6 +7950,7 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   ngoLedgerEntries?: boolean | Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>
   publicApplications?: boolean | Prisma.Organization$publicApplicationsArgs<ExtArgs>
   recruitmentSettings?: boolean | Prisma.Organization$recruitmentSettingsArgs<ExtArgs>
+  donations?: boolean | Prisma.Organization$donationsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -7622,6 +7986,7 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     ngoLedgerEntries: Prisma.$NgoLedgerEntryPayload<ExtArgs>[]
     publicApplications: Prisma.$PublicApplicationPayload<ExtArgs>[]
     recruitmentSettings: Prisma.$RecruitmentSettingsPayload<ExtArgs> | null
+    donations: Prisma.$DonationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -8067,6 +8432,7 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   ngoLedgerEntries<T extends Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$ngoLedgerEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NgoLedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   publicApplications<T extends Prisma.Organization$publicApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$publicApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PublicApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recruitmentSettings<T extends Prisma.Organization$recruitmentSettingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$recruitmentSettingsArgs<ExtArgs>>): Prisma.Prisma__RecruitmentSettingsClient<runtime.Types.Result.GetResult<Prisma.$RecruitmentSettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  donations<T extends Prisma.Organization$donationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$donationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DonationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9151,6 +9517,30 @@ export type Organization$recruitmentSettingsArgs<ExtArgs extends runtime.Types.E
    */
   include?: Prisma.RecruitmentSettingsInclude<ExtArgs> | null
   where?: Prisma.RecruitmentSettingsWhereInput
+}
+
+/**
+ * Organization.donations
+ */
+export type Organization$donationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Donation
+   */
+  select?: Prisma.DonationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Donation
+   */
+  omit?: Prisma.DonationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DonationInclude<ExtArgs> | null
+  where?: Prisma.DonationWhereInput
+  orderBy?: Prisma.DonationOrderByWithRelationInput | Prisma.DonationOrderByWithRelationInput[]
+  cursor?: Prisma.DonationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DonationScalarFieldEnum | Prisma.DonationScalarFieldEnum[]
 }
 
 /**

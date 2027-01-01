@@ -168,6 +168,11 @@ export type NgoParticipant = Prisma.NgoParticipantModel
  */
 export type NgoLedgerEntry = Prisma.NgoLedgerEntryModel
 /**
+ * Model Donation
+ * 
+ */
+export type Donation = Prisma.DonationModel
+/**
  * Model LearningSubmission
  * 
  */

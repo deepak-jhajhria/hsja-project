@@ -81,6 +81,7 @@ export const ModelName = {
   NgoProject: 'NgoProject',
   NgoParticipant: 'NgoParticipant',
   NgoLedgerEntry: 'NgoLedgerEntry',
+  Donation: 'Donation',
   LearningSubmission: 'LearningSubmission',
   CompletionCredential: 'CompletionCredential',
   EnquiryActivity: 'EnquiryActivity',
@@ -652,6 +653,30 @@ export const NgoLedgerEntryScalarFieldEnum = {
 } as const
 
 export type NgoLedgerEntryScalarFieldEnum = (typeof NgoLedgerEntryScalarFieldEnum)[keyof typeof NgoLedgerEntryScalarFieldEnum]
+
+
+export const DonationScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  reference: 'reference',
+  receiptNumber: 'receiptNumber',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  pan: 'pan',
+  amount: 'amount',
+  purpose: 'purpose',
+  anonymous: 'anonymous',
+  utr: 'utr',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type DonationScalarFieldEnum = (typeof DonationScalarFieldEnum)[keyof typeof DonationScalarFieldEnum]
 
 
 export const LearningSubmissionScalarFieldEnum = {
