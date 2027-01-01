@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
-import {eligibleDobRange,isAgeEligible} from "@/lib/recruitment-age.js";
+import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
 import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
 
@@ -502,7 +502,7 @@ export function JobApplicationForm({
         <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
       </div>
 
-      <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP","Personal","Education","Documents","Review"].map((label,index)=><div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
+      <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP", "Personal", "Education", "Documents", "Review"].map((label, index) => <div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
 
       <div data-step="0" hidden={step !== 0}><RecruitmentEmailVerification /></div>
       <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
@@ -543,10 +543,10 @@ export function JobApplicationForm({
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
               <label>Father&apos;s name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
               <label>Mother&apos;s name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
-              <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
-              <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/>
-              <SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/>
-              <SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single","Married","Widowed","Divorced","Other"].map(value=>({value,label:value}))}/>
+              <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.min || "1900-01-01"} max={eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.max || today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
+              <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female", "Male", "Other", "Prefer not to say"].map(value => ({ value, label: value }))} />
+              <SelectField id="candidate-category" name="category" label="Category *" required options={["General", "OBC", "SC", "ST", "EWS", "Other"].map(value => ({ value, label: value }))} />
+              <SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single", "Married", "Widowed", "Divorced", "Other"].map(value => ({ value, label: value }))} />
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
               <label>Alternate mobile (optional)<Input name="alternatePhone" type="tel" pattern="[6-9][0-9]{9}" maxLength={10} /></label>
             </div>
@@ -627,31 +627,31 @@ export function JobApplicationForm({
           <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. Optional.</p>
         </div>
       </fieldset><fieldset className="space-y-3">
-        <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
-        <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
-        <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <label>Availability / notice period *<Input name="availability" required minLength={2} maxLength={120} placeholder="Immediate / 30 days" /></label>
-          <label>Preferred work location (optional)<Input name="preferredLocation" maxLength={120} defaultValue="Hisar" /></label>
-        </div>
-        <label>Why are you suitable for these vacancies? *<Textarea name="statement" required minLength={10} maxLength={3000} rows={4} /></label>
-        <label>Other supporting documents (optional)<Input name="otherDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span className="text-xs text-muted-foreground">Experience proof or additional qualification documents · PDF/JPG/PNG · Maximum 100 KB each · Up to four files.</span></label>
-      </fieldset>
+          <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
+          <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
+          <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label>Availability / notice period *<Input name="availability" required minLength={2} maxLength={120} placeholder="Immediate / 30 days" /></label>
+            <label>Preferred work location (optional)<Input name="preferredLocation" maxLength={120} defaultValue="Hisar" /></label>
+          </div>
+          <label>Why are you suitable for these vacancies? *<Textarea name="statement" required minLength={10} maxLength={3000} rows={4} /></label>
+          <label>Other supporting documents (optional)<Input name="otherDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span className="text-xs text-muted-foreground">Experience proof or additional qualification documents · PDF/JPG/PNG · Maximum 100 KB each · Up to four files.</span></label>
+        </fieldset>
 
-      <fieldset className="space-y-3">
-        <legend className="mb-3 text-lg font-bold text-primary">05. Declaration &amp; consent</legend>
-        <label className="flex items-start gap-2"><Checkbox name="declaration" value="yes" required /> I declare that the information and certificate details provided are true and that I will bring the original Aadhaar card and original educational certificates for in-person verification.</label>
-        <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
-        <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-        <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
-      </fieldset></div>
+        <fieldset className="space-y-3">
+          <legend className="mb-3 text-lg font-bold text-primary">05. Declaration &amp; consent</legend>
+          <label className="flex items-start gap-2"><Checkbox name="declaration" value="yes" required /> I declare that the information and certificate details provided are true and that I will bring the original Aadhaar card and original educational certificates for in-person verification.</label>
+          <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
+          <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+          <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
+        </fieldset></div>
 
       {step === 4 && preview && summary && (
         <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
           <h2 className="font-bold">Review before final submission</h2>
           <p>Preferences: {summary.jobDetails.preferenceTitles.join(" → ")}</p>
           <p>Name: {summary.name} | Mobile: {summary.phone} | Alternate: {summary.jobDetails.alternatePhone || "Not supplied"}</p><p>Father: {summary.jobDetails.fatherName} | Mother: {summary.jobDetails.motherName}</p><p>Gender: {summary.jobDetails.gender} | Category: {summary.jobDetails.category} | Marital status: {summary.jobDetails.maritalStatus}</p>
-          <p>Email: {summary.email} | DOB: {summary.jobDetails.dob} | Age on cutoff date: {isAgeEligible(summary.jobDetails.dob,ageCutoffDate,minimumAge,maximumAge)?"Eligible":"Not eligible"}</p>
+          <p>Email: {summary.email} | DOB: {summary.jobDetails.dob} | Age on cutoff date: {isAgeEligible(summary.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge) ? "Eligible" : "Not eligible"}</p>
           <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.houseNumber}, {summary.jobDetails.address}, {summary.jobDetails.village}, Post Office {summary.jobDetails.postOffice}, Block {summary.jobDetails.block}, District {summary.jobDetails.district}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
           <p>Aadhaar number: {summary.aadhaarNumber}</p><p>Masked Aadhaar copy: selected (the first eight digits must be hidden).</p>
           <h3 className="font-bold">Educational qualifications</h3>
@@ -669,7 +669,7 @@ export function JobApplicationForm({
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
         <Button type="button" variant="outline" disabled={busy || step === 0} onClick={() => { setMessage(""); setStep(current => Math.max(0, current - 1)); }}>Previous</Button>
-        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}</Button>
+        <Button  type="submit" disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}</Button>
       </div>
       {message && <Alert variant="destructive" role="alert" className="break-words">{message}</Alert>}
     </form>
