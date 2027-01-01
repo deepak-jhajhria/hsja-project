@@ -207,17 +207,15 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     for (const e of details.education)
       field(
         e.level,
-        `${e.institution}\nBoard / university: ${e.board || "Not supplied"}\nCertificate number: ${e.certificateNumber || "Not supplied"}\nExamination roll number: ${e.rollNumber || "Not supplied"}\nIssue date: ${e.issueDate || "Not supplied"}\nPassing year: ${e.year} | Marks / grade: ${e.result || "Not provided"}`
+        `${e.institution}\nBoard / university: ${e.board || "Not supplied"}\nExamination roll number: ${e.rollNumber || "Not supplied"}\nPassing year: ${e.year}`
       );
     heading("04 | Experience and suitability");
     field("Experience", details.experience);
     field("Skills", details.skills);
-    field("Availability", details.availability);
     field(
       "Original photo ID to bring",
       details.identityDocumentType || "Not supplied"
     );
-    field("Preferred location", details.preferredLocation);
   } else {
     heading("02 | Legacy application");
     field("Applicant", record.name);
@@ -236,7 +234,6 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     "Interview instructions",
     "Bring a printed copy of this complete application PDF, your original Aadhaar card and all original educational certificates entered above. HSJA will verify originals in person. This PDF is not an interview call letter, appointment letter or guarantee of selection. No written examination is part of this recruitment process."
   );
-  field("Candidate signature", record.signatureBytes ? "Signature uploaded and stored with this application." : "Not supplied");
   if (signature && record.signatureBytes) {
     space(95);
     heading("Candidate signature preview");
