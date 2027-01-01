@@ -1,4 +1,4 @@
-import {DonationPage} from "@/components/website/donation-page";
+import DonationPage from "@/components/website/donation-page";
 import {editorialMetadata} from "@/lib/editorial-server";
 
 export default function Page(){return <DonationPage/>;}
