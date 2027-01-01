@@ -50,4 +50,15 @@ has(adminPage, "Filter applications");
 no(migration, "DROP TABLE");
 no(migration, "DELETE FROM");
 
+
+has(form, "personalDetailsVersion: 1");
+has(form, 'fatherName: value("fatherName")');
+has(form, 'houseNumber: value("houseNumber")');
+has(read("../lib/recruitment-policy.ts"), "personalDetailsVersion===1");
+has(adminPage, "fatherName");
+has(read("../lib/recruitment-pdf.ts"), "signatureBytes");
+has(read("../app/api/applications/pdf/route.ts"), "signatureBytes:docs.get");
+has(read("../components/website/application-form.tsx"), '"SIGNATURE"');
+has(read("../env.recruitment.example"), "EMAIL_OTP_SECRET=");
+
 console.log(`PASS: ${checks} HSJA V16 recruitment portal assertions (source-level; database, email-provider and browser integration not run).`);
