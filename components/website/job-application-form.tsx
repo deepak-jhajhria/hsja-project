@@ -515,34 +515,11 @@ export function JobApplicationForm({
               <label>State *<Input name="state" required minLength={2} maxLength={80} defaultValue="Haryana" /></label>
               <label>PIN code *<Input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} /></label>
             </div>
-            <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
-            <label className="block rounded-lg border border-dashed p-3">
-              Aadhaar number (12 digits) *
-              <Input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
-              <span className="block text-xs text-muted-foreground">Used only to prevent repeat applications. HSJA stores a keyed one-way hash, not the Aadhaar number itself. No UIDAI verification or OTP is performed.</span>
-            </label>
-            <label className="block rounded-lg border border-dashed p-3">
-              Upload masked Aadhaar card copy *
-              <Input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
-              <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
-            </label>
-            <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
-            <label className="block rounded-lg border border-dashed p-3">Candidate signature *<Input name="signature" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required /><span className="mt-1 block text-xs text-muted-foreground">Mandatory · JPG/PNG · Maximum 100 KB. Upload a clear image of your own signature.</span></label>
+
           </fieldset>
         </div>
 
-        <aside className="space-y-3 rounded-xl border bg-muted/20 p-4">
-          <div className="flex items-center gap-2 font-bold"><Camera size={18} /> Passport-size photo (optional)</div>
-          <div className="mx-auto flex aspect-[3/4] w-36 items-center justify-center overflow-hidden rounded-lg border bg-background">
-            {photoPreview ? (
-              <Image src={photoPreview} alt="Applicant photo preview" width={144} height={192} unoptimized className="h-full w-full object-cover" />
-            ) : (
-              <div className="text-center text-muted-foreground"><Camera size={32} className="mx-auto" /><span className="text-xs">Photo preview</span></div>
-            )}
-          </div>
-          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
-          <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. The photo is optional; bring a printed photo if requested in the interview instructions.</p>
-        </aside>
+
       </div></div>}
 
       {step === 2 && <div data-step="2"><fieldset className="space-y-3">
@@ -580,7 +557,31 @@ export function JobApplicationForm({
         <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
       </fieldset></div>}
 
-      {step === 3 && <div data-step="3"><fieldset className="space-y-3">
+      {step === 3 && <div data-step="3"><fieldset className="space-y-3 rounded-xl border p-4">
+        <legend className="px-1 text-lg font-bold text-primary">04. Document upload</legend>
+        <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
+        <label className="block rounded-lg border border-dashed p-3">Aadhaar number (12 digits) *
+          <Input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
+          <span className="block text-xs text-muted-foreground">Used only for duplicate prevention. HSJA stores a keyed one-way hash, not the Aadhaar number itself. No UIDAI verification or OTP is performed.</span>
+        </label>
+        <label className="block rounded-lg border border-dashed p-3">Upload masked Aadhaar card copy *
+          <Input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+          <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
+        </label>
+        <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
+        <label className="block rounded-lg border border-dashed p-3">Candidate signature *
+          <Input name="signature" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+          <span className="mt-1 block text-xs text-muted-foreground">Mandatory · JPG/PNG · Maximum 100 KB. Upload a clear image of your own signature.</span>
+        </label>
+        <div className="space-y-3 rounded-lg border bg-muted/20 p-3">
+          <div className="font-bold">Passport-size photo (optional)</div>
+          <div className="mx-auto flex aspect-[3/4] w-32 items-center justify-center overflow-hidden rounded-lg border bg-background">
+            {photoPreview ? <Image src={photoPreview} alt="Applicant photo preview" width={128} height={170} unoptimized className="h-full w-full object-cover" /> : <Camera size={32} className="text-muted-foreground" />}
+          </div>
+          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
+          <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. Optional.</p>
+        </div>
+      </fieldset><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
         <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
         <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
