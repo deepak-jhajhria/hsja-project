@@ -504,8 +504,8 @@ export function JobApplicationForm({
 
       <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP","Personal","Education","Documents","Review"].map((label,index)=><div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
 
-      {step === 0 && <div data-step="0"><RecruitmentEmailVerification /></div>}
-      {step === 2 && <div data-step="2"><fieldset className="space-y-3">
+      <div data-step="0" hidden={step !== 0}><RecruitmentEmailVerification /></div>}
+      <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
         {preferences.map((value, index) => (
           <SelectField
@@ -533,9 +533,9 @@ export function JobApplicationForm({
               .map((target) => ({ value: target.id, label: target.label }))}
           />
         ))}
-      </fieldset></div>}
+      </fieldset></div>
 
-      {step === 1 && <div data-step="1"><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
+      <div data-step="1" hidden={step !== 1}><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
         <div className="space-y-5">
           <fieldset className="space-y-3">
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
@@ -567,7 +567,7 @@ export function JobApplicationForm({
 
       </div></div>}
 
-      {step === 2 && <div data-step="2"><fieldset className="space-y-3">
+      <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">03. Educational qualifications &amp; original certificate details</legend>
         {rows.map((id, index) => (
           <div key={id} className="space-y-3 rounded-lg border p-3">
@@ -600,9 +600,9 @@ export function JobApplicationForm({
           <Plus size={16} /> Add other qualification
         </Button>
         <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
-      </fieldset></div>}
+      </fieldset></div>
 
-      {step === 3 && <div data-step="3"><fieldset className="space-y-3 rounded-xl border p-4">
+      <div data-step="3" hidden={step !== 3}><fieldset className="space-y-3 rounded-xl border p-4">
         <legend className="px-1 text-lg font-bold text-primary">04. Document upload</legend>
         <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
         <label className="block rounded-lg border border-dashed p-3">Aadhaar number (12 digits) *
@@ -644,7 +644,7 @@ export function JobApplicationForm({
         <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
         <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
-      </fieldset></div>}
+      </fieldset></div>
 
       {step === 4 && preview && summary && (
         <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
