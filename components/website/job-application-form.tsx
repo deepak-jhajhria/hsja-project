@@ -650,9 +650,9 @@ export function JobApplicationForm({
         <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
           <h2 className="font-bold">Review before final submission</h2>
           <p>Preferences: {summary.jobDetails.preferenceTitles.join(" → ")}</p>
-          <p>Name: {summary.name} | Mobile: {summary.phone}</p>
+          <p>Name: {summary.name} | Mobile: {summary.phone} | Alternate: {summary.jobDetails.alternatePhone || "Not supplied"}</p><p>Father: {summary.jobDetails.fatherName} | Mother: {summary.jobDetails.motherName}</p><p>Gender: {summary.jobDetails.gender} | Category: {summary.jobDetails.category} | Marital status: {summary.jobDetails.maritalStatus}</p>
           <p>Email: {summary.email} | DOB: {summary.jobDetails.dob} | Age on cutoff date: {isAgeEligible(summary.jobDetails.dob,ageCutoffDate,minimumAge,maximumAge)?"Eligible":"Not eligible"}</p>
-          <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.address}, {summary.jobDetails.city}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
+          <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.houseNumber}, {summary.jobDetails.address}, {summary.jobDetails.village}, Post Office {summary.jobDetails.postOffice}, Block {summary.jobDetails.block}, District {summary.jobDetails.district}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
           <p>Aadhaar number: {summary.aadhaarNumber}</p><p>Masked Aadhaar copy: selected (the first eight digits must be hidden).</p>
           <h3 className="font-bold">Educational qualifications</h3>
           {summary.jobDetails.education.map((row, index) => <p key={index} className="break-words">{row.level} · {row.institution} · Board: {row.board} · Certificate: {row.certificateNumber} · Roll: {row.rollNumber} · Issue: {row.issueDate} · Passing: {row.year} · {row.result}</p>)}
