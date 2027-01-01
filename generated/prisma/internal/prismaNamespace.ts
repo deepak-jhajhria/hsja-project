@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models"
-import { type PrismaClient } from "./class"
+import type * as Prisma from "../models.ts"
+import { type PrismaClient } from "./class.ts"
 
-export type * from '../models'
+export type * from '../models.ts'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -431,6 +431,7 @@ export const ModelName = {
   CompletionCredential: 'CompletionCredential',
   EnquiryActivity: 'EnquiryActivity',
   RecruitmentSettings: 'RecruitmentSettings',
+  RecruitmentEmailOtp: 'RecruitmentEmailOtp',
   PublicApplication: 'PublicApplication',
   AcademicQuiz: 'AcademicQuiz',
   QuizAttempt: 'QuizAttempt',
@@ -477,7 +478,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "recruitmentSettings" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "applicationDocument" | "recruitmentNotification" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery" | "financeJournal" | "bankStatementLine" | "sandboxRefund" | "automationRun" | "automationDelivery"
+    modelProps: "organization" | "branch" | "user" | "accountActivation" | "organizationRole" | "branchMembership" | "courseCategory" | "course" | "batch" | "batchTeacher" | "studentProfile" | "admission" | "studentDocument" | "payment" | "paymentRefund" | "websitePage" | "news" | "contactMessage" | "studentProfileUpdateRequest" | "studentEmailChangeRequest" | "studentEmailChangeOtp" | "adminEmailChangeOtp" | "rateLimitBucket" | "workspaceRecord" | "auditLog" | "attendanceRecord" | "notification" | "ngoProject" | "ngoParticipant" | "ngoLedgerEntry" | "learningSubmission" | "completionCredential" | "enquiryActivity" | "recruitmentSettings" | "recruitmentEmailOtp" | "publicApplication" | "academicQuiz" | "quizAttempt" | "mediaAsset" | "courseSubject" | "courseLesson" | "lessonProgress" | "attendanceSession" | "applicationResume" | "applicationDocument" | "recruitmentNotification" | "ngoActivity" | "ngoParticipation" | "ngoGrant" | "scheduledNotice" | "staffTask" | "branchBudget" | "classSession" | "accountInviteDelivery" | "legalRecord" | "bankPaymentClaim" | "sandboxCheckout" | "sandboxWebhookEvent" | "writtenExam" | "writtenAttempt" | "communicationDelivery" | "financeJournal" | "bankStatementLine" | "sandboxRefund" | "automationRun" | "automationDelivery"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2994,6 +2995,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.RecruitmentSettingsCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.RecruitmentSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    RecruitmentEmailOtp: {
+      payload: Prisma.$RecruitmentEmailOtpPayload<ExtArgs>
+      fields: Prisma.RecruitmentEmailOtpFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RecruitmentEmailOtpFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RecruitmentEmailOtpFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        findFirst: {
+          args: Prisma.RecruitmentEmailOtpFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RecruitmentEmailOtpFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        findMany: {
+          args: Prisma.RecruitmentEmailOtpFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>[]
+        }
+        create: {
+          args: Prisma.RecruitmentEmailOtpCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        createMany: {
+          args: Prisma.RecruitmentEmailOtpCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RecruitmentEmailOtpCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>[]
+        }
+        delete: {
+          args: Prisma.RecruitmentEmailOtpDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        update: {
+          args: Prisma.RecruitmentEmailOtpUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        deleteMany: {
+          args: Prisma.RecruitmentEmailOtpDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RecruitmentEmailOtpUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RecruitmentEmailOtpUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>[]
+        }
+        upsert: {
+          args: Prisma.RecruitmentEmailOtpUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RecruitmentEmailOtpPayload>
+        }
+        aggregate: {
+          args: Prisma.RecruitmentEmailOtpAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRecruitmentEmailOtp>
+        }
+        groupBy: {
+          args: Prisma.RecruitmentEmailOtpGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecruitmentEmailOtpGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RecruitmentEmailOtpCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RecruitmentEmailOtpCountAggregateOutputType> | number
         }
       }
     }
@@ -5911,6 +5986,21 @@ export const RecruitmentSettingsScalarFieldEnum = {
 export type RecruitmentSettingsScalarFieldEnum = (typeof RecruitmentSettingsScalarFieldEnum)[keyof typeof RecruitmentSettingsScalarFieldEnum]
 
 
+export const RecruitmentEmailOtpScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  email: 'email',
+  otpHash: 'otpHash',
+  expiresAt: 'expiresAt',
+  verifiedAt: 'verifiedAt',
+  consumedAt: 'consumedAt',
+  attempts: 'attempts',
+  createdAt: 'createdAt'
+} as const
+
+export type RecruitmentEmailOtpScalarFieldEnum = (typeof RecruitmentEmailOtpScalarFieldEnum)[keyof typeof RecruitmentEmailOtpScalarFieldEnum]
+
+
 export const PublicApplicationScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -6947,6 +7037,7 @@ export type GlobalOmitConfig = {
   completionCredential?: Prisma.CompletionCredentialOmit
   enquiryActivity?: Prisma.EnquiryActivityOmit
   recruitmentSettings?: Prisma.RecruitmentSettingsOmit
+  recruitmentEmailOtp?: Prisma.RecruitmentEmailOtpOmit
   publicApplication?: Prisma.PublicApplicationOmit
   academicQuiz?: Prisma.AcademicQuizOmit
   quizAttempt?: Prisma.QuizAttemptOmit

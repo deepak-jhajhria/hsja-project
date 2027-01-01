@@ -6,6 +6,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import {eligibleDobRange,isAgeEligible} from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
+import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -24,9 +25,21 @@ type Education = {
 };
 type JobDetails = {
   version: 2;
+  personalDetailsVersion: 1;
   preferenceIds: string[];
   preferenceTitles: string[];
   dob: string;
+  fatherName: string;
+  motherName: string;
+  gender: string;
+  category: string;
+  maritalStatus: string;
+  alternatePhone: string;
+  houseNumber: string;
+  village: string;
+  postOffice: string;
+  block: string;
+  district: string;
   address: string;
   city: string;
   state: string;
@@ -46,6 +59,7 @@ type Submission = {
   name: string;
   phone: string;
   email: string;
+  emailOtpId: string;
   qualification: string;
   statement: string;
   consent: "yes";
@@ -58,6 +72,7 @@ type Submission = {
 type Receipt = { reference: string; secret: string };
 type UploadFiles = {
   aadhaar: File;
+  signature: File;
   photo?: File;
   education: { key: string; label: string; file: File }[];
   other: File[];
@@ -112,6 +127,7 @@ export function JobApplicationForm({
   maximumAge: number;
   salaryNote: string;
 }) {
+  const [step, setStep] = useState(0);
   const [rows, setRows] = useState([0]);
   const nextRow = useRef(1);
   const secret = useRef("");
@@ -145,9 +161,21 @@ export function JobApplicationForm({
     const preferenceTitles = preferences.map((id) => targets.find((target) => target.id === id)?.label || "");
     const jobDetails: JobDetails = {
       version: 2,
+      personalDetailsVersion: 1,
       preferenceIds: preferences,
       preferenceTitles,
       dob: value("dob"),
+      fatherName: value("fatherName"),
+      motherName: value("motherName"),
+      gender: value("gender"),
+      category: value("category"),
+      maritalStatus: value("maritalStatus"),
+      alternatePhone: value("alternatePhone"),
+      houseNumber: value("houseNumber"),
+      village: value("village"),
+      postOffice: value("postOffice"),
+      block: value("block"),
+      district: value("district"),
       address: value("address"),
       city: value("city"),
       state: value("state"),
@@ -167,6 +195,7 @@ export function JobApplicationForm({
       name: value("name"),
       phone: value("phone"),
       email: value("email"),
+      emailOtpId: value("emailOtpId"),
       qualification: education.map((item) => item.level).join(", ").slice(0, 150),
       statement: value("statement"),
       consent: "yes",
@@ -182,6 +211,8 @@ export function JobApplicationForm({
     const data = new FormData(form);
     const aadhaar = data.get("aadhaarCard");
     if (!(aadhaar instanceof File) || !aadhaar.size) return null;
+    const signature = data.get("signature");
+    if (!(signature instanceof File) || !signature.size) return null;
     const photoValue = data.get("photo");
     const photo = photoValue instanceof File && photoValue.size ? photoValue : undefined;
     const education = rows
@@ -192,12 +223,13 @@ export function JobApplicationForm({
       }))
       .filter((item): item is { key: string; label: string; file: File } => item.file instanceof File && item.file.size > 0);
     const other = data.getAll("otherDocs").filter((item): item is File => item instanceof File && item.size > 0);
-    return { aadhaar, photo, education, other };
+    return { aadhaar, signature, photo, education, other };
   }
 
   async function sendDocuments(receiptData: Receipt, files: UploadFiles): Promise<string> {
     const uploads: UploadItem[] = [
       { key: "aadhaar-card", category: "IDENTITY", label: "Masked Aadhaar card", file: files.aadhaar },
+      { key: "candidate-signature", category: "SIGNATURE", label: "Candidate signature", file: files.signature },
     ];
     if (files.photo) uploads.push({ key: "profile-photo", category: "PHOTO", label: "Passport-size photograph", file: files.photo });
     uploads.push(...files.education.map((item) => ({ key: item.key, category: "EDUCATION", label: item.label, file: item.file })));
@@ -215,7 +247,7 @@ export function JobApplicationForm({
       const response = await fetch("/api/applications/documents", { method: "POST", body, cache: "no-store" });
       const result = await response.json().catch(() => ({ message: "Document upload failed." }));
       if (!response.ok) {
-        if (item.category === "IDENTITY") throw new Error(result.message || "Mandatory Aadhaar upload failed.");
+        if (item.category === "IDENTITY" || item.category === "SIGNATURE") throw new Error(result.message || "A mandatory document upload failed.");
         optionalFailures.push(item.label);
       }
     }
@@ -226,7 +258,41 @@ export function JobApplicationForm({
     event.preventDefault();
     if (locked.current) return;
     const form = event.currentTarget;
+    if (step < 4) {
+      if (step === 0 && !String(new FormData(form).get("emailOtpId") || "")) {
+        setMessage("Verify your email address before continuing.");
+        return;
+      }
+      if (step === 2 && (preferences.some(value => !value) || new Set(preferences).size !== 5)) {
+        setMessage("Select all five different post preferences before continuing.");
+        return;
+      }
+      const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
+      for (const section of sections) {
+        const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
+        if (invalid) { invalid.reportValidity(); return; }
+      }
+      if (step === 3) {
+        const reviewData = read(form);
+        if (!isAgeEligible(reviewData.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
+          setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
+          return;
+        }
+        setSummary({ ...reviewData, aadhaarNumber: `XXXX-XXXX-${reviewData.aadhaarNumber.slice(-4)}` });
+        setPreview(true);
+        setStep(4);
+        setMessage("");
+        return;
+      }
+      setMessage("");
+      setStep(current => Math.min(4, current + 1));
+      return;
+    }
     const data = read(form);
+    if (!data.emailOtpId) {
+      setMessage("Verify your email address using the OTP before continuing.");
+      return;
+    }
     if (!isAgeEligible(data.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
       setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
       return;
@@ -237,11 +303,15 @@ export function JobApplicationForm({
     }
     const files = collectFiles(form);
     if (!files) {
-      setMessage("Upload a masked Aadhaar card copy (first eight digits hidden) up to 100 KB.");
+      setMessage("Upload both the masked Aadhaar copy and your signature (each up to 100 KB).");
       return;
     }
     if (!fileOkay(files.aadhaar, DOCUMENT_TYPES)) {
       setMessage("Masked Aadhaar copy must be a PDF, JPG or PNG file up to 100 KB.");
+      return;
+    }
+    if (!fileOkay(files.signature, ["image/jpeg", "image/png"])) {
+      setMessage("Candidate signature must be a JPG or PNG image up to 100 KB.");
       return;
     }
     if (files.photo && !fileOkay(files.photo, ["image/jpeg"])) {
@@ -256,7 +326,7 @@ export function JobApplicationForm({
       setMessage("You can attach up to four additional supporting documents.");
       return;
     }
-    const selectedFiles = [files.aadhaar, ...(files.photo ? [files.photo] : []), ...files.education.map((item) => item.file), ...files.other];
+    const selectedFiles = [files.aadhaar, files.signature, ...(files.photo ? [files.photo] : []), ...files.education.map((item) => item.file), ...files.other];
     if (selectedFiles.reduce((total, file) => total + file.size, 0) > 1_500 * 1024) {
       setMessage("All selected files together must be no larger than 1.5 MB.");
       return;
@@ -289,9 +359,9 @@ export function JobApplicationForm({
       try {
         const optionalMessage = await sendDocuments(nextReceipt, files);
         setPendingFiles(null);
-        setUploadMessage(optionalMessage || "Masked Aadhaar copy uploaded successfully. All other document uploads are optional.");
+        setUploadMessage(optionalMessage || "Mandatory Aadhaar and signature documents uploaded successfully. Other document uploads are optional.");
       } catch (error) {
-        setUploadMessage(error instanceof Error ? error.message : "Aadhaar upload failed. Retry below.");
+        setUploadMessage(error instanceof Error ? error.message : "A mandatory document upload failed. Retry below.");
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to submit. Please retry from this form.");
@@ -416,6 +486,7 @@ export function JobApplicationForm({
   return (
     <form
       className="hsja-card hsja-form space-y-5 p-4 sm:p-7"
+      noValidate
       onSubmit={submit}
       onChange={() => {
         if (preview) {
@@ -431,7 +502,10 @@ export function JobApplicationForm({
         <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
       </div>
 
-      <fieldset className="space-y-3">
+      <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP","Personal","Education","Documents","Review"].map((label,index)=><div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
+
+      <div data-step="0" hidden={step !== 0}><RecruitmentEmailVerification /></div>
+      <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
         {preferences.map((value, index) => (
           <SelectField
@@ -459,54 +533,41 @@ export function JobApplicationForm({
               .map((target) => ({ value: target.id, label: target.label }))}
           />
         ))}
-      </fieldset>
+      </fieldset></div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
+      <div data-step="1" hidden={step !== 1}><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
         <div className="space-y-5">
           <fieldset className="space-y-3">
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
+              <label>Father&apos;s name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
+              <label>Mother&apos;s name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
               <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
+              <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/>
+              <SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/>
+              <SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single","Married","Widowed","Divorced","Other"].map(value=>({value,label:value}))}/>
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
-              <label>Email address *<Input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+              <label>Alternate mobile (optional)<Input name="alternatePhone" type="tel" pattern="[6-9][0-9]{9}" maxLength={10} /></label>
             </div>
+            <label>House number / street *<Input name="houseNumber" required minLength={1} maxLength={100} /></label>
             <label>Correspondence address *<Textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <label>City / district *<Input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <label>Village / town *<Input name="village" required minLength={2} maxLength={100} /></label>
+              <label>Post office *<Input name="postOffice" required minLength={2} maxLength={100} /></label>
+              <label>Block / tehsil *<Input name="block" required minLength={2} maxLength={100} /></label>
+              <label>District *<Input name="district" required minLength={2} maxLength={100} defaultValue="Hisar" /></label>
               <label>State *<Input name="state" required minLength={2} maxLength={80} defaultValue="Haryana" /></label>
               <label>PIN code *<Input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} /></label>
             </div>
-            <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
-            <label className="block rounded-lg border border-dashed p-3">
-              Aadhaar number (12 digits) *
-              <Input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
-              <span className="block text-xs text-muted-foreground">Used only to prevent repeat applications. HSJA stores a keyed one-way hash, not the Aadhaar number itself. No UIDAI verification or OTP is performed.</span>
-            </label>
-            <label className="block rounded-lg border border-dashed p-3">
-              Upload masked Aadhaar card copy *
-              <Input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
-              <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
-            </label>
-            <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
+
           </fieldset>
         </div>
 
-        <aside className="space-y-3 rounded-xl border bg-muted/20 p-4">
-          <div className="flex items-center gap-2 font-bold"><Camera size={18} /> Passport-size photo (optional)</div>
-          <div className="mx-auto flex aspect-[3/4] w-36 items-center justify-center overflow-hidden rounded-lg border bg-background">
-            {photoPreview ? (
-              <Image src={photoPreview} alt="Applicant photo preview" width={144} height={192} unoptimized className="h-full w-full object-cover" />
-            ) : (
-              <div className="text-center text-muted-foreground"><Camera size={32} className="mx-auto" /><span className="text-xs">Photo preview</span></div>
-            )}
-          </div>
-          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
-          <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. The photo is optional; bring a printed photo if requested in the interview instructions.</p>
-        </aside>
-      </div>
 
-      <fieldset className="space-y-3">
+      </div></div>
+
+      <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">03. Educational qualifications &amp; original certificate details</legend>
         {rows.map((id, index) => (
           <div key={id} className="space-y-3 rounded-lg border p-3">
@@ -539,9 +600,33 @@ export function JobApplicationForm({
           <Plus size={16} /> Add other qualification
         </Button>
         <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
-      </fieldset>
+      </fieldset></div>
 
-      <fieldset className="space-y-3">
+      <div data-step="3" hidden={step !== 3}><fieldset className="space-y-3 rounded-xl border p-4">
+        <legend className="px-1 text-lg font-bold text-primary">04. Document upload</legend>
+        <Input type="hidden" name="identityDocumentType" value="Aadhaar Card (original only)" />
+        <label className="block rounded-lg border border-dashed p-3">Aadhaar number (12 digits) *
+          <Input name="aadhaarNumber" type="password" inputMode="numeric" pattern="[0-9]{12}" maxLength={12} minLength={12} autoComplete="off" required />
+          <span className="block text-xs text-muted-foreground">Used only for duplicate prevention. HSJA stores a keyed one-way hash, not the Aadhaar number itself. No UIDAI verification or OTP is performed.</span>
+        </label>
+        <label className="block rounded-lg border border-dashed p-3">Upload masked Aadhaar card copy *
+          <Input name="aadhaarCard" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required />
+          <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
+        </label>
+        <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
+        <label className="block rounded-lg border border-dashed p-3">Candidate signature *
+          <Input name="signature" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
+          <span className="mt-1 block text-xs text-muted-foreground">Mandatory · JPG/PNG · Maximum 100 KB. Upload a clear image of your own signature.</span>
+        </label>
+        <div className="space-y-3 rounded-lg border bg-muted/20 p-3">
+          <div className="font-bold">Passport-size photo (optional)</div>
+          <div className="mx-auto flex aspect-[3/4] w-32 items-center justify-center overflow-hidden rounded-lg border bg-background">
+            {photoPreview ? <Image src={photoPreview} alt="Applicant photo preview" width={128} height={170} unoptimized className="h-full w-full object-cover" /> : <Camera size={32} className="text-muted-foreground" />}
+          </div>
+          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
+          <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. Optional.</p>
+        </div>
+      </fieldset><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
         <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
         <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
@@ -559,15 +644,15 @@ export function JobApplicationForm({
         <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
         <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
-      </fieldset>
+      </fieldset></div>
 
-      {preview && summary && (
+      {step === 4 && preview && summary && (
         <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
           <h2 className="font-bold">Review before final submission</h2>
           <p>Preferences: {summary.jobDetails.preferenceTitles.join(" → ")}</p>
-          <p>Name: {summary.name} | Mobile: {summary.phone}</p>
+          <p>Name: {summary.name} | Mobile: {summary.phone} | Alternate: {summary.jobDetails.alternatePhone || "Not supplied"}</p><p>Father: {summary.jobDetails.fatherName} | Mother: {summary.jobDetails.motherName}</p><p>Gender: {summary.jobDetails.gender} | Category: {summary.jobDetails.category} | Marital status: {summary.jobDetails.maritalStatus}</p>
           <p>Email: {summary.email} | DOB: {summary.jobDetails.dob} | Age on cutoff date: {isAgeEligible(summary.jobDetails.dob,ageCutoffDate,minimumAge,maximumAge)?"Eligible":"Not eligible"}</p>
-          <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.address}, {summary.jobDetails.city}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
+          <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.houseNumber}, {summary.jobDetails.address}, {summary.jobDetails.village}, Post Office {summary.jobDetails.postOffice}, Block {summary.jobDetails.block}, District {summary.jobDetails.district}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
           <p>Aadhaar number: {summary.aadhaarNumber}</p><p>Masked Aadhaar copy: selected (the first eight digits must be hidden).</p>
           <h3 className="font-bold">Educational qualifications</h3>
           {summary.jobDetails.education.map((row, index) => <p key={index} className="break-words">{row.level} · {row.institution} · Board: {row.board} · Certificate: {row.certificateNumber} · Roll: {row.rollNumber} · Issue: {row.issueDate} · Passing: {row.year} · {row.result}</p>)}
@@ -578,13 +663,13 @@ export function JobApplicationForm({
           <p>Preferred location: {summary.jobDetails.preferredLocation || "Not supplied"}</p>
           <p className="whitespace-pre-wrap break-words">Statement: {summary.statement}</p>
           <p>Declaration and consent: confirmed.</p>
-          <p>Five preferences and original certificate details will be stored with this single application. Only the masked Aadhaar copy is mandatory to upload.</p>
+          <p>Five preferences and original certificate details will be stored with this single application. The masked Aadhaar copy and candidate signature are mandatory uploads.</p>
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : preview ? "Confirm & submit application" : "Review application"}</Button>
-        {preview && <Button type="button" className="hsja-button hsja-button-outline" disabled={busy} onClick={() => setPreview(false)}>Edit details</Button>}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <Button type="button" variant="outline" disabled={busy || step === 0} onClick={() => { setMessage(""); setStep(current => Math.max(0, current - 1)); }}>Previous</Button>
+        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}</Button>
       </div>
       {message && <Alert variant="destructive" role="alert" className="break-words">{message}</Alert>}
     </form>

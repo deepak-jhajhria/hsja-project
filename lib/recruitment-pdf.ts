@@ -11,6 +11,7 @@ export type ApplicationPdfRecord = {
   job: { title: string } | null;
   jobDetails: JobDetails | null;
   photoBytes?: Uint8Array | null;
+  signatureBytes?: Uint8Array | null;
 };
 function printable(s: string) {
   return s
@@ -93,6 +94,7 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
   let ops: string[] = [];
   let y = 726;
   const photo = record.photoBytes ? jpegDimensions(record.photoBytes) : null;
+  const signature = record.signatureBytes ? jpegDimensions(record.signatureBytes) : null;
   const text = (
     s: string,
     x: number,
@@ -186,9 +188,20 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     field("Mobile number", record.phone);
     field("Email", record.email);
     field("Date of birth", details.dob);
+    field("Father's name", details.fatherName);
+    field("Mother's name", details.motherName);
+    field("Gender", details.gender);
+    field("Category", details.category);
+    field("Marital status", details.maritalStatus);
+    field("Alternate mobile", details.alternatePhone);
+    field("House number / street", details.houseNumber);
+    field("Village / town", details.village);
+    field("Post office", details.postOffice);
+    field("Block / tehsil", details.block);
+    field("District", details.district || details.city);
     field(
       "Correspondence address",
-      `${details.address}\n${details.city}, ${details.state} - ${details.pin}`
+      `${details.address}\n${details.village || details.city}, ${details.district || details.city}, ${details.state} - ${details.pin}`
     );
     heading("03 | Educational qualifications & original certificate details");
     for (const e of details.education)
@@ -223,6 +236,13 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     "Interview instructions",
     "Bring a printed copy of this complete application PDF, your original Aadhaar card and all original educational certificates entered above. HSJA will verify originals in person. This PDF is not an interview call letter, appointment letter or guarantee of selection. No written examination is part of this recruitment process."
   );
+  field("Candidate signature", record.signatureBytes ? "Signature uploaded and stored with this application." : "Not supplied");
+  if (signature && record.signatureBytes) {
+    space(95);
+    heading("Candidate signature preview");
+    ops.push(`q 150 0 0 55 48 ${y - 60} cm /Im2 Do Q`);
+    y -= 70;
+  }
   field(
     "Tracking",
     "Keep your private tracking code separately. Check application status at https://hsjahisar.org.in/application-status. This PDF does not contain the private code."
@@ -235,6 +255,7 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
   ];
   let imageId: number | null = null;
+  let signatureImageId: number | null = null;
   if (photo && record.photoBytes) {
     imageId = objects.length + 1;
     const bytes = Buffer.from(record.photoBytes);
@@ -242,12 +263,17 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
       `<< /Type /XObject /Subtype /Image /Width ${photo.width} /Height ${photo.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n${bytes.toString("latin1")}\nendstream`
     );
   }
+  if (signature && record.signatureBytes) {
+    signatureImageId = objects.length + 1;
+    const bytes = Buffer.from(record.signatureBytes);
+    objects.push(`<< /Type /XObject /Subtype /Image /Width ${signature.width} /Height ${signature.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n${bytes.toString("latin1")}\nendstream`);
+  }
   const kids: string[] = [];
   for (const stream of pages) {
     const pageId = objects.length + 1,
       streamId = pageId + 1;
     kids.push(`${pageId} 0 R`);
-    const xobject = imageId ? ` /XObject << /Im1 ${imageId} 0 R >>` : "";
+    const xobject = imageId || signatureImageId ? ` /XObject << ${imageId ? `/Im1 ${imageId} 0 R` : ""} ${signatureImageId ? `/Im2 ${signatureImageId} 0 R` : ""} >>` : "";
     objects.push(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xobject} >> /Contents ${streamId} 0 R >>`,
       `<< /Length ${Buffer.byteLength(stream, "ascii")} >>\nstream\n${stream}\nendstream`

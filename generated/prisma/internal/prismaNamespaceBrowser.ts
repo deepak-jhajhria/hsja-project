@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models'
-export type * from './prismaNamespace'
+export type * from '../models.ts'
+export type * from './prismaNamespace.ts'
 
 export const Decimal = runtime.Decimal
 
@@ -85,6 +85,7 @@ export const ModelName = {
   CompletionCredential: 'CompletionCredential',
   EnquiryActivity: 'EnquiryActivity',
   RecruitmentSettings: 'RecruitmentSettings',
+  RecruitmentEmailOtp: 'RecruitmentEmailOtp',
   PublicApplication: 'PublicApplication',
   AcademicQuiz: 'AcademicQuiz',
   QuizAttempt: 'QuizAttempt',
@@ -713,6 +714,21 @@ export const RecruitmentSettingsScalarFieldEnum = {
 } as const
 
 export type RecruitmentSettingsScalarFieldEnum = (typeof RecruitmentSettingsScalarFieldEnum)[keyof typeof RecruitmentSettingsScalarFieldEnum]
+
+
+export const RecruitmentEmailOtpScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  email: 'email',
+  otpHash: 'otpHash',
+  expiresAt: 'expiresAt',
+  verifiedAt: 'verifiedAt',
+  consumedAt: 'consumedAt',
+  attempts: 'attempts',
+  createdAt: 'createdAt'
+} as const
+
+export type RecruitmentEmailOtpScalarFieldEnum = (typeof RecruitmentEmailOtpScalarFieldEnum)[keyof typeof RecruitmentEmailOtpScalarFieldEnum]
 
 
 export const PublicApplicationScalarFieldEnum = {
