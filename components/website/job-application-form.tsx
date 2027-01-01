@@ -7,6 +7,7 @@ import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
 import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
+import { DatePicker } from "@/components/shared/date-picker";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -127,6 +128,7 @@ export function JobApplicationForm({
   salaryNote: string;
 }) {
   const [step, setStep] = useState(0);
+  const [dob, setDob] = useState("");
   const [rows, setRows] = useState([0]);
   const nextRow = useRef(1);
   const secret = useRef("");
@@ -261,11 +263,12 @@ export function JobApplicationForm({
         setMessage("Select all five different post preferences before continuing.");
         return;
       }
+      if (step === 1 && !dob) { setMessage("Date of birth: Please select your date of birth from the calendar."); return; }
       const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
       for (const section of sections) {
         const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
         if (invalid) {
-          const fieldLabel = invalid.closest("label")?.textContent?.replace(/\\s+/g, " ").trim();
+          const fieldLabel = invalid.closest("label")?.textContent?.replace(/\\s+/g, " ").trim() || ({name:"Full name",fatherName:"Father’s name",motherName:"Mother’s name",phone:"Mobile number",alternatePhone:"Alternate mobile",houseNumber:"House number / street",address:"Correspondence address",village:"Village / town",postOffice:"Post office",block:"Block / tehsil",district:"District",state:"State",pin:"PIN code"} as Record<string,string>)[invalid.getAttribute("name") || ""];
           setMessage(fieldLabel ? `Please complete this required field: ${fieldLabel}` : "Please complete all required fields in this section.");
           invalid.focus();
           invalid.reportValidity();
@@ -540,9 +543,8 @@ export function JobApplicationForm({
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
               <label>Father&apos;s name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
               <label>Mother&apos;s name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
-              <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.min || "1900-01-01"} max={eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.max || today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
+              <div className="space-y-2"><span className="block text-sm font-medium">Date of birth *</span><input type="hidden" name="dob" value={dob}/><details className="group rounded-xl border border-input bg-background p-3"><summary className="cursor-pointer list-none font-medium">{dob ? new Date(`${dob}T12:00:00`).toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"}) : "Choose date of birth"}</summary><div className="mt-3"><DatePicker value={dob ? new Date(`${dob}T12:00:00`) : undefined} onChange={(date)=>setDob(date ? `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}` : "")} fromDate={new Date(`${eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.min || "1900-01-01"}T12:00:00`)} toDate={new Date(`${eligibleDobRange(ageCutoffDate, minimumAge, maximumAge)?.max || today}T12:00:00`)}/></div></details><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></div>
               <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female", "Male", "Other", "Prefer not to say"].map(value => ({ value, label: value }))} />
-              <SelectField id="candidate-category" name="category" label="Category *" required options={["General", "OBC", "SC", "ST", "EWS", "Other"].map(value => ({ value, label: value }))} />
               <SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single", "Married", "Widowed", "Divorced", "Other"].map(value => ({ value, label: value }))} />
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
               <label>Alternate mobile (optional)<Input name="alternatePhone" type="tel" pattern="[6-9][0-9]{9}" maxLength={10} /></label>
