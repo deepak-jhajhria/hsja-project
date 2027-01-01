@@ -6,7 +6,6 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
-import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -59,7 +58,6 @@ type Submission = {
   name: string;
   phone: string;
   email: string;
-  emailOtpId: string;
   qualification: string;
   statement: string;
   consent: "yes";
@@ -195,7 +193,6 @@ export function JobApplicationForm({
       name: value("name"),
       phone: value("phone"),
       email: value("email"),
-      emailOtpId: value("emailOtpId"),
       qualification: education.map((item) => item.level).join(", ").slice(0, 150),
       statement: value("statement"),
       consent: "yes",
@@ -259,10 +256,6 @@ export function JobApplicationForm({
     if (locked.current) return;
     const form = event.currentTarget;
     if (step < 4) {
-      if (step === 0 && !String(new FormData(form).get("emailOtpId") || "")) {
-        setMessage("Verify your email address before continuing.");
-        return;
-      }
       if (step === 2 && (preferences.some(value => !value) || new Set(preferences).size !== 5)) {
         setMessage("Select all five different post preferences before continuing.");
         return;
@@ -289,10 +282,6 @@ export function JobApplicationForm({
       return;
     }
     const data = read(form);
-    if (!data.emailOtpId) {
-      setMessage("Verify your email address using the OTP before continuing.");
-      return;
-    }
     if (!isAgeEligible(data.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
       setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
       return;
