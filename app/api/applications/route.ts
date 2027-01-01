@@ -15,7 +15,7 @@ const digest=(s:string)=>createHash("sha256").update(s).digest("hex");
 export async function POST(req:Request){try{
  const ip=req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown";
  const parsed=schema.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({message:"Check the application details."},{status:400});const d=parsed.data;
- const rate=await consumeRateLimit({key:`applications:${d.action}:${ip}`,limit:d.action==="track"?30:5,windowMs:3600000});if(!rate.allowed)return NextResponse.json({message:"Please try again later."},{status:429});
+ const rate=await consumeRateLimit({key:`applications:${d.action}:${ip}`,limit:d.action==="track"?30:15,windowMs:3600000});if(!rate.allowed)return NextResponse.json({message:"Please try again later."},{status:429});
  const organizationId=await getPublicOrganizationId();if(!organizationId)return NextResponse.json({message:"Applications are not configured."},{status:503});
  if(d.action==="track"){
   const r=await prisma.publicApplication.findFirst({where:{organizationId,reference:d.reference},select:{trackingHash:true,status:true,kind:true,jobInterview:true,jobDetails:true,documents:{select:{documentKey:true}}}});
