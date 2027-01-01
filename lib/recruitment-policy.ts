@@ -46,9 +46,9 @@ export function validateJobDetails(input:unknown,title:string,today:string,ageRu
   preferenceIds=d.preferenceIds as string[];preferenceTitles=d.preferenceTitles as string[];
  }
  if(d.personalDetailsVersion===1){
-  const requiredPersonal=["fatherName","motherName","gender","category","maritalStatus","village","postOffice","block","district"] as const;
+  const requiredPersonal=["fatherName","motherName","gender","maritalStatus","village","postOffice","block","district"] as const;
   if(requiredPersonal.some(key=>!englishText(d[key],2,100))||!englishText(d.houseNumber,1,100))return null;
-  if(!["Female","Male","Other","Prefer not to say"].includes(String(d.gender))||!["General","OBC","SC","ST","EWS","Other"].includes(String(d.category))||!["Single","Married","Widowed","Divorced","Other"].includes(String(d.maritalStatus)))return null;
+  if(!["Female","Male","Other","Prefer not to say"].includes(String(d.gender))||(d.category!==undefined&&d.category!==""&&!["General","OBC","SC","ST","EWS","Other"].includes(String(d.category)))||!["Single","Married","Widowed","Divorced","Other"].includes(String(d.maritalStatus)))return null;
   if(d.alternatePhone!==undefined&&d.alternatePhone!==""&&(typeof d.alternatePhone!=="string"||! /^(?:\+91[- ]?)?[6-9]\d{9}$/.test(d.alternatePhone)))return null;
  }
  if(version===2&&typeof d.identityDocumentType!=="string")return null;
