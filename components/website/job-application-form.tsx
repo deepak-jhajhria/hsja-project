@@ -176,7 +176,7 @@ export function JobApplicationForm({
       block: value("block"),
       district: value("district"),
       address: value("address"),
-      city: value("city"),
+      city: value("city") || value("village"),
       state: value("state"),
       pin: value("pin"),
       education,
