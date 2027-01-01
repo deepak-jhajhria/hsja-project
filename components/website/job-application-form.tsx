@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
@@ -585,7 +585,7 @@ export function JobApplicationForm({
           <p>Original ID to bring: Aadhaar Card</p>
           <p className="whitespace-pre-wrap break-words">Statement: {summary.statement}</p>
           <p>Declaration and consent: confirmed.</p>
-          <p>Five preferences and original certificate details will be stored with this single application. The masked Aadhaar copy is the only mandatory upload.</p>
+          <p>Five post preferences and educational details will be stored with this single application. The masked Aadhaar copy is the only mandatory upload.</p>
         </div>
       )}
 
