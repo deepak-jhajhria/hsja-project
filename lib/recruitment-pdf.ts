@@ -240,8 +240,8 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
   if (signature && record.signatureBytes) {
     space(95);
     heading("Candidate signature preview");
-    ops.push("q 150 0 0 55 48 65 cm /Im2 Do Q");
-    y -= 62;
+    ops.push(`q 150 0 0 55 48 ${y - 60} cm /Im2 Do Q`);
+    y -= 70;
   }
   field(
     "Tracking",
