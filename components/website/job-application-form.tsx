@@ -25,6 +25,7 @@ type Education = {
 };
 type JobDetails = {
   version: 2;
+  personalDetailsVersion: 1;
   preferenceIds: string[];
   preferenceTitles: string[];
   dob: string;
@@ -160,6 +161,7 @@ export function JobApplicationForm({
     const preferenceTitles = preferences.map((id) => targets.find((target) => target.id === id)?.label || "");
     const jobDetails: JobDetails = {
       version: 2,
+      personalDetailsVersion: 1,
       preferenceIds: preferences,
       preferenceTitles,
       dob: value("dob"),
