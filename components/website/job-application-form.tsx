@@ -541,8 +541,8 @@ export function JobApplicationForm({
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
-              <label>Father's name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
-              <label>Mother's name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
+              <label>Father&apos;s name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
+              <label>Mother&apos;s name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
               <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
               <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/>
               <SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/>
