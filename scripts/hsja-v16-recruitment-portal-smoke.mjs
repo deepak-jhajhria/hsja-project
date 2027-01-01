@@ -25,7 +25,7 @@ has(send, "randomInt(100000, 1000000)");
 has(send, "expiresAt: new Date(now.getTime() + 5 * 60 * 1000)");
 has(send, "consumeRateLimit");
 has(send, "pg_advisory_xact_lock");
-has(send, "resend.emails.send");
+has(send, ".emails.send(");
 has(verify, "timingSafeEqual");
 has(verify, "attempts: { lt: 5 }");
 has(verify, "verifiedAt: new Date()");
