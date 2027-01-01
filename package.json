@@ -53,7 +53,8 @@
     "audit:database": "node scripts/hsja-phase26-database-audit.mjs",
     "test:recruitment-portal": "node scripts/hsja-v16-recruitment-portal-smoke.mjs && npm run test:recruitment && npm run test:recruitment-policy",
     "test:recruitment-e2e": "playwright test tests/e2e/recruitment-portal.spec.ts",
-    "test:recruitment-policy": "vitest run tests/security/recruitment-policy.test.ts"
+    "test:recruitment-policy": "vitest run tests/security/recruitment-policy.test.ts",
+    "test:donations": "node scripts/hsja-donation-smoke.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
