@@ -243,6 +243,18 @@ export function JobApplicationForm({
         setMessage("Select all five different post preferences before continuing.");
         return;
       }
+      if (step === 3) {
+        const reviewData = read(form);
+        if (!isAgeEligible(reviewData.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
+          setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
+          return;
+        }
+        setSummary({ ...reviewData, aadhaarNumber: `XXXX-XXXX-${reviewData.aadhaarNumber.slice(-4)}` });
+        setPreview(true);
+        setStep(4);
+        setMessage("");
+        return;
+      }
       const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
       for (const section of sections) {
         const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
