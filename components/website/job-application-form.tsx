@@ -115,6 +115,7 @@ export function JobApplicationForm({
   maximumAge: number;
   salaryNote: string;
 }) {
+  const [step, setStep] = useState(0);
   const [rows, setRows] = useState([0]);
   const nextRow = useRef(1);
   const secret = useRef("");
@@ -233,6 +234,24 @@ export function JobApplicationForm({
     event.preventDefault();
     if (locked.current) return;
     const form = event.currentTarget;
+    if (step < 4) {
+      if (step === 0 && !String(new FormData(form).get("emailOtpId") || "")) {
+        setMessage("Verify your email address before continuing.");
+        return;
+      }
+      if (step === 2 && (preferences.some(value => !value) || new Set(preferences).size !== 5)) {
+        setMessage("Select all five different post preferences before continuing.");
+        return;
+      }
+      const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
+      for (const section of sections) {
+        const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
+        if (invalid) { invalid.reportValidity(); return; }
+      }
+      setMessage("");
+      setStep(current => Math.min(4, current + 1));
+      return;
+    }
     const data = read(form);
     if (!data.emailOtpId) {
       setMessage("Verify your email address using the OTP before continuing.");
@@ -431,6 +450,7 @@ export function JobApplicationForm({
   return (
     <form
       className="hsja-card hsja-form space-y-5 p-4 sm:p-7"
+      noValidate
       onSubmit={submit}
       onChange={() => {
         if (preview) {
@@ -446,7 +466,10 @@ export function JobApplicationForm({
         <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
       </div>
 
-      <fieldset className="space-y-3">
+      <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP","Personal","Education","Documents","Review"].map((label,index)=><div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
+
+      {step === 0 && <div data-step="0"><RecruitmentEmailVerification /></div>}
+      {step === 2 && <div data-step="2"><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
         {preferences.map((value, index) => (
           <SelectField
@@ -474,9 +497,9 @@ export function JobApplicationForm({
               .map((target) => ({ value: target.id, label: target.label }))}
           />
         ))}
-      </fieldset>
+      </fieldset></div>}
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
+      {step === 1 && <div data-step="1"><div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px]">
         <div className="space-y-5">
           <fieldset className="space-y-3">
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
@@ -486,7 +509,6 @@ export function JobApplicationForm({
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
 
             </div>
-            <RecruitmentEmailVerification />
             <label>Correspondence address *<Textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
             <div className="grid gap-3 sm:grid-cols-3">
               <label>City / district *<Input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
@@ -521,9 +543,9 @@ export function JobApplicationForm({
           <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
           <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. The photo is optional; bring a printed photo if requested in the interview instructions.</p>
         </aside>
-      </div>
+      </div></div>}
 
-      <fieldset className="space-y-3">
+      {step === 2 && <div data-step="2"><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">03. Educational qualifications &amp; original certificate details</legend>
         {rows.map((id, index) => (
           <div key={id} className="space-y-3 rounded-lg border p-3">
@@ -556,9 +578,9 @@ export function JobApplicationForm({
           <Plus size={16} /> Add other qualification
         </Button>
         <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
-      </fieldset>
+      </fieldset></div>}
 
-      <fieldset className="space-y-3">
+      {step === 3 && <div data-step="3"><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
         <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
         <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
@@ -576,9 +598,9 @@ export function JobApplicationForm({
         <label className="flex items-start gap-2"><Checkbox name="consent" value="yes" required /><span>I consent to authorised HSJA recruitment staff processing the masked Aadhaar copy and application details for duplicate prevention and recruitment contact by email, SMS or WhatsApp. I have read the <Link href="/privacy-policy" className="underline">privacy notice</Link>.</span></label>
         <div hidden><label>Website<Input name="website" tabIndex={-1} autoComplete="off" /></label></div>
         <p className="text-sm">{resumeEnabled ? "After registration you may upload an optional private resume PDF (up to 100 KB)." : "Resume upload is currently disabled."}</p>
-      </fieldset>
+      </fieldset></div>}
 
-      {preview && summary && (
+      {step === 4 && preview && summary && (
         <div className="space-y-2 rounded-xl border bg-muted/30 p-4">
           <h2 className="font-bold">Review before final submission</h2>
           <p>Preferences: {summary.jobDetails.preferenceTitles.join(" → ")}</p>
@@ -599,9 +621,9 @@ export function JobApplicationForm({
         </div>
       )}
 
-      <div className="flex flex-wrap gap-3">
-        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : preview ? "Confirm & submit application" : "Review application"}</Button>
-        {preview && <Button type="button" className="hsja-button hsja-button-outline" disabled={busy} onClick={() => setPreview(false)}>Edit details</Button>}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+        <Button type="button" variant="outline" disabled={busy || step === 0} onClick={() => { setMessage(""); setStep(current => Math.max(0, current - 1)); }}>Previous</Button>
+        <Button disabled={busy} className="hsja-button hsja-button-primary">{busy ? "Submitting…" : step < 4 ? step === 3 ? "Review application" : "Save & Continue" : preview ? "Confirm & submit application" : "Review application"}</Button>
       </div>
       {message && <Alert variant="destructive" role="alert" className="break-words">{message}</Alert>}
     </form>
