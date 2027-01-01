@@ -6,6 +6,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import {eligibleDobRange,isAgeEligible} from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
+import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
@@ -46,6 +47,7 @@ type Submission = {
   name: string;
   phone: string;
   email: string;
+  emailOtpId: string;
   qualification: string;
   statement: string;
   consent: "yes";
@@ -58,6 +60,7 @@ type Submission = {
 type Receipt = { reference: string; secret: string };
 type UploadFiles = {
   aadhaar: File;
+  signature: File;
   photo?: File;
   education: { key: string; label: string; file: File }[];
   other: File[];
@@ -167,6 +170,7 @@ export function JobApplicationForm({
       name: value("name"),
       phone: value("phone"),
       email: value("email"),
+      emailOtpId: value("emailOtpId"),
       qualification: education.map((item) => item.level).join(", ").slice(0, 150),
       statement: value("statement"),
       consent: "yes",
@@ -182,6 +186,8 @@ export function JobApplicationForm({
     const data = new FormData(form);
     const aadhaar = data.get("aadhaarCard");
     if (!(aadhaar instanceof File) || !aadhaar.size) return null;
+    const signature = data.get("signature");
+    if (!(signature instanceof File) || !signature.size) return null;
     const photoValue = data.get("photo");
     const photo = photoValue instanceof File && photoValue.size ? photoValue : undefined;
     const education = rows
@@ -192,12 +198,13 @@ export function JobApplicationForm({
       }))
       .filter((item): item is { key: string; label: string; file: File } => item.file instanceof File && item.file.size > 0);
     const other = data.getAll("otherDocs").filter((item): item is File => item instanceof File && item.size > 0);
-    return { aadhaar, photo, education, other };
+    return { aadhaar, signature, photo, education, other };
   }
 
   async function sendDocuments(receiptData: Receipt, files: UploadFiles): Promise<string> {
     const uploads: UploadItem[] = [
       { key: "aadhaar-card", category: "IDENTITY", label: "Masked Aadhaar card", file: files.aadhaar },
+      { key: "candidate-signature", category: "SIGNATURE", label: "Candidate signature", file: files.signature },
     ];
     if (files.photo) uploads.push({ key: "profile-photo", category: "PHOTO", label: "Passport-size photograph", file: files.photo });
     uploads.push(...files.education.map((item) => ({ key: item.key, category: "EDUCATION", label: item.label, file: item.file })));
@@ -215,7 +222,7 @@ export function JobApplicationForm({
       const response = await fetch("/api/applications/documents", { method: "POST", body, cache: "no-store" });
       const result = await response.json().catch(() => ({ message: "Document upload failed." }));
       if (!response.ok) {
-        if (item.category === "IDENTITY") throw new Error(result.message || "Mandatory Aadhaar upload failed.");
+        if (item.category === "IDENTITY" || item.category === "SIGNATURE") throw new Error(result.message || "A mandatory document upload failed.");
         optionalFailures.push(item.label);
       }
     }
@@ -227,6 +234,10 @@ export function JobApplicationForm({
     if (locked.current) return;
     const form = event.currentTarget;
     const data = read(form);
+    if (!data.emailOtpId) {
+      setMessage("Verify your email address using the OTP before continuing.");
+      return;
+    }
     if (!isAgeEligible(data.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
       setMessage(`Applicants must be ${minimumAge}–${maximumAge} years old on ${ageCutoffDate}. Check the date of birth.`);
       return;
@@ -237,11 +248,15 @@ export function JobApplicationForm({
     }
     const files = collectFiles(form);
     if (!files) {
-      setMessage("Upload a masked Aadhaar card copy (first eight digits hidden) up to 100 KB.");
+      setMessage("Upload both the masked Aadhaar copy and your signature (each up to 100 KB).");
       return;
     }
     if (!fileOkay(files.aadhaar, DOCUMENT_TYPES)) {
       setMessage("Masked Aadhaar copy must be a PDF, JPG or PNG file up to 100 KB.");
+      return;
+    }
+    if (!fileOkay(files.signature, ["image/jpeg", "image/png"])) {
+      setMessage("Candidate signature must be a JPG or PNG image up to 100 KB.");
       return;
     }
     if (files.photo && !fileOkay(files.photo, ["image/jpeg"])) {
@@ -256,7 +271,7 @@ export function JobApplicationForm({
       setMessage("You can attach up to four additional supporting documents.");
       return;
     }
-    const selectedFiles = [files.aadhaar, ...(files.photo ? [files.photo] : []), ...files.education.map((item) => item.file), ...files.other];
+    const selectedFiles = [files.aadhaar, files.signature, ...(files.photo ? [files.photo] : []), ...files.education.map((item) => item.file), ...files.other];
     if (selectedFiles.reduce((total, file) => total + file.size, 0) > 1_500 * 1024) {
       setMessage("All selected files together must be no larger than 1.5 MB.");
       return;
@@ -469,8 +484,9 @@ export function JobApplicationForm({
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
               <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
-              <label>Email address *<Input name="email" type="email" required maxLength={254} autoComplete="email" /></label>
+
             </div>
+            <RecruitmentEmailVerification />
             <label>Correspondence address *<Textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
             <div className="grid gap-3 sm:grid-cols-3">
               <label>City / district *<Input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
@@ -489,6 +505,7 @@ export function JobApplicationForm({
               <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
             </label>
             <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
+            <label className="block rounded-lg border border-dashed p-3">Candidate signature *<Input name="signature" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required /><span className="mt-1 block text-xs text-muted-foreground">Mandatory · JPG/PNG · Maximum 100 KB. Upload a clear image of your own signature.</span></label>
           </fieldset>
         </div>
 
@@ -578,7 +595,7 @@ export function JobApplicationForm({
           <p>Preferred location: {summary.jobDetails.preferredLocation || "Not supplied"}</p>
           <p className="whitespace-pre-wrap break-words">Statement: {summary.statement}</p>
           <p>Declaration and consent: confirmed.</p>
-          <p>Five preferences and original certificate details will be stored with this single application. Only the masked Aadhaar copy is mandatory to upload.</p>
+          <p>Five preferences and original certificate details will be stored with this single application. The masked Aadhaar copy and candidate signature are mandatory uploads.</p>
         </div>
       )}
 
