@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { downloadJobApplication } from "./job-application-form";
 import { Alert, Button, Checkbox, FormField, Input, SelectField, Textarea } from "@/components/ui";
 
-type MissingDocument = { key: string; category: "IDENTITY" | "PHOTO" | "EDUCATION"; label: string };
+type MissingDocument = { key: string; category: "IDENTITY" | "PHOTO" | "EDUCATION" | "SIGNATURE"; label: string };
 type TrackedJob = { reference: string; secret: string; missingDocuments: MissingDocument[] };
 
 export function ApplicationForm({ kind, targets }: {
@@ -137,7 +137,7 @@ export function ApplicationTracker() {
         if (!response.ok) throw new Error(result.message || "Unable to upload " + doc.label + ".");
       }
       setJob({ ...job, missingDocuments: [] });
-      setMessage("Your masked Aadhaar copy has been uploaded. You can now download the application PDF.");
+      setMessage("Your mandatory Aadhaar and signature documents have been uploaded. You can now download the application PDF.");
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : "Unable to upload documents. Please retry.");
     } finally {
@@ -168,11 +168,11 @@ export function ApplicationTracker() {
 
       {job && job.missingDocuments.length > 0 ? (
         <form onSubmit={uploadMissing} className="grid min-w-0 gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
-          <h2 className="font-bold">Upload mandatory masked Aadhaar copy</h2>
-          <p className="text-sm text-muted-foreground">Upload the mandatory masked Aadhaar copy. Hide the first eight Aadhaar digits before uploading. Photo and education document scans are optional; bring original documents to interview.</p>
+          <h2 className="font-bold">Complete mandatory document uploads</h2>
+          <p className="text-sm text-muted-foreground">Upload the masked Aadhaar copy (first eight digits hidden) and candidate signature. Photo and education document scans are optional; bring original documents to interview.</p>
           {job.missingDocuments.map((document) => (
-            <FormField key={document.key} id={"missing-" + document.key} label={document.label + " *"} description={document.category === "PHOTO" ? "JPG/JPEG up to 100 KB" : "PDF/JPG/PNG up to 100 KB"}>
-              <Input id={"missing-" + document.key} type="file" name={document.key} required accept={document.category === "PHOTO" ? "image/jpeg,.jpg,.jpeg" : ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"} />
+            <FormField key={document.key} id={"missing-" + document.key} label={document.label + " *"} description={document.category === "PHOTO" || document.category === "SIGNATURE" ? "JPG/PNG up to 100 KB" : "PDF/JPG/PNG up to 100 KB"}>
+              <Input id={"missing-" + document.key} type="file" name={document.key} required accept={document.category === "PHOTO" ? "image/jpeg,.jpg,.jpeg" : document.category === "SIGNATURE" ? "image/jpeg,image/png,.jpg,.jpeg,.png" : ".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"} />
             </FormField>
           ))}
           <Button type="submit" disabled={uploadBusy}>{uploadBusy ? "Uploading…" : "Upload missing documents"}</Button>
