@@ -1,0 +1,5 @@
+import {NextResponse} from "next/server";
+import {prisma} from "@/lib/prisma";
+import {checkApiPermission} from "@/lib/auth/api-permissions";
+import {csv} from "@/lib/csv";
+export async function GET(){const p=await checkApiPermission(["SUPER_ADMIN","CENTRAL_ADMIN"],"NGO");if(!p.authorized)return NextResponse.json({message:p.message},{status:p.status});const rows=await prisma.donation.findMany({where:{organizationId:p.organizationId},orderBy:{createdAt:"desc"},take:10000,select:{reference:true,receiptNumber:true,name:true,email:true,phone:true,amount:true,purpose:true,utr:true,status:true,reviewNote:true,createdAt:true,reviewedAt:true}});return new Response(csv([["Reference","Receipt","Donor","Email","Phone","Amount INR","Purpose","UPI UTR","Status","Review note","Submitted at","Verified at"],...rows.map(x=>[x.reference,x.receiptNumber,x.name,x.email,x.phone,x.amount.toFixed(2),x.purpose,x.utr,x.status,x.reviewNote,x.createdAt.toISOString(),x.reviewedAt?.toISOString()])]),{headers:{"Content-Type":"text/csv; charset=utf-8","Content-Disposition":"attachment; filename=hsja-donations.csv","Cache-Control":"no-store"}});}

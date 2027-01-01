@@ -149,6 +149,7 @@ model Organization {
   ngoLedgerEntries NgoLedgerEntry[]
   publicApplications PublicApplication[]
   recruitmentSettings RecruitmentSettings?
+  donations Donation[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -253,6 +254,7 @@ model User {
   reviewedBankClaims BankPaymentClaim[] @relation("BankClaimReviewer")
   receivedPayments Payment[]       @relation("PaymentRecordedBy")
   recordedRefunds  PaymentRefund[] @relation("RefundRecordedBy")
+  reviewedDonations Donation[] @relation("DonationReviewer")
 
   emailChangeRequests         StudentEmailChangeRequest[] @relation("StudentEmailChangeRequests")
   reviewedEmailChangeRequests StudentEmailChangeRequest[] @relation("ReviewedStudentEmailChangeRequests")
@@ -889,6 +891,33 @@ model NgoLedgerEntry {
   createdAt DateTime @default(now())
   @@index([organizationId,day,status])
 }
+
+model Donation {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Restrict)
+  reference      String   @unique
+  receiptNumber  String?  @unique
+  name           String
+  email          String
+  phone          String
+  address        String?
+  pan            String?
+  amount         Decimal  @db.Decimal(14,2)
+  purpose        String   @default("GENERAL")
+  anonymous      Boolean  @default(false)
+  utr            String
+  status         String   @default("PENDING")
+  reviewNote     String?
+  reviewedById   String?  @db.Uuid
+  reviewedBy     User?    @relation("DonationReviewer", fields: [reviewedById], references: [id], onDelete: Restrict)
+  reviewedAt     DateTime?
+  createdAt      DateTime @default(now())
+  @@index([organizationId, createdAt])
+  @@index([organizationId, status, createdAt])
+  @@index([organizationId, utr])
+}
+
 model LearningSubmission {
   id String @id @default(uuid()) @db.Uuid
   assignmentId String @db.Uuid

@@ -1,0 +1,12 @@
+import {readFileSync} from "node:fs";import assert from "node:assert/strict";
+const r=p=>readFileSync(p,"utf8");
+assert(r("prisma/schema.prisma").includes("model Donation"));
+assert(r("prisma/migrations/20270101120000_donation_module/migration.sql").includes('CREATE TABLE "Donation"'));
+assert(r("components/website/donation-page.tsx").includes("91878501@ubin"));
+assert(r("app/(website)/donate/page.tsx").includes("DonationPage"));
+assert.match(r("app/api/donations/route.ts"), /status:\s*"PENDING"/);
+const adminDonationsRoute=r("app/api/admin/donations/route.ts");
+assert.match(adminDonationsRoute,/status:\s*z\.enum\(\["VERIFIED",\s*"REJECTED"\]\)/);
+assert.match(adminDonationsRoute,/status:\s*(?:v|parsed)\.data\.status/);
+assert(r("app/donation-receipt/[id]/page.tsx").includes('status:"VERIFIED"'));
+console.log("PASS: HSJA donation module structural checks.");
