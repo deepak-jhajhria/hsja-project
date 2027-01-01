@@ -243,6 +243,11 @@ export function JobApplicationForm({
         setMessage("Select all five different post preferences before continuing.");
         return;
       }
+      const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
+      for (const section of sections) {
+        const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
+        if (invalid) { invalid.reportValidity(); return; }
+      }
       if (step === 3) {
         const reviewData = read(form);
         if (!isAgeEligible(reviewData.jobDetails.dob, ageCutoffDate, minimumAge, maximumAge)) {
@@ -254,11 +259,6 @@ export function JobApplicationForm({
         setStep(4);
         setMessage("");
         return;
-      }
-      const sections = form.querySelectorAll<HTMLElement>(`[data-step="${step}"]`);
-      for (const section of sections) {
-        const invalid = section.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(":invalid");
-        if (invalid) { invalid.reportValidity(); return; }
       }
       setMessage("");
       setStep(current => Math.min(4, current + 1));
