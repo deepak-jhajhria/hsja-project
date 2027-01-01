@@ -565,7 +565,7 @@ export function JobApplicationForm({
         </div>
 
 
-      </div></div>}
+      </div></div>
 
       <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">03. Educational qualifications &amp; original certificate details</legend>
