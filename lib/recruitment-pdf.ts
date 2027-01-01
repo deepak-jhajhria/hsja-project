@@ -188,9 +188,20 @@ export function applicationPdf(record: ApplicationPdfRecord): Buffer {
     field("Mobile number", record.phone);
     field("Email", record.email);
     field("Date of birth", details.dob);
+    field("Father's name", details.fatherName);
+    field("Mother's name", details.motherName);
+    field("Gender", details.gender);
+    field("Category", details.category);
+    field("Marital status", details.maritalStatus);
+    field("Alternate mobile", details.alternatePhone);
+    field("House number / street", details.houseNumber);
+    field("Village / town", details.village);
+    field("Post office", details.postOffice);
+    field("Block / tehsil", details.block);
+    field("District", details.district || details.city);
     field(
       "Correspondence address",
-      `${details.address}\n${details.city}, ${details.state} - ${details.pin}`
+      `${details.address}\n${details.village || details.city}, ${details.district || details.city}, ${details.state} - ${details.pin}`
     );
     heading("03 | Educational qualifications & original certificate details");
     for (const e of details.education)
