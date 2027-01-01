@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
+import { Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
 import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
@@ -19,10 +18,7 @@ type Education = {
   institution: string;
   board: string;
   year: string;
-  result: string;
-  certificateNumber: string;
   rollNumber: string;
-  issueDate: string;
 };
 type JobDetails = {
   version: 2;
@@ -48,8 +44,6 @@ type JobDetails = {
   education: Education[];
   experience: string;
   skills: string;
-  availability: string;
-  preferredLocation: string;
   identityDocumentType: string;
   declaration: "yes";
 };
@@ -72,10 +66,6 @@ type Submission = {
 type Receipt = { reference: string; secret: string };
 type UploadFiles = {
   aadhaar: File;
-  signature: File;
-  photo?: File;
-  education: { key: string; label: string; file: File }[];
-  other: File[];
 };
 type UploadItem = { key: string; category: string; label: string; file: File };
 
@@ -139,7 +129,6 @@ export function JobApplicationForm({
   const [message, setMessage] = useState("");
   const [preview, setPreview] = useState(false);
   const [summary, setSummary] = useState<Submission | null>(null);
-  const [photoPreview, setPhotoPreview] = useState("");
   const [pendingFiles, setPendingFiles] = useState<UploadFiles | null>(null);
   const [uploadBusy, setUploadBusy] = useState(false);
   const [uploadMessage, setUploadMessage] = useState("");
@@ -154,10 +143,7 @@ export function JobApplicationForm({
       institution: value(`institution-${id}`),
       board: value(`board-${id}`),
       year: value(`year-${id}`),
-      result: value(`result-${id}`),
-      certificateNumber: value(`certificateNumber-${id}`),
       rollNumber: value(`rollNumber-${id}`),
-      issueDate: value(`issueDate-${id}`),
     }));
     const preferenceTitles = preferences.map((id) => targets.find((target) => target.id === id)?.label || "");
     const jobDetails: JobDetails = {
@@ -184,8 +170,6 @@ export function JobApplicationForm({
       education,
       experience: value("experience"),
       skills: value("skills"),
-      availability: value("availability"),
-      preferredLocation: value("preferredLocation"),
       identityDocumentType: "Aadhaar Card (original only)",
       declaration: "yes",
     };
@@ -211,29 +195,13 @@ export function JobApplicationForm({
     const data = new FormData(form);
     const aadhaar = data.get("aadhaarCard");
     if (!(aadhaar instanceof File) || !aadhaar.size) return null;
-    const signature = data.get("signature");
-    if (!(signature instanceof File) || !signature.size) return null;
-    const photoValue = data.get("photo");
-    const photo = photoValue instanceof File && photoValue.size ? photoValue : undefined;
-    const education = rows
-      .map((id, index) => ({
-        key: `education-${index}`,
-        label: String(data.get(`level-${id}`) ?? "Qualification"),
-        file: data.get(`educationDoc-${id}`),
-      }))
-      .filter((item): item is { key: string; label: string; file: File } => item.file instanceof File && item.file.size > 0);
-    const other = data.getAll("otherDocs").filter((item): item is File => item instanceof File && item.size > 0);
-    return { aadhaar, signature, photo, education, other };
+    return { aadhaar };
   }
 
   async function sendDocuments(receiptData: Receipt, files: UploadFiles): Promise<string> {
     const uploads: UploadItem[] = [
       { key: "aadhaar-card", category: "IDENTITY", label: "Masked Aadhaar card", file: files.aadhaar },
-      { key: "candidate-signature", category: "SIGNATURE", label: "Candidate signature", file: files.signature },
     ];
-    if (files.photo) uploads.push({ key: "profile-photo", category: "PHOTO", label: "Passport-size photograph", file: files.photo });
-    uploads.push(...files.education.map((item) => ({ key: item.key, category: "EDUCATION", label: item.label, file: item.file })));
-    uploads.push(...files.other.map((file, index) => ({ key: `other-${index}`, category: "OTHER", label: "Additional supporting document", file })));
     const optionalFailures: string[] = [];
 
     for (const item of uploads) {
@@ -247,11 +215,11 @@ export function JobApplicationForm({
       const response = await fetch("/api/applications/documents", { method: "POST", body, cache: "no-store" });
       const result = await response.json().catch(() => ({ message: "Document upload failed." }));
       if (!response.ok) {
-        if (item.category === "IDENTITY" || item.category === "SIGNATURE") throw new Error(result.message || "A mandatory document upload failed.");
+        if (item.category === "IDENTITY") throw new Error(result.message || "The mandatory masked Aadhaar upload failed.");
         optionalFailures.push(item.label);
       }
     }
-    return optionalFailures.length ? `The mandatory masked Aadhaar copy is saved. Optional uploads not saved: ${optionalFailures.join(", ")}. You can still download the application PDF and bring original documents to interview.` : "";
+    return optionalFailures.length ? `The mandatory masked Aadhaar copy is saved. You can still download the application PDF and bring original documents to interview.` : "";
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -303,30 +271,14 @@ export function JobApplicationForm({
     }
     const files = collectFiles(form);
     if (!files) {
-      setMessage("Upload both the masked Aadhaar copy and your signature (each up to 100 KB).");
+      setMessage("Upload the masked Aadhaar copy (up to 100 KB).");
       return;
     }
     if (!fileOkay(files.aadhaar, DOCUMENT_TYPES)) {
       setMessage("Masked Aadhaar copy must be a PDF, JPG or PNG file up to 100 KB.");
       return;
     }
-    if (!fileOkay(files.signature, ["image/jpeg", "image/png"])) {
-      setMessage("Candidate signature must be a JPG or PNG image up to 100 KB.");
-      return;
-    }
-    if (files.photo && !fileOkay(files.photo, ["image/jpeg"])) {
-      setMessage("Optional photograph must be a JPG/JPEG file up to 100 KB.");
-      return;
-    }
-    if (files.education.some((item) => !fileOkay(item.file, DOCUMENT_TYPES)) || files.other.some((file) => !fileOkay(file, DOCUMENT_TYPES))) {
-      setMessage("Each optional certificate or supporting document must be a PDF, JPG or PNG file up to 100 KB.");
-      return;
-    }
-    if (files.other.length > 4) {
-      setMessage("You can attach up to four additional supporting documents.");
-      return;
-    }
-    const selectedFiles = [files.aadhaar, files.signature, ...(files.photo ? [files.photo] : []), ...files.education.map((item) => item.file), ...files.other];
+    const selectedFiles = [files.aadhaar];
     if (selectedFiles.reduce((total, file) => total + file.size, 0) > 1_500 * 1024) {
       setMessage("All selected files together must be no larger than 1.5 MB.");
       return;
@@ -359,7 +311,7 @@ export function JobApplicationForm({
       try {
         const optionalMessage = await sendDocuments(nextReceipt, files);
         setPendingFiles(null);
-        setUploadMessage(optionalMessage || "Mandatory Aadhaar and signature documents uploaded successfully. Other document uploads are optional.");
+        setUploadMessage(optionalMessage || "Masked Aadhaar copy uploaded successfully.");
       } catch (error) {
         setUploadMessage(error instanceof Error ? error.message : "A mandatory document upload failed. Retry below.");
       }
@@ -378,7 +330,7 @@ export function JobApplicationForm({
     try {
       const optionalMessage = await sendDocuments(receipt, pendingFiles);
       setPendingFiles(null);
-      setUploadMessage(optionalMessage || "Masked Aadhaar copy uploaded successfully. All other document uploads are optional.");
+      setUploadMessage(optionalMessage || "Masked Aadhaar copy uploaded successfully.");
     } catch (error) {
       setUploadMessage(error instanceof Error ? error.message : "Upload failed. Please retry.");
     } finally {
@@ -499,7 +451,7 @@ export function JobApplicationForm({
         <p><strong>Application window:</strong> {applicationStartDate} to {applicationEndDate} (India dates).</p>
         <p><strong>Age eligibility:</strong> {minimumAge}–{maximumAge} years as on {ageCutoffDate}.</p>
         <p><strong>Remuneration:</strong> {salaryNote}</p>
-        <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter certificate details exactly as printed on your original documents. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Photo and other document scans are optional. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
+        <p>Interview-based recruitment only. No written examination. Select all five different post preferences. Enter your educational details accurately. Upload only a masked Aadhaar copy (first eight digits hidden), up to 100 KB. Bring the printed application PDF, original Aadhaar card and all original educational certificates to the interview.</p>
       </div>
 
       <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP", "Personal", "Education", "Documents", "Review"].map((label, index) => <div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
@@ -582,23 +534,15 @@ export function JobApplicationForm({
               <SelectField id={"education-level-" + id} name={`level-${id}`} label="Qualification level *" required defaultValue={index === 0 ? "Class 8" : "Class 10"} options={levels.map((level) => ({ value: level, label: level }))} />
               <label>School / college / university *<Input name={`institution-${id}`} required minLength={2} maxLength={140} /></label>
               <label>Board / university *<Input name={`board-${id}`} required minLength={2} maxLength={140} /></label>
-              <label>Original certificate number *<Input name={`certificateNumber-${id}`} required minLength={1} maxLength={100} /></label>
-              <label>Examination roll number *<Input name={`rollNumber-${id}`} required minLength={1} maxLength={100} /></label>
-              <label>Certificate issue date *<Input name={`issueDate-${id}`} type="date" min="1950-01-01" max={today} required /></label>
-              <label>Passing year *<Input name={`year-${id}`} required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} /></label>
-              <label>Marks / grade *<Input name={`result-${id}`} required maxLength={80} placeholder="Percentage / grade / CGPA" /></label>
-            </div>
-            <label className="block rounded-lg border border-dashed p-3">
-              Upload {index === 0 ? "minimum qualification" : "this qualification"} certificate copy (optional)
-              <Input name={`educationDoc-${id}`} type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" />
-              <span className="mt-1 block text-xs text-muted-foreground">Optional · PDF/JPG/PNG · Maximum 100 KB. Original certificate must be brought to interview.</span>
-            </label>
+                            <label>Examination roll number *<Input name={`rollNumber-${id}`} required minLength={1} maxLength={100} /></label>
+                            <label>Passing year *<Input name={`year-${id}`} required inputMode="numeric" pattern="[0-9]{4}" maxLength={4} /></label>
+                          </div>
           </div>
         ))}
         <Button type="button" disabled={rows.length >= 8} className="hsja-button hsja-button-outline" onClick={() => { const id = nextRow.current++; setRows((old) => [...old, id]); setPreview(false); }}>
           <Plus size={16} /> Add other qualification
         </Button>
-        <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Original certificate number, roll number, issue date and passing details are required for verification. Scanned copies are optional.</p>
+        <p className="text-xs text-muted-foreground">Enter every qualification you want HSJA to consider. Bring original educational certificates for in-person verification.</p>
       </fieldset></div>
 
       <div data-step="3" hidden={step !== 3}><fieldset className="space-y-3 rounded-xl border p-4">
@@ -613,28 +557,11 @@ export function JobApplicationForm({
           <span className="mt-1 block text-xs text-muted-foreground">Mandatory · PDF/JPG/PNG · Maximum 100 KB · First eight Aadhaar digits must be hidden. Do not upload an unmasked Aadhaar copy.</span>
         </label>
         <label className="flex items-start gap-2 text-sm"><Checkbox name="aadhaarMaskedConfirmation" value="yes" required /> I confirm that the Aadhaar number entered above matches my masked copy and that its first eight digits are hidden.</label>
-        <label className="block rounded-lg border border-dashed p-3">Candidate signature *
-          <Input name="signature" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required />
-          <span className="mt-1 block text-xs text-muted-foreground">Mandatory · JPG/PNG · Maximum 100 KB. Upload a clear image of your own signature.</span>
-        </label>
-        <div className="space-y-3 rounded-lg border bg-muted/20 p-3">
-          <div className="font-bold">Passport-size photo (optional)</div>
-          <div className="mx-auto flex aspect-[3/4] w-32 items-center justify-center overflow-hidden rounded-lg border bg-background">
-            {photoPreview ? <Image src={photoPreview} alt="Applicant photo preview" width={128} height={170} unoptimized className="h-full w-full object-cover" /> : <Camera size={32} className="text-muted-foreground" />}
-          </div>
-          <label>Attach recent photo<Input name="photo" type="file" accept="image/jpeg,.jpg,.jpeg" onChange={(event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; setPhotoPreview(file ? URL.createObjectURL(file) : ""); }} /></label>
-          <p className="text-xs text-muted-foreground">JPG/JPEG only · Maximum 100 KB. Optional.</p>
-        </div>
       </fieldset><fieldset className="space-y-3">
           <legend className="mb-3 text-lg font-bold text-primary">04. Experience &amp; suitability</legend>
           <label>Work experience * (write Fresher if none)<Textarea name="experience" required minLength={2} maxLength={1200} rows={4} placeholder="Employer, designation, duration and responsibilities" /></label>
           <label>Skills and computer knowledge *<Textarea name="skills" required minLength={2} maxLength={700} rows={3} /></label>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label>Availability / notice period *<Input name="availability" required minLength={2} maxLength={120} placeholder="Immediate / 30 days" /></label>
-            <label>Preferred work location (optional)<Input name="preferredLocation" maxLength={120} defaultValue="Hisar" /></label>
-          </div>
           <label>Why are you suitable for these vacancies? *<Textarea name="statement" required minLength={10} maxLength={3000} rows={4} /></label>
-          <label>Other supporting documents (optional)<Input name="otherDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" /><span className="text-xs text-muted-foreground">Experience proof or additional qualification documents · PDF/JPG/PNG · Maximum 100 KB each · Up to four files.</span></label>
         </fieldset>
 
         <fieldset className="space-y-3">
@@ -654,15 +581,13 @@ export function JobApplicationForm({
           <p className="whitespace-pre-wrap break-words">Address: {summary.jobDetails.houseNumber}, {summary.jobDetails.address}, {summary.jobDetails.village}, Post Office {summary.jobDetails.postOffice}, Block {summary.jobDetails.block}, District {summary.jobDetails.district}, {summary.jobDetails.state} - {summary.jobDetails.pin}</p>
           <p>Aadhaar number: {summary.aadhaarNumber}</p><p>Masked Aadhaar copy: selected (the first eight digits must be hidden).</p>
           <h3 className="font-bold">Educational qualifications</h3>
-          {summary.jobDetails.education.map((row, index) => <p key={index} className="break-words">{row.level} · {row.institution} · Board: {row.board} · Certificate: {row.certificateNumber} · Roll: {row.rollNumber} · Issue: {row.issueDate} · Passing: {row.year} · {row.result}</p>)}
+          {summary.jobDetails.education.map((row, index) => <p key={index} className="break-words">{row.level} · {row.institution} · Board: {row.board} · Roll number: {row.rollNumber} · Passing year: {row.year}</p>)}
           <p className="whitespace-pre-wrap break-words">Experience: {summary.jobDetails.experience}</p>
           <p className="whitespace-pre-wrap break-words">Skills: {summary.jobDetails.skills}</p>
-          <p>Availability: {summary.jobDetails.availability}</p>
           <p>Original ID to bring: Aadhaar Card</p>
-          <p>Preferred location: {summary.jobDetails.preferredLocation || "Not supplied"}</p>
           <p className="whitespace-pre-wrap break-words">Statement: {summary.statement}</p>
           <p>Declaration and consent: confirmed.</p>
-          <p>Five preferences and original certificate details will be stored with this single application. The masked Aadhaar copy and candidate signature are mandatory uploads.</p>
+          <p>Five preferences and original certificate details will be stored with this single application. The masked Aadhaar copy is the only mandatory upload.</p>
         </div>
       )}
 
