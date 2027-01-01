@@ -12,3 +12,5 @@ CREATE UNIQUE INDEX "Donation_receiptNumber_key" ON "Donation"("receiptNumber");
 CREATE INDEX "Donation_organizationId_createdAt_idx" ON "Donation"("organizationId","createdAt");
 CREATE INDEX "Donation_organizationId_status_createdAt_idx" ON "Donation"("organizationId","status","createdAt");
 CREATE INDEX "Donation_organizationId_utr_idx" ON "Donation"("organizationId","utr");
+
+CREATE UNIQUE INDEX "Donation_organizationId_utr_ci_key" ON "Donation"("organizationId", lower("utr"));
