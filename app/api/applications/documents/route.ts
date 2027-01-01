@@ -21,7 +21,8 @@ export async function POST(req:Request){
   if(file.size>100*1024)return NextResponse.json({message:"Every recruitment upload must be no larger than 100 KB."},{status:413});
   if(!matchesUploadFileExtension(file.name,file.type))return NextResponse.json({message:"The file extension does not match its declared type."},{status:415});
   const bytes=new Uint8Array(await file.arrayBuffer());let valid=false;
-  if(isPhoto)valid=file.type==="image/jpeg"&&hasJpegSignature(bytes);\n  else if(isSignature)valid=(file.type==="image/jpeg"&&hasJpegSignature(bytes))||(file.type==="image/png"&&hasPngSignature(bytes));
+  if(isPhoto)valid=file.type==="image/jpeg"&&hasJpegSignature(bytes);
+  else if(isSignature)valid=(file.type==="image/jpeg"&&hasJpegSignature(bytes))||(file.type==="image/png"&&hasPngSignature(bytes));
   else if(file.type==="application/pdf")valid=hasPdfSignature(bytes);
   else if(file.type==="image/jpeg")valid=hasJpegSignature(bytes);
   else if(file.type==="image/png")valid=hasPngSignature(bytes);
