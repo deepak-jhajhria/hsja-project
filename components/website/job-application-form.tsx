@@ -6,6 +6,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Camera, Download, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { eligibleDobRange, isAgeEligible } from "@/lib/recruitment-age.js";
 import { Alert, Button, Checkbox, Input, SelectField, Textarea } from "@/components/ui";
+import { RecruitmentEmailVerification } from "@/components/website/recruitment-email-verification";
 
 const levels = ["Class 8", "Class 10", "Class 12", "Diploma / ITI", "Graduation", "Postgraduation", "Other"];
 const MAX_UPLOAD_BYTES = 100 * 1024;
