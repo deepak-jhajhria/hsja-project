@@ -33,6 +33,11 @@ has(otpUi, "/api/recruitment/email-otp/send");
 has(otpUi, "/api/recruitment/email-otp/verify");
 has(otpUi, 'name="emailOtpId"');
 has(form, "RecruitmentEmailVerification");
+has(form, 'data-step="0" hidden={step !== 0}');
+has(form, 'data-step="1" hidden={step !== 1}');
+has(form, 'data-step="2" hidden={step !== 2}');
+has(form, 'data-step="3" hidden={step !== 3}');
+
 has(form, "emailOtpId: value(\"emailOtpId\")");
 has(form, 'name="signature"');
 has(form, 'key: "candidate-signature"');
