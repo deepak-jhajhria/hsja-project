@@ -949,6 +949,20 @@ model RecruitmentSettings {
   @@index([enabled, applicationStartDate, applicationEndDate])
 }
 
+model RecruitmentEmailOtp {
+  id             String   @id @default(uuid()) @db.Uuid
+  organizationId String   @db.Uuid
+  email          String
+  otpHash        String
+  expiresAt      DateTime
+  verifiedAt     DateTime?
+  consumedAt     DateTime?
+  attempts       Int      @default(0)
+  createdAt      DateTime @default(now())
+  @@index([organizationId, email, createdAt])
+  @@index([expiresAt, consumedAt])
+}
+
 model PublicApplication {
   id String @id @default(uuid()) @db.Uuid
   organizationId String @db.Uuid
