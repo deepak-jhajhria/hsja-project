@@ -12,7 +12,6 @@ const hashOtp = (organizationId: string, email: string, otp: string) => {
   if (!secret || secret.length < 32) throw new Error("EMAIL_OTP_SECRET is not configured.");
   return createHmac("sha256", secret).update(`${organizationId}:${email}:${otp}`).digest("hex");
 };
-const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]!));
 
 export async function POST(request: Request) {
   try {
