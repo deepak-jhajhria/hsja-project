@@ -304,9 +304,9 @@ export function JobApplicationForm({
       try {
         const optionalMessage = await sendDocuments(nextReceipt, files);
         setPendingFiles(null);
-        setUploadMessage(optionalMessage || "Masked Aadhaar copy uploaded successfully. All other document uploads are optional.");
+        setUploadMessage(optionalMessage || "Mandatory Aadhaar and signature documents uploaded successfully. Other document uploads are optional.");
       } catch (error) {
-        setUploadMessage(error instanceof Error ? error.message : "Aadhaar upload failed. Retry below.");
+        setUploadMessage(error instanceof Error ? error.message : "A mandatory document upload failed. Retry below.");
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to submit. Please retry from this form.");
