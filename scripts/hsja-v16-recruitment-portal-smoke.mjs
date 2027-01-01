@@ -8,8 +8,6 @@ const no = (source, value, message) => { assert.ok(!source.includes(value), mess
 
 const schema = read("../prisma/schema.prisma");
 const migration = read("../prisma/migrations/20270101090000_recruitment_email_otp/migration.sql");
-const send = read("../app/api/recruitment/email-otp/send/route.ts");
-const verify = read("../app/api/recruitment/email-otp/verify/route.ts");
 const form = read("../components/website/job-application-form.tsx");
 const otpUi = read("../components/website/recruitment-email-verification.tsx");
 const applications = read("../app/api/applications/route.ts");
@@ -17,34 +15,28 @@ const uploads = read("../app/api/applications/documents/route.ts");
 const adminApi = read("../app/api/admin/applications/route.ts");
 const adminPage = read("../app/admin/applications/page.tsx");
 
+has(otpUi, 'name="email"');
+has(otpUi, 'type="email"');
+no(otpUi, "/api/recruitment/email-otp/send");
+no(otpUi, "/api/recruitment/email-otp/verify");
+no(form, "emailOtpId");
+no(form, "Verify your email address");
+no(applications, "EMAIL_UNVERIFIED");
+no(applications, "recruitmentEmailOtp");
+
 has(schema, "model RecruitmentEmailOtp");
 has(schema, "verifiedAt     DateTime?");
 has(migration, 'CREATE TABLE "RecruitmentEmailOtp"');
 has(migration, '"attempts" INTEGER NOT NULL DEFAULT 0');
-has(send, "randomInt(100000, 1000000)");
-has(send, "expiresAt: new Date(now.getTime() + 5 * 60 * 1000)");
-has(send, "consumeRateLimit");
-has(send, "pg_advisory_xact_lock");
-has(send, ".emails.send(");
-has(verify, "timingSafeEqual");
-has(verify, "attempts: { lt: 5 }");
-has(verify, "verifiedAt: new Date()");
-has(otpUi, "/api/recruitment/email-otp/send");
-has(otpUi, "/api/recruitment/email-otp/verify");
-has(otpUi, 'name="emailOtpId"');
 has(form, "RecruitmentEmailVerification");
 has(form, 'data-step="0" hidden={step !== 0}');
 has(form, 'data-step="1" hidden={step !== 1}');
 has(form, 'data-step="2" hidden={step !== 2}');
 has(form, 'data-step="3" hidden={step !== 3}');
 
-has(form, "emailOtpId: value(\"emailOtpId\")");
 has(form, 'name="signature"');
 has(form, 'key: "candidate-signature"');
 has(form, "files.signature");
-has(applications, "emailOtpId:z.string().uuid().optional()");
-has(applications, "EMAIL_UNVERIFIED");
-has(applications, "recruitmentEmailOtp.updateMany");
 has(applications, 'key:"candidate-signature"');
 has(uploads, 'category==="SIGNATURE"&&documentKey==="candidate-signature"');
 has(uploads, "isSignature");

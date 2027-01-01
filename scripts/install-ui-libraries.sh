@@ -19,9 +19,9 @@ npm install --no-audit --no-fund \
   @react-pdf/renderer \
   exceljs \
   papaparse \
-  @tiptap/react \
-  @tiptap/starter-kit \
-  @tiptap/extension-placeholder \
+  @tiptap/react@3.35.3 \
+  @tiptap/starter-kit@3.35.3 \
+  @tiptap/extension-placeholder@3.35.3 \
   sonner \
   next-themes \
   cmdk \

@@ -42,9 +42,14 @@ test("recruitment application page renders and remains responsive", async ({ pag
   if (isOpen) {
     await expect(applicationForm).toBeVisible();
     await expect(applicationForm.locator('[data-step="0"]')).toBeVisible();
-    await expect(applicationForm.locator('input[name="email"]')).toBeVisible();
-    await expect(applicationForm.locator('input[name="emailOtpId"]')).toHaveCount(1);
-    await expect(applicationForm.getByRole("button", { name: /send.*otp|verify.*email/i })).toBeVisible();
+    const emailInput = applicationForm.locator('input[name="email"]');
+    await expect(emailInput).toBeVisible();
+    await expect(emailInput).toHaveAttribute("type", "email");
+    await expect(emailInput).toHaveAttribute("required", "");
+    await expect(applicationForm.locator('input[name="emailOtpId"]')).toHaveCount(0);
+    await emailInput.fill("candidate@example.com");
+    await applicationForm.getByRole("button", { name: "Save & Continue" }).click();
+    await expect(applicationForm.locator('[data-step="1"]')).toBeVisible();
   } else {
     await expect(page.getByText("Online applications are not currently open.")).toBeVisible();
   }
