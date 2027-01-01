@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 const UPI = "91878501@ubin";
+const BANK_QR = "/hsja-union-bank-qr.svg";
 
 type DonorField = "name" | "email" | "phone" | "utr";
 type DonorFieldConfig = {
@@ -32,9 +33,17 @@ export default function DonatePage() {
   const [done, setDone] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const [copyMessage, setCopyMessage] = useState("");
   const value = Number(amount);
-  const intent = "upi://pay?pa=" + UPI + "&pn=HSJA&am=" + (value > 0 ? value.toFixed(2) : "0.00") + "&cu=INR&tn=HSJA%20Donation";
-  const qr = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(intent);
+
+  async function copyUpi() {
+    try {
+      await navigator.clipboard.writeText(UPI);
+      setCopyMessage("UPI ID copied.");
+    } catch {
+      setCopyMessage("Please select and copy the UPI ID manually.");
+    }
+  }
 
   async function submit() {
     setBusy(true);
@@ -89,7 +98,7 @@ export default function DonatePage() {
 
         <section className="rounded-3xl bg-white p-6 shadow-xl sm:p-8">
           <h2 className="text-2xl font-bold">Make a donation / दान करें</h2>
-          <p className="mt-1 text-sm text-slate-500">Choose amount, scan QR and submit your UPI reference.</p>
+          <p className="mt-1 text-sm text-slate-500">Choose an amount, pay using the official bank QR or UPI ID, then submit your successful payment reference.</p>
           <div className="mt-5 grid grid-cols-4 gap-2">
             {["500", "1000", "2100", "5100"].map((preset) => (
               <button type="button" key={preset} onClick={() => setAmount(preset)} className={"rounded-xl border p-3 font-bold " + (amount === preset ? "border-emerald-800 bg-emerald-50" : "")}>₹{preset}</button>
@@ -101,10 +110,17 @@ export default function DonatePage() {
           </label>
 
           <div className="mt-5 rounded-2xl bg-[#f5f7f2] p-4 text-center">
-            <p className="font-bold">Scan to pay ₹{value > 0 ? value.toLocaleString("en-IN") : "—"}</p>
-            <Image src={qr} alt="UPI QR for HSJA donation" width={220} height={220} unoptimized className="mx-auto my-3" />
-            <p className="font-mono">{UPI}</p>
-            <a href={intent} className="mt-3 inline-block rounded-full bg-emerald-900 px-6 py-3 font-bold text-white">Open UPI app</a>
+            <p className="font-bold">Official Union Bank QR</p>
+            <Image src={BANK_QR} alt="Official Union Bank merchant QR for HSJA HINDWAN" width={320} height={320} unoptimized className="mx-auto my-3 h-auto w-full max-w-[320px]" />
+            <p className="font-semibold">HSJA HINDWAN</p>
+            <p className="select-all break-all font-mono">{UPI}</p>
+            <p className="mt-2 text-sm">Enter ₹{Number.isFinite(value) && value > 0 ? value.toLocaleString("en-IN") : "—"} manually in your UPI app. Confirm the recipient name before paying.</p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <button type="button" onClick={() => void copyUpi()} className="rounded-full bg-emerald-900 px-5 py-3 font-bold text-white">Copy UPI ID</button>
+              <a href={BANK_QR} download="HSJA-Union-Bank-QR.svg" className="rounded-full border border-emerald-900 px-5 py-3 font-bold">Download QR</a>
+            </div>
+            <p role="status" className="mt-2 text-sm">{copyMessage}</p>
+            <p className="mt-2 text-xs text-slate-600">On the same phone, open your UPI app and paste the copied UPI ID. If payment fails or is pending, check your bank status before trying again.</p>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -130,7 +146,7 @@ export default function DonatePage() {
           </label>
           <label className="mt-3 flex gap-2 text-sm"><input type="checkbox" checked={anonymous} onChange={(event) => setAnonymous(event.target.checked)} /> Keep my name anonymous</label>
           {error && <p role="alert" className="mt-3 rounded bg-red-50 p-3 text-red-700">{error}</p>}
-          <button type="button" disabled={busy || !Number.isFinite(value) || value <= 0 || value > 1000000} onClick={() => void submit()} className="mt-5 w-full rounded-full bg-amber-500 p-4 font-bold disabled:opacity-50">{busy ? "Submitting…" : "Submit UPI reference"}</button>
+          <button type="button" disabled={busy || !Number.isFinite(value) || value < 1 || value > 1000000} onClick={() => void submit()} className="mt-5 w-full rounded-full bg-amber-500 p-4 font-bold disabled:opacity-50">{busy ? "Submitting…" : "Submit UPI reference"}</button>
           <p className="mt-3 text-xs text-slate-500">A submitted UTR is not proof of payment. HSJA verifies the bank credit manually before issuing an acknowledgement. No tax exemption is represented.</p>
         </section>
       </div>
