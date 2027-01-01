@@ -504,7 +504,7 @@ export function JobApplicationForm({
 
       <div className="rounded-xl border bg-background p-3 sm:p-4"><div className="grid grid-cols-5 gap-2" aria-label="Application progress">{["Email OTP","Personal","Education","Documents","Review"].map((label,index)=><div key={label} className="min-w-0 text-center"><div className={`mx-auto flex size-8 items-center justify-center rounded-full text-xs font-bold ${index < step ? "bg-emerald-600 text-white" : index === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>{index < step ? "✓" : index + 1}</div><p className={`mt-1 hidden truncate text-[11px] sm:block ${index === step ? "font-semibold text-primary" : "text-muted-foreground"}`}>{label}</p></div>)}</div></div>
 
-      <div data-step="0" hidden={step !== 0}><RecruitmentEmailVerification /></div>}
+      <div data-step="0" hidden={step !== 0}><RecruitmentEmailVerification /></div>
       <div data-step="2" hidden={step !== 2}><fieldset className="space-y-3">
         <legend className="mb-3 text-lg font-bold text-primary">01. Post preferences — all five required</legend>
         {preferences.map((value, index) => (
