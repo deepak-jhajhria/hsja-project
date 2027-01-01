@@ -15,7 +15,7 @@ export function canReviewJob(from:string,to:string){return Object.hasOwn(transit
 export function canBulkScheduleJob(from:string){return from==="PENDING"||from==="UNDER_REVIEW"||from==="SHORTLISTED";}
 export const qualificationLevels = ["Class 8","Class 10","Class 12","Diploma / ITI","Graduation","Postgraduation","Other"] as const;
 export type EducationRow={level:string;institution:string;board?:string;year:string;result:string;certificateNumber?:string;rollNumber?:string;issueDate?:string};
-export type JobDetails={version:1|2;vacancyTitle:string;preferenceIds?:string[];preferenceTitles?:string[];dob:string;address:string;city:string;state:string;pin:string;education:EducationRow[];experience:string;skills:string;availability:string;preferredLocation:string;identityDocumentType?:string;declaration:true};
+export type JobDetails={version:1|2;vacancyTitle:string;preferenceIds?:string[];preferenceTitles?:string[];dob:string;fatherName?:string;motherName?:string;gender?:string;category?:string;maritalStatus?:string;alternatePhone?:string;houseNumber?:string;village?:string;postOffice?:string;block?:string;district?:string;address:string;city:string;state:string;pin:string;education:EducationRow[];experience:string;skills:string;availability:string;preferredLocation:string;identityDocumentType?:string;declaration:true};
 export function normalizedPhone(value:string){return value.trim().replace(/^\+91[- ]?/ ,"");}
 /** Candidate-level dedup key. The job argument is retained for compatibility but deliberately not part of the key. */
 export function submissionKey(org:string,_job:string,phone:string,name="",dob=""){
@@ -45,6 +45,11 @@ export function validateJobDetails(input:unknown,title:string,today:string,ageRu
   if(!Array.isArray(d.preferenceTitles)||d.preferenceTitles.length!==5||!d.preferenceTitles.every(x=>typeof x==="string"&&x.trim().length>=2&&x.length<=120))return null;
   preferenceIds=d.preferenceIds as string[];preferenceTitles=d.preferenceTitles as string[];
  }
+ if(version===2){
+  const requiredPersonal=["fatherName","motherName","gender","category","maritalStatus","houseNumber","village","postOffice","block","district"] as const;
+  if(requiredPersonal.some(key=>!englishText(d[key],2,100)))return null;
+  if(d.alternatePhone!==undefined&&d.alternatePhone!==""&&(typeof d.alternatePhone!=="string"||! /^(?:\\+91[- ]?)?[6-9]\\d{9}$/.test(d.alternatePhone)))return null;
+ }
  if(version===2&&typeof d.identityDocumentType!=="string")return null;
  if(d.identityDocumentType!==undefined&&(!["Aadhaar Card (original only)","Voter ID","Driving Licence","Passport","Other government photo ID"].includes(String(d.identityDocumentType))))return null;
  if(!Array.isArray(d.education)||d.education.length<1||d.education.length>8)return null;
@@ -58,7 +63,7 @@ export function validateJobDetails(input:unknown,title:string,today:string,ageRu
   }
   education.push({level:e.level,institution:e.institution.trim(),year:e.year,result:String(e.result??"").trim(),...(typeof e.board==="string"?{board:e.board.trim()}:{}),...(typeof e.certificateNumber==="string"?{certificateNumber:e.certificateNumber.trim()}:{}),...(typeof e.rollNumber==="string"?{rollNumber:e.rollNumber.trim()}:{}),...(typeof e.issueDate==="string"?{issueDate:e.issueDate}:{})});
  }
- return {version,vacancyTitle:title,...(preferenceIds?{preferenceIds,preferenceTitles}:{}),dob:d.dob,address:d.address.trim(),city:d.city.trim(),state:d.state.trim(),pin:d.pin,education,experience:d.experience.trim(),skills:d.skills.trim(),availability:d.availability.trim(),preferredLocation:d.preferredLocation.trim(),...(typeof d.identityDocumentType==="string"?{identityDocumentType:d.identityDocumentType}:{}),declaration:true};
+ return {version,vacancyTitle:title,...(preferenceIds?{preferenceIds,preferenceTitles}:{}),dob:d.dob,...(typeof d.fatherName==="string"?{fatherName:d.fatherName.trim()}:{}),...(typeof d.motherName==="string"?{motherName:d.motherName.trim()}:{}),...(typeof d.gender==="string"?{gender:d.gender}:{}),...(typeof d.category==="string"?{category:d.category}:{}),...(typeof d.maritalStatus==="string"?{maritalStatus:d.maritalStatus}:{}),...(typeof d.alternatePhone==="string"?{alternatePhone:d.alternatePhone.trim()}:{}),...(typeof d.houseNumber==="string"?{houseNumber:d.houseNumber.trim()}:{}),...(typeof d.village==="string"?{village:d.village.trim()}:{}),...(typeof d.postOffice==="string"?{postOffice:d.postOffice.trim()}:{}),...(typeof d.block==="string"?{block:d.block.trim()}:{}),...(typeof d.district==="string"?{district:d.district.trim()}:{}),address:d.address.trim(),city:d.city.trim(),state:d.state.trim(),pin:d.pin,education,experience:d.experience.trim(),skills:d.skills.trim(),availability:d.availability.trim(),preferredLocation:d.preferredLocation.trim(),...(typeof d.identityDocumentType==="string"?{identityDocumentType:d.identityDocumentType}:{}),declaration:true};
 }
 export function jobDetailsForDisplay(input:unknown):JobDetails|null{
  if(!input||typeof input!=="object"||Array.isArray(input))return null;
