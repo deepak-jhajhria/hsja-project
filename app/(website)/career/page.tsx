@@ -182,7 +182,7 @@ export default function CareerPage() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/career/apply" className="hsja-button hsja-button-gold">Apply online</Link>
-            <Link href="/application-status" className="hsja-button hsja-button-outline border-white/50 text-white">Track application / download PDF</Link>
+            <Link href="/application-status" className="hsja-button hsja-button-outline !border-white/70 !bg-transparent !text-white hover:!bg-white/10">Track application / download PDF</Link>
           </div>
         </div>
       </section>
