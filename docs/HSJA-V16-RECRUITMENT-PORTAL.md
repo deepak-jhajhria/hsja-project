@@ -27,7 +27,7 @@ Set these existing Resend values after verifying the sending domain:
 - RESEND_API_KEY
 - EMAIL_FROM
 
-Add EMAIL_OTP_SECRET using a stable random value of at least 32 characters (recommended: `openssl rand -hex 32`). Keep it identical across all production instances and do not commit the secret. The sample is documented in `env.recruitment.example`.
+EMAIL_OTP_SECRET is not required while recruitment email OTP is paused. Retain the secret securely if already configured; it will be needed when verification is re-enabled.
 
 ## Database and checks
 
