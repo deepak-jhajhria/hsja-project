@@ -8,8 +8,6 @@ const no = (source, value, message) => { assert.ok(!source.includes(value), mess
 
 const schema = read("../prisma/schema.prisma");
 const migration = read("../prisma/migrations/20270101090000_recruitment_email_otp/migration.sql");
-const send = read("../app/api/recruitment/email-otp/send/route.ts");
-const verify = read("../app/api/recruitment/email-otp/verify/route.ts");
 const form = read("../components/website/job-application-form.tsx");
 const otpUi = read("../components/website/recruitment-email-verification.tsx");
 const applications = read("../app/api/applications/route.ts");
