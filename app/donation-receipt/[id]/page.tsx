@@ -1,4 +1,8 @@
 import {Suspense} from "react";
+
+// This receipt is intentionally request-time rendered: it reads route params and
+// a verified donation record from the database, neither of which is build-time data.
+export const instant = false;
 import {notFound} from "next/navigation";
 import {prisma} from "@/lib/prisma";
 import {ReceiptPrintButton} from "@/components/donations/receipt-print-button";
