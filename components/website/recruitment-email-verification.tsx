@@ -38,7 +38,7 @@ export function RecruitmentEmailVerification() {
     <div className="flex flex-wrap items-center justify-between gap-2"><div><h3 className="font-semibold">Email address verification</h3><p className="text-xs text-muted-foreground">A six-digit one-time code will be sent to your inbox.</p></div>{verified && <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Verified</span>}</div>
     <input type="hidden" name="emailOtpId" value={verified ? otpId : ""} />
     <label className="block">Email address *
-      <Input name="email" type="email" value={email} onChange={e => { setEmail(e.target.value); setVerified(false); setOtpId(""); setOtp(""); setMessage(""); }} required maxLength={254} autoComplete="email" disabled={verified} />
+      <Input name="email" type="email" value={email} onChange={e => { setEmail(e.target.value); setVerified(false); setOtpId(""); setOtp(""); setMessage(""); }} required maxLength={254} autoComplete="email" readOnly={verified} />
     </label>
     {!verified && <div className="flex flex-wrap gap-2">
       <Button type="button" variant="outline" disabled={busy || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)} onClick={sendCode}>{busy ? "Please wait…" : otpId ? "Resend code" : "Send OTP"}</Button>
