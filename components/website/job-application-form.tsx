@@ -28,6 +28,17 @@ type JobDetails = {
   preferenceIds: string[];
   preferenceTitles: string[];
   dob: string;
+  fatherName: string;
+  motherName: string;
+  gender: string;
+  category: string;
+  maritalStatus: string;
+  alternatePhone: string;
+  houseNumber: string;
+  village: string;
+  postOffice: string;
+  block: string;
+  district: string;
   address: string;
   city: string;
   state: string;
@@ -152,6 +163,17 @@ export function JobApplicationForm({
       preferenceIds: preferences,
       preferenceTitles,
       dob: value("dob"),
+      fatherName: value("fatherName"),
+      motherName: value("motherName"),
+      gender: value("gender"),
+      category: value("category"),
+      maritalStatus: value("maritalStatus"),
+      alternatePhone: value("alternatePhone"),
+      houseNumber: value("houseNumber"),
+      village: value("village"),
+      postOffice: value("postOffice"),
+      block: value("block"),
+      district: value("district"),
       address: value("address"),
       city: value("city"),
       state: value("state"),
@@ -517,13 +539,22 @@ export function JobApplicationForm({
             <legend className="mb-3 text-lg font-bold text-primary">02. Personal details</legend>
             <div className="grid gap-3 sm:grid-cols-2">
               <label>Full name as on Aadhaar card *<Input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
+              <label>Father's name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
+              <label>Mother's name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
               <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
+              <label>Gender *<SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/></label>
+              <label>Category *<SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/></label>
+              <label>Marital status *<SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single","Married","Widowed","Divorced","Other"].map(value=>({value,label:value}))}/></label>
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
-
+              <label>Alternate mobile (optional)<Input name="alternatePhone" type="tel" pattern="[6-9][0-9]{9}" maxLength={10} /></label>
             </div>
+            <label>House number / street *<Input name="houseNumber" required minLength={1} maxLength={100} /></label>
             <label>Correspondence address *<Textarea name="address" required minLength={5} maxLength={400} rows={3} autoComplete="street-address" /></label>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <label>City / district *<Input name="city" required minLength={2} maxLength={80} defaultValue="Hisar" /></label>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <label>Village / town *<Input name="village" required minLength={2} maxLength={100} /></label>
+              <label>Post office *<Input name="postOffice" required minLength={2} maxLength={100} /></label>
+              <label>Block / tehsil *<Input name="block" required minLength={2} maxLength={100} /></label>
+              <label>District *<Input name="district" required minLength={2} maxLength={100} defaultValue="Hisar" /></label>
               <label>State *<Input name="state" required minLength={2} maxLength={80} defaultValue="Haryana" /></label>
               <label>PIN code *<Input name="pin" required inputMode="numeric" pattern="[0-9]{6}" maxLength={6} /></label>
             </div>
