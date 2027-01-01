@@ -20,7 +20,7 @@ export function DatePicker({
       mode="single"
       selected={value}
       onSelect={onChange}
-      disabled={disabled ? true : undefined}
+      disabled={[...(disabled ? [true] : []), ...(fromDate ? [{ before: fromDate }] : []), ...(toDate ? [{ after: toDate }] : [])]}
       startMonth={fromDate}
       endMonth={toDate}
       className="hsja-date-picker rounded-xl border border-border bg-card p-4 shadow-sm"
