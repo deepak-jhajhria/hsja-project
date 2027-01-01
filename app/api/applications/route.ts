@@ -46,7 +46,7 @@ export async function POST(req:Request){try{
    const phone=normalizedPhone(d.phone);const phoneVariants=[phone,`+91${phone}`,`+91 ${phone}`,`+91-${phone}`];
    const old=await tx.publicApplication.findMany({where:{organizationId,kind:"JOB",phone:{in:phoneVariants},name:{equals:d.name,mode:"insensitive"}},select:{jobDetails:true}});
    if(old.some(a=>{const existing=jobDetailsForDisplay(a.jobDetails);return !existing||existing.dob===details.dob;}))throw new Error("DUPLICATE");
-   await tx.publicApplication.create({data:{organizationId,kind:"JOB",jobId:d.targetId,name:d.name,email:d.email,phone,qualification:details.education.map(e=>e.level).join(", ").slice(0,150),statement:d.statement,consentAt:new Date(),reference,trackingHash,jobDetails:details,jobSubmissionKey:key}});await tx.recruitmentEmailOtp.updateMany({where:{id:emailOtp.id,consumedAt:null},data:{consumedAt:new Date()}});
+   await tx.publicApplication.create({data:{organizationId,kind:"JOB",jobId:d.targetId,name:d.name,email:d.email,phone,qualification:details.education.map(e=>e.level).join(", ").slice(0,150),statement:d.statement,consentAt:new Date(),reference,trackingHash,jobDetails:details,jobSubmissionKey:key}});const consumedOtp=await tx.recruitmentEmailOtp.updateMany({where:{id:emailOtp.id,consumedAt:null},data:{consumedAt:new Date()}});if(consumedOtp.count!==1)throw new Error("EMAIL_UNVERIFIED");
   }else{
    await tx.publicApplication.create({data:{organizationId,kind:d.kind,batchId:d.kind==="ADMISSION"?d.targetId:null,name:d.name,email:d.email||null,phone:d.phone,qualification:d.qualification||null,statement:d.statement,consentAt:new Date(),reference,trackingHash}});
   }
