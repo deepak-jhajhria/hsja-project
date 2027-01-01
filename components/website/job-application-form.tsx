@@ -544,9 +544,9 @@ export function JobApplicationForm({
               <label>Father's name *<Input name="fatherName" required minLength={2} maxLength={100} /></label>
               <label>Mother's name *<Input name="motherName" required minLength={2} maxLength={100} /></label>
               <label>Date of birth *<Input name="dob" type="date" min={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.min||"1900-01-01"} max={eligibleDobRange(ageCutoffDate,minimumAge,maximumAge)?.max||today} required /><span className="text-xs text-muted-foreground">Age must be {minimumAge}–{maximumAge} years on {ageCutoffDate}.</span></label>
-              <label>Gender *<SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/></label>
-              <label>Category *<SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/></label>
-              <label>Marital status *<SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single","Married","Widowed","Divorced","Other"].map(value=>({value,label:value}))}/></label>
+              <SelectField id="candidate-gender" name="gender" label="Gender *" required options={["Female","Male","Other","Prefer not to say"].map(value=>({value,label:value}))}/>
+              <SelectField id="candidate-category" name="category" label="Category *" required options={["General","OBC","SC","ST","EWS","Other"].map(value=>({value,label:value}))}/>
+              <SelectField id="candidate-marital-status" name="maritalStatus" label="Marital status *" required options={["Single","Married","Widowed","Divorced","Other"].map(value=>({value,label:value}))}/>
               <label>Mobile number *<Input name="phone" type="tel" required pattern="[6-9][0-9]{9}" maxLength={10} autoComplete="tel" /></label>
               <label>Alternate mobile (optional)<Input name="alternatePhone" type="tel" pattern="[6-9][0-9]{9}" maxLength={10} /></label>
             </div>
