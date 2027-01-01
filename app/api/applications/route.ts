@@ -39,9 +39,10 @@ export async function POST(req:Request){try{
    if(ids.length!==5||new Set(ids).size!==5||ids.some(x=>typeof x!=="string")||ids[0]!==d.targetId)throw new Error("PREFERENCES");
    const jobs=await tx.workspaceRecord.findMany({where:{id:{in:ids as string[]},organizationId,kind:"JOB",status:"PUBLISHED",branchId:null,batchId:null},select:{id:true,title:true}});
    if(jobs.length!==5)throw new Error("CLOSED");const byId=new Map(jobs.map(j=>[j.id,j]));const ordered=ids.map(id=>byId.get(String(id))!);const details=validateJobDetails({...raw,preferenceTitles:ordered.map(j=>j.title)},ordered[0].title,todayIndia(),{minimumAge:latestRecruitmentSettings.minimumAge,maximumAge:latestRecruitmentSettings.maximumAge,ageCutoffDate:latestRecruitmentSettings.ageCutoffDate});if(!details||details.version!==2)throw new Error("DETAILS");
-   const emailOtp=await tx.recruitmentEmailOtp.findFirst({where:{id:d.emailOtpId!,organizationId,email:d.email!.toLowerCase(),verifiedAt:{not:null},consumedAt:null,expiresAt:{gt:new Date()}},select:{id:true}});if(!emailOtp)throw new Error("EMAIL_UNVERIFIED");\n   const key=aadhaarSubmissionKey(organizationId,d.aadhaarNumber!);
+   const key=aadhaarSubmissionKey(organizationId,d.aadhaarNumber!);
    const previous=await tx.publicApplication.findUnique({where:{jobSubmissionKey:key},select:{reference:true,trackingHash:true}});
    if(previous){if(previous.trackingHash===trackingHash)return previous.reference;throw new Error("DUPLICATE");}
+   const emailOtp=await tx.recruitmentEmailOtp.findFirst({where:{id:d.emailOtpId!,organizationId,email:d.email!.toLowerCase(),verifiedAt:{not:null},consumedAt:null,expiresAt:{gt:new Date()}},select:{id:true}});if(!emailOtp)throw new Error("EMAIL_UNVERIFIED");
    const phone=normalizedPhone(d.phone);const phoneVariants=[phone,`+91${phone}`,`+91 ${phone}`,`+91-${phone}`];
    const old=await tx.publicApplication.findMany({where:{organizationId,kind:"JOB",phone:{in:phoneVariants},name:{equals:d.name,mode:"insensitive"}},select:{jobDetails:true}});
    if(old.some(a=>{const existing=jobDetailsForDisplay(a.jobDetails);return !existing||existing.dob===details.dob;}))throw new Error("DUPLICATE");
