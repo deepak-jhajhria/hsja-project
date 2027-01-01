@@ -20,7 +20,7 @@ export async function POST(req:Request){try{
  if(d.action==="track"){
   const r=await prisma.publicApplication.findFirst({where:{organizationId,reference:d.reference},select:{trackingHash:true,status:true,kind:true,jobInterview:true,jobDetails:true,documents:{select:{documentKey:true}}}});
   if(!r||!timingSafeEqual(Buffer.from(r.trackingHash,"hex"),Buffer.from(digest(d.secret),"hex")))return NextResponse.json({message:"Invalid reference or tracking code."},{status:404});
-  const existing=new Set(r.documents.map(x=>x.documentKey));const uploadAllowed=["PENDING","UNDER_REVIEW","SHORTLISTED","INTERVIEW_SCHEDULED"].includes(r.status);const missingDocuments=uploadAllowed&&r.kind==="JOB"?[{key:"aadhaar-card",category:"IDENTITY",label:"Masked Aadhaar card"},{key:"candidate-signature",category:"SIGNATURE",label:"Candidate signature"}].filter(x=>!existing.has(x.key)):[];
+  const existing=new Set(r.documents.map(x=>x.documentKey));const uploadAllowed=["PENDING","UNDER_REVIEW","SHORTLISTED","INTERVIEW_SCHEDULED"].includes(r.status);const missingDocuments=uploadAllowed&&r.kind==="JOB"&&!existing.has("aadhaar-card")?[{key:"aadhaar-card",category:"IDENTITY",label:"Masked Aadhaar card"}]:[];
   return NextResponse.json({status:r.status,kind:r.kind,interview:r.kind==="JOB"&&r.status==="INTERVIEW_SCHEDULED"?interviewForDisplay(r.jobInterview):null,missingDocuments},{headers:{"Cache-Control":"private, no-store"}});
  }
  if(d.website)return NextResponse.json({message:"Unable to accept application."},{status:400});
