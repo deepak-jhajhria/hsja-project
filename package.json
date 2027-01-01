@@ -51,8 +51,9 @@
     "test:phase24": "vitest run tests/security/upload-validation.test.ts && node scripts/hsja-phase24-upload-security-smoke.mjs",
     "test:phase26": "vitest run tests/security/database-pool-config.test.ts && node scripts/hsja-phase26-database-performance-smoke.mjs",
     "audit:database": "node scripts/hsja-phase26-database-audit.mjs",
-    "test:recruitment-portal": "node scripts/hsja-v16-recruitment-portal-smoke.mjs && npm run test:recruitment",
-    "test:recruitment-e2e": "playwright test tests/e2e/recruitment-portal.spec.ts"
+    "test:recruitment-portal": "node scripts/hsja-v16-recruitment-portal-smoke.mjs && npm run test:recruitment && npm run test:recruitment-policy",
+    "test:recruitment-e2e": "playwright test tests/e2e/recruitment-portal.spec.ts",
+    "test:recruitment-policy": "vitest run tests/security/recruitment-policy.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
