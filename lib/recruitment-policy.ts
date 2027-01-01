@@ -48,7 +48,7 @@ export function validateJobDetails(input:unknown,title:string,today:string,ageRu
  if(version===2){
   const requiredPersonal=["fatherName","motherName","gender","category","maritalStatus","houseNumber","village","postOffice","block","district"] as const;
   if(requiredPersonal.some(key=>!englishText(d[key],2,100)))return null;
-  if(d.alternatePhone!==undefined&&d.alternatePhone!==""&&(typeof d.alternatePhone!=="string"||! /^(?:\\+91[- ]?)?[6-9]\\d{9}$/.test(d.alternatePhone)))return null;
+  if(d.alternatePhone!==undefined&&d.alternatePhone!==""&&(typeof d.alternatePhone!=="string"||! /^(?:\+91[- ]?)?[6-9]\d{9}$/.test(d.alternatePhone)))return null;
  }
  if(version===2&&typeof d.identityDocumentType!=="string")return null;
  if(d.identityDocumentType!==undefined&&(!["Aadhaar Card (original only)","Voter ID","Driving Licence","Passport","Other government photo ID"].includes(String(d.identityDocumentType))))return null;
